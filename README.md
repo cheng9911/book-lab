@@ -35,4 +35,7 @@ python skills/plan-robot-trajectories/scripts/profile.py 0 100 200 500 5000 --ki
 | [现代机器人学](https://books.jcsun.cc/books/modern-robotics/) | [章节与概念](notes/modern-robotics/) | [solve-modern-robotics](skills/solve-modern-robotics/SKILL.md) | 27 | 3 |
 | [机器人学导论](https://books.jcsun.cc/books/craig-robotics/) | [章节与概念](notes/craig-robotics/) | [check-manipulator-design](skills/check-manipulator-design/SKILL.md) | 25 | 3 |
 | [机器人学：建模、规划与控制](https://books.jcsun.cc/books/robotics-modelling/) | [章节与概念](notes/robotics-modelling/) | [design-robot-control](skills/design-robot-control/SKILL.md) | 29 | 3 |
+| [鲁棒控制精要](https://books.jcsun.cc/books/robust-control/) | [章节与概念](notes/robust-control/) | [review-robust-control](skills/review-robust-control/SKILL.md) | 23 | 3 |
 | [系统与控制理论中的线性矩阵不等式](https://books.jcsun.cc/books/lmi-control/) | [章节与概念](notes/lmi-control/) | [formulate-control-lmis](skills/formulate-control-lmis/SKILL.md) | 18 | 3 |
+| [应用非线性控制](https://books.jcsun.cc/books/applied-nonlinear-control/) | [章节与概念](notes/applied-nonlinear-control/) | [analyze-nonlinear-feedback](skills/analyze-nonlinear-feedback/SKILL.md) | 19 | 3 |
+| [时滞系统导论](https://books.jcsun.cc/books/time-delay-systems/) | [章节与概念](notes/time-delay-systems/) | [analyze-time-delay-systems](skills/analyze-time-delay-systems/SKILL.md) | 18 | 3 |

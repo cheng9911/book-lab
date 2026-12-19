@@ -5,4 +5,4 @@
 - [Zhendong Sun/](Zhendong%20Sun/README.md)
 - Liberzon-LectureNotes.pdf　可提取文字 · 待读
 - Switching in Systems and Control.pdf　扫描或混排 · 待核
-- 网络化控制系统分析与设计--切换系统处理方法.pdf　待核验
+- 网络化控制系统分析与设计--切换系统处理方法.pdf　扫描或混排 · 待核

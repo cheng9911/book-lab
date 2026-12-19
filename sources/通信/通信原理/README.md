@@ -4,4 +4,4 @@
 
 - 详解MATLABSimulink通信系统建模与仿真.pdf　可提取文字 · 待读
 - 通信原理.pdf　待核验
-- 通信原理：基于MATLAB计算机仿真.pdf　待核验
+- 通信原理：基于MATLAB计算机仿真.pdf　扫描或混排 · 待核

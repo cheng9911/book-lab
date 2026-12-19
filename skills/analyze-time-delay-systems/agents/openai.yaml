@@ -1,0 +1,4 @@
+interface:
+  display_name: "时滞系统导论"
+  short_description: "从历史函数复现实验、给时滞裕度定性与核算网络闭环的样本年龄，附复核案例和原书定位"
+  default_prompt: "请用 $analyze-time-delay-systems 帮我做从历史函数复现实验，列出假设并用算例验证。"

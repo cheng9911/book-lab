@@ -4,7 +4,7 @@
 
 保留上游 13 类、326 条编号书目和 167 个文件夹。原书单与实际文件分别统计，不能相加。226 条 PDF 路径按 Git 对象去重后为 225 个，包含 4 个 LFS 指针。另有 95 条小型线索及 2 个压缩包。书名近似、译本及再版须比对正文后再决定是否合并。
 
-目前由上游整理并发布 1 本。只有“学习台”表示已有成套笔记。其他状态记录筛选环节，未代表完成精读。文件夹内仅列书目与进度。两处《电机与拖动基础及MATLAB仿真》共用一个源文件。
+目前由上游整理并发布 4 本。只有“学习台”表示已有成套笔记。其他状态记录筛选环节，未代表完成精读。文件夹内仅列书目与进度。两处《电机与拖动基础及MATLAB仿真》共用一个源文件。
 
 ## 文件夹入口
 
@@ -581,7 +581,7 @@
 ### 4. 非线性系统
 
 - [1] H. K. Khalil. Nonlinear Systems, 3rd Edition〔M〕. New Jersey: Prentice Hall, 2001.
-- [2] Jean-Jacques E. Slotine, W. Li. Applied Nonlinear Control〔M〕. New Jersey: Prentice Hall, 1991.
+- [2] Jean-Jacques E. Slotine, W. Li. Applied Nonlinear Control〔M〕. New Jersey: Prentice Hall, 1991.　[学习台](https://books.jcsun.cc/books/applied-nonlinear-control/)
 - [3] 程代展. 非线性系统的几何理论〔M〕. 北京：科学出版社，1988.
 - [4] 冯纯伯，费树岷. 非线性控制系统分析与设计〔M〕. 北京：电子工业出版社，1998.
 - [5] Alberto Isidori. Nonlinear Control Systems I〔M〕. London: Springer-Verlag, 1995.
@@ -720,7 +720,7 @@
 
 ### 11. 鲁棒控制
 
-- [1] Kemin Zhou. Essentials of Robust Control〔M〕. New Jersey: Printice-Hall, 1998.
+- [1] Kemin Zhou. Essentials of Robust Control〔M〕. New Jersey: Printice-Hall, 1998.　[学习台](https://books.jcsun.cc/books/robust-control/)
 - [2] 吴敏，桂卫华，何勇. 现代鲁棒控制〔M〕. 长沙：中南大学出版社，2006.
 
 ## 十一、复杂动态系统
@@ -735,7 +735,7 @@
 
 ### 2. 时滞系统
 
-- [1] E. Fridman. Introduction to Time-Delay Systems: Analysis and Control〔M〕. Switzerland: Birkhäuser, 2014.
+- [1] E. Fridman. Introduction to Time-Delay Systems: Analysis and Control〔M〕. Switzerland: Birkhäuser, 2014.　[学习台](https://books.jcsun.cc/books/time-delay-systems/)
 - [2] W. Michiels, Silviu-lulian Niculescu. Stability and Stabilization of Time-Delay Systems〔M〕. Philadelphia: SIAM, 2007.
 - [3] 吴敏，何勇. 时滞系统鲁棒控制：自由权矩阵方法〔M〕. 北京：科学出版社，2008.
 

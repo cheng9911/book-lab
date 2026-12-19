@@ -1,0 +1,26 @@
+#separator:tab
+#html:true
+#tags column:3
+说一个闭环鲁棒，需要补齐哪些信息？	给出名义模型、允许偏差集合、信号通道和要保持的性质。稳定性与性能是两条不同要求。<br><br>把“参数变化 20%”改写成具体参数范围、相关性及固定或时变的说明。<br><br>鲁棒性命题 · §1.1 · What Is This Book About? · 书页 1 · PDF 15	robust-control::1
+多输入系统为何不能只取最大元素？	最大奇异值给欧氏范数下最大的相对放大，对应右奇异向量给输入方向。多个通道可能相干叠加。<br><br>全 1 的二阶方阵每项为 1，但沿 (1,1) 的方向放大 2 倍。<br><br>增益方向 · §2.6 · Singular Value Decomposition · 书页 19 · PDF 33	robust-control::2
+稳定传递函数是否保证状态衰减？	不可控或不可观的不稳定模态可能没有出现在输入输出传递函数里。需要查看实现以及初态响应。<br><br>取 A=diag(−1,1)，输入输出均只连第一维，第二维非零初态会发散。<br><br>隐藏模态 · §3.2 · Controllability and Observability · 书页 28 · PDF 42	robust-control::3
+H₂ 和 H∞ 各在衡量什么？	稳定连续系统的 H₂ 范数可由冲激响应能量开方得到，通常还要求严格真有理。H∞ 范数取频率响应最大奇异值的上确界。<br><br>含非零直接通道时连续时间 H₂ 一般无穷，H∞ 仍可能有限。<br><br>两种范数 · §4.2 · H2 and H∞ Spaces · 书页 47 · PDF 61	robust-control::4
+如何不用频率积分求 H₂？	对 Hurwitz A 且 D=0，解 AP+PAᵀ+BBᵀ=0，范数平方为 tr(CPCᵀ)。<br><br>检查 Lyapunov 残差及对称性。最后一步要开方。<br><br>格拉姆矩阵 · §4.3 · Computing L2 and H2 Norms · 书页 53 · PDF 67	robust-control::4
+负反馈中直接通道会引发什么？	若对象和控制器均有直接项，瞬时输入输出存在代数环。按负反馈约定检查 I+DₚDₖ 的可逆性。<br><br>可逆只说明代数关系能解，还要单独检验动态稳定。<br><br>适定性 · §5.2 · Well-Posedness of Feedback Loop · 书页 66 · PDF 80	robust-control::5
+只看参考到输出的 T 会漏什么？	在各接口注入独立扰动，检查通往内部信号的闭环映射，并排除不稳定的隐含约消。<br><br>SISO 中至少对照 S、T、PS、KS，在有冗余实现时另查状态极点。<br><br>内部稳定 · §5.3 · Internal Stability · 书页 68 · PDF 82	robust-control::5
+如何把跟踪精度转成频域要求？	S=(I+PK)⁻¹，T=I−S。用低频较大的 Wₛ 约束 WₛS，再用高频权重限制 T 或 KS。<br><br>标量低频要求绝对误差比例不超过 0.02 时，可取该频带权值 50 并约束加权峰值不超过 1。<br><br>加权灵敏度 · §6.2 · Weighted H2 and H∞ Performance · 书页 85 · PDF 99	robust-control::6
+灵敏度能否全频段压到很小？	在满足 Bode 灵敏度积分假设的连续系统中，压低一段频率的灵敏度通常要在别处付出峰值代价。<br><br>先查开环不稳定极点、相对阶及积分适用条件，不机械套用零积分。<br><br>水床效应 · §6.5 · Bode’s Sensitivity Integral · 书页 98 · PDF 112	robust-control::6
+哪些状态适合优先截断？	稳定最小实现经平衡后，可控与可观格拉姆矩阵为相同对角阵。小 Hankel 奇异值对应较弱的输入输出贡献。<br><br>直接按原状态数值大小删项会依赖单位，先做平衡。<br><br>平衡坐标 · §7.2 · Balanced Realizations · 书页 107 · PDF 121	robust-control::7
+怎样给标准平衡截断选阶？	稳定系统在标准分块条件下，H∞ 误差上界为两倍被丢弃 Hankel 奇异值之和。<br><br>避免把相等奇异值簇从中切开。上界保守，仍需检查关键频带。<br><br>截断误差 · §7.3 · Model Reduction by Balanced Truncation · 书页 117 · PDF 131	robust-control::7
+加性和乘性模型有什么不同？	加性模型约束绝对偏差，乘性模型约束相对偏差。名义响应接近零时，相对误差可能异常大。<br><br>MIMO 中左乘与右乘对应不同端口，需写完整矩阵次序。<br><br>不确定性位置 · §8.1 · Model Uncertainty · 书页 129 · PDF 143	robust-control::8
+何时能用一个峰值判断鲁棒稳定？	已知名义互连内部稳定，归一化稳定扰动满足范数不超过 1。若扰动所见回路 M 的 H∞ 范数小于 1，可保证稳定。<br><br>对实参数和重复块，任意复满块模型可能过于保守。<br><br>小增益判据 · §8.2 · Small Gain Theorem · 书页 137 · PDF 151	robust-control::8
+如何从端口图得到下 LFT？	令 P 将 (w,u) 映为 (z,y)，u=Ky。消去内部信号得 P₁₁+P₁₂K(I−P₂₂K)⁻¹P₂₁。<br><br>符号已包含在互连定义中。若 u=−Ky，需把负号代入整条公式。<br><br>线性分式变换 · §9.1 · Linear Fractional Transformations · 书页 165 · PDF 179	robust-control::9
+μ 的倒数代表什么？	在指定块结构下，使 I−MΔ 奇异的最小扰动范数即 1/μ。若没有此类扰动则 μ 为零。<br><br>报告块结构、频率区间和上下界。上界超过 1 而下界低于 1 时，结论未定。<br><br>结构奇异值 · §10.2 · Structured Singular Value · 书页 187 · PDF 201	robust-control::10
+为什么在稳定参数上做设计？	固定互质分解和一个稳定化基础后，可用稳定自由参数表示稳定控制器族，某些闭环通道对该参数仿射。<br><br>检查互质条件、适定性及控制器可实现性。参数稳定不要求控制器单独稳定。<br><br>Youla 参数 · §11.2 · Parameterization of All Stabilizing Controllers · 书页 224 · PDF 238	robust-control::11
+Riccati 方程残差很小就够吗？	代数方程可能有多个对称解。还需按该方程生成的闭环矩阵选出稳定分支。<br><br>对 1−X²=0，若闭环系数为 −X，只有 X=1 给出稳定闭环。<br><br>稳定化解 · §12.1 · Stabilizing Solution and Riccati Operator · 书页 234 · PDF 248	robust-control::12
+为何设计前先规范扰动和输出？	二次性能取决于外部输入通道和受控输出的尺度。把控制代价纳入 z，才能显式惩罚过大动作。<br><br>将角度单位从弧度改成度时同步修改权重，保持物理代价不变。<br><br>H₂ 设计目标 · §13 · H2 Optimal Control · 书页 253 · PDF 267	robust-control::13
+为什么常固定 γ 再求控制器？	给定 γ 可检验是否存在内部稳定且闭环最坏增益低于 γ 的控制器。若可行，更宽的界亦可行。<br><br>最优边界附近检查数值病态、闭环极点与实际峰值。<br><br>H∞ 可行性 · §14.6 · General H∞ Solutions · 书页 288 · PDF 302	robust-control::14
+控制器单独逼近得好为何仍可能失败？	闭环敏感频段会放大近似误差。降阶后需回接原对象复查内部稳定和加权性能。<br><br>保持采样、直接项和反馈符号一致，用同一扰动集重测。<br><br>控制器降阶 · §15.1 · H∞ Controller Reductions · 书页 306 · PDF 320	robust-control::15
+怎样把频域直觉和鲁棒稳定结合？	先用前后权重形成希望的奇异值曲线，再针对成形对象求归一化互质因子扰动下的稳定控制器。<br><br>恢复权重后检查原对象上的 S、T、KS 和执行器代价。<br><br>回路成形 · §16.2 · Loop-Shaping Design · 书页 325 · PDF 339	robust-control::16
+为何两模型频响接近仍需检查额外条件？	该距离关注反馈下的可替代性。频率上的归一化距离还要配合拓扑条件，避免漏掉不稳定结构的变化。<br><br>比较距离与指定控制器在名义对象上的稳定裕量，不能只看幅频曲线。<br><br>ν 间隙 · §17.2 · ν-Gap Metric · 书页 357 · PDF 371	robust-control::17
+一组数据能证明不确定集正确吗？	可检验已测数据是否能由给定模型族和允许噪声解释。不相容是反例，相容只覆盖现有实验。<br><br>用独立频段与不同工况复测，并说明未激励方向。<br><br>模型验证 · §18.1 · Model Validation · 书页 377 · PDF 391	robust-control::18

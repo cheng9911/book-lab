@@ -1,0 +1,4 @@
+interface:
+  display_name: "应用非线性控制"
+  short_description: "审查局部与全局稳定性、检查线性化后的内部状态与设计并复核滑模边界层，附复核案例和原书定位"
+  default_prompt: "请用 $analyze-nonlinear-feedback 帮我做审查局部与全局稳定性，列出假设并用算例验证。"

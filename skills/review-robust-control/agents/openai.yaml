@@ -1,0 +1,4 @@
+interface:
+  display_name: "鲁棒控制精要"
+  short_description: "由规格构造灵敏度权重、复算两种系统范数与审核降阶与鲁棒裕量，附复核案例和原书定位"
+  default_prompt: "请用 $review-robust-control 帮我做由规格构造灵敏度权重，列出假设并用算例验证。"
