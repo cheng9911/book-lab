@@ -8,7 +8,9 @@
 
 Luigi Biagiotti 与 Claudio Melchiorri 著，*Trajectory Planning for Automatic Machines and Robots*，Springer，2008。[出版信息](https://doi.org/10.1007/978-3-540-85629-0)
 
-- [学习台源码](books/trajectory-planning/) 含知识图谱、概念及小节检索、7 份实操手册、运动试算和闪卡。
+- [在线教材](https://books.jcsun.cc/books/trajectory-planning/#route) 覆盖 9 章和 4 个附录，按原书 148 个编号小节编排。69 个知识点有逐项推导、参数图、算例与解答，其余 79 节收在各章导读。
+- [五次多项式](https://books.jcsun.cc/books/trajectory-planning/#2.1.5) · [双 S 仿真](https://books.jcsun.cc/books/trajectory-planning/#3.4/6) · [输入整形](https://books.jcsun.cc/books/trajectory-planning/#7.4.2) · [知识图谱](https://books.jcsun.cc/books/trajectory-planning/atlas.html)
+- [教材源码](books/trajectory-planning/chapters/) · [小节与证据页](books/trajectory-planning/references.json) · [代码包](books/trajectory-planning/codes.zip)。三个专题演示完整算法，其余示例复算各节参数图的标量关系。网页检索基于整理后的教材段落。
 - [90 篇 Obsidian 笔记](notes/trajectory-planning/) 可[打包下载](books/trajectory-planning/notes.zip)，在 Obsidian 打开解压的文件夹。
 - [Anki 牌组](books/trajectory-planning/cards.apkg) 与 [TSV](books/trajectory-planning/cards.tsv) 含相同的 69 张卡，任选一种导入。
 - [Codex Skill](skills/plan-robot-trajectories/SKILL.md) 可[独立下载](books/trajectory-planning/skill.zip)，把解压出的 plan-robot-trajectories 目录放到 Codex 的 skills 文件夹，在新会话中使用 `$plan-robot-trajectories`。
@@ -26,6 +28,8 @@ python skills/plan-robot-trajectories/scripts/profile.py 0 100 200 500 5000 --ki
 新增书籍、补充概念卡、勘误或换版时，请按 [工程书架维护工作流](WORKFLOW.md) 确定受影响的文件。文档包含目录和数据字段说明、发布前检查清单、飞书备份步骤及可复制的维护指令。
 
 ## 分批入库
+
+以下 8 本为导读版，尚未按新版教材标准逐章重写。
 
 [上游分类与文件清单](sources/README.md) · [检索全部来源](https://books.jcsun.cc/sources/)
 

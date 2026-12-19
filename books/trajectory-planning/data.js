@@ -37,6 +37,11 @@ const bookData = {
           6,
           16
         ],
+        "1.5": [
+          "Contents and Structure of this Book",
+          8,
+          18
+        ],
         "1.6": [
           "Notation",
           10,

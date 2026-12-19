@@ -1,6 +1,4 @@
-# 第8章 空间曲线与工具姿态
-
-书页 341–414 · PDF 346–419
+# 空间曲线与工具姿态
 
 ## 几何公差如何改变曲线选择
 
@@ -8,111 +6,161 @@
 
 §8.1–8.3 定义连续性、工具方向及运动基元。§8.4–8.8 从插值到逼近、混合、平滑与高连续性样条。§8.9–8.11 用有理权重、局部 Bézier 和折线过渡控制形状。
 
-## 思考与复算
+**本章任务**　要求刀具沿曲线法向时，先说明法向来自曲面还是曲线。直线区的曲率法向可能无定义，应另给参考方向或延续上一姿态。
 
-要求刀具沿曲线法向时，先说明法向来自曲面还是曲线。直线区的曲率法向可能无定义，应另给参考方向或延续上一姿态。
-
-## 原书小节定位
-
-- §8.1　Introduction · 书页 341 · PDF 346
-- §8.1.1　Continuity of the geometric path and continuity of the trajectory · 书页 343 · PDF 348
-- §8.1.2　Global and local interpolation/approximation · 书页 346 · PDF 351
-- §8.2　Orientation of the Tool · 书页 347 · PDF 352
-- §8.2.1　Case of independent position and orientation · 书页 347 · PDF 352
-- §8.2.2　Case of position and orientation coupled · 书页 353 · PDF 358
-- §8.3　Definition of the Geometric Path Through Motion Primitives · 书页 356 · PDF 361
-- §8.4　Global Interpolation · 书页 359 · PDF 364
-- §8.4.1　Definition of the set {ūk } · 书页 359 · PDF 364
-- §8.4.2　Cubic B-spline interpolation · 书页 360 · PDF 365
-- §8.5　Global Approximation · 书页 364 · PDF 369
-- §8.5.1　Knots choice · 书页 366 · PDF 371
-- §8.6　A Mixed Interpolation/Approximation Technique · 书页 368 · PDF 373
-- §8.7　Smoothing Cubic B-splines · 书页 371 · PDF 376
-- §8.7.1　Smoothing B-splines with assigned start/end points and directions · 书页 373 · PDF 378
-- §8.8　B-spline Functions for Trajectories with High Degree of Continuity · 书页 376 · PDF 381
-- §8.9　Use of Nurbs for Trajectory Generation · 书页 391 · PDF 396
-- §8.10　Local Interpolation with Bézier Curves · 书页 393 · PDF 398
-- §8.10.1　Computation of the tangent and curvature vectors · 书页 394 · PDF 399
-- §8.10.2　Cubic Bézier curves interpolation · 书页 395 · PDF 400
-- §8.10.3　Quintic Bézier curves interpolation · 书页 400 · PDF 405
-- §8.11　Linear Interpolation with Polynomial Blends · 书页 406 · PDF 411
-
-## 几何连续性 · geometric continuity
-
-§8.1 · 书页 343 · PDF 348
-
-**两段曲线切向相同就能无速度跳变地通过吗？**
+## 8.1 几何连续性
 
 G¹ 允许切向长度不同。要让实际速度连续，需要两侧 p′(u)u̇ 相等。
 
-若接头两侧导矢相差两倍，参数速度应作反向补偿。进一步核对加速度，尤其曲率变化。
+[展开教程与实验](lessons/8.1.md)
 
-## 工具姿态 · orientation
+> 书页 341 · PDF 346 · Introduction
 
-§8.2 · 书页 347 · PDF 352
+## 8.1.1 几何连续与时间连续
 
-**如何判断位置与姿态应该独立规划还是耦合规划？**
+同一方向可用长度不同的两个导矢表示。若过渡点不停，时钟要补偿这个比例。若速度为零，一阶时间导数可以相同，即使几何上仍有尖角，二阶连续性则要另验。
+
+> 书页 343 · PDF 348 · Continuity of the geometric path and continuity of the trajectory
+
+## 8.1.2 全局与局部，插值与逼近
+
+这是两个独立选择。全局方法可能随一个数据点改变整条曲线，局部方法控制影响区。插值要求通过给定点，逼近只要求满足误差目标。一个局部模型也可以做严格插值。
+
+> 书页 346 · PDF 351 · Global and local interpolation/approximation
+
+## 8.2 工具姿态
 
 只要求若干规定姿态时可分别插值再同步。若工具必须沿切向或法向，姿态需要由路径及工艺方向一起构造。
 
-单个方向还缺绕该方向的自由度。处理切向退化和参考向量近平行，检查相邻姿态是否翻转。
+[展开教程与实验](lessons/8.2.md)
 
-## 运动基元 · motion primitives
+> 书页 347 · PDF 352 · Orientation of the Tool
 
-§8.3 · 书页 356 · PDF 361
+## 8.2.1 位置与姿态独立
 
-**直线与圆弧相切，恒速通过时加速度连续吗？**
+先求位置路径，再选相对旋转的插值与进度。取两者都能满足的时长，并在相同时间戳上组合成工具位姿。末端位置不动时仍可能有腕关节高速转动。
+
+> 书页 347 · PDF 352 · Case of independent position and orientation
+
+## 8.2.2 姿态由路径决定
+
+工具沿切线、法线或固定工艺角运动时，路径改变后应重新构造姿态。直线段曲率接近零，主法向可能不可靠。可借助上一帧和工艺参考向量连续传递方向，并检查绕轴翻转。
+
+> 书页 353 · PDF 358 · Case of position and orientation coupled
+
+## 8.3 运动基元
 
 直线法向加速度为零，圆弧为 v²/R。非零恒速下曲率跳变造成法向加速度跳变。
 
-允许偏离时加入曲率渐变过渡，否则调整速度或停下。仅增加采样密度不能消除几何跳变。
+[展开教程与实验](lessons/8.3.md)
 
-## 全局插值 · global interpolation
+> 书页 356 · PDF 361 · Definition of the Geometric Path Through Motion Primitives
 
-§8.4 · 书页 359 · PDF 364
-
-**三维 B 样条插值为什么先要选数据参数？**
+## 8.4 全局插值
 
 每个路点都需关联一个参数值 uᵢ，基函数矩阵 Nⱼ(uᵢ) 才能确定。三个坐标应共用同一参数列。
 
-弦长参数按累计弦长归一化。它只近似弧长，检查点间误差、切线和参数导数范数。
+[展开教程与实验](lessons/8.4.md)
 
-## 混合插值与逼近 · mixed interpolation
+> 书页 359 · PDF 364 · Global Interpolation
 
-§8.6 · 书页 368 · PDF 373
+## 8.4.1 给数据点分配参数
 
-**工艺关键点必须命中，扫描点有噪声，怎样一起拟合？**
+均匀参数按点序编号，弦长参数按距离分配，向心法常按弦长平方根分配。重复点会让后两种方案产生相同参数，求解前要明确它们表示等待、重复测量还是回到原处。
+
+> 书页 359 · PDF 364 · Definition of the set {ūk }
+
+## 8.4.2 三次 B 样条插值
+
+固定节点和数据参数后，配置矩阵每一行由该位置非零的三次基构成。若额外给出端点切向，应相应增加未知量或调整方程。解得控制点后逐点检查过点残差，而非连接控制多边形当作曲线。
+
+> 书页 360 · PDF 365 · Cubic B-spline interpolation
+
+## 8.5 全局逼近
+
+用少于数据点数的控制点拟合整条路径，最小化各点的加权残差平方。优先采用 QR 或适当的秩判定方法，避免病态条件下直接解正规方程。最大偏差应和均方误差同时报告。
+
+> 书页 364 · PDF 369 · Global Approximation
+
+## 8.5.1 如何选节点
+
+节点分布决定每个区间可使用的形状自由度。先保证各有效区间有足够数据支持，在高误差或急转区增补节点后重解。增加节点会提高灵活性，也可能放大噪声。
+
+> 书页 366 · PDF 371 · Knots choice
+
+## 8.6 混合插值与逼近
 
 将关键点写为等式约束，对其他点最小化加权残差。若还要抑制弯曲，可另加平滑惩罚。
 
-分别报告硬点误差和软点最大偏差。平均误差小不能保证局部公差。
+[展开教程与实验](lessons/8.6.md)
 
-## 权重调形 · NURBS
+> 书页 368 · PDF 373 · A Mixed Interpolation/Approximation Technique
 
-§8.9 · 书页 391 · PDF 396
+## 8.7 空间平滑三次样条
 
-**局部提高一个正权重会怎样？**
+把拟合项与曲线二阶参数导数的平方积分组合。两个权重决定保真与平滑的取舍。参数间距不均会影响惩罚强度，参数二阶导数也不能直接视为物理加速度。
+
+> 书页 371 · PDF 376 · Smoothing Cubic B-splines
+
+## 8.7.1 固定端点及方向
+
+端点位置可写成等式。若只给方向，端部导数可以写成待定正标量乘单位向量，避免无意中把导数大小也锁死。计算后分别验证位置、方向夹角和导矢长度。
+
+> 书页 373 · PDF 378 · Smoothing B-splines with assigned start/end points and directions
+
+## 8.8 高连续性空间样条
+
+选择次数和节点重数时应从工具需要连续的最高阶时间导数反推。提高几何连续性还需要搭配同样平滑的进度函数。若插补器只接收折线，应把离散和重构误差列入验收。
+
+> 书页 376 · PDF 381 · B-spline Functions for Trajectories with High Degree of Continuity
+
+## 8.9 权重调形
 
 在该基函数非零处，曲线会向对应控制点靠近。所有权重同乘一个正数不改变曲线。
 
-改变某个权重后原来精确命中的点可能偏移，需要重新测量误差。
+[展开教程与实验](lessons/8.9.md)
 
-## 局部贝塞尔插值 · Bézier curves
+> 书页 391 · PDF 396 · Use of Nurbs for Trajectory Generation
 
-§8.10 · 书页 393 · PDF 398
-
-**局部段怎样从端点切向生成控制柄？**
+## 8.10 局部贝塞尔插值
 
 三次段在单位参数上的两端导数分别为 3(P₁−P₀)、3(P₃−P₂)。按导数反推两个内部控制点。
 
-若两段参数跨度不同，要先换算导数。还需指定两端二阶导数时可转五次段。
+[展开教程与实验](lessons/8.10.md)
 
-## 拐角过渡 · polynomial blends
+> 书页 393 · PDF 398 · Local Interpolation with Bézier Curves
 
-§8.11 · 书页 406 · PDF 411
+## 8.10.1 估计切向与曲率
 
-**为什么光滑圆角可能违反过点要求？**
+先由相邻弦向量估算切线，再用单位切向对弧长的变化估算曲率。非均匀点距下应考虑左右跨度；重复点和近重合点要先处理，否则一次归一化就会放大噪声。
+
+> 书页 394 · PDF 399 · Computation of the tangent and curvature vectors
+
+## 8.10.2 三次贝塞尔局部插值
+
+一段由首末位置和两个控制柄决定。若相邻两段只要求切线同向，柄长可不同。若要求同一时间速度，还要使柄长与各自时长之比一致。检查内点是否产生回环。
+
+> 书页 395 · PDF 400 · Cubic Bézier curves interpolation
+
+## 8.10.3 五次贝塞尔局部插值
+
+有六个控制点可容纳两端的位置、一阶和二阶导数。在单位参数下，起端一阶差乘 5，二阶差乘 20 得到对应导数。按实际时长换算后依次反推内控制点，末端按反向次序处理。
+
+> 书页 400 · PDF 405 · Quintic Bézier curves interpolation
+
+## 8.11 拐角过渡
 
 削角会使路径偏离原折点。先区分必须到达的点和允许在公差带内通过的点。
 
-检查最大偏差、相邻过渡区是否重叠和进出导数。严格尖角若方向突变，连续速度必须在该点为零。
+[展开教程与实验](lessons/8.11.md)
+
+> 书页 406 · PDF 411 · Linear Interpolation with Polynomial Blends
+
+
+## 章节测试
+
+半径 100 mm 的圆弧以 200 mm/s 通过，法向加速度是多少 mm/s²？
+
+**参考答案**　400。速度平方除以半径。
+
+[返回索引](index.md)

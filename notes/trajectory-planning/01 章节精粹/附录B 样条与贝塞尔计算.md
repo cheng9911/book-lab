@@ -1,6 +1,4 @@
-# 附录B 样条与贝塞尔计算
-
-书页 467–487 · PDF 470–490
+# 样条与贝塞尔计算
 
 ## 把控制多边形变成可求导的曲线
 
@@ -8,28 +6,88 @@
 
 §B.1 从基函数、求值、导数到 pp 形式。§B.2 引入有理权重。§B.3 用 Bézier 递推和控制柄解释端点导数。
 
-## 思考与复算
+**本章任务**　将所有控制点同时平移一个向量。若结果没有同量平移，先查基函数和是否为 1，再查端点索引。
 
-将所有控制点同时平移一个向量。若结果没有同量平移，先查基函数和是否为 1，再查端点索引。
+## B.1 节点重数
 
-## 本章概念
+通常保证 C^(p−m)，这里 1≤m≤p。三次样条简单节点为 C²，双节点降到 C¹。
 
-- [[节点重数]] · §B.1 · 书页 467 · PDF 470
-- [[样条导数]] · §B.1.4 · 书页 475 · PDF 478
-- [[有理样条]] · §B.2 · 书页 481 · PDF 484
-- [[贝塞尔递推]] · §B.3 · 书页 483 · PDF 486
+[[节点重数|展开教程与实验]]
+
+> 书页 467 · PDF 470 · B-spline Functions
+
+## B.1.1 基函数递推
+
+零次基在所属节点区间内为一，其余为零。高次基由相邻低次基按节点距离加权。在零跨度处将对应零分母项按递推约定置零，末端点另按有效参数区间处理。
+
+> 书页 467 · PDF 470 · B-spline basis functions
+
+## B.1.2 局部支撑与单位分解
+
+有效区间内基函数非负且和为一，所以曲线是局部控制点的凸组合。移动一个控制点只影响其支撑区间；若移动的是数据插值点，重新解方程却可能改变许多控制点。
+
+> 书页 471 · PDF 474 · Definition and properties of B-splines
+
+## B.1.3 曲线求值
+
+先定位参数所在节点区间，只取参与这一段的控制点。用 de Boor 递推在逐层缩小的点列上做加权插值。重复节点与精确末端点需要专门测试，防止访问越界。
+
+> 书页 474 · PDF 477 · Evaluation of a B-spline curve
+
+## B.1.4 样条导数
+
+导数控制点为 p(Pᵢ₊₁−Pᵢ)/(Uᵢ₊ₚ₊₁−Uᵢ₊₁)，节点跨度很小时会放大差分。
+
+[[样条导数|展开教程与实验]]
+
+> 书页 475 · PDF 478 · Derivative of a B-spline curve
+
+## B.1.5 转成分段多项式
+
+可以通过插入节点把每个有效区间拆成贝塞尔段，再转换成局部幂基。转换前后在区间内部和接头单侧比较位置与导数。节点插入改变表示，理论上不改变曲线形状。
+
+> 书页 479 · PDF 482 · Conversion from B-form to Piecewise Polynomial form (pp-form)
+
+## B.2 有理样条
+
+把每个基函数乘权重，再除以加权基函数之和。相等正权重时退化为普通 B 样条。
+
+[[有理样条|展开教程与实验]]
+
+> 书页 481 · PDF 484 · Definition and Properties of Nurbs
+
+## B.3 贝塞尔递推
+
+把每对相邻控制点替换为 (1−u)Pᵢ+uPᵢ₊₁，逐层减少一个点，直到只剩一个。
+
+[[贝塞尔递推|展开教程与实验]]
+
+> 书页 483 · PDF 486 · Definition and Properties of Bézier Curves
+
+## B.3.1 贝塞尔求值
+
+每一层把相邻控制点线性插值，直到剩一个点。保留两条边界链便可得到按当前参数划分的两条子曲线。对子区间重新定时后，导数还要按子区间长度还原。
+
+> 书页 484 · PDF 487 · Evaluation of a Bézier curve
+
+## B.3.2 贝塞尔导数
+
+p 次曲线的一阶导数是以相邻控制点差乘 p 为控制点的低一次曲线。再求导则使用二阶差分并乘 p(p−1)。这个公式同时给出端部控制柄和端点切向的关系。
+
+> 书页 486 · PDF 489 · Derivatives of a Bézier curve
+
+
+## 章节测试
+
+四次 B 样条，内部二重节点，保证连续到几阶？
+
+**参考答案**　2。次数减节点重数。
+
+## 配套教程
+
+- [[节点重数]] · §B.1
+- [[样条导数]] · §B.1.4
+- [[有理样条]] · §B.2
+- [[贝塞尔递推]] · §B.3
 
 [[实践06 空间路径、姿态与进给]] · [[全书总览地图]]
-
-## 原书小节定位
-
-- §B.1　B-spline Functions · 书页 467 · PDF 470
-- §B.1.1　B-spline basis functions · 书页 467 · PDF 470
-- §B.1.2　Definition and properties of B-splines · 书页 471 · PDF 474
-- §B.1.3　Evaluation of a B-spline curve · 书页 474 · PDF 477
-- §B.1.4　Derivative of a B-spline curve · 书页 475 · PDF 478
-- §B.1.5　Conversion from B-form to Piecewise Polynomial form (pp-form) · 书页 479 · PDF 482
-- §B.2　Definition and Properties of Nurbs · 书页 481 · PDF 484
-- §B.3　Definition and Properties of Bézier Curves · 书页 483 · PDF 486
-- §B.3.1　Evaluation of a Bézier curve · 书页 484 · PDF 487
-- §B.3.2　Derivatives of a Bézier curve · 书页 486 · PDF 489

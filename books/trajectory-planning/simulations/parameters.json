@@ -1,0 +1,662 @@
+{
+ "1.1": {
+  "x": "时间 s",
+  "y": "位置 mm",
+  "min": 0.0,
+  "max": 2.0,
+  "step": 0.01,
+  "value": 0.5,
+  "expression": "25*x*x",
+  "integer": false
+ },
+ "1.3": {
+  "x": "角速度 rad/s",
+  "y": "加速度 mm/s²",
+  "min": 0.0,
+  "max": 10.0,
+  "step": 0.1,
+  "value": 3.0,
+  "expression": "-10*x*x",
+  "integer": false
+ },
+ "1.4": {
+  "x": "转角 °",
+  "y": "弓高 mm",
+  "min": 0.0,
+  "max": 180.0,
+  "step": 1.0,
+  "value": 90.0,
+  "expression": "100*(1-cos(x*pi/360))",
+  "integer": false
+ },
+ "1.6": {
+  "x": "过渡 ms",
+  "y": "平均 jerk mm/s³",
+  "min": 10.0,
+  "max": 500.0,
+  "step": 1.0,
+  "value": 100.0,
+  "expression": "500000/x",
+  "integer": false
+ },
+ "2.1.4": {
+  "x": "时间 s",
+  "y": "速度 mm/s",
+  "min": 0.0,
+  "max": 2.0,
+  "step": 0.01,
+  "value": 1.0,
+  "expression": "120*x*(1-x/2)",
+  "integer": false
+ },
+ "2.1.6": {
+  "x": "归一化时间",
+  "y": "速度 mm/s",
+  "min": 0.0,
+  "max": 1.0,
+  "step": 0.01,
+  "value": 0.5,
+  "expression": "14000*pow(x*(1-x),3)",
+  "integer": false
+ },
+ "2.2.1": {
+  "x": "时间 s",
+  "y": "加速度 mm/s²",
+  "min": 0.0,
+  "max": 1.0,
+  "step": 0.01,
+  "value": 0.25,
+  "expression": "10*pi*pi*cos(pi*x)",
+  "integer": false
+ },
+ "2.2.2": {
+  "x": "时间 s",
+  "y": "速度 mm/s",
+  "min": 0.0,
+  "max": 0.5,
+  "step": 0.005,
+  "value": 0.25,
+  "expression": "60*(1-cos(4*pi*x))",
+  "integer": false
+ },
+ "2.3": {
+  "x": "进度 u",
+  "y": "速度核",
+  "min": 0.01,
+  "max": 0.99,
+  "step": 0.01,
+  "value": 0.25,
+  "expression": "exp(4-1/(x*(1-x)))",
+  "integer": false
+ },
+ "2.4": {
+  "x": "进度 u",
+  "y": "归一化位置",
+  "min": 0.0,
+  "max": 1.0,
+  "step": 0.01,
+  "value": 0.5,
+  "expression": "0.5-9*cos(pi*x)/16+cos(3*pi*x)/16",
+  "integer": false
+ },
+ "3.2": {
+  "x": "行程 mm",
+  "y": "峰速 mm/s",
+  "min": 0.0,
+  "max": 200.0,
+  "step": 1.0,
+  "value": 20.0,
+  "expression": "min(200,sqrt(500*x))",
+  "integer": false
+ },
+ "3.2.7": {
+  "x": "行程 mm",
+  "y": "候选峰速 mm/s",
+  "min": 8.0,
+  "max": 70.0,
+  "step": 0.5,
+  "value": 15.0,
+  "expression": "sqrt(200*x+2000)",
+  "integer": false
+ },
+ "3.4.2": {
+  "x": "沿程 x mm",
+  "y": "原轴位置 mm",
+  "min": 0.0,
+  "max": 60.0,
+  "step": 1.0,
+  "value": 45.0,
+  "expression": "80-x",
+  "integer": false
+ },
+ "3.4.3": {
+  "x": "行程 mm",
+  "y": "总时长 s",
+  "min": 0.0,
+  "max": 10.0,
+  "step": 0.05,
+  "value": 1.25,
+  "expression": "4*pow(x/10000,1.0/3.0)",
+  "integer": false
+ },
+ "3.4.4": {
+  "x": "正加速度 mm/s²",
+  "y": "所需速度裕量 mm/s",
+  "min": 0.0,
+  "max": 500.0,
+  "step": 5.0,
+  "value": 300.0,
+  "expression": "x*x/10000",
+  "integer": false
+ },
+ "3.5": {
+  "x": "斜坡时间 s",
+  "y": "加速度 mm/s²",
+  "min": 0.0,
+  "max": 0.1,
+  "step": 0.001,
+  "value": 0.05,
+  "expression": "25000*x*x",
+  "integer": false
+ },
+ "3.6": {
+  "x": "右段时长 s",
+  "y": "右侧所需归一化斜率 mm",
+  "min": 0.1,
+  "max": 3.0,
+  "step": 0.1,
+  "value": 0.5,
+  "expression": "3*x",
+  "integer": false
+ },
+ "3.7": {
+  "x": "单侧斜坡 s",
+  "y": "加速度峰值 mm/s²",
+  "min": 0.0,
+  "max": 0.25,
+  "step": 0.005,
+  "value": 0.1,
+  "expression": "100/(0.5-x)",
+  "integer": false
+ },
+ "4.1": {
+  "x": "时间 s",
+  "y": "位置增量 mm",
+  "min": 0.0,
+  "max": 2.0,
+  "step": 0.01,
+  "value": 0.5,
+  "expression": "x*(2-x)",
+  "integer": false
+ },
+ "4.4": {
+  "x": "首段时间 s",
+  "y": "位置 mm",
+  "min": 0.0,
+  "max": 1.0,
+  "step": 0.01,
+  "value": 0.5,
+  "expression": "1.5*x-0.5*pow(x,3)",
+  "integer": false
+ },
+ "4.4.2": {
+  "x": "周期内时间 s",
+  "y": "速度",
+  "min": 0.0,
+  "max": 1.0,
+  "step": 0.01,
+  "value": 0.5,
+  "expression": "1-2*x",
+  "integer": false
+ },
+ "4.4.5": {
+  "x": "惩罚 λ",
+  "y": "系数 c",
+  "min": 0.0,
+  "max": 12.0,
+  "step": 0.1,
+  "value": 3.0,
+  "expression": "1/(1+x)",
+  "integer": false
+ },
+ "4.4.6": {
+  "x": "指数 α",
+  "y": "第二段时长 s",
+  "min": 0.0,
+  "max": 1.0,
+  "step": 0.01,
+  "value": 0.5,
+  "expression": "2*pow(9,x)/(1+pow(9,x))",
+  "integer": false
+ },
+ "4.5": {
+  "x": "内节点重数",
+  "y": "保证连续阶",
+  "min": 1.0,
+  "max": 5.0,
+  "step": 1.0,
+  "value": 2.0,
+  "expression": "5-x",
+  "integer": true
+ },
+ "4.6": {
+  "x": "当前速度 mm/s",
+  "y": "停车距离 mm",
+  "min": 0.0,
+  "max": 160.0,
+  "step": 1.0,
+  "value": 80.0,
+  "expression": "x*x/800",
+  "integer": false
+ },
+ "5.1": {
+  "x": "原位置 mm",
+  "y": "新位置 mm",
+  "min": 10.0,
+  "max": 30.0,
+  "step": 0.5,
+  "value": 15.0,
+  "expression": "120-2*x",
+  "integer": false
+ },
+ "5.2.1": {
+  "x": "时长比例 r",
+  "y": "jerk 峰值",
+  "min": 1.0,
+  "max": 3.0,
+  "step": 0.01,
+  "value": 1.5,
+  "expression": "27000/pow(x,3)",
+  "integer": false
+ },
+ "5.2.2": {
+  "x": "时长比例",
+  "y": "力矩 N·m",
+  "min": 1.0,
+  "max": 6.0,
+  "step": 0.05,
+  "value": 2.0,
+  "expression": "8/(x*x)+2/x+5",
+  "integer": false
+ },
+ "5.3": {
+  "x": "Y 限速 mm/s",
+  "y": "进度速度上限 1/s",
+  "min": 0.0,
+  "max": 180.0,
+  "step": 1.0,
+  "value": 60.0,
+  "expression": "min(1.5,x/60)",
+  "integer": false
+ },
+ "6.1": {
+  "x": "角速度 rad/s",
+  "y": "可用转矩 N·m",
+  "min": 1.0,
+  "max": 300.0,
+  "step": 1.0,
+  "value": 160.0,
+  "expression": "min(4,400/x)",
+  "integer": false
+ },
+ "6.1.1": {
+  "x": "保持时间 s",
+  "y": "均方根 N·m",
+  "min": 0.0,
+  "max": 3.0,
+  "step": 0.01,
+  "value": 0.6,
+  "expression": "sqrt((6.4+x)/(0.4+x))",
+  "integer": false
+ },
+ "6.2": {
+  "x": "时长 s",
+  "y": "有效加速度 mm/s²",
+  "min": 0.2,
+  "max": 2.0,
+  "step": 0.01,
+  "value": 0.5,
+  "expression": "60*sqrt(12)/(x*x)",
+  "integer": false
+ },
+ "6.2.1": {
+  "x": "单侧斜坡 s",
+  "y": "峰加速度比",
+  "min": 0.0,
+  "max": 0.2,
+  "step": 0.005,
+  "value": 0.1,
+  "expression": "0.4/(0.4-x)",
+  "integer": false
+ },
+ "7.1": {
+  "x": "质量 kg",
+  "y": "固有频率 Hz",
+  "min": 0.25,
+  "max": 5.0,
+  "step": 0.05,
+  "value": 1.0,
+  "expression": "sqrt(400/x)/(2*pi)",
+  "integer": false
+ },
+ "7.2": {
+  "x": "末端相对速度 mm/s",
+  "y": "包络 mm",
+  "min": -15.0,
+  "max": 15.0,
+  "step": 0.5,
+  "value": 8.0,
+  "expression": "sqrt(0.09+x*x/400)",
+  "integer": false
+ },
+ "7.3.1": {
+  "x": "间隔 s",
+  "y": "相对谱幅",
+  "min": 0.0,
+  "max": 0.5,
+  "step": 0.005,
+  "value": 0.1,
+  "expression": "2*abs(sin(5*pi*x))",
+  "integer": false
+ },
+ "7.3.3": {
+  "x": "周期 s",
+  "y": "第六谐波 Hz",
+  "min": 0.5,
+  "max": 1.5,
+  "step": 0.005,
+  "value": 0.75,
+  "expression": "6/x",
+  "integer": false
+ },
+ "7.3.4": {
+  "x": "时长比例",
+  "y": "归一谱幅",
+  "min": 0.5,
+  "max": 3.0,
+  "step": 0.01,
+  "value": 1.5,
+  "expression": "2*abs(sin(pi*x))/x",
+  "integer": false
+ },
+ "7.4.1": {
+  "x": "固有角频率 rad/s",
+  "y": "补偿 mm",
+  "min": 10.0,
+  "max": 60.0,
+  "step": 1.0,
+  "value": 20.0,
+  "expression": "2000/(x*x)",
+  "integer": false
+ },
+ "7.4.3": {
+  "x": "角频率 rad/s",
+  "y": "逆增益",
+  "min": 0.0,
+  "max": 600.0,
+  "step": 1.0,
+  "value": 50.0,
+  "expression": "sqrt(1+pow(0.02*x,2))",
+  "integer": false
+ },
+ "8.1": {
+  "x": "导矢比",
+  "y": "右侧进度速度 1/s",
+  "min": 0.25,
+  "max": 4.0,
+  "step": 0.05,
+  "value": 3.0,
+  "expression": "2/x",
+  "integer": false
+ },
+ "8.2": {
+  "x": "夹角 °",
+  "y": "投影长度",
+  "min": 0.0,
+  "max": 180.0,
+  "step": 1.0,
+  "value": 5.0,
+  "expression": "sin(pi*x/180)",
+  "integer": false
+ },
+ "8.3": {
+  "x": "进给 mm/s",
+  "y": "法向加速度 mm/s²",
+  "min": 0.0,
+  "max": 300.0,
+  "step": 1.0,
+  "value": 200.0,
+  "expression": "x*x/50",
+  "integer": false
+ },
+ "8.4": {
+  "x": "第二段长度 mm",
+  "y": "中间参数",
+  "min": 1.0,
+  "max": 30.0,
+  "step": 0.5,
+  "value": 9.0,
+  "expression": "3/(3+x)",
+  "integer": false
+ },
+ "8.6": {
+  "x": "第二点权重",
+  "y": "拟合斜率",
+  "min": 0.0,
+  "max": 10.0,
+  "step": 0.1,
+  "value": 1.0,
+  "expression": "(1+6*x)/(1+4*x)",
+  "integer": false
+ },
+ "8.9": {
+  "x": "第二权重",
+  "y": "曲线坐标",
+  "min": 0.1,
+  "max": 10.0,
+  "step": 0.1,
+  "value": 3.0,
+  "expression": "10*x/(1+x)",
+  "integer": false
+ },
+ "8.10": {
+  "x": "局部进度",
+  "y": "位置 mm",
+  "min": 0.0,
+  "max": 1.0,
+  "step": 0.01,
+  "value": 0.5,
+  "expression": "6*x*(1-x)*(1-x)+18*x*x*(1-x)+10*pow(x,3)",
+  "integer": false
+ },
+ "8.11": {
+  "x": "半径 mm",
+  "y": "顶点偏差 mm",
+  "min": 0.0,
+  "max": 5.0,
+  "step": 0.01,
+  "value": 2.5,
+  "expression": "(sqrt(2)-1)*x",
+  "integer": false
+ },
+ "9.1": {
+  "x": "参数速度 1/s",
+  "y": "加速度 mm/s²",
+  "min": 0.0,
+  "max": 4.0,
+  "step": 0.05,
+  "value": 2.0,
+  "expression": "20*x*x",
+  "integer": false
+ },
+ "9.2": {
+  "x": "限加速度 mm/s²",
+  "y": "允许参数速度 1/s",
+  "min": 0.0,
+  "max": 400.0,
+  "step": 5.0,
+  "value": 160.0,
+  "expression": "min(2.5,sqrt(x/40))",
+  "integer": false
+ },
+ "9.4": {
+  "x": "参数 u",
+  "y": "参数速度 1/s",
+  "min": 0.0,
+  "max": 1.0,
+  "step": 0.01,
+  "value": 0.5,
+  "expression": "1/(1+2*x)",
+  "integer": false
+ },
+ "9.5": {
+  "x": "距弯道 mm",
+  "y": "允许接近速度 mm/s",
+  "min": 0.0,
+  "max": 30.0,
+  "step": 0.1,
+  "value": 14.0,
+  "expression": "sqrt(1600+600*x)",
+  "integer": false
+ },
+ "9.6": {
+  "x": "弦长 mm",
+  "y": "弦高 mm",
+  "min": 0.0,
+  "max": 40.0,
+  "step": 0.1,
+  "value": 10.0,
+  "expression": "50-sqrt(2500-x*x/4)",
+  "integer": false
+ },
+ "A.3": {
+  "x": "归一化时间",
+  "y": "物理速度",
+  "min": 0.0,
+  "max": 1.0,
+  "step": 0.01,
+  "value": 0.5,
+  "expression": "3*x*(1-x)",
+  "integer": false
+ },
+ "A.4": {
+  "x": "自变量 u",
+  "y": "多项式值",
+  "min": 0.0,
+  "max": 1.0,
+  "step": 0.01,
+  "value": 0.5,
+  "expression": "((2*x-3)*x+4)*x-1",
+  "integer": false
+ },
+ "A.5": {
+  "x": "右端 b",
+  "y": "第二未知量 y",
+  "min": -2.0,
+  "max": 4.0,
+  "step": 0.1,
+  "value": 2.0,
+  "expression": "(x-0.5)/1.5",
+  "integer": false
+ },
+ "B.1": {
+  "x": "次数 p",
+  "y": "双节点保证连续阶",
+  "min": 2.0,
+  "max": 7.0,
+  "step": 1.0,
+  "value": 4.0,
+  "expression": "x-2",
+  "integer": true
+ },
+ "B.1.4": {
+  "x": "有效跨度",
+  "y": "导数控制量",
+  "min": 0.01,
+  "max": 0.3,
+  "step": 0.005,
+  "value": 0.05,
+  "expression": "0.6/x",
+  "integer": false
+ },
+ "B.2": {
+  "x": "参数 u",
+  "y": "单位圆横坐标",
+  "min": 0.0,
+  "max": 1.0,
+  "step": 0.01,
+  "value": 0.5,
+  "expression": "(pow(1-x,2)+sqrt(2)*x*(1-x))/(pow(1-x,2)+sqrt(2)*x*(1-x)+x*x)",
+  "integer": false
+ },
+ "B.3": {
+  "x": "参数 u",
+  "y": "曲线值",
+  "min": 0.0,
+  "max": 1.0,
+  "step": 0.01,
+  "value": 0.25,
+  "expression": "8*x*(1-x)+2*x*x",
+  "integer": false
+ },
+ "C.1": {
+  "x": "线性插值比例",
+  "y": "第一列长度",
+  "min": 0.0,
+  "max": 1.0,
+  "step": 0.01,
+  "value": 0.5,
+  "expression": "sqrt(pow(1-x,2)+x*x)",
+  "integer": false
+ },
+ "C.2": {
+  "x": "进度 s",
+  "y": "工具 x 轴投影",
+  "min": 0.0,
+  "max": 1.0,
+  "step": 0.01,
+  "value": 0.5,
+  "expression": "cos(2*pi*x/3)",
+  "integer": false
+ },
+ "C.4": {
+  "x": "俯仰角 °",
+  "y": "绝对行列式",
+  "min": -90.0,
+  "max": 90.0,
+  "step": 1.0,
+  "value": 60.0,
+  "expression": "abs(cos(pi*x/180))",
+  "integer": false
+ },
+ "D.1": {
+  "x": "频率 Hz",
+  "y": "等权叠加幅值",
+  "min": 0.0,
+  "max": 60.0,
+  "step": 0.1,
+  "value": 10.0,
+  "expression": "abs(cos(pi*x*0.05))",
+  "integer": false
+ },
+ "D.2": {
+  "x": "占空比",
+  "y": "第一复系数模",
+  "min": 0.0,
+  "max": 1.0,
+  "step": 0.01,
+  "value": 0.5,
+  "expression": "abs(sin(pi*x))/pi",
+  "integer": false
+ },
+ "D.4": {
+  "x": "真实记录长度 s",
+  "y": "原始栅格 Hz",
+  "min": 0.5,
+  "max": 12.0,
+  "step": 0.1,
+  "value": 2.0,
+  "expression": "1/x",
+  "integer": false
+ }
+}

@@ -6,10 +6,10 @@ const catalog = [
     authors: "Luigi Biagiotti · Claudio Melchiorri",
     year: 2008,
     field: "机器人与运动控制",
-    summary: "从单轴起停到三维路径，推导双 S 曲线，检查电机约束，分析柔性结构的残余振动。",
+    summary: "从单轴运动到三维进给。按原书 148 个小节阅读，跟着 69 个知识点推导公式、调参看图和做题。",
     chapters: 9, appendices: 4, cards: 69, methods: 7,
-    shortcuts: [["短程双 S","3.4.3"],["输入整形","7.4.2"],["恒定进给","9.4"],["运动试算","lab"]],
-    resources: [["AI Skill","skill.zip"],["Obsidian 笔记","notes.zip"],["Anki 闪卡","cards.apkg"],["TSV","cards.tsv"]]
+    shortcuts: [["学习路线","route"],["五次多项式","2.1.5"],["双 S 仿真","3.4/6"],["输入整形","7.4.2"],["恒定进给","9.4"]],
+    resources: [["AI Skill","skill.zip"],["Obsidian 笔记","notes.zip"],["Anki 闪卡","cards.apkg"],["TSV","cards.tsv"],["三语言代码","codes.zip"]]
   },
 {
  "title": "机器人操作的数学导论",

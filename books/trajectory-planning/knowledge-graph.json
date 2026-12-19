@@ -1,0 +1,898 @@
+{
+ "chapters": {
+  "1": {
+   "file": "chapters/01-fundamentals/index.md",
+   "title": "任务与运动表示",
+   "lessons": [
+    "1.1",
+    "1.3",
+    "1.4",
+    "1.6"
+   ],
+   "note": "第1章 任务与运动表示.md",
+   "test": [
+    "100 mm 位移用 2 s 完成，平均速度是多少 mm/s？",
+    "50",
+    "位移除以时长，100/2=50。"
+   ]
+  },
+  "2": {
+   "file": "chapters/02-polynomial/index.md",
+   "title": "基本运动规律",
+   "lessons": [
+    "2.1.4",
+    "2.1.5",
+    "2.1.6",
+    "2.2.1",
+    "2.2.2",
+    "2.3",
+    "2.4"
+   ],
+   "note": "第2章 基本运动规律.md",
+   "test": [
+    "五次静止起停，D=80 mm、T=1 s，峰速是多少 mm/s？",
+    "150",
+    "15×80/8=150，峰值出现在中点。"
+   ]
+  },
+  "3": {
+   "file": "chapters/03-motion-laws/index.md",
+   "title": "分段运动与限幅",
+   "lessons": [
+    "3.2",
+    "3.2.7",
+    "3.4",
+    "3.4.2",
+    "3.4.3",
+    "3.4.4",
+    "3.5",
+    "3.6",
+    "3.7"
+   ],
+   "note": "第3章 分段运动与限幅.md",
+   "test": [
+    "对称双 S 中 A=500、J=5000，恰好触及 A 所需的最小距离是多少 mm？假设速度不限。",
+    "10",
+    "两倍 A 的三次方除以 J 的平方，得到 10。"
+   ]
+  },
+  "4": {
+   "file": "chapters/04-splines/index.md",
+   "title": "多点轨迹与在线规划",
+   "lessons": [
+    "4.1",
+    "4.4",
+    "4.4.2",
+    "4.4.5",
+    "4.4.6",
+    "4.5",
+    "4.6"
+   ],
+   "note": "第4章 多点轨迹与在线规划.md",
+   "test": [
+    "5 段三次样条，满足逐段两端位置和内点二阶连续后，还缺几个标量条件？",
+    "2",
+    "20 个未知量减去 10 个端值和 8 个接头条件。"
+   ]
+  },
+  "5": {
+   "file": "chapters/05-synchronization/index.md",
+   "title": "变换、缩放与同步",
+   "lessons": [
+    "5.1",
+    "5.2.1",
+    "5.2.2",
+    "5.3"
+   ],
+   "note": "第5章 变换、缩放与同步.md",
+   "test": [
+    "保持形状，时长翻倍，原峰值 jerk 为 800，新的峰值是多少？",
+    "100",
+    "三阶导数按时间比例的三次方衰减。"
+   ]
+  },
+  "6": {
+   "file": "chapters/06-actuators/index.md",
+   "title": "驱动器与运动规律匹配",
+   "lessons": [
+    "6.1",
+    "6.1.1",
+    "6.2",
+    "6.2.1"
+   ],
+   "note": "第6章 驱动器与运动规律匹配.md",
+   "test": [
+    "转矩为 +3 和 −3 N·m，各持续半个周期。均方根转矩是多少 N·m？",
+    "3",
+    "先平方再平均，根号下是 9。"
+   ]
+  },
+  "7": {
+   "file": "chapters/07-vibration/index.md",
+   "title": "结构振动与频域设计",
+   "lessons": [
+    "7.1",
+    "7.2",
+    "7.3.1",
+    "7.3.3",
+    "7.3.4",
+    "7.4.1",
+    "7.4.2",
+    "7.4.3"
+   ],
+   "note": "第7章 结构振动与频域设计.md",
+   "test": [
+    "无阻尼 8 Hz 模态的 ZV 延迟是多少毫秒？",
+    "62.5",
+    "半周期为 1000/(2×8) 毫秒。"
+   ]
+  },
+  "8": {
+   "file": "chapters/08-geometry/index.md",
+   "title": "空间曲线与工具姿态",
+   "lessons": [
+    "8.1",
+    "8.2",
+    "8.3",
+    "8.4",
+    "8.6",
+    "8.9",
+    "8.10",
+    "8.11"
+   ],
+   "note": "第8章 空间曲线与工具姿态.md",
+   "test": [
+    "半径 100 mm 的圆弧以 200 mm/s 通过，法向加速度是多少 mm/s²？",
+    "400",
+    "速度平方除以半径。"
+   ]
+  },
+  "9": {
+   "file": "chapters/09-feedrate/index.md",
+   "title": "从路径到可执行轨迹",
+   "lessons": [
+    "9.1",
+    "9.2",
+    "9.4",
+    "9.5",
+    "9.6"
+   ],
+   "note": "第9章 从路径到可执行轨迹.md",
+   "test": [
+    "导矢模长为 25 mm，要求进给 100 mm/s，参数速度是多少每秒？",
+    "4",
+    "进给除以导矢模长。"
+   ]
+  },
+  "A": {
+   "file": "chapters/A-numerics/index.md",
+   "title": "数值计算",
+   "lessons": [
+    "A.3",
+    "A.4",
+    "A.5"
+   ],
+   "note": "附录A 数值计算.md",
+   "test": [
+    "用霍纳法求五次式，通常需要几次乘法？",
+    "5",
+    "从最高次项开始，每降一阶进行一次乘加。"
+   ]
+  },
+  "B": {
+   "file": "chapters/B-splines/index.md",
+   "title": "样条与贝塞尔计算",
+   "lessons": [
+    "B.1",
+    "B.1.4",
+    "B.2",
+    "B.3"
+   ],
+   "note": "附录B 样条与贝塞尔计算.md",
+   "test": [
+    "四次 B 样条，内部二重节点，保证连续到几阶？",
+    "2",
+    "次数减节点重数。"
+   ]
+  },
+  "C": {
+   "file": "chapters/C-rotations/index.md",
+   "title": "姿态表示",
+   "lessons": [
+    "C.1",
+    "C.2",
+    "C.4"
+   ],
+   "note": "附录C 姿态表示.md",
+   "test": [
+    "合法的三维旋转矩阵行列式是多少？",
+    "1",
+    "正交矩阵也可能是反射，必须检查正号。"
+   ]
+  },
+  "D": {
+   "file": "chapters/D-spectra/index.md",
+   "title": "频谱与离散分析",
+   "lessons": [
+    "D.1",
+    "D.2",
+    "D.4"
+   ],
+   "note": "附录D 频谱与离散分析.md",
+   "test": [
+    "采样率 2048 Hz、记录 4096 个样本，DFT 原始间距是多少 Hz？",
+    "0.5",
+    "2048/4096=0.5。"
+   ]
+  }
+ },
+ "lessons": {
+  "1.1": {
+   "chapter": "1",
+   "file": "chapters/01-fundamentals/1.1.md",
+   "title": "路径与轨迹",
+   "related": [
+    "9.1"
+   ],
+   "note": "路径与轨迹.md"
+  },
+  "1.3": {
+   "chapter": "1",
+   "file": "chapters/01-fundamentals/1.3.md",
+   "title": "电子凸轮",
+   "related": [
+    "5.3"
+   ],
+   "note": "电子凸轮.md"
+  },
+  "1.4": {
+   "chapter": "1",
+   "file": "chapters/01-fundamentals/1.4.md",
+   "title": "关节与操作空间",
+   "related": [
+    "8.1",
+    "5.3"
+   ],
+   "note": "关节与操作空间.md"
+  },
+  "1.6": {
+   "chapter": "1",
+   "file": "chapters/01-fundamentals/1.6.md",
+   "title": "加加速度",
+   "related": [
+    "3.4",
+    "3.5"
+   ],
+   "note": "加加速度.md"
+  },
+  "2.1.4": {
+   "chapter": "2",
+   "file": "chapters/02-polynomial/2.1.4.md",
+   "title": "三次运动律",
+   "related": [
+    "2.1.5"
+   ],
+   "note": "三次运动律.md"
+  },
+  "2.1.5": {
+   "chapter": "2",
+   "file": "chapters/02-polynomial/2.1.5-quintic.md",
+   "title": "五次运动律",
+   "related": [
+    "5.2.1",
+    "2.1.6"
+   ],
+   "note": "五次运动律.md"
+  },
+  "2.1.6": {
+   "chapter": "2",
+   "file": "chapters/02-polynomial/2.1.6.md",
+   "title": "七次运动律",
+   "related": [
+    "6.2"
+   ],
+   "note": "七次运动律.md"
+  },
+  "2.2.1": {
+   "chapter": "2",
+   "file": "chapters/02-polynomial/2.2.1.md",
+   "title": "简谐运动",
+   "related": [
+    "2.2.2"
+   ],
+   "note": "简谐运动.md"
+  },
+  "2.2.2": {
+   "chapter": "2",
+   "file": "chapters/02-polynomial/2.2.2.md",
+   "title": "摆线运动",
+   "related": [
+    "2.1.5",
+    "6.2"
+   ],
+   "note": "摆线运动.md"
+  },
+  "2.3": {
+   "chapter": "2",
+   "file": "chapters/02-polynomial/2.3.md",
+   "title": "指数型运动律",
+   "related": [
+    "A.4"
+   ],
+   "note": "指数型运动律.md"
+  },
+  "2.4": {
+   "chapter": "2",
+   "file": "chapters/02-polynomial/2.4.md",
+   "title": "有限谐波设计",
+   "related": [
+    "7.3.3",
+    "D.2"
+   ],
+   "note": "有限谐波设计.md"
+  },
+  "3.2": {
+   "chapter": "3",
+   "file": "chapters/03-motion-laws/3.2.md",
+   "title": "梯形与三角形",
+   "related": [
+    "3.4"
+   ],
+   "note": "梯形与三角形.md"
+  },
+  "3.2.7": {
+   "chapter": "3",
+   "file": "chapters/03-motion-laws/3.2.7.md",
+   "title": "非零端速",
+   "related": [
+    "3.4.2"
+   ],
+   "note": "非零端速.md"
+  },
+  "3.4": {
+   "chapter": "3",
+   "file": "chapters/03-motion-laws/3.4-double-s.md",
+   "title": "双 S 曲线",
+   "related": [
+    "3.4.3",
+    "6.2.1"
+   ],
+   "note": "双 S 曲线.md"
+  },
+  "3.4.2": {
+   "chapter": "3",
+   "file": "chapters/03-motion-laws/3.4.2.md",
+   "title": "反向运动",
+   "related": [
+    "5.1"
+   ],
+   "note": "反向运动.md"
+  },
+  "3.4.3": {
+   "chapter": "3",
+   "file": "chapters/03-motion-laws/3.4.3.md",
+   "title": "短程双 S",
+   "related": [
+    "3.4",
+    "3.2"
+   ],
+   "note": "短程双 S.md"
+  },
+  "3.4.4": {
+   "chapter": "3",
+   "file": "chapters/03-motion-laws/3.4.4.md",
+   "title": "在线双 S",
+   "related": [
+    "4.6"
+   ],
+   "note": "在线双 S.md"
+  },
+  "3.5": {
+   "chapter": "3",
+   "file": "chapters/03-motion-laws/3.5.md",
+   "title": "十五段运动律",
+   "related": [
+    "1.6"
+   ],
+   "note": "十五段运动律.md"
+  },
+  "3.6": {
+   "chapter": "3",
+   "file": "chapters/03-motion-laws/3.6.md",
+   "title": "4-3-4 拼接",
+   "related": [
+    "A.3",
+    "4.4"
+   ],
+   "note": "4-3-4 拼接.md"
+  },
+  "3.7": {
+   "chapter": "3",
+   "file": "chapters/03-motion-laws/3.7.md",
+   "title": "修正型运动律",
+   "related": [
+    "6.2.1",
+    "7.3.1"
+   ],
+   "note": "修正型运动律.md"
+  },
+  "4.1": {
+   "chapter": "4",
+   "file": "chapters/04-splines/4.1.md",
+   "title": "全局多项式",
+   "related": [
+    "4.4"
+   ],
+   "note": "全局多项式.md"
+  },
+  "4.4": {
+   "chapter": "4",
+   "file": "chapters/04-splines/4.4.md",
+   "title": "三次样条",
+   "related": [
+    "A.5",
+    "4.4.2"
+   ],
+   "note": "三次样条.md"
+  },
+  "4.4.2": {
+   "chapter": "4",
+   "file": "chapters/04-splines/4.4.2.md",
+   "title": "周期样条",
+   "related": [
+    "A.5",
+    "1.3"
+   ],
+   "note": "周期样条.md"
+  },
+  "4.4.5": {
+   "chapter": "4",
+   "file": "chapters/04-splines/4.4.5.md",
+   "title": "平滑样条",
+   "related": [
+    "8.6"
+   ],
+   "note": "平滑样条.md"
+  },
+  "4.4.6": {
+   "chapter": "4",
+   "file": "chapters/04-splines/4.4.6.md",
+   "title": "节点时间分配",
+   "related": [
+    "8.4",
+    "5.2.1"
+   ],
+   "note": "节点时间分配.md"
+  },
+  "4.5": {
+   "chapter": "4",
+   "file": "chapters/04-splines/4.5.md",
+   "title": "高连续性样条",
+   "related": [
+    "B.1",
+    "8.1"
+   ],
+   "note": "高连续性样条.md"
+  },
+  "4.6": {
+   "chapter": "4",
+   "file": "chapters/04-splines/4.6.md",
+   "title": "非线性在线滤波",
+   "related": [
+    "3.4.4"
+   ],
+   "note": "非线性在线滤波.md"
+  },
+  "5.1": {
+   "chapter": "5",
+   "file": "chapters/05-synchronization/5.1.md",
+   "title": "几何变换",
+   "related": [
+    "3.4.2",
+    "5.2.2"
+   ],
+   "note": "几何变换.md"
+  },
+  "5.2.1": {
+   "chapter": "5",
+   "file": "chapters/05-synchronization/5.2.1.md",
+   "title": "时间缩放",
+   "related": [
+    "2.1.5",
+    "5.2.2"
+   ],
+   "note": "时间缩放.md"
+  },
+  "5.2.2": {
+   "chapter": "5",
+   "file": "chapters/05-synchronization/5.2.2.md",
+   "title": "动力学缩放",
+   "related": [
+    "6.1.1"
+   ],
+   "note": "动力学缩放.md"
+  },
+  "5.3": {
+   "chapter": "5",
+   "file": "chapters/05-synchronization/5.3.md",
+   "title": "多轴同步",
+   "related": [
+    "1.3",
+    "9.1"
+   ],
+   "note": "多轴同步.md"
+  },
+  "6.1": {
+   "chapter": "6",
+   "file": "chapters/06-actuators/6.1.md",
+   "title": "速度力矩包络",
+   "related": [
+    "6.1.1",
+    "5.2.2"
+   ],
+   "note": "速度力矩包络.md"
+  },
+  "6.1.1": {
+   "chapter": "6",
+   "file": "chapters/06-actuators/6.1.1.md",
+   "title": "均方根力矩",
+   "related": [
+    "6.1"
+   ],
+   "note": "均方根力矩.md"
+  },
+  "6.2": {
+   "chapter": "6",
+   "file": "chapters/06-actuators/6.2.md",
+   "title": "运动特征系数",
+   "related": [
+    "5.2.1",
+    "6.2.1"
+   ],
+   "note": "运动特征系数.md"
+  },
+  "6.2.1": {
+   "chapter": "6",
+   "file": "chapters/06-actuators/6.2.1.md",
+   "title": "梯形与双 S 取舍",
+   "related": [
+    "3.4",
+    "7.3.1"
+   ],
+   "note": "梯形与双 S 取舍.md"
+  },
+  "7.1": {
+   "chapter": "7",
+   "file": "chapters/07-vibration/7.1.md",
+   "title": "柔性模态",
+   "related": [
+    "7.2",
+    "7.3.1"
+   ],
+   "note": "柔性模态.md"
+  },
+  "7.2": {
+   "chapter": "7",
+   "file": "chapters/07-vibration/7.2.md",
+   "title": "残余振动",
+   "related": [
+    "7.4.2"
+   ],
+   "note": "残余振动.md"
+  },
+  "7.3.1": {
+   "chapter": "7",
+   "file": "chapters/07-vibration/7.3.1.md",
+   "title": "加速度频谱",
+   "related": [
+    "D.4",
+    "7.1"
+   ],
+   "note": "加速度频谱.md"
+  },
+  "7.3.3": {
+   "chapter": "7",
+   "file": "chapters/07-vibration/7.3.3.md",
+   "title": "周期谐波",
+   "related": [
+    "D.2",
+    "2.4"
+   ],
+   "note": "周期谐波.md"
+  },
+  "7.3.4": {
+   "chapter": "7",
+   "file": "chapters/07-vibration/7.3.4.md",
+   "title": "频谱缩放",
+   "related": [
+    "5.2.1",
+    "7.3.3"
+   ],
+   "note": "频谱缩放.md"
+  },
+  "7.4.1": {
+   "chapter": "7",
+   "file": "chapters/07-vibration/7.4.1.md",
+   "title": "Polydyne 补偿",
+   "related": [
+    "7.4.3"
+   ],
+   "note": "Polydyne 补偿.md"
+  },
+  "7.4.2": {
+   "chapter": "7",
+   "file": "chapters/07-vibration/7.4.2-input-shaping.md",
+   "title": "输入整形",
+   "related": [
+    "7.2",
+    "7.3.4"
+   ],
+   "note": "输入整形.md"
+  },
+  "7.4.3": {
+   "chapter": "7",
+   "file": "chapters/07-vibration/7.4.3.md",
+   "title": "逆模型前馈",
+   "related": [
+    "7.4.1"
+   ],
+   "note": "逆模型前馈.md"
+  },
+  "8.1": {
+   "chapter": "8",
+   "file": "chapters/08-geometry/8.1.md",
+   "title": "几何连续性",
+   "related": [
+    "9.1",
+    "B.1"
+   ],
+   "note": "几何连续性.md"
+  },
+  "8.2": {
+   "chapter": "8",
+   "file": "chapters/08-geometry/8.2.md",
+   "title": "工具姿态",
+   "related": [
+    "C.2",
+    "C.4"
+   ],
+   "note": "工具姿态.md"
+  },
+  "8.3": {
+   "chapter": "8",
+   "file": "chapters/08-geometry/8.3.md",
+   "title": "运动基元",
+   "related": [
+    "8.11",
+    "9.4"
+   ],
+   "note": "运动基元.md"
+  },
+  "8.4": {
+   "chapter": "8",
+   "file": "chapters/08-geometry/8.4.md",
+   "title": "全局插值",
+   "related": [
+    "4.4.6",
+    "B.1"
+   ],
+   "note": "全局插值.md"
+  },
+  "8.6": {
+   "chapter": "8",
+   "file": "chapters/08-geometry/8.6.md",
+   "title": "混合插值与逼近",
+   "related": [
+    "4.4.5",
+    "9.6"
+   ],
+   "note": "混合插值与逼近.md"
+  },
+  "8.9": {
+   "chapter": "8",
+   "file": "chapters/08-geometry/8.9.md",
+   "title": "权重调形",
+   "related": [
+    "B.2"
+   ],
+   "note": "权重调形.md"
+  },
+  "8.10": {
+   "chapter": "8",
+   "file": "chapters/08-geometry/8.10.md",
+   "title": "局部贝塞尔插值",
+   "related": [
+    "B.3",
+    "8.1"
+   ],
+   "note": "局部贝塞尔插值.md"
+  },
+  "8.11": {
+   "chapter": "8",
+   "file": "chapters/08-geometry/8.11.md",
+   "title": "拐角过渡",
+   "related": [
+    "8.3",
+    "9.6"
+   ],
+   "note": "拐角过渡.md"
+  },
+  "9.1": {
+   "chapter": "9",
+   "file": "chapters/09-feedrate/9.1.md",
+   "title": "路径复合求导",
+   "related": [
+    "8.1",
+    "5.3"
+   ],
+   "note": "路径复合求导.md"
+  },
+  "9.2": {
+   "chapter": "9",
+   "file": "chapters/09-feedrate/9.2.md",
+   "title": "恒定参数速度",
+   "related": [
+    "9.4"
+   ],
+   "note": "恒定参数速度.md"
+  },
+  "9.4": {
+   "chapter": "9",
+   "file": "chapters/09-feedrate/9.4.md",
+   "title": "恒定进给",
+   "related": [
+    "9.5",
+    "8.3"
+   ],
+   "note": "恒定进给.md"
+  },
+  "9.5": {
+   "chapter": "9",
+   "file": "chapters/09-feedrate/9.5.md",
+   "title": "变进给规划",
+   "related": [
+    "3.4",
+    "9.1"
+   ],
+   "note": "变进给规划.md"
+  },
+  "9.6": {
+   "chapter": "9",
+   "file": "chapters/09-feedrate/9.6.md",
+   "title": "复杂三维任务",
+   "related": [
+    "8.6",
+    "8.11"
+   ],
+   "note": "复杂三维任务.md"
+  },
+  "A.3": {
+   "chapter": "A",
+   "file": "chapters/A-numerics/A.3.md",
+   "title": "系数方程",
+   "related": [
+    "3.6"
+   ],
+   "note": "系数方程.md"
+  },
+  "A.4": {
+   "chapter": "A",
+   "file": "chapters/A-numerics/A.4.md",
+   "title": "霍纳求值",
+   "related": [
+    "2.1.5"
+   ],
+   "note": "霍纳求值.md"
+  },
+  "A.5": {
+   "chapter": "A",
+   "file": "chapters/A-numerics/A.5.md",
+   "title": "三对角求解",
+   "related": [
+    "4.4.2"
+   ],
+   "note": "三对角求解.md"
+  },
+  "B.1": {
+   "chapter": "B",
+   "file": "chapters/B-splines/B.1.md",
+   "title": "节点重数",
+   "related": [
+    "4.5"
+   ],
+   "note": "节点重数.md"
+  },
+  "B.1.4": {
+   "chapter": "B",
+   "file": "chapters/B-splines/B.1.4.md",
+   "title": "样条导数",
+   "related": [
+    "9.4"
+   ],
+   "note": "样条导数.md"
+  },
+  "B.2": {
+   "chapter": "B",
+   "file": "chapters/B-splines/B.2.md",
+   "title": "有理样条",
+   "related": [
+    "8.9"
+   ],
+   "note": "有理样条.md"
+  },
+  "B.3": {
+   "chapter": "B",
+   "file": "chapters/B-splines/B.3.md",
+   "title": "贝塞尔递推",
+   "related": [
+    "8.10"
+   ],
+   "note": "贝塞尔递推.md"
+  },
+  "C.1": {
+   "chapter": "C",
+   "file": "chapters/C-rotations/C.1.md",
+   "title": "旋转矩阵",
+   "related": [
+    "C.2"
+   ],
+   "note": "旋转矩阵.md"
+  },
+  "C.2": {
+   "chapter": "C",
+   "file": "chapters/C-rotations/C.2.md",
+   "title": "轴角表示",
+   "related": [
+    "8.2"
+   ],
+   "note": "轴角表示.md"
+  },
+  "C.4": {
+   "chapter": "C",
+   "file": "chapters/C-rotations/C.4.md",
+   "title": "欧拉角与 RPY",
+   "related": [
+    "C.1"
+   ],
+   "note": "欧拉角与 RPY.md"
+  },
+  "D.1": {
+   "chapter": "D",
+   "file": "chapters/D-spectra/D.1.md",
+   "title": "连续傅里叶变换",
+   "related": [
+    "7.4.2"
+   ],
+   "note": "连续傅里叶变换.md"
+  },
+  "D.2": {
+   "chapter": "D",
+   "file": "chapters/D-spectra/D.2.md",
+   "title": "傅里叶级数",
+   "related": [
+    "7.3.3"
+   ],
+   "note": "傅里叶级数.md"
+  },
+  "D.4": {
+   "chapter": "D",
+   "file": "chapters/D-spectra/D.4.md",
+   "title": "采样与 FFT",
+   "related": [
+    "7.3.1"
+   ],
+   "note": "采样与 FFT.md"
+  }
+ },
+ "route": [
+  "1.1",
+  "2.1.5",
+  "3.4",
+  "4.4",
+  "5.3",
+  "6.1.1",
+  "7.4.2",
+  "8.11",
+  "9.4"
+ ]
+}

@@ -1,0 +1,1023 @@
+{
+ "edition": "Biagiotti & Melchiorri · Springer 2008 · DOI 10.1007/978-3-540-85629-0 · 513 页 PDF",
+ "sections": {
+  "1.1": [
+   "A General Overview on Trajectory Planning",
+   1,
+   11
+  ],
+  "1.2": [
+   "One-dimensional Trajectories",
+   3,
+   13
+  ],
+  "1.3": [
+   "Mechanical Cams and Electronic Cams",
+   4,
+   14
+  ],
+  "1.4": [
+   "Multi-dimensional Trajectories",
+   6,
+   16
+  ],
+  "1.5": [
+   "Contents and Structure of this Book",
+   8,
+   18
+  ],
+  "1.6": [
+   "Notation",
+   10,
+   20
+  ],
+  "2.1": [
+   "Polynomial Trajectories",
+   15,
+   24
+  ],
+  "2.1.1": [
+   "Linear trajectory (constant velocity)",
+   17,
+   26
+  ],
+  "2.1.2": [
+   "Parabolic trajectory (constant acceleration)",
+   18,
+   27
+  ],
+  "2.1.3": [
+   "Trajectory with asymmetric constant acceleration",
+   21,
+   30
+  ],
+  "2.1.4": [
+   "Cubic trajectory",
+   23,
+   32
+  ],
+  "2.1.5": [
+   "Polynomial of degree five",
+   26,
+   35
+  ],
+  "2.1.6": [
+   "Polynomial of degree seven",
+   28,
+   37
+  ],
+  "2.1.7": [
+   "Polynomials of higher degree",
+   30,
+   39
+  ],
+  "2.2": [
+   "Trigonometric Trajectories",
+   42,
+   51
+  ],
+  "2.2.1": [
+   "Harmonic trajectory",
+   42,
+   51
+  ],
+  "2.2.2": [
+   "Cycloidal trajectory",
+   43,
+   52
+  ],
+  "2.2.3": [
+   "Elliptic trajectory",
+   45,
+   54
+  ],
+  "2.3": [
+   "Exponential Trajectories",
+   47,
+   56
+  ],
+  "2.4": [
+   "Trajectories Based on the Fourier Series Expansion",
+   51,
+   60
+  ],
+  "2.4.1": [
+   "Gutman 1-3",
+   53,
+   62
+  ],
+  "2.4.2": [
+   "Freudenstein 1-3",
+   54,
+   63
+  ],
+  "2.4.3": [
+   "Freudenstein 1-3-5",
+   55,
+   64
+  ],
+  "3.1": [
+   "Linear Trajectory with Circular Blends",
+   59,
+   67
+  ],
+  "3.2": [
+   "Linear Trajectory with Parabolic Blends (Trapezoidal)",
+   62,
+   70
+  ],
+  "3.2.1": [
+   "Trajectory with preassigned acceleration",
+   65,
+   73
+  ],
+  "3.2.2": [
+   "Trajectory with preassigned acceleration and velocity",
+   65,
+   73
+  ],
+  "3.2.3": [
+   "Synchronization of several trapezoidal trajectories",
+   66,
+   74
+  ],
+  "3.2.4": [
+   "Trajectory through a sequence of points",
+   67,
+   75
+  ],
+  "3.2.5": [
+   "Displacement time of a trapezoidal trajectory",
+   69,
+   77
+  ],
+  "3.2.6": [
+   "Trajectory with assigned durations T and Ta",
+   69,
+   77
+  ],
+  "3.2.7": [
+   "Trajectory with non-null initial and final velocities",
+   70,
+   78
+  ],
+  "3.3": [
+   "Linear Trajectory with Polynomial Blends",
+   76,
+   84
+  ],
+  "3.4": [
+   "Trajectory with Double S Velocity Profile",
+   79,
+   87
+  ],
+  "3.4.1": [
+   "Computation of the trajectory for q1 > q0",
+   88,
+   96
+  ],
+  "3.4.2": [
+   "Computation of the trajectory for q1 < q0",
+   90,
+   98
+  ],
+  "3.4.3": [
+   "Double S with null initial and final velocities",
+   90,
+   98
+  ],
+  "3.4.4": [
+   "On-line computation of the double S trajectory",
+   93,
+   101
+  ],
+  "3.4.5": [
+   "Displacement time of a double S trajectory",
+   101,
+   109
+  ],
+  "3.4.6": [
+   "Double S trajectory with assigned duration of the different phases",
+   102,
+   110
+  ],
+  "3.5": [
+   "Fifteen Segments Trajectory",
+   107,
+   115
+  ],
+  "3.6": [
+   "Piecewise Polynomial Trajectory",
+   117,
+   125
+  ],
+  "3.7": [
+   "Modified Trapezoidal Trajectory",
+   119,
+   127
+  ],
+  "3.8": [
+   "Modified Sinusoidal Trajectory",
+   124,
+   132
+  ],
+  "3.9": [
+   "Modified Cycloidal Trajectory",
+   127,
+   135
+  ],
+  "3.10": [
+   "Constant Velocity/Acceleration Trajectories with Cycloidal or Harmonic Blends",
+   133,
+   141
+  ],
+  "3.10.1": [
+   "Constraints on the velocity profile",
+   133,
+   141
+  ],
+  "3.10.2": [
+   "Constraints on the acceleration profile",
+   135,
+   143
+  ],
+  "3.10.3": [
+   "Minimum-time trajectories",
+   140,
+   148
+  ],
+  "3.11": [
+   "Trajectories with Constant Acceleration and Cycloidal/Cubic Blends",
+   144,
+   152
+  ],
+  "4.1": [
+   "Interpolation by Polynomial Functions",
+   151,
+   159
+  ],
+  "4.2": [
+   "Orthogonal Polynomials",
+   155,
+   163
+  ],
+  "4.3": [
+   "Trigonometric Polynomials",
+   164,
+   172
+  ],
+  "4.4": [
+   "Cubic Splines",
+   166,
+   174
+  ],
+  "4.4.1": [
+   "Computation of the coefficients for assigned initial and final velocities",
+   169,
+   177
+  ],
+  "4.4.2": [
+   "Periodic cubic splines",
+   172,
+   180
+  ],
+  "4.4.3": [
+   "Cubic splines with assigned initial and final velocities: computation based on the accelerations",
+   175,
+   183
+  ],
+  "4.4.4": [
+   "Cubic splines with assigned initial and final velocities and accelerations",
+   177,
+   185
+  ],
+  "4.4.5": [
+   "Smoothing cubic splines",
+   180,
+   188
+  ],
+  "4.4.6": [
+   "Choice of the time instants and optimization of cubic splines",
+   188,
+   196
+  ],
+  "4.5": [
+   "B-spline Functions for Trajectories with High Degree of Continuity",
+   194,
+   202
+  ],
+  "4.6": [
+   "Nonlinear Filters for Optimal Trajectory Planning",
+   208,
+   216
+  ],
+  "4.6.1": [
+   "Online trajectory planner with velocity, acceleration and jerk constraints",
+   209,
+   217
+  ],
+  "4.6.2": [
+   "Online trajectory planner with velocity and acceleration constraints",
+   216,
+   224
+  ],
+  "5.1": [
+   "Geometric Modification of a Trajectory",
+   223,
+   229
+  ],
+  "5.2": [
+   "Scaling in Time",
+   228,
+   234
+  ],
+  "5.2.1": [
+   "Kinematic scaling",
+   230,
+   236
+  ],
+  "5.2.2": [
+   "Dynamic Scaling",
+   236,
+   242
+  ],
+  "5.3": [
+   "Synchronization of Trajectories",
+   241,
+   247
+  ],
+  "6.1": [
+   "Trajectories and Electric Motors",
+   245,
+   251
+  ],
+  "6.1.1": [
+   "Trajectories and choice of the actuator",
+   247,
+   253
+  ],
+  "6.2": [
+   "Characteristics of the Motion Profiles",
+   250,
+   256
+  ],
+  "6.2.1": [
+   "Comparison between trapezoidal and double S trajectories",
+   256,
+   262
+  ],
+  "7.1": [
+   "Models for Analysis of Vibrations",
+   265,
+   271
+  ],
+  "7.1.1": [
+   "Linear model with one degree of freedom",
+   266,
+   272
+  ],
+  "7.1.2": [
+   "Linear model with n degrees of freedom",
+   267,
+   273
+  ],
+  "7.1.3": [
+   "Nonlinear model with one degree of freedom",
+   269,
+   275
+  ],
+  "7.1.4": [
+   "Nonlinear model with n degrees of freedom",
+   270,
+   276
+  ],
+  "7.2": [
+   "Analysis of the Trajectories in the Time Domain",
+   271,
+   277
+  ],
+  "7.3": [
+   "Analysis of the Trajectories in the Frequency Domain",
+   285,
+   291
+  ],
+  "7.3.1": [
+   "Frequency spectrum of some elementary trajectories",
+   287,
+   293
+  ],
+  "7.3.2": [
+   "Numerical computation of the frequency spectrum of generic trajectories",
+   294,
+   300
+  ],
+  "7.3.3": [
+   "Harmonic content of periodic trajectories",
+   299,
+   305
+  ],
+  "7.3.4": [
+   "Scaling and frequency properties of a trajectory",
+   303,
+   309
+  ],
+  "7.4": [
+   "Frequency Modifications of Trajectories",
+   304,
+   310
+  ],
+  "7.4.1": [
+   "Polydyne and splinedyne functions",
+   305,
+   311
+  ],
+  "7.4.2": [
+   "Input filtering and shaping",
+   318,
+   324
+  ],
+  "7.4.3": [
+   "Feedforward based on the inversion of the plant dynamics",
+   330,
+   336
+  ],
+  "8.1": [
+   "Introduction",
+   341,
+   346
+  ],
+  "8.1.1": [
+   "Continuity of the geometric path and continuity of the trajectory",
+   343,
+   348
+  ],
+  "8.1.2": [
+   "Global and local interpolation/approximation",
+   346,
+   351
+  ],
+  "8.2": [
+   "Orientation of the Tool",
+   347,
+   352
+  ],
+  "8.2.1": [
+   "Case of independent position and orientation",
+   347,
+   352
+  ],
+  "8.2.2": [
+   "Case of position and orientation coupled",
+   353,
+   358
+  ],
+  "8.3": [
+   "Definition of the Geometric Path Through Motion Primitives",
+   356,
+   361
+  ],
+  "8.4": [
+   "Global Interpolation",
+   359,
+   364
+  ],
+  "8.4.1": [
+   "Definition of the set {ūk }",
+   359,
+   364
+  ],
+  "8.4.2": [
+   "Cubic B-spline interpolation",
+   360,
+   365
+  ],
+  "8.5": [
+   "Global Approximation",
+   364,
+   369
+  ],
+  "8.5.1": [
+   "Knots choice",
+   366,
+   371
+  ],
+  "8.6": [
+   "A Mixed Interpolation/Approximation Technique",
+   368,
+   373
+  ],
+  "8.7": [
+   "Smoothing Cubic B-splines",
+   371,
+   376
+  ],
+  "8.7.1": [
+   "Smoothing B-splines with assigned start/end points and directions",
+   373,
+   378
+  ],
+  "8.8": [
+   "B-spline Functions for Trajectories with High Degree of Continuity",
+   376,
+   381
+  ],
+  "8.9": [
+   "Use of Nurbs for Trajectory Generation",
+   391,
+   396
+  ],
+  "8.10": [
+   "Local Interpolation with Bézier Curves",
+   393,
+   398
+  ],
+  "8.10.1": [
+   "Computation of the tangent and curvature vectors",
+   394,
+   399
+  ],
+  "8.10.2": [
+   "Cubic Bézier curves interpolation",
+   395,
+   400
+  ],
+  "8.10.3": [
+   "Quintic Bézier curves interpolation",
+   400,
+   405
+  ],
+  "8.11": [
+   "Linear Interpolation with Polynomial Blends",
+   406,
+   411
+  ],
+  "9.1": [
+   "Introduction",
+   415,
+   420
+  ],
+  "9.2": [
+   "Constant Scaling",
+   416,
+   421
+  ],
+  "9.3": [
+   "Generic Motion Law",
+   418,
+   423
+  ],
+  "9.4": [
+   "Constant Feed Rate",
+   421,
+   426
+  ],
+  "9.5": [
+   "Generic Feed Rate Profile",
+   424,
+   429
+  ],
+  "9.6": [
+   "Integration of Geometric Path and Motion Law for Complex 3D Tasks",
+   429,
+   434
+  ],
+  "9.6.1": [
+   "Linear trajectory with polynomial blends",
+   429,
+   434
+  ],
+  "9.6.2": [
+   "B-spline trajectory",
+   440,
+   445
+  ],
+  "9.6.3": [
+   "Smoothing B-spline trajectory",
+   445,
+   450
+  ],
+  "9.6.4": [
+   "B-spline approximation of a trajectory based on motion primitives",
+   449,
+   454
+  ],
+  "A.1": [
+   "Parameters of normalized polynomials qN (τ )",
+   457,
+   460
+  ],
+  "A.2": [
+   "Parameters of the Trajectory ‘4-3-4’",
+   461,
+   464
+  ],
+  "A.3": [
+   "Solution of the Equation M k = q",
+   461,
+   464
+  ],
+  "A.4": [
+   "Efficient Evaluation of Polynomial Functions",
+   463,
+   466
+  ],
+  "A.5": [
+   "Numerical Solution of Tridiagonal Systems",
+   464,
+   467
+  ],
+  "A.5.1": [
+   "Tridiagonal systems",
+   464,
+   467
+  ],
+  "A.5.2": [
+   "Cyclic tridiagonal systems",
+   465,
+   468
+  ],
+  "B.1": [
+   "B-spline Functions",
+   467,
+   470
+  ],
+  "B.1.1": [
+   "B-spline basis functions",
+   467,
+   470
+  ],
+  "B.1.2": [
+   "Definition and properties of B-splines",
+   471,
+   474
+  ],
+  "B.1.3": [
+   "Evaluation of a B-spline curve",
+   474,
+   477
+  ],
+  "B.1.4": [
+   "Derivative of a B-spline curve",
+   475,
+   478
+  ],
+  "B.1.5": [
+   "Conversion from B-form to Piecewise Polynomial form (pp-form)",
+   479,
+   482
+  ],
+  "B.2": [
+   "Definition and Properties of Nurbs",
+   481,
+   484
+  ],
+  "B.3": [
+   "Definition and Properties of Bézier Curves",
+   483,
+   486
+  ],
+  "B.3.1": [
+   "Evaluation of a Bézier curve",
+   484,
+   487
+  ],
+  "B.3.2": [
+   "Derivatives of a Bézier curve",
+   486,
+   489
+  ],
+  "C.1": [
+   "Rotation Matrices",
+   489,
+   491
+  ],
+  "C.1.1": [
+   "Elementary rotation matrices",
+   490,
+   492
+  ],
+  "C.2": [
+   "Angle-Axis Representation",
+   490,
+   492
+  ],
+  "C.3": [
+   "Euler Angles",
+   491,
+   493
+  ],
+  "C.4": [
+   "Roll-Pitch-Yaw Angles",
+   493,
+   495
+  ],
+  "D.1": [
+   "Fourier Transform of a Continuous Time Function",
+   495,
+   496
+  ],
+  "D.1.1": [
+   "Main properties of the Fourier transform",
+   496,
+   497
+  ],
+  "D.2": [
+   "Fourier Series of a Periodic Continuous Function",
+   497,
+   498
+  ],
+  "D.3": [
+   "Fourier Transform of a Discrete Time Function",
+   498,
+   499
+  ],
+  "D.3.1": [
+   "Discrete Fourier transform",
+   499,
+   500
+  ],
+  "D.4": [
+   "Fourier Analysis of Signals Using DFT (and FFT)",
+   500,
+   501
+  ]
+ },
+ "evidence": {
+  "1.1": [
+   1,
+   11
+  ],
+  "1.3": [
+   4,
+   14
+  ],
+  "1.4": [
+   6,
+   16
+  ],
+  "1.6": [
+   10,
+   20
+  ],
+  "2.1.4": [
+   23,
+   32
+  ],
+  "2.1.5": [
+   26,
+   35
+  ],
+  "2.1.6": [
+   28,
+   37
+  ],
+  "2.2.1": [
+   42,
+   51
+  ],
+  "2.2.2": [
+   43,
+   52
+  ],
+  "2.3": [
+   47,
+   56
+  ],
+  "2.4": [
+   51,
+   60
+  ],
+  "3.2": [
+   62,
+   70
+  ],
+  "3.2.7": [
+   70,
+   78
+  ],
+  "3.4": [
+   79,
+   87
+  ],
+  "3.4.2": [
+   90,
+   98
+  ],
+  "3.4.3": [
+   92,
+   100
+  ],
+  "3.4.4": [
+   93,
+   101
+  ],
+  "3.5": [
+   107,
+   115
+  ],
+  "3.6": [
+   117,
+   125
+  ],
+  "3.7": [
+   119,
+   127
+  ],
+  "4.1": [
+   151,
+   159
+  ],
+  "4.4": [
+   166,
+   174
+  ],
+  "4.4.2": [
+   172,
+   180
+  ],
+  "4.4.5": [
+   180,
+   188
+  ],
+  "4.4.6": [
+   188,
+   196
+  ],
+  "4.5": [
+   194,
+   202
+  ],
+  "4.6": [
+   208,
+   216
+  ],
+  "5.1": [
+   223,
+   229
+  ],
+  "5.2.1": [
+   230,
+   236
+  ],
+  "5.2.2": [
+   236,
+   242
+  ],
+  "5.3": [
+   241,
+   247
+  ],
+  "6.1": [
+   245,
+   251
+  ],
+  "6.1.1": [
+   249,
+   255
+  ],
+  "6.2": [
+   250,
+   256
+  ],
+  "6.2.1": [
+   256,
+   262
+  ],
+  "7.1": [
+   265,
+   271
+  ],
+  "7.2": [
+   271,
+   277
+  ],
+  "7.3.1": [
+   287,
+   293
+  ],
+  "7.3.3": [
+   299,
+   305
+  ],
+  "7.3.4": [
+   303,
+   309
+  ],
+  "7.4.1": [
+   305,
+   311
+  ],
+  "7.4.2": [
+   318,
+   324
+  ],
+  "7.4.3": [
+   330,
+   336
+  ],
+  "8.1": [
+   343,
+   348
+  ],
+  "8.2": [
+   347,
+   352
+  ],
+  "8.3": [
+   356,
+   361
+  ],
+  "8.4": [
+   359,
+   364
+  ],
+  "8.6": [
+   368,
+   373
+  ],
+  "8.9": [
+   391,
+   396
+  ],
+  "8.10": [
+   393,
+   398
+  ],
+  "8.11": [
+   406,
+   411
+  ],
+  "9.1": [
+   415,
+   420
+  ],
+  "9.2": [
+   416,
+   421
+  ],
+  "9.4": [
+   421,
+   426
+  ],
+  "9.5": [
+   424,
+   429
+  ],
+  "9.6": [
+   429,
+   434
+  ],
+  "A.3": [
+   461,
+   464
+  ],
+  "A.4": [
+   463,
+   466
+  ],
+  "A.5": [
+   464,
+   467
+  ],
+  "B.1": [
+   467,
+   470
+  ],
+  "B.1.4": [
+   475,
+   478
+  ],
+  "B.2": [
+   481,
+   484
+  ],
+  "B.3": [
+   483,
+   486
+  ],
+  "C.1": [
+   489,
+   491
+  ],
+  "C.2": [
+   490,
+   492
+  ],
+  "C.4": [
+   493,
+   495
+  ],
+  "D.1": [
+   495,
+   496
+  ],
+  "D.2": [
+   497,
+   498
+  ],
+  "D.4": [
+   500,
+   501
+  ]
+ }
+}

@@ -1,6 +1,4 @@
-# 附录A 数值计算
-
-书页 457–466 · PDF 460–469
+# 数值计算
 
 ## 把公式写成稳定的程序
 
@@ -8,46 +6,61 @@
 
 §A.1–A.3 查归一化系数、4-3-4 及线性系统。§A.4–A.5 实现多项式和普通或循环三对角系统求解。
 
-## 思考与复算
+**本章任务**　验证 f(0)、f(1) 及端点导数。系数次序写反往往能在第一个断言暴露。
 
-验证 f(0)、f(1) 及端点导数。系数次序写反往往能在第一个断言暴露。
+## A.1 归一化系数表如何还原
 
-## 原书小节定位
+先读清自变量的定义域和归一化位移。若 q=q₀+D f((t−t₀)/T)，则相对时间多项式的第 k 项系数为 D 倍表中系数再除以 T 的 k 次方，常数项还要补回起点。
 
-- §A.1　Parameters of normalized polynomials qN (τ ) · 书页 457 · PDF 460
-- §A.2　Parameters of the Trajectory ‘4-3-4’ · 书页 461 · PDF 464
-- §A.3　Solution of the Equation M k = q · 书页 461 · PDF 464
-- §A.4　Efficient Evaluation of Polynomial Functions · 书页 463 · PDF 466
-- §A.5　Numerical Solution of Tridiagonal Systems · 书页 464 · PDF 467
-- §A.5.1　Tridiagonal systems · 书页 464 · PDF 467
-- §A.5.2　Cyclic tridiagonal systems · 书页 465 · PDF 468
+> 书页 457 · PDF 460 · Parameters of normalized polynomials qN (τ )
 
-## 系数方程 · linear system
+## A.2 4-3-4 参数排列
 
-§A.3 · 书页 461 · PDF 464
+两段四次各五项，中间三次四项。分别以局部时刻建立系数块，端点位置与连接处约束写到对应列。若改用单位区间，接头一二阶导数必须分别除以段时长及其平方。
 
-**拼接多项式怎样系统构造方程？**
+> 书页 461 · PDF 464 · Parameters of the Trajectory ‘4-3-4’
+
+## A.3 系数方程
 
 把每段系数排成向量。给定值写成一行基函数，连续条件写成前段末值减后段初值等于零。
 
-局部归一化后 k 阶导数行带 T段 的负 k 次幂。解完要回代原物理量。
+[展开教程与实验](lessons/A.3.md)
 
-## 霍纳求值 · Horner
+> 书页 461 · PDF 464 · Solution of the Equation M k = q
 
-§A.4 · 书页 463 · PDF 466
-
-**如何降低多项式在线计算量？**
+## A.4 霍纳求值
 
 从最高次系数开始，每步累积 y←yu+aᵢ，按次数递减直到常数项。
 
-导数系数先按幂次乘出，再用相同方法求值。离线用直接展开式交叉核对。
+[展开教程与实验](lessons/A.4.md)
 
-## 三对角求解 · tridiagonal
+> 书页 463 · PDF 466 · Efficient Evaluation of Polynomial Functions
 
-§A.5 · 书页 464 · PDF 467
-
-**普通三对角系统怎样在线性复杂度内求解？**
+## A.5 三对角求解
 
 非零且稳定的主元条件下，前向消去次对角线，再反向回代。每行只接触相邻行。
 
-周期系统有首尾耦合项，要用循环三对角方法或通用求解器。监控小主元和残差。
+[展开教程与实验](lessons/A.5.md)
+
+> 书页 464 · PDF 467 · Numerical Solution of Tridiagonal Systems
+
+## A.5.1 普通三对角系统
+
+每次只用上一行修正当前主元和右端项，最后逆序回代。对多个右端可复用同一分解。主元太小时不要继续盲目相除，改用有选主元能力的求解器并回代检查。
+
+> 书页 464 · PDF 467 · Tridiagonal systems
+
+## A.5.2 循环三对角系统
+
+周期接缝让首行末列与末行首列也出现系数。可以把它们视作普通带状矩阵的低秩修正，先解带状子问题，再恢复首尾耦合。最终要用完整矩阵验证残差。
+
+> 书页 465 · PDF 468 · Cyclic tridiagonal systems
+
+
+## 章节测试
+
+用霍纳法求五次式，通常需要几次乘法？
+
+**参考答案**　5。从最高次项开始，每降一阶进行一次乘加。
+
+[返回索引](index.md)

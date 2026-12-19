@@ -1,0 +1,1 @@
+{"name":"book-lab-lessons","private":true,"scripts":{"build":"node build-lessons.cjs && node figures.cjs","test":"node test-labs.cjs"},"dependencies":{"katex":"0.16.22","marked":"15.0.12"}}

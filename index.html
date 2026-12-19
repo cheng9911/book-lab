@@ -9,7 +9,7 @@
 </style>
 <header><a class="brand" href="./"><svg viewBox="0 0 44 36" fill="none"><path d="M2 30C23 30 15 6 41 6" stroke="#00675b" stroke-width="3"/><circle cx="4" cy="30" r="4" fill="#e39546"/><circle cx="40" cy="6" r="4" fill="#00675b"/></svg>JCSUN / BOOK LAB</a><a href="https://github.com/cheng9911/book-lab">GitHub ↗</a></header>
 <main>
-<div class="line"><div><h1>工程书架</h1><p class="muted"><a href="sources/">浏览自动控制原目录　13 类 · 326 条书目 →</a></p></div>
+<div class="line"><div><h1>工程书架</h1><p class="muted"><a href="books/trajectory-planning/#route">轨迹规划教材</a>　 ·　<a href="sources/">浏览自动控制原目录　13 类 · 326 条书目 →</a></p></div>
 <label><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="M15 15L22 22"/></svg><input type="search" id="query" aria-label="检索书架" placeholder="搜索书名、作者或主题"></label></div>
 <div class="label" id="count" aria-live="polite"></div><div id="shelf"></div></main>
 <footer><span>JCSUN　/　工程读书笔记</span><span>学习进度保留在当前浏览器</span></footer>
@@ -23,7 +23,7 @@ function draw(){
  document.getElementById('shelf').innerHTML=books.map(b=>{
  const path='books/'+b.slug+'/'
  const curves=Array.from({length:12},(_,i)=>'<path d="M0 '+(92-i*2)+' C'+(100-i*6)+' 95 '+(80+i*6)+' 4 184 '+(5+i*2)+'" stroke="'+(i===5?'#ffc074':'#88cab5')+'" stroke-width="'+(i===5?2:0.7)+'"/>').join('')
- return '<article><a class="jacket" href="'+path+'" aria-label="打开'+b.title+'"><div class="cover"><small>BOOK LAB　/　'+b.year+'</small><strong>'+b.title+'</strong><svg viewBox="0 0 184 100" fill="none">'+curves+'</svg><small>JCSUN　·　阅读笔记</small></div></a><div class="info"><div class="label">'+b.field+'　 /　 '+b.chapters+' 章 · '+b.appendices+' 附录 · '+b.cards+' 张卡片 · '+b.methods+' 份手册</div><h2><a href="'+path+'">'+b.title+'</a></h2><div class="sub">'+b.original+'</div><div class="authors">'+b.authors+'　/　'+b.year+'</div><p>'+b.summary+'</p><div class="tags">'+b.shortcuts.map(([t,h])=>'<a href="'+path+'#'+h+'">'+t+' ↗</a>').join('')+'</div><div class="action"><a class="enter" href="'+path+'">进入学习台　→</a>'+b.resources.map(([t,f])=>'<a class="dl" download href="'+path+f+'">'+t+' ↓</a>').join('')+'</div></div></article>'
+ return '<article><a class="jacket" href="'+path+'" aria-label="打开'+b.title+'"><div class="cover"><small>BOOK LAB　/　'+b.year+'</small><strong>'+b.title+'</strong><svg viewBox="0 0 184 100" fill="none">'+curves+'</svg><small>JCSUN　·　阅读笔记</small></div></a><div class="info"><div class="label">'+(b.slug==='trajectory-planning'?'在线教材':'导读版')+'　 /　 '+b.field+'　 /　 '+b.chapters+' 章 · '+b.appendices+' 附录 · '+b.cards+' 张卡片 · '+b.methods+' 份手册</div><h2><a href="'+path+'">'+b.title+'</a></h2><div class="sub">'+b.original+'</div><div class="authors">'+b.authors+'　/　'+b.year+'</div><p>'+b.summary+'</p><div class="tags">'+b.shortcuts.map(([t,h])=>'<a href="'+path+'#'+h+'">'+t+' ↗</a>').join('')+'</div><div class="action"><a class="enter" href="'+path+'">进入学习台　→</a>'+b.resources.map(([t,f])=>'<a class="dl" download href="'+path+f+'">'+t+' ↓</a>').join('')+'</div></div></article>'
  }).join('')
 }
 query.addEventListener('input',draw);draw()

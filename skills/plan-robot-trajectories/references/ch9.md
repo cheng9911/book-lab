@@ -1,6 +1,4 @@
-# 第9章 从路径到可执行轨迹
-
-书页 415–453 · PDF 420–458
+# 从路径到可执行轨迹
 
 ## 进给、几何与轴限制怎样联立
 
@@ -8,69 +6,83 @@
 
 §9.1–9.3 比较线性参数缩放与一般运动律。§9.4–9.5 从恒进给推广到变进给，图 9.8–9.11 可对照参数更新误差。§9.6 比较多项式过渡、B 样条、平滑和运动基元逼近。
 
-## 思考与复算
+**本章任务**　在 p(u)=(u,u²) 上令 u=t，进给从 1 增至 √5。希望恒速时，求 u̇=F/√(1+4u²)，再检查起停与法向加速度。
 
-在 p(u)=(u,u²) 上令 u=t，进给从 1 增至 √5。希望恒速时，求 u̇=F/√(1+4u²)，再检查起停与法向加速度。
-
-## 原书小节定位
-
-- §9.1　Introduction · 书页 415 · PDF 420
-- §9.2　Constant Scaling · 书页 416 · PDF 421
-- §9.3　Generic Motion Law · 书页 418 · PDF 423
-- §9.4　Constant Feed Rate · 书页 421 · PDF 426
-- §9.5　Generic Feed Rate Profile · 书页 424 · PDF 429
-- §9.6　Integration of Geometric Path and Motion Law for Complex 3D Tasks · 书页 429 · PDF 434
-- §9.6.1　Linear trajectory with polynomial blends · 书页 429 · PDF 434
-- §9.6.2　B-spline trajectory · 书页 440 · PDF 445
-- §9.6.3　Smoothing B-spline trajectory · 书页 445 · PDF 450
-- §9.6.4　B-spline approximation of a trajectory based on motion primitives · 书页 449 · PDF 454
-
-## 路径复合求导 · motion law
-
-§9.1 · 书页 415 · PDF 420
-
-**为什么只约束参数加速度不够？**
+## 9.1 路径复合求导
 
 p 的时间加速度为 p″(u)u̇²+p′(u)ü。即使 ü=0，只要路径二阶导数非零仍会有加速度。
 
-对每个坐标和关节分别复合。jerk 还包含 3p″u̇ü 的交叉项。
+[展开教程与实验](lessons/9.1.md)
 
-## 恒定参数速度 · constant scaling
+> 书页 415 · PDF 420 · Introduction
 
-§9.2 · 书页 416 · PDF 421
-
-**参数匀速的情况下怎么估算可取的参数速度？**
+## 9.2 恒定参数速度
 
 若 u̇=c>0，对单轴坐标 x(u) 要求 c max abs(x′)≤V 且 c² max abs(x″)≤A，所有轴取交集。
 
-对导数恒零的项无需相除。此估算仅针对内部匀速段，启动与停止要另算。
+[展开教程与实验](lessons/9.2.md)
 
-## 恒定进给 · constant feed rate
+> 书页 416 · PDF 421 · Constant Scaling
 
-§9.4 · 书页 421 · PDF 426
+## 9.3 一般参数时间律
 
-**参数匀速为什么会导致刀尖忽快忽慢？**
+先为 u 设计满足端点条件的标量运动，然后代入几何曲线。参数匀速、五次运动与双 S 都是这个框架的特例。即便参数端速为零，内部峰值仍受几何导数控制。
+
+> 书页 418 · PDF 423 · Generic Motion Law
+
+## 9.4 恒定进给
 
 实际进给 F=‖p′(u)‖u̇，假设正向运动。保持 F 恒定要令 u̇=F/‖p′‖，或先反求弧长参数。
 
-‖p′‖接近零时先处理路径退化。离散实现检查弧长增量、弦误差与末点剩余量。
+[展开教程与实验](lessons/9.4.md)
 
-## 变进给规划 · generic feed rate
+> 书页 421 · PDF 426 · Constant Feed Rate
 
-§9.5 · 书页 424 · PDF 429
-
-**怎样把一维双 S 用到曲线路径上？**
+## 9.5 变进给规划
 
 对总弧长 L 设计 s(t)，令 F=ṡ。通过累计弧长表或积分求 u(t)，再计算 p(u(t))。
 
-弧长方向 jerk 受限不保证各坐标 jerk 合格。弯道要留法向加速度预算，提前减速。
+[展开教程与实验](lessons/9.5.md)
 
-## 复杂三维任务 · 3D tasks
+> 书页 424 · PDF 429 · Generic Feed Rate Profile
 
-§9.6 · 书页 429 · PDF 434
-
-**如何比较多项式过渡和样条路线？**
+## 9.6 复杂三维任务
 
 固定原始路点、公差与姿态要求。先比较几何偏差及导数，再使用同一进给目标比较速度、加速度和耗时。
 
-离散点到曲线的误差可能漏掉点间凸起。图元逼近可加入双向距离检查，并加密高曲率区。
+[展开教程与实验](lessons/9.6.md)
+
+> 书页 429 · PDF 434 · Integration of Geometric Path and Motion Law for Complex 3D Tasks
+
+## 9.6.1 直线加多项式过渡
+
+在每个折点附近截取一段，匹配进入和离开直线的方向与导数。先验证相邻过渡区没有重叠，再以原折线为基准检查最大偏离和工具方向误差。
+
+> 书页 429 · PDF 434 · Linear trajectory with polynomial blends
+
+## 9.6.2 整体 B 样条方案
+
+把三维路点参数化后统一求控制点，保留节点向量和边界条件。用同一弧长表和进给规范对比不同候选，避免把参数速度变化造成的节拍差误判成几何优劣。
+
+> 书页 440 · PDF 445 · B-spline trajectory
+
+## 9.6.3 平滑样条方案
+
+给测量点设置允许偏差，逐步增大光滑惩罚并重算曲率。只有当几何误差仍合格时，才比较是否能提高实际进给或降低驱动峰值。关键点单独施加硬约束。
+
+> 书页 445 · PDF 450 · Smoothing B-spline trajectory
+
+## 9.6.4 从运动基元逼近
+
+从原直线和圆弧按误差需求采样，拟合一条可统一插补的样条。分段检查拟合曲线到原始基元的最近距离，尤其检查端点、急弯和采样较稀的位置，避免只验证输入样本。
+
+> 书页 449 · PDF 454 · B-spline approximation of a trajectory based on motion primitives
+
+
+## 章节测试
+
+导矢模长为 25 mm，要求进给 100 mm/s，参数速度是多少每秒？
+
+**参考答案**　4。进给除以导矢模长。
+
+[返回索引](index.md)

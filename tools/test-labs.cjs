@@ -1,0 +1,40 @@
+'use strict'
+const assert=require('node:assert/strict')
+const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm')
+const book=path.resolve(__dirname,'../books/trajectory-planning')
+const read=f=>fs.readFileSync(path.join(book,f),'utf8')
+const {trajectory,poly,shape}=require(path.join(book,'simulations/labs.js'))
+const data=JSON.parse(read('lessons.js').split('const course = ')[1].trim().slice(0,-1))
+const cards=JSON.parse(read('data.js').split('const bookData = ')[1].trim().slice(0,-1))
+const {lessons:L,chapters:C,refs}=data
+const near=(x,y,t=1e-7)=>assert.ok(Math.abs(x-y)<=t*Math.max(1,Math.abs(y)),x+' vs '+y)
+for(const [k,a] of Object.entries(C)){
+ assert.deepEqual(a.lessons,cards.ch[k].c)
+ for(const [i,r] of Object.entries(cards.ch[k].toc))assert.deepEqual(refs.sections[i],r)
+}
+for(const [id,l] of Object.entries(L)){
+ assert.equal(l.parts.length,15)
+ assert.ok(l.parts[6].html.includes('{{lab}}')&&l.parts[9].html.includes('{{code}}')&&l.parts[13].html.includes('{{exercise}}'))
+ assert.ok(l.parts.some(p=>p.html.includes('katex')))
+ assert.deepEqual(l.related,cards.c[id].l)
+ assert.deepEqual(refs.evidence[id],[cards.c[id].b,cards.c[id].p])
+ for(const [lang,f] of Object.entries(l.paths))assert.equal(read(f),l.code[lang])
+ if(l.lab)assert(l.lab.samples.every(Number.isFinite))
+}
+for(const [d,v,a,j] of [[0,200,500,5000],[1,200,500,5000],[5,200,500,5000],[10,200,500,5000],[50,200,500,5000],[100,200,500,5000],[150,200,500,5000],[10,20,500,5000],[10,50,500,5000]]){
+ const o=trajectory('s',[d,v,a,j])
+ assert.ok(o.H.every(h=>h>=0));near(o.H.reduce((u,y)=>u+y,0),o.T)
+ let q=0,w=0,z=0
+ for(let i=0;i<7;i++){
+  let h=o.H[i],u=[1,0,-1,0,-1,0,1][i]*j
+  q+=w*h+z*h*h/2+u*h*h*h/6;w+=z*h+u*h*h/2;z+=u*h
+  assert.ok(w<=v+1e-7&&Math.abs(z)<=a+1e-7)
+ }
+ near(q,d);near(w,0);near(z,0)
+}
+near(trajectory('s',[100,200,500,5000]).T,1)
+near(trajectory('trap',[100,200,500,5000]).T,.9)
+near(poly(5,[100,1.2]).state(.6)[1],156.25)
+near(shape([8,.05,1]).R,0);near(shape([8,.05,1.1]).R,.14320946)
+assert.throws(()=>poly(5,[0,0]));assert.throws(()=>trajectory('s',[1,0,2,3]));assert.throws(()=>shape([2,1,1]))
+console.log(Object.keys(L).length,'lessons,',Object.keys(refs.sections).length,'headings,',Object.keys(C).length,'chapters and appendices. Lab checks passed.')

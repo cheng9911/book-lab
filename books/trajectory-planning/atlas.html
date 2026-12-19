@@ -1,0 +1,87 @@
+<!DOCTYPE html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>知识图谱 · 轨迹规划 · 工程书架</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f5ef;color:#183633;font:15px/1.8 "Microsoft YaHei",sans-serif;--green:#006c60;--line:#d9e1d9;--ink:#143c39;--muted:#566f6c}header{background:#103632;color:white}header>div,main{width:min(1450px,94%);margin:auto}header>div,nav,.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header>div{min-height:76px;justify-content:space-between}.mark{display:flex;align-items:center;gap:13px;font-size:20px;letter-spacing:1px;font-weight:bold}.mark svg{width:42px}small,.meta{font-size:12px;color:var(--muted);letter-spacing:.5px}header small{color:#a1cdc4}button,input,select{font:inherit;color:inherit;border:1px solid var(--line);border-radius:8px;background:white;padding:7px 14px;max-width:100%}button,a{cursor:pointer}button:hover,a:hover{color:#088379;border-color:#218e85;background:#edf9f6}button.on,.go{background:var(--green);color:white;border-color:transparent}nav button{color:#c4dcd8;border:0;background:transparent;font-size:14px}nav button.on{background:#25524c;color:white;box-shadow:inset 0 -2px #93e1bd}main{padding:26px 0 36px}.box{background:white;border:1px solid var(--line);border-radius:15px;padding:22px;min-width:0}.layout{display:grid;grid-template-columns:218px minmax(400px,1.5fr) minmax(320px,1fr);gap:16px}.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}aside{padding:10px!important;align-self:start}aside button{display:flex;align-items:center;text-align:left;padding:8px 10px;font-size:14px;width:100%;border:0;gap:9px;line-height:1.55}aside small{display:block;padding:8px 10px}aside b{font:13px monospace;color:#769991}aside .on b{color:#8fe5cd}h1,h2,h3,p{margin:0 0 14px}h1{font-size:26px;line-height:1.45}h2{font-size:21px;line-height:1.5}h3{font-size:17px;margin-top:14px}a,.accent{color:var(--green)}a{text-underline-offset:4px}.note{padding:14px 16px;border-left:3px solid #c98639;background:#fff8eb;margin:18px 0;border-radius:0 7px 7px 0}.chip{font-size:13px;border-radius:20px;margin:3px 5px 3px 0;padding:5px 11px}.title{justify-content:space-between;margin-bottom:18px}.title h1{margin:0}.tag{font:bold 12px monospace;letter-spacing:1px;color:#0c7165;display:block;margin-bottom:12px}.graph{background:radial-gradient(#dce6dc 1px,transparent 1px) 0 0/17px 17px,#fcfdf9;padding:18px}.graph svg{display:block;width:100%;max-height:530px}.graph g{cursor:pointer}.graph g:hover rect,.graph g:focus rect{stroke:#d78c30;stroke-width:2}.graph text{font-family:"Microsoft YaHei",sans-serif}.sub{border-top:1px solid var(--line);padding-top:15px;margin-top:18px}.dim{color:var(--muted)}.result{margin:12px 0;padding:16px;background:white;border:1px solid var(--line);border-radius:12px;overflow-wrap:anywhere}.result p{margin:8px 0}.result button{font-weight:bold;border:0;padding:0;text-align:left;color:var(--green)}mark{background:#f9db98}#query{flex:1;min-width:180px}.big{max-width:800px;margin:22px auto;padding:clamp(20px,5vw,56px)}.data strong{display:block;font-size:23px}.data{justify-content:space-between}.num{width:100%;padding:8px 10px}label{display:block;flex:1;min-width:92px}footer{text-align:center;font-size:12px;color:#617570;margin:0 auto 24px;width:94%}summary{cursor:pointer;color:var(--green)}svg{vertical-align:middle}article p{overflow-wrap:anywhere}.meter{height:5px;margin:22px 0;background:#e3ede7}.meter div{height:5px;background:#0c8e78}.reading{max-width:880px;margin:auto}.reading h3{margin-top:26px}.reading p{line-height:2}button:focus-visible,input:focus-visible{outline:3px solid #efa445}
+@media(max-width:1130px){.layout{grid-template-columns:180px 1fr}.layout article{grid-column:2}aside{grid-row:1/3}header>div{padding:12px 0}nav{gap:3px}}
+@media(max-width:740px){.layout,.two{display:block}.box{margin-bottom:12px;padding:16px}aside{display:flex;overflow:auto}aside button{flex:none;width:auto}aside small,header small{display:none}nav button{font-size:13px;padding:6px 8px}header>div{gap:8px}.title h1{font-size:22px}main{padding-top:15px}.graph{padding:8px}.graph svg{min-height:260px}}
+</style>
+<header><div><div class="mark"><a href="../../" style="font-size:14px;color:#afe8d5;background:none;text-decoration:none">← 书架</a><a style="color:white;font-size:14px" href="index.html">教材阅读</a><svg viewBox="0 0 44 36" fill="none"><path d="M2 30C23 30 15 6 41 6" stroke="#8de6c4" stroke-width="3"/><circle cx="4" cy="30" r="4" fill="#ffc06e"/><circle cx="40" cy="6" r="4" fill="white"/></svg>轨迹规划 </div><nav id="nav"></nav></div></header>
+<main id="root"></main><div style="width:min(1450px,94%);margin:0 auto 24px;text-align:center"><label><small>选取自己的 513 页版本 PDF 即可跳页，仅本标签页读取，不上传。　</small><input type="file" accept="application/pdf" onchange="attach(this.files[0])" style="font-size:12px"></label></div><footer>Biagiotti & Melchiorri　/　2008　 ·　9 章　4 附录　69 张概念卡　 ·　<a href="notes.zip">笔记</a>　<a href="skill.zip">Skill</a>　<a href="cards.apkg">Anki</a>　<a href="https://github.com/cheng9911/book-lab">GitHub</a></footer>
+<script src="data.js"></script><script>
+const D=bookData,C=D.c,H=D.ch,G=D.g,cs=Object.values(C),hs=Object.values(H),$=id=>document.getElementById(id),root=$('root'),tabs=['知识图谱','检索问答','实操手册','运动试算','闪卡复习']
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const btn=(s,fn,cl='')=>'<button class="'+cl+'" onclick="'+fn+'">'+esc(s)+'</button>'
+const chip=i=>btn(C[i].t,"show('"+i+"')",'chip')
+let pdfUrl=''
+const pdf=p=>pdfUrl?'<a target="_blank" rel="noopener" href="'+pdfUrl+'#page='+p+'">PDF '+p+' ↗</a>':'PDF '+p
+function attach(file){
+ if(!file)return
+ if(pdfUrl)URL.revokeObjectURL(pdfUrl)
+ pdfUrl=URL.createObjectURL(file)
+ render(view)
+}
+const source=c=>'§'+c.i+'　书页 '+c.b+'　'+pdf(c.p)
+const topbar=(title,s)=>'<div class="row title"><h1>'+title+'</h1><small>'+s+'</small></div>'
+let current='3.4',term='',gn=0,view=0
+function render(n){view=n;$('nav').innerHTML=tabs.map((t,i)=>btn(t,'render('+i+')',i==n?'on':'')).join('');[graph,search,guide,lab,quiz][n]();window.scrollTo(0,0)}
+function show(i){location.href='index.html#'+i}
+function manual(n){gn=n;render(2)}
+function lookup(s){term=s;render(1)}
+function chapter(k){current=H[k].c[0];render(0);document.querySelector('aside .on').scrollIntoView({block:'nearest',inline:'center'})}
+function graph(){
+let c=C[current],h=H[c.k],nodes=h.c.map((id,i)=>{let left=i%2===0,n=Math.ceil((h.c.length-(left?0:1))/2),r=Math.floor(i/2);return {id,x:left?92:448,y:209+(r-(n-1)/2)*85}})
+let links='',boxes=''
+for(const {id,x,y} of nodes){
+ let a=id===current
+ links+='<path d="M270 209 Q'+(x<270?200:340)+' '+y+' '+x+' '+y+'" fill="none" stroke="'+(a?'#ce8d37':'#b1cfc4')+'" stroke-width="'+(a?3:1.5)+'"/>'
+ boxes+='<g tabindex="0" role="button" onclick="show(\''+id+'\')" onkeydown="if(event.key===\'Enter\')show(\''+id+'\')"><rect x="'+(x-87)+'" y="'+(y-30)+'" width="174" height="60" rx="10" fill="'+(a?'#006c60':'white')+'" stroke="#c0d6cc"/><text x="'+x+'" y="'+(y-7)+'" font-size="13" fill="'+(a?'#adf7dc':'#538176')+'">§'+id+'</text><text x="'+x+'" y="'+(y+15)+'" font-size="16" fill="'+(a?'white':'#163635')+'">'+C[id].t+'</text></g>'
+}
+let related=[...new Set([...c.l,...cs.filter(d=>d.l.includes(current)).map(d=>d.i)])]
+root.innerHTML=topbar('知识图谱','选章节看关系，点击节点进入教材、推导与实验')+'<div class="layout"><aside class="box"><small>全书目录</small>'+hs.map(o=>'<button class="'+(o==h?'on':'')+'" onclick="chapter(\''+o.id+'\')"><b>'+(isNaN(o.id)?o.id:o.id.padStart(2,'0'))+'</b>'+o.t+'</button>').join('')+'</aside><section class="box graph"><span class="tag">'+(isNaN(h.id)?'APPENDIX':'CHAPTER')+'　/　'+h.id+'</span><h2>'+h.t+'</h2><svg viewBox="0 0 540 418" text-anchor="middle">'+links+'<circle cx="270" cy="209" r="53" fill="#133e39"/><text x="270" y="208" font-size="30" fill="white">'+h.id+'</text><text x="270" y="229" font-size="13" fill="#a9e7cf">'+h.c.length+' 个主题</text>'+boxes+'</svg><h3>'+h.q+'</h3><p>'+h.a+'</p><details><summary>章节路线与练习 · 书页 '+h.b+'–'+h.e+'</summary><p>'+h.r+'</p>'+h.x+'</details><details><summary>原书小节定位 · '+Object.keys(h.toc).length+' 节</summary>'+Object.entries(h.toc).map(([i,[t,b,p]])=>'<p>§'+i+'　'+esc(t)+' · '+pdf(p)+'</p>').join('')+'</details></section><article id="desc" class="box"><span class="tag">CONCEPT　/　'+c.i+'</span><h2>'+c.t+'</h2><p class="dim">'+esc(c.en)+'</p><small>'+source(c)+'</small><h3>'+c.q+'</h3><p>'+esc(c.a)+'</p><div class="note">'+esc(c.w)+'</div>'+btn('查找相关小节', "lookup(C[current].en)")+'<div class="sub"><small>关联概念 · 点击跳转</small><p>'+related.map(chip).join('')+'</p><small>实操手册</small><p>'+btn(G[h.g].t,'manual('+h.g+')','chip')+'</p></div></article></div>'
+}
+function guide(){let g=G[gn];root.innerHTML=topbar('实操手册','工程推导与自编算例')+'<div class="row">'+G.map((o,i)=>btn('0'+(i+1)+' '+o.t,'manual('+i+')',i===gn?'chip on':'chip')).join('')+'</div><article class="box big reading"><span class="tag">METHOD　/　0'+(gn+1)+'</span><h1>'+g.t+'</h1>'+g.a.map(x=>x.length<22&&!x.endsWith('。')?'<h3>'+esc(x)+'</h3>':'<p>'+esc(x)+'</p>').join('')+'<div class="sub">'+g.l.map(chip).join('')+'</div></article>'}
+function search(){
+root.innerHTML=topbar('检索问答','概念卡、手册与 147 个小节标题')+'<div class="box"><form class="row" onsubmit="event.preventDefault();find()"><input id="query" placeholder="输入中文问题、英文原词或节号" value="'+esc(term)+'"><button class="go">检索</button></form><div style="margin-top:10px">'+['短行程双 S','为什么恒定进给会波动','输入整形','RMS','cubic spline','ZVDD'].map(x=>btn(x,"lookup('"+x+"')",'chip')).join('')+'</div></div><div id="results"></div>'
+if(term)find();else $('query').focus()
+}
+const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/\s+/g,' ').trim()
+function find(){
+term=$('query').value.trim()
+let q=norm(term).replace(/[？?。]/g,'').trim(),el=$('results')
+if(!q){el.textContent='请输入检索词';return}
+let words=q.match(/[a-z0-9.-]+|[\u4e00-\u9fff]+/g)||[],tokens=words.flatMap(w=>w.match(/[一-龥]/)&&w.length>2?Array.from({length:w.length-1},(_,i)=>w.slice(i,i+2)):[w]).filter(w=>!['为什','什么','怎么','如何','是否','为何','可以','一个','的','会','s'].includes(w))
+function score(t,b){t=norm(t);b=norm(b);return (t.includes(q)?30:0)+(b.includes(q)?10:0)+tokens.reduce((s,w)=>s+(t.includes(w)?5:b.includes(w)?1:0),0)}
+let aliases={'3.4':['s曲线','s型','s形','七段','七段式','s-curve'],'7.4.2':['zvdd','整形器','抑振'],'7.2':['抖动','余振','残振','震动','停不稳'],'1.6':['冲击度','加加速','急动度'],'2.1.5':['五次多项式','五阶多项式'],'9.4':['匀速走刀','速度不均','等速','进给速度'],'6.1.1':['电机选型','热负荷','发热'],'4.4':['三次样条','多点插值'],'5.3':['同步到达','同时到达'],'8.11':['圆角','拐弯','拐角'],'4.6':['实时规划','在线规划'],'5.2.1':['超限','时间拉伸','减速倍率']}
+let section=hs.map(h=>h.toc[q.toUpperCase()]).find(Boolean)
+let res=cs.map(c=>[c,score(c.t+' '+c.en,c.q+c.a+c.w)+(c.i==q.toUpperCase()?100:0)+((aliases[c.i]||[]).some(a=>q.replaceAll(' ','').includes(a))?17:0)]).filter(r=>r[1]>0).sort((a,b)=>b[1]-a[1]).map(r=>r[0])
+let gs=G.map((g,i)=>[i,score(g.t,g.a.join(' '))]).filter(r=>r[1]>0).sort((a,b)=>b[1]-a[1]).slice(0,3)
+let sections=hs.flatMap(h=>Object.entries(h.toc)).map(([i,[t,b,p]])=>({i,t,b,p,score:score(t,'')+(i.toLowerCase()===q?100:0)+(res.slice(0,5).some(c=>c.i===i)?12:0)})).filter(x=>x.score>0).sort((a,b)=>b.score-a.score)
+el.innerHTML='<div class="two" style="margin-top:20px"><div><h2>匹配问答</h2><small>按关键词匹配已有卡片，相关性由你判断。</small>'+(res.length?res.slice(0,6).map(c=>'<div class="result">'+btn(c.q,"show(\''+c.i+'\')")+'<p>'+esc(c.a)+'</p><small>'+source(c)+'</small></div>').join(''):'<p>未找到相关卡片。可尝试英文原词。</p>')+gs.map(([i])=>btn(G[i].t,'manual('+i+')','chip')).join('')+'</div><div><h2>小节定位</h2><small>按中英文关键词及匹配概念关联。页码对应 513 页版本。</small>'+ (sections.map(s=>'<div class="result"><b>§'+s.i+'　'+esc(s.t)+'</b><br>书页 '+s.b+'　'+pdf(s.p)+'</div>').join('')||'<p>没有匹配的小节，试试英文关键词。</p>')+'</div></div>'
+}
+let inputs=[100,200,500,5000]
+function lab(){root.innerHTML=topbar('运动试算','静止起停 · 对称限值 · 单轴正向')+'<div class="box"><div class="row">'+['行程 mm','限速 mm/s','加速度 mm/s²','jerk mm/s³'].map((t,i)=>'<label><small>'+t+'</small><input class="num" id="in'+i+'" type="number" min="0" step="any" value="'+inputs[i]+'" oninput="calc()"></label>').join('')+'</div><div style="margin-top:14px">'+[[5,200,500,5000],[40,200,500,5000],[100,200,500,5000],[150,200,500,5000],[100,20,500,5000],[10,10,20,30]].map(a=>btn(a[3]===30?'原书例 3.13':a[0]+' mm'+(a[1]==20?' 低限速':''),'inputs=['+a+'];lab()','chip')).join('')+'</div></div><div id="stats" style="margin-top:16px"></div>';calc()}
+function calc(){
+ let z=$('stats'),values=inputs.map((_,i)=>Number($('in'+i).value))
+ if(!values.every(v=>v>=1e-8&&v<=1e10)){z.textContent='各项须在 10⁻⁸ 到 10¹⁰ 之间。';return}
+ inputs=values
+ let [L,V,A,J]=inputs,b=Math.min(A/J,Math.sqrt(V/J)),a=Math.max(2*b,b+V/A),c=L/V-a
+ if(c<0){c=0;if(L>=2*A**3/J**2){b=A/J;a=b/2+Math.sqrt((b/2)**2+L/A)}else{b=Math.cbrt(L/(2*J));a=2*b}}
+ let d=Math.max(0,a-2*b),T=2*a+c,Q=Math.max(1.875*L/V,Math.sqrt(10*L/Math.sqrt(3)/A),Math.cbrt(60*L/J)),P=L<V*V/A?2*Math.sqrt(L/A):L/V+V/A,ph=[b,d,b,c,b,d,b],vmax=(a-b)*J*b
+ function velocity(t){let v=0,acc=0;for(let i=0;i<7;i++){let h=Math.min(t,ph[i]),j=J*[1,0,-1,0,-1,0,1][i];v+=acc*h+j*h*h/2;acc+=j*h;t-=h}return v}
+ let f=x=>Number(x.toPrecision(6)),curve=(span,fn,color)=>'<polyline stroke="'+color+'" stroke-width="3" fill="none" points="'+Array.from({length:301},(_,i)=>{let u=i/300;return (54+u*span/Math.max(T,Q)*475)+','+(220-180*fn(u))}).join(' ')+'"/>'
+ let m=Math.max(vmax,1.875*L/Q)
+ z.innerHTML='<div class="two"><section class="box"><span class="tag">01　/　双 S 速度曲线</span><div class="row data">'+[['用时 s',T],['峰速 mm/s',vmax],['峰加速度 mm/s²',J*b]].map(([k,x])=>'<div><small>'+k+'</small><strong>'+f(x)+'</strong></div>').join('')+'</div><div class="note">'+(c>1e-10*T?'有匀速段':'无匀速段')+'，'+(d>1e-10*T?'有恒加速度段':'无恒加速度段')+'。<br>七段时长（秒）<br>'+ph.map(f).join('　')+'</div><p>五次运动律需要 <b>'+f(Q)+' s</b>。理想梯形需要 '+f(P)+' s，但加速度跳变，不满足有限 jerk 限制。</p>'+(L===10&&V===10&&A===20&&J===30?'<div class="note">例 3.13 的文字峰值与同页公式不符。这里按公式计算，见实操手册 02 和 '+pdf(101)+'。</div>':'')+btn('查看分支公式','manual(1)')+'</section><section class="box"><span class="tag">02　/　同限值的速度对比</span><p><b style="color:#006c60">━ 双 S</b>　<b style="color:#c37526">━ 五次</b>　<small>峰值参考 '+f(m)+' mm/s</small></p><svg viewBox="0 0 560 260" width="100%"><path d="M54 36V220H535M54 40H529M54 130H529" fill="none" stroke="#acc2b9"/>'+curve(T,u=>velocity(T*u)/m,'#006c60')+curve(Q,u=>30*L/Q*u*u*(1-u)**2/m,'#c37526')+'<text x="10" y="27">v</text><text x="40" y="242">0</text><text text-anchor="end" x="530" y="242">'+f(Math.max(Q,T))+' s</text></svg><small>两条曲线共用时间轴与速度轴。仅作运动学比较，未计算力矩和柔性响应。</small></section></div>'
+}
+let remembered={},persist=true
+try{remembered=JSON.parse(localStorage.getItem('booklab.trajectory.v1')||'{}')}catch{persist=false}
+let idx=0,only=false
+function quiz(){
+ let pack=only?cs.filter(c=>!remembered[c.i]):cs,n=cs.filter(c=>remembered[c.i]).length
+ idx=(idx+pack.length)%Math.max(1,pack.length)
+ let c=pack[idx]
+ root.innerHTML=topbar('闪卡复习','已掌握 '+n+' / '+cs.length+'　·　'+(persist?'进度保存在当前浏览器':'当前浏览器仅保留本次进度'))+'<section class="box big"><div class="row title">'+btn(only?'查看全部':'只练未掌握','only=!only;idx=0;quiz()')+'<small>'+(c?(idx+1)+' / '+pack.length:'已完成')+'</small></div><div class="meter"><div style="width:'+100*n/cs.length+'%"></div></div>'+(c?'<span class="tag">CHAPTER　'+c.k+'　/　'+(remembered[c.i]?'已掌握':'待复习')+'</span><h1>'+esc(c.q)+'</h1>'+btn('显示答案',"this.hidden=true;$('answer').hidden=false",'go')+'<div id="answer" hidden><h3>'+esc(c.a)+'</h3><div class="note">'+esc(c.w)+'</div><p>'+chip(c.i)+'　'+source(c)+'</p><div class="row">'+btn('再练一次',"rate('"+c.i+"',false)")+btn('已掌握',"rate('"+c.i+"',true)",'go')+'</div></div><div class="sub row">'+btn('上一张','idx--;quiz()')+btn('下一张','idx++;quiz()')+btn('随机','idx=Math.floor(Math.random()*'+pack.length+');quiz()')+'</div>':'<h2>本轮全部掌握</h2>')+'</section>'
+}
+function rate(id,yes){remembered[id]=yes;try{localStorage.setItem('booklab.trajectory.v1',JSON.stringify(remembered))}catch{persist=false}if(!only||!yes)idx++;quiz()}
+const entry=location.hash.slice(1)
+if(Object.hasOwn(C,entry))current=entry
+render(({lab:3,quiz:4,search:1,guide:2})[entry]||0);addEventListener('hashchange',()=>location.reload())
+</script></html>
