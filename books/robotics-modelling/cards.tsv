@@ -1,0 +1,32 @@
+#separator:tab
+#html:true
+#tags column:3
+规划器给的轨迹能否直接驱动电机？	规划器描述期望运动，控制器用状态和模型生成控制量，驱动器还要受电流、电压及带宽限制。<br><br>逐层标注接口单位。把位置参考误当力矩输入会完全改变闭环。<br><br>模型边界 · §1.5 · Robot Modelling, Planning and Control · 书页 29 · PDF 51	robotics-modelling::1
+标准 DH 的相邻变换如何排列？	依次为 Rz(θᵢ) Tz(dᵢ) Tx(aᵢ) Rx(αᵢ)。转动关节改变 θ，移动关节改变 d。<br><br>与 Craig 改进 DH 对照时重新放置坐标系，尤其要核对关节轴编号。<br><br>标准 DH · §2.8 · Direct Kinematics · 书页 58 · PDF 79	robotics-modelling::2
+为什么测很多相近姿态仍难校准？	将末端误差对参数线性化后堆叠回归矩阵。相近姿态提供的灵敏度方向可能近乎重复。<br><br>对列作尺度归一后看奇异值，再用未参与拟合的构型评价。<br><br>几何标定 · §2.11 · Kinematic Calibration · 书页 88 · PDF 109	robotics-modelling::2
+如何让机械臂做主任务时远离限位？	使用 q̇=J⁺v+(I−J⁺J)z。令 z 指向关节代价下降方向，零空间投影使其不改瞬时主任务。<br><br>以阻尼逆代替伪逆后，投影一般会泄漏到主任务，需重测 Jq̇−v。<br><br>冗余分配 · §3.4 · Analysis of Redundancy · 书页 121 · PDF 141	robotics-modelling::3
+欧拉角速率可直接当角速度吗？	几何雅可比输出角速度。解析雅可比输出所选姿态参数的导数，两者通过依赖当前姿态的矩阵联系。<br><br>若角参数变换失秩而几何雅可比仍满秩，先换姿态表示。<br><br>解析雅可比 · §3.6 · Analytical Jacobian · 书页 128 · PDF 148	robotics-modelling::3
+为什么只积分逆速度会漂移？	离散积分和模型误差累积。对位置任务可把 vᵈ+K(xᵈ−x) 作为速度指令，理想满行秩时误差满足 ė=−Ke。<br><br>用显式欧拉时，标量正增益还需满足 0&lt;hK&lt;2 才能保持该线性误差模型稳定。<br><br>闭环逆运动学 · §3.7 · Inverse Kinematics Algorithms · 书页 132 · PDF 152	robotics-modelling::3
+多关节怎样同时起停？	分别计算各轴在给定边界与限制下所需时间，取最长时长作为公共时间，再重算各轴参数。<br><br>同一几何曲线作两倍时间拉伸时，速度减半、加速度降至四分之一。<br><br>同步轨迹 · §4.2 · Joint Space Trajectories · 书页 162 · PDF 182	robotics-modelling::4
+如何避免三个姿态角各自插值产生绕行？	以 R₀ᵀR₁ 求相对轴角，用同一进度缩放转角后左乘 R₀。<br><br>零转角下轴不唯一。靠近 π 时检查轴符号与相邻段的连续性。<br><br>姿态轨迹 · §4.3 · Operational Space Trajectories · 书页 179 · PDF 199	robotics-modelling::4
+减速比增大是否总能改善加速性能？	设 n=电机速率/关节速率。由动能相等，电机惯量折到关节侧增至 n²Jm，负载折到电机侧为 JL/n²。<br><br>同时核查最高转速、输出力矩与效率。两侧惯量不能直接相加。<br><br>惯量折算 · §5.1 · Joint Actuating System · 书页 191 · PDF 210	robotics-modelling::5
+低速差分为何像脉冲？	每个计数对应有限角增量。采样窗内可能连续没有计数，再突然多出一个。<br><br>计算一计数除以采样周期得到等效速度台阶。扩大窗口会增加延迟。<br><br>编码器测速 · §5.3 · Proprioceptive Sensors · 书页 209 · PDF 228	robotics-modelling::5
+视觉更新慢时如何组织控制？	按功能拆开任务、轨迹、运动控制和驱动层，在各自时间尺度运行并传递带时标的参考。<br><br>记录图像曝光到指令生效的总延迟，区分丢帧、时钟偏差和计算抖动。<br><br>分层回路 · §6.1 · Functional Architecture · 书页 233 · PDF 251	robotics-modelling::6
+怎样发现科氏项实现有误？	对标准 Christoffel 构造，Ḃ−2C 斜对称，因此任意 x 满足 xᵀ(Ḃ−2C)x=0。<br><br>用 q±εq̇ 中心差分求 Ḃ。C 的矩阵表示并不唯一，先对齐定义。<br><br>能量结构 · §7.2 · Notable Properties of Dynamic Model · 书页 257 · PDF 275	robotics-modelling::7
+为什么所有惯性参数未必能独立估计？	用已知运动构造力矩回归式 τ=Yπ。列相关时只能识别可观测的参数组合。<br><br>改变激励再查秩。始终相关的列需换基，不能靠重复同一路径补足。<br><br>动力学辨识 · §7.4 · Dynamic Parameter Identification · 书页 280 · PDF 298	robotics-modelling::7
+按期望轨迹算力矩有何局限？	名义逆动力学由期望位置、速度和加速度产生前馈力矩，实际状态偏离时仍需反馈纠正。<br><br>比较同一轨迹加载前后的跟踪误差和力矩裕量。<br><br>前馈力矩 · §8.4 · Computed Torque Feedforward Control · 书页 324 · PDF 342	robotics-modelling::8
+什么条件下值得显式补偿关节耦合？	快速联动时惯性和速度耦合会成为显著扰动。集中式方法使用多轴状态和完整模型计算补偿。<br><br>比较单轴与多轴同步运动时的误差，同时测最坏执行周期。<br><br>集中控制 · §8.5 · Centralized Control · 书页 327 · PDF 345	robotics-modelling::8
+接触位置误差怎样影响法向力？	在线性小变形下，机器人与环境串联，等效刚度倒数等于两者刚度倒数之和。接触力约为等效刚度乘压入量。<br><br>单边接触若已分离，弹簧模型不能继续给出拉力。<br><br>静态柔顺 · §9.2 · Compliance Control · 书页 364 · PDF 381	robotics-modelling::9
+为何只定末端刚度不够？	希望外力和位移误差满足 M ë+D ė+K e=F。刚度定静态响应，惯量和阻尼决定瞬态。<br><br>规定误差和力的正向，核查接触冲击、时延与饱和。正参数本身不能保证离散实现稳定。<br><br>动态阻抗 · §9.3 · Impedance Control · 书页 372 · PDF 389	robotics-modelling::9
+远处目标的深度为何难估？	校正后的双目模型 Z=fb/d。视差 d 的固定误差使深度误差约为 fb·绝对视差误差/d²。<br><br>焦距用像素、基线用米时 Z 为米。接近零视差时拒绝不可信深度。<br><br>双目深度 · §10.4 · Stereo Vision · 书页 433 · PDF 449	robotics-modelling::10
+位置型反馈依赖哪些估计？	先从图像恢复相机与目标的相对位姿，再在任务空间构造运动误差。<br><br>重投影误差小也可能有多解。查正深度、时序连续与视场。<br><br>位置型视觉伺服 · §10.7 · Position-based Visual Servoing · 书页 445 · PDF 461	robotics-modelling::10
+图像误差怎样变成相机速度？	设特征 s，局部有 ṡ=L v。取 v=−λL̂⁺(s−s*)，再按相机安装关系转换到机器人。<br><br>先做单方向微动核对符号。深度估计、特征退化与视场都会限制收敛。<br><br>图像型视觉伺服 · §10.8 · Image-based Visual Servoing · 书页 449 · PDF 465	robotics-modelling::10
+独轮车可以指定任意平面速度吗？	无侧滑要求 −sinθ ẋ+cosθ ẏ=0，纵向速度与转向角速度是独立输入。<br><br>若目标速度含横向分量，先规划姿态变化。<br><br>滚动约束 · §11.2 · Kinematic Model · 书页 476 · PDF 491	robotics-modelling::11
+为什么直行越远侧偏越大？	左右轮尺度或轮距误差会积累航向偏差，航向误差又在后续里程中变成横向位置误差。<br><br>做等距离正反向直行和顺逆时针闭环，分别检查轮径比和轮距。<br><br>里程计偏移 · §11.7 · Odometric Localization · 书页 514 · PDF 529	robotics-modelling::11
+栅格中找不到路径能证明无路吗？	近似分解在给定分辨率下构建可行单元的邻接图。窄通道可能在离散化时消失。<br><br>加密瓶颈区域，随后在连续碰撞模型上复核边。<br><br>单元分解 · §12.4 · Planning via Cell Decomposition · 书页 536 · PDF 550	robotics-modelling::12
+目标未到但速度为零怎么办？	吸引与排斥梯度可能在非目标处抵消。局部下降无法排除这种平衡。<br><br>同时观察目标距离和梯度范数。遇到停滞时引入全局路径或中间目标。<br><br>人工势场 · §12.6 · Planning via Artificial Potentials · 书页 546 · PDF 560	robotics-modelling::12
+如何看一个任务方向是否昂贵？	在左奇异向量基上分解期望速度，对应关节速度分量被非零奇异值的倒数放大。<br><br>取 diag(1,0.01) 和第二轴单位输入，最小范数逆解长度是 100。<br><br>奇异值分解 · §A.8 · Singular Value Decomposition · 书页 577 · PDF 589	robotics-modelling::A
+怎样交叉核验动力学仿真？	若系统只有保守重力和已知驱动，机械能增量应等于驱动功。耗散和接触功需单列。<br><br>减半步长比较能量残差，区分积分误差和模型漏项。<br><br>功率平衡 · §B.3 · Work and Energy · 书页 584 · PDF 596	robotics-modelling::B
+局部 Lyapunov 证明能否推广到全空间？	要看函数正定、导数条件和轨迹可保持的区域。全局结论还需控制状态趋于无穷的可能性。<br><br>画出包含初值且不穿过奇异面的子水平集。<br><br>稳定性区域 · §C.3 · Lyapunov Direct Method · 书页 596 · PDF 608	robotics-modelling::C
+两次微小运动交换次序为何产生差异？	两向量场沿彼此方向变化不同，交换流的二阶差由 Lie 括号刻画。<br><br>两场恒定时括号为零。交换回路方向应翻转二阶项符号。<br><br>向量场次序 · §D.1 · Vector Fields and Lie Brackets · 书页 599 · PDF 611	robotics-modelling::D
+A* 如何给候选路径排序？	按已付代价 g 与剩余估计 h 的和展开。图搜索若不重开节点，常用一致启发式保证最优性。<br><br>令 h=0 在非负代价下应退化为一致代价搜索。<br><br>启发式搜索 · §E.3 · A* Algorithm · 书页 607 · PDF 619	robotics-modelling::E

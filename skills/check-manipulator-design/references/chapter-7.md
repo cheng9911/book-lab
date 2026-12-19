@@ -1,0 +1,35 @@
+# 第7节 轨迹生成
+
+## §7.3 三次轨迹
+
+静止起停的三次位置律如何缩放？
+
+τ=t/T，q=q₀+Δq(3τ²−2τ³)。峰速为 1.5倍位移绝对值除以 T，峰加速度为 6倍位移绝对值除以 T²。
+
+复核　接上静止段时端点加速度有跳变。若要连续加速度，可增加端点约束并提高次数。
+
+§7.3 · Joint-Space Schemes · 书页 203 · PDF 211
+
+## §7.4 笛卡尔插值
+
+只检查起点终点的逆解会漏掉什么？
+
+中间点可能落入工作空间空洞、跨越分支或逼近奇异。关节空间直插也不保证工具直线。
+
+复核　对整段检查可达、分支连续、关节速度和碰撞。
+
+§7.4 · Cartesian-Space Schemes · 书页 216 · PDF 224
+
+## 定位表
+
+| 节 | 主题 | 书页 | PDF |
+|---|---|---|---|
+| 7 | Trajectory generation | 201 | 209 |
+| 7.1 | Introduction | 201 | 209 |
+| 7.3 | Joint-Space Schemes | 203 | 211 |
+| 7.4 | Cartesian-Space Schemes | 216 | 224 |
+| 7.5 | Geometric Problems With Cartesian Paths | 219 | 227 |
+| 7.6 | Path Generation At Run Time | 222 | 230 |
+| 7.7 | Description Of Paths With A Robot Programming Language | 224 | 232 |
+| 7.8 | Planning Paths When Using The Dynamic Model | 224 | 232 |
+| 7.9 | Collision-Free Path Planning | 225 | 233 |

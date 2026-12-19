@@ -1,0 +1,25 @@
+# 附录C 连杆参数
+
+怎样核对连杆表和螺旋轴模型？
+
+先用连杆表求零位和各轴在基座下的位置方向，再构造空间螺旋轴。
+
+## 复核练习
+
+选多组非零角度比较 T，并确保工具偏置只乘一次。
+
+[[§C.5 两种建模法]]
+
+## 定位表
+
+| 节 | 主题 | 书页 | PDF |
+|---|---|---|---|
+| C | Denavit–Hartenberg Parameters | 587 | 607 |
+| C.1 | Assigning Link Frames | 587 | 607 |
+| C.2 | Why Four Parameters are Sufficient | 591 | 611 |
+| C.3 | Manipulator Forward Kinematics | 592 | 612 |
+| C.4 | Examples | 593 | 613 |
+| C.5 | Relation Between the PoE and D–H Representations | 595 | 615 |
+| C.6 | A Final Comparison | 597 | 617 |
+
+[[全书总览地图]]

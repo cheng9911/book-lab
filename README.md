@@ -24,3 +24,15 @@ python skills/plan-robot-trajectories/scripts/profile.py 0 100 200 500 5000 --ki
 ## 维护书架
 
 新增书籍、补充概念卡、勘误或换版时，请按 [工程书架维护工作流](WORKFLOW.md) 确定受影响的文件。文档包含目录和数据字段说明、发布前检查清单、飞书备份步骤及可复制的维护指令。
+
+## 分批入库
+
+[上游分类与文件清单](sources/README.md) · [检索全部来源](https://books.jcsun.cc/sources/)
+
+| 学习台 | 笔记 | 技能 | 闪卡 | 实操 |
+|---|---|---|---:|---:|
+| [机器人操作的数学导论](https://books.jcsun.cc/books/robotic-manipulation/) | [章节与概念](notes/robotic-manipulation/) | [analyze-dexterous-manipulation](skills/analyze-dexterous-manipulation/SKILL.md) | 27 | 3 |
+| [现代机器人学](https://books.jcsun.cc/books/modern-robotics/) | [章节与概念](notes/modern-robotics/) | [solve-modern-robotics](skills/solve-modern-robotics/SKILL.md) | 27 | 3 |
+| [机器人学导论](https://books.jcsun.cc/books/craig-robotics/) | [章节与概念](notes/craig-robotics/) | [check-manipulator-design](skills/check-manipulator-design/SKILL.md) | 25 | 3 |
+| [机器人学：建模、规划与控制](https://books.jcsun.cc/books/robotics-modelling/) | [章节与概念](notes/robotics-modelling/) | [design-robot-control](skills/design-robot-control/SKILL.md) | 29 | 3 |
+| [系统与控制理论中的线性矩阵不等式](https://books.jcsun.cc/books/lmi-control/) | [章节与概念](notes/lmi-control/) | [formulate-control-lmis](skills/formulate-control-lmis/SKILL.md) | 18 | 3 |

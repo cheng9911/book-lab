@@ -1,0 +1,30 @@
+#separator:tab
+#html:true
+#tags column:3
+手指包住物体就能任意操纵它吗？	抓稳取决于接触能传递哪些力。可操纵还要求关节运动满足接触相容性，并产生要求的物体速度。<br><br>分别列出受力平衡和运动约束。锁住手指再问物体是否还能运动。<br><br>灵巧操作 · §1.2 · Multifingered Hands and Dextrous Manipulation · 书页 8 · PDF 26	robotic-manipulation::1
+单位轴 ω 转过 θ 如何构造旋转？	令 W 为 ω 的叉乘矩阵，R=I+sinθ W+(1−cosθ)W²。其来源是 W³=−W，使无穷级数归为三项。<br><br>输入非单位轴时先提取模长。用 Rω=ω、RᵀR=I 与 det R=1 作三项验证。<br><br>旋转指数 · §2.2.2 · Exponential coordinates for rotation · 书页 27 · PDF 45	robotic-manipulation::2
+已知转轴通过点 q，如何写零螺距旋量？	本书按 ξ=(v,ω) 排列。轴上点速度为零，故 v=−ω×q。若螺距为 h，再加 hω。<br><br>沿轴移动 q 不应改变 v。与 Modern Robotics 交换数据时，先交换上下三行。<br><br>刚体旋量 · §2.3.2 · Exponential coordinates for rigid motion and twists · 书页 39 · PDF 57	robotic-manipulation::2
+为什么 g 的导数不能直接当六维刚体速度？	右乘 g⁻¹ 得空间速度矩阵，左乘 g⁻¹ 得本体速度矩阵。二者由 Ad_g 关联。空间速度的线性分量一般不等于末端原点速度。<br><br>写 g=(R,p)，核验 ṗ=vₛ+ωₛ×p。用偏心转轴测试比纯平移更容易暴露错误。<br><br>空间与本体速度 · §2.4.2 · Rigid body velocity · 书页 53 · PDF 71	robotic-manipulation::2
+怎样判断约束反力是否对允许运动做功？	把力与速度都表达在同一坐标系、同一参考点，配对 f·v+τ·ω。结果为零时，两者互易。<br><br>速度若按 Ad_g 变换，力旋量要作逆转置变换。换系后功率必须不变。<br><br>互易螺旋 · §2.5.3 · Reciprocal screws · 书页 66 · PDF 84	robotic-manipulation::2
+为何可只在零位记录每根空间轴？	各关节指数依次作用于零位构型 g₀。上游关节已经通过左侧乘积带动下游转轴，无需逐次改写零位参数。<br><br>所有关节置零时必须回到 g₀。再只动一个关节验证方向和长度单位。<br><br>指数积 · §3.2.2 · The product of exponentials formula · 书页 85 · PDF 103	robotic-manipulation::3
+怎样把绕一根轴的点对准问题降到平面？	先检验两点到轴的距离与轴向投影是否一致，再在法平面用叉积的有向分量及点积做 atan2。<br><br>若两点都在轴上，角度不唯一。若仅一方在轴上，纯转动无法实现。<br><br>Paden–Kahan 子问题 · §3.3.2 · Paden-Kahan subproblems · 书页 99 · PDF 117	robotic-manipulation::3
+为什么关节负载与雅可比转置有关？	由 V=Jq̇ 和虚功相等得到 τ=JᵀF。若 F 表示环境反力，求平衡驱动力矩时需按平衡式确定符号。<br><br>随机选 q̇ 检查 τᵀq̇=FᵀV，尤其核对线量和角量次序。<br><br>末端力映射 · §3.4.2 · End-effector forces · 书页 121 · PDF 139	robotic-manipulation::3
+零空间速度会改变末端吗？	对瞬时线性化模型，J(I−J†J)z=0，可叠加关节避限目标。有限步长会引入二阶漂移。<br><br>比较整步与两次半步的位姿误差，并重新计算 J。阻尼逆构造的投影通常会泄漏。<br><br>冗余自由度 · §3.5.1 · Redundant manipulators · 书页 129 · PDF 147	robotic-manipulation::3
+为什么先写能量可以减少未知约束力？	用独立广义坐标把理想约束纳入参数化，令 L=T−U，再算 d/dt(∂L/∂q̇)−∂L/∂q=τ。<br><br>无输入无耗散时检查总机械能。存在闭链约束时要消元或引入乘子。<br><br>拉格朗日方程 · §4.2 · Lagrange’s Equations · 书页 156 · PDF 174	robotic-manipulation::4
+能量导数非正为何不自动说明收敛到目标？	系统可停留在导数为零的非平凡不变集内。要在适当的有界正不变区域内找出该集合中最大的轨迹不变部分。<br><br>构造无阻尼振子，能量为常数却持续运动。再加入阻尼并检查零速度集合。<br><br>稳定性证明 · §4.4 · Lyapunov Stability Theory · 书页 179 · PDF 197	robotic-manipulation::4
+完整刚性约束如何限制关节加速度？	对 h(q)=0 求导得 Aq̇=0，再求导得 Aq̈=−Ȧq̇。反力落在 Aᵀ 的像中。<br><br>忽略右侧曲率项会在弯曲约束面产生漂移。分别记录位置和速度残差。<br><br>约束控制 · §4.6 · Control of Constrained Manipulators · 书页 200 · PDF 218	robotic-manipulation::4
+点接触、摩擦点和软指能传递什么？	无摩擦点仅传压力。摩擦点可承受受摩擦锥限制的切向力。软指还允许有限的法向扭矩。<br><br>不要给点接触添加自由力偶。先标注每个接触局部坐标系的法向。<br><br>接触模型 · §5.2.1 · Contact models · 书页 214 · PDF 232	robotic-manipulation::5
+不同位置的指尖力如何合成为物体载荷？	在物体系表达每个接触力 fᵢ，以物体参考点到接触点的向量 rᵢ 计算 rᵢ×fᵢ，堆叠相加得到 Gf。<br><br>改变参考点会改变力矩。只移动参考点时，合力应保持不变。<br><br>抓取映射 · §5.2.2 · The grasp map · 书页 218 · PDF 236	robotic-manipulation::5
+为什么 G 满行秩仍可能抓不稳？	满秩只描述允许任意正负系数的线性组合。单向压力和摩擦锥限制可行集合，力闭合要求可行接触扳手覆盖整个目标扳手空间。<br><br>先试一个需要指尖拉拽物体的方向。支持某一组外载不等于能抗任意方向。<br><br>力闭合 · §5.3.1 · Formal definition · 书页 223 · PDF 241	robotic-manipulation::5
+无滑动条件如何把手与物体速度相连？	在相同接触坐标和分量选择下，Jₕq̇=GᵀVₒ。左侧由各指关节产生，右侧由物体运动诱导。<br><br>比较两侧残差。点接触没有约束的局部自转不能随意添入等式。<br><br>接触相容性 · §5.5.1 · Finger kinematics · 书页 234 · PDF 252	robotic-manipulation::5
+纯滚动时接触点在两曲面上的坐标固定吗？	瞬时接触处材料点的切向相对速度为零，但接触位置会迁移。其演化受两个表面的局部曲率和相对转动影响。<br><br>用滚动圆盘作反例。记录弧长和转角并按 s=Rθ 核验。<br><br>滚动接触 · §5.6.2 · Contact kinematics · 书页 248 · PDF 266	robotic-manipulation::5
+如何识别不消耗功率的理想接触反力？	若速度满足 A(q)q̇=0，反力写成 Aᵀλ，则功率 λᵀAq̇ 为零。联立加速度约束可求乘子。<br><br>只适用于相应理想约束。存在滑动摩擦、移动约束面时须另列能量交换。<br><br>约束动力学 · §6.1 · Lagrange’s Equations with Constraints · 书页 265 · PDF 283	robotic-manipulation::6
+不改变物体合力的力分配为何仍需限制？	平衡解可写为 f=f₀+Nz，其中 GN=0。内力改变摩擦裕量、手指关节负载与局部压力，即使物体净载荷不变。<br><br>检查接触锥、力矩上限和法向压力。不能把最小范数解直接当成可行抓取。<br><br>内力调节 · §6.2 · Robot Hand Dynamics · 书页 276 · PDF 294	robotic-manipulation::6
+为什么同时控制每个指尖的独立位置可能产生巨大内力？	闭链运动受到物体刚性和接触约束。相互矛盾的位移目标无法由物体运动吸收，误差转化为接触力。<br><br>先分出物体运动目标与内部夹持目标，用接触相容残差识别冲突。<br><br>协调控制 · §6.5 · Control of Robot Hands · 书页 300 · PDF 318	robotic-manipulation::6
+如何用四段运动检验两个输入方向不可交换？	沿 g₁、g₂ 依次前进，再按同样顺序反向。小时间 ε 下，一阶位移相消，剩余主项与 ε² 及李括号有关。<br><br>把步长减半，主项应约缩到四分之一。交换次序应改变主项符号。<br><br>李括号 · §7.2.2 · Lie brackets and Frobenius’ theorem · 书页 323 · PDF 341	robotic-manipulation::7
+瞬时缺一个方向为什么仍可达？	无漂移、输入可双向且满足正则条件时，向量场及其迭代括号仍可能张成整个切空间。<br><br>将瞬时输入矩阵秩和李代数秩分别计算。有漂移时不能照搬结论。<br><br>可控性秩条件 · §7.2.3 · Nonlinear controllability · 书页 328 · PDF 346	robotic-manipulation::7
+链式结构如何产生间接位移？	若 ẋ₃=x₂u₁，且 ẋ₁=u₁、ẋ₂=u₂，则闭合回路产生的第三坐标变化为 ∮x₂ dx₁。<br><br>画矩形回路并反向绕行。第三坐标符号应翻转，前两个坐标仍闭合。<br><br>链式系统 · §8.2.3 · Higher-order systems: chained form systems · 书页 363 · PDF 381	robotic-manipulation::8
+手指局部坐标完成周期运动后，物体为何可能转动？	滚动约束把形状变化与整体姿态耦合。沿形状空间闭路积分后，可累积非零净位姿变化。<br><br>同时检验内部状态回零、外部姿态净变化和接触未滑动，不能只看末端位移。<br><br>几何相位 · §8.4.3 · Geometric phase algorithm · 书页 385 · PDF 403	robotic-manipulation::8
+怎样把医学操作场景转成可检验的机器人学问题？	将工作空间、许可接触方向、环境约束和感知不确定性分别建模，区分操作能力与任务结果。<br><br>这里讨论历史研究方向。模型推导不能代替实际场景的验证数据。<br><br>应用边界 · §9.2 · Medical Applications for Multifingered Hands · 书页 398 · PDF 416	robotic-manipulation::9
+为什么刚体瞬时运动可以用六个数表达？	SE(3) 的切向量平移到单位元后落在 se(3)，其中反对称角速度块有三维，平移块有三维。<br><br>两个位姿矩阵直接相减通常不属于 se(3)。先形成相对变换再取对数。<br><br>李群与切空间 · §A.2 · Lie Groups · 书页 408 · PDF 426	robotic-manipulation::A
+怎样验收一个新的螺旋计算实现？	用单轴旋转、纯平移和偏心螺旋分别验证指数映射，再检查指数积与雅可比。<br><br>原附录为 Mathematica 工具说明。移植时固定变量次序，用独立数值差分复核。<br><br>符号计算 · §B · A Mathematica Package for Screw Calculus · 书页 435 · PDF 453	robotic-manipulation::B

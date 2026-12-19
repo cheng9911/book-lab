@@ -1,0 +1,4 @@
+interface:
+  display_name: "机器人学导论"
+  short_description: "审查 DH 模型与工具偏置、按限速选择运动时间与从负载到闭环，附复核案例和原书定位"
+  default_prompt: "请用 $check-manipulator-design 帮我做审查 DH 模型与工具偏置，列出假设并用算例验证。"

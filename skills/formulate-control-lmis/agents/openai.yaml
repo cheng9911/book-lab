@@ -1,0 +1,4 @@
+interface:
+  display_name: "系统与控制理论中的线性矩阵不等式"
+  short_description: "检查多模型稳定证书、恢复状态反馈并验算与分清能量、峰值与均方界，附复核案例和原书定位"
+  default_prompt: "请用 $formulate-control-lmis 帮我做检查多模型稳定证书，列出假设并用算例验证。"

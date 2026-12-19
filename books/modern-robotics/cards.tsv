@@ -1,0 +1,30 @@
+#separator:tab
+#html:true
+#tags column:3
+把杯子放上架子需要哪些层次的验证？	把目标写成杯子的位姿和允许倾角，再用抓取变换得到工具目标。逆解只给出候选构型，还要规划到达路径和执行时间。<br><br>给一个末端可达但杯底会碰桌沿的反例，检查碰撞模型是否包含负载。<br><br>任务接口 · §1 · Preview · 书页 1 · PDF 21	modern-robotics::1
+闭链自由度为何可能与计数公式不符？	独立坐标数减去约束雅可比的秩给出正则点附近的局部维数。通用计数默认约束独立。<br><br>在特殊构型重新算秩。瞬时可动的方向也可能无法积分成有限运动。<br><br>独立约束 · §2.2 · Degrees of Freedom of a Robot · 书页 15 · PDF 35	modern-robotics::2
+转角从 179° 到 −179° 应走多远？	连续转轴在圆周上两点相距 2°，可用 atan2(sinΔ,cosΔ) 求有符号短差。<br><br>限位轴的可行域可能是区间。跨越接缝前先查机械挡块。<br><br>构型拓扑 · §2.3 · Configuration Space: Topology and Representation · 书页 23 · PDF 43	modern-robotics::2
+本体速度怎样改写成空间速度？	设 T 把本体系坐标变到空间系，Vb 对应 T⁻¹Ṫ，Vs 对应 ṪT⁻¹。按角在前排列，Vs=(Rω,Rv+p×Rω)。<br><br>本书角量在前，和 Murray 书的排列相反。空间线量通常不等于工具原点速度。<br><br>伴随映射 · §3.3 · Rigid-Body Motions and Twists · 书页 87 · PDF 107	modern-robotics::3
+换坐标时力矩需要平移项吗？	扳手按力矩、力排列。由功率 FsᵀVs=FbᵀVb 推出 Fb=Ad(T)ᵀFs。<br><br>力的作用线过新原点时，新力矩中由该力产生的部分应为零。<br><br>扳手对偶 · §3.4 · Wrenches · 书页 106 · PDF 126	modern-robotics::3
+本体轴如何由零位空间轴得到？	零位位姿 M 固定，Bi=Ad(M⁻¹)Si。空间形式把 M 放在各指数右端，本体形式放左端，关节次序相同。<br><br>让两个不共轴的转动都非零再比对两种乘积。零位测试发现不了顺序错误。<br><br>指数积 · §4.1 · Product of Exponentials Formula · 书页 138 · PDF 158	modern-robotics::4
+为何空间雅可比第一列恒定？	第 i 个空间轴只受此前关节的变换影响。第一个轴固定在基座，其前缀变换是单位阵。<br><br>在两个构型用 log(T新 T旧⁻¹)/Δθ 检验各列，先将矩阵还原为六向量。<br><br>空间雅可比 · §5.1 · Manipulator Jacobian · 书页 176 · PDF 196	modern-robotics::5
+四轴臂的六行雅可比行列式能判奇异吗？	矩形矩阵没有行列式。判断秩是否低于该机构通常能达到的最大值，并分析丢失的任务方向。<br><br>混合角速度和线速度时，特征长度会影响奇异值的相对大小。<br><br>秩损失 · §5.3 · Singularity Analysis · 书页 189 · PDF 209	modern-robotics::5
+为何最大速度方向可能是弱力方向？	在满行秩、单位关节速率球与单位力矩球的假设下，两个椭球主轴相同，半轴长度互为倒数。<br><br>单关节独立盒约束映射通常并非椭球。用实际限值复检。<br><br>速度椭球 · §5.4 · Manipulability · 书页 194 · PDF 214	modern-robotics::5
+二连杆的两个肘形如何保留？	由目标半径求 c₂=(r²−l₁²−l₂²)/(2l₁l₂)，再用 atan2(±√(1−c₂²),c₂) 分别取角。<br><br>明显超出 [−1,1] 表示不可达。仅对数值舍入作夹紧。<br><br>逆解分支 · §6.1 · Analytic Inverse Kinematics · 书页 219 · PDF 239	modern-robotics::6
+目标误差应配哪一种雅可比？	Vb=Log(T(q)⁻¹Td)∨ 表示本体误差。局部迭代用 Δq=Jb⁺Vb，更新后重算位姿。<br><br>分别报告角误差和位置误差。步长小也可能是奇异或限位造成的停滞。<br><br>本体逆解 · §6.2 · Numerical Inverse Kinematics · 书页 224 · PDF 244	modern-robotics::6
+主动关节速度何时唯一决定被动速度？	对闭环约束求导得 Aₐq̇ₐ+Aₚq̇ₚ=0。Aₚ 方且可逆时可直接解，其他情形检查相容性和零空间。<br><br>代回完整环路并监视约束漂移。别在分支相交点沿用固定逆矩阵。<br><br>闭链微分 · §7.2 · Differential Kinematics · 书页 250 · PDF 270	modern-robotics::7
+已知一条关节轨迹时如何求力矩？	由基座向末端传递速度、加速度，再由末端向基座回传惯性和负载扳手，各轴投影得到广义力。<br><br>令速度加速度为零，先核对重力和外载力矩的符号。<br><br>递推逆动力学 · §8.3 · Newton–Euler Inverse Dynamics · 书页 289 · PDF 309	modern-robotics::8
+逆动力学程序如何帮助求加速度？	零加速度调用得到偏置。消去速度、重力、外力后逐个施加单位加速度得到惯量阵的列，再解线性方程。<br><br>把所得加速度送回原逆动力学。若力矩不符，查外载是否重复计入。<br><br>正动力学 · §8.5 · Forward Dynamics of Open Chains · 书页 296 · PDF 316	modern-robotics::8
+末端原点一定沿直线插值吗？	T(s)=T₀ exp(s log(T₀⁻¹T₁)) 在刚体群上沿恒定螺旋运动。要求直线时单独做位置线性插值与姿态插值。<br><br>取绕偏置轴旋转的中点，比较它与两端位置的算术平均。<br><br>螺旋插值 · §9.2 · Point-to-Point Trajectories · 书页 328 · PDF 348	modern-robotics::9
+固定路径上哪些变量决定可行加速度？	代入 q̈=q′s̈+q″ṡ² 后，各轴力矩界给出 s̈ 的上下界。把所有区间取交。<br><br>若某轴 s̈ 的系数为零，直接检查余项是否越界，不做除法。<br><br>路径限时 · §9.4 · Time-Optimal Time Scaling · 书页 338 · PDF 358	modern-robotics::9
+为什么无碰撞采样点仍会生成碰撞路径？	PRM 的边或 RRT 的扩展都要经局部规划器验证。构型可行只说明端点可行。<br><br>在窄通道缩小边检测间隔，平滑后再验证整条路径。<br><br>采样规划 · §10.5 · Sampling Methods · 书页 380 · PDF 400	modern-robotics::10
+理想模型为何能让误差像二阶系统？	把期望加速度加上比例和微分纠偏作为虚拟输入，用逆动力学求执行力矩。在模型精确且无饱和时可消去耦合项。<br><br>以非零负载误差重放。实际闭环不再精确解耦。<br><br>计算力矩 · §11.4 · Motion Control with Torque or Force Inputs · 书页 422 · PDF 442	modern-robotics::11
+沿墙擦拭应分配哪些任务？	在约束允许的切向跟踪速度，在受限法向调接触力。由约束及动力学构造投影。<br><br>先确定接触是否成立。失去接触时不要继续无界积累力误差。<br><br>混合控制 · §11.6 · Hybrid Motion–Force Control · 书页 439 · PDF 459	modern-robotics::11
+接触能平衡重力就足够了吗？	力闭合要求允许接触扳手的正组合覆盖整个任务扳手空间。抵消重力只验证一个方向。<br><br>对摩擦锥作内接近似时，近似判定失败不能直接否定真实锥。<br><br>力闭合 · §12.2 · Contact Forces and Friction · 书页 486 · PDF 506	modern-robotics::12
+差速车为何能够侧方停车？	车体瞬时横向速度为零。前进与转向的不同次序产生不同净位移，多段可行运动可以完成横移。<br><br>在每段车体坐标下检查横向残差，不能只检查起点终点。<br><br>非完整底盘 · §13.3 · Nonholonomic Wheeled Mobile Robots · 书页 522 · PDF 542	modern-robotics::13
+转弯时为什么要积分刚体增量？	用轮角增量得到车体扭量增量，在短时恒扭量假设下取指数，再右乘到世界位姿。<br><br>直进、原地转动、恒曲率三条轨迹分开验算。轮滑会引入系统偏差。<br><br>轮式里程计 · §13.4 · Odometry · 书页 548 · PDF 568	modern-robotics::13
+底盘与机械臂两块雅可比能直接拼吗？	把轮速映射为车体速度，再通过伴随变换表达在末端系，与机械臂本体雅可比水平拼接。<br><br>冻结其中一组速度，分别与底盘单动和关节单动的差分对照。<br><br>移动操作 · §13.5 · Mobile Manipulation · 书页 550 · PDF 570	modern-robotics::13
+如何快速排除伴随公式抄反？	从 T 的映射方向和速度定义恢复共轭关系，再确定哪侧取逆。<br><br>用纯平移且角速度非零的例子检测叉乘项。<br><br>公式选取 · §A · Summary of Useful Formulas · 书页 567 · PDF 587	modern-robotics::A
+相邻四元数相差一个负号会怎样？	q 与 −q 代表同一姿态。按短弧插值前，可在内积为负时将第二个四元数取反。<br><br>先归一化，并确认标量分量的位置。<br><br>单位四元数 · §B.3 · Unit Quaternions · 书页 583 · PDF 603	modern-robotics::B
+怎样核对连杆表和螺旋轴模型？	先用连杆表求零位和各轴在基座下的位置方向，再构造空间螺旋轴。<br><br>选多组非零角度比较 T，并确保工具偏置只乘一次。<br><br>两种建模法 · §C.5 · Relation Between the PoE and D–H Representations · 书页 595 · PDF 615	modern-robotics::C
+等式约束怎样影响最优点的梯度？	约束正则时，局部最优点的目标梯度位于约束梯度张成的空间。<br><br>联立驻点与可行性方程，再判断是否为极小值。<br><br>乘子法 · §D · Optimization and Lagrange Multipliers · 书页 599 · PDF 619	modern-robotics::D

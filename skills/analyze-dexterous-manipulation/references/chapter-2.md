@@ -1,0 +1,68 @@
+# 第2节 刚体运动
+
+## §2.2.2 旋转指数
+
+单位轴 ω 转过 θ 如何构造旋转？
+
+令 W 为 ω 的叉乘矩阵，R=I+sinθ W+(1−cosθ)W²。其来源是 W³=−W，使无穷级数归为三项。
+
+复核　输入非单位轴时先提取模长。用 Rω=ω、RᵀR=I 与 det R=1 作三项验证。
+
+§2.2.2 · Exponential coordinates for rotation · 书页 27 · PDF 45
+
+## §2.3.2 刚体旋量
+
+已知转轴通过点 q，如何写零螺距旋量？
+
+本书按 ξ=(v,ω) 排列。轴上点速度为零，故 v=−ω×q。若螺距为 h，再加 hω。
+
+复核　沿轴移动 q 不应改变 v。与 Modern Robotics 交换数据时，先交换上下三行。
+
+§2.3.2 · Exponential coordinates for rigid motion and twists · 书页 39 · PDF 57
+
+## §2.4.2 空间与本体速度
+
+为什么 g 的导数不能直接当六维刚体速度？
+
+右乘 g⁻¹ 得空间速度矩阵，左乘 g⁻¹ 得本体速度矩阵。二者由 Ad_g 关联。空间速度的线性分量一般不等于末端原点速度。
+
+复核　写 g=(R,p)，核验 ṗ=vₛ+ωₛ×p。用偏心转轴测试比纯平移更容易暴露错误。
+
+§2.4.2 · Rigid body velocity · 书页 53 · PDF 71
+
+## §2.5.3 互易螺旋
+
+怎样判断约束反力是否对允许运动做功？
+
+把力与速度都表达在同一坐标系、同一参考点，配对 f·v+τ·ω。结果为零时，两者互易。
+
+复核　速度若按 Ad_g 变换，力旋量要作逆转置变换。换系后功率必须不变。
+
+§2.5.3 · Reciprocal screws · 书页 66 · PDF 84
+
+## 定位表
+
+| 节 | 主题 | 书页 | PDF |
+|---|---|---|---|
+| 2 | Rigid Body Motion | 19 | 37 |
+| 2.1 | Rigid Body Transformations | 20 | 38 |
+| 2.2 | Rotational Motion in R3 | 22 | 40 |
+| 2.2.1 | Properties of rotation matrices | 23 | 41 |
+| 2.2.2 | Exponential coordinates for rotation | 27 | 45 |
+| 2.2.3 | Other representations | 31 | 49 |
+| 2.3 | Rigid Motion in R3 | 34 | 52 |
+| 2.3.1 | Homogeneous representation | 36 | 54 |
+| 2.3.2 | Exponential coordinates for rigid motion and twists | 39 | 57 |
+| 2.3.3 | Screws: a geometric description of twists | 45 | 63 |
+| 2.4 | Velocity of a Rigid Body | 51 | 69 |
+| 2.4.1 | Rotational velocity | 51 | 69 |
+| 2.4.2 | Rigid body velocity | 53 | 71 |
+| 2.4.3 | Velocity of a screw motion | 57 | 75 |
+| 2.4.4 | Coordinate transformations | 58 | 76 |
+| 2.5 | Wrenches and Reciprocal Screws | 61 | 79 |
+| 2.5.1 | Wrenches | 61 | 79 |
+| 2.5.2 | Screw coordinates for a wrench | 64 | 82 |
+| 2.5.3 | Reciprocal screws | 66 | 84 |
+| 2.6 | Summary | 70 | 88 |
+| 2.7 | Bibliography | 72 | 90 |
+| 2.8 | Exercises | 73 | 91 |

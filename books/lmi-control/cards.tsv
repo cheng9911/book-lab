@@ -1,0 +1,21 @@
+#separator:tab
+#html:true
+#tags column:3
+求解器返回不可行为何还不能断言系统不稳定？	先辨别采用的矩阵条件与目标是否等价。对充分条件，不可行只排除了该证书族。<br><br>区分数值失败、严格可行域为空和原命题为假。另做小规模解析验证。<br><br>可行性证书 · §1.1 · Overview · 书页 1 · PDF 13	lmi-control::1
+矩阵里有未知数就叫 LMI 吗？	F₀+ΣxᵢFᵢ 必须对决策量仿射，且矩阵对称。对每个固定向量取二次型得到线性半空间，交集因此凸。<br><br>固定 A 时 AᵀP+PA 对 P 仿射，若 A 和 P 一起优化则通常双线性。<br><br>仿射性 · §2.1 · Linear Matrix Inequalities · 书页 7 · PDF 19	lmi-control::2
+衰减率 α 与 P 的乘积如何处理？	固定 α 后，AᵀP+PA+2αP≺0 成为 LMI。对 P≻0，给定 α 可行时更小的 α 仍可行，故可从外层二分。<br><br>上下界必须一可行一不可行。额外约束依赖 α 时重新确认单调性。<br><br>外层二分 · §2.2 · Some Standard Problems · 书页 9 · PDF 21	lmi-control::2
+用 P⪰I 替代 P≻0 何时合理？	若所有相关约束同次齐次且允许整体正缩放，可放大任一严格可行证书。含固定尺度的性能约束未必允许。<br><br>固定 trace(P)=1 时，维数超过一再加 P⪰I 必然矛盾。<br><br>严格不等式 · §2.5 · Strict and Nonstrict LMIs · 书页 18 · PDF 30	lmi-control::2
+如何去掉逆矩阵项 B C⁻¹Bᵀ？	C≻0 时，A−BC⁻¹Bᵀ≻0 等价于以 A、C 为对角块、B 和 Bᵀ 为非对角块的整体矩阵正定。<br><br>C 奇异时不能沿用普通逆。负定版本要同时核对主块符号。<br><br>舒尔补 · §2.6 · Miscellaneous Results on Matrix Inequalities · 书页 22 · PDF 34	lmi-control::2
+调整坐标能改变哪些数值性质？	相似缩放保留特征值，却可能改变奇异值与条件数。用正对角变量限制缩放结构，给定候选界后检验可行性。<br><br>缩放后范数小不代表原物理单位下峰值小，必须映回。<br><br>对角缩放 · §3.1 · Minimizing Condition Number by Scaling · 书页 37 · PDF 49	lmi-control::3
+xᵀPx≤1 的长轴朝哪里？	正定 P 的特征向量确定主轴，半轴长为相应特征值的负二分之一次幂。<br><br>P=diag(4,1) 时半轴为 0.5 和 1。采用 Q=P⁻¹ 记法则改用平方根。<br><br>椭球形状 · §3.7 · Ellipsoidal Approximation · 书页 42 · PDF 54	lmi-control::3
+为何有时只需检查有限个顶点？	A 为顶点矩阵的凸组合，固定 P 时 AᵀP+PA 是相同权重的凸组合。每个顶点满足同一负定界，内部也满足。<br><br>分别为不同顶点求不同 P 再直接插值会产生交叉项。<br><br>多胞体包含 · §4.2 · Some Specific LDIs · 书页 52 · PDF 64	lmi-control::4
+局部斜率界能否用来证明全局稳定？	先将指定区域内的非线性包入更大的微分包含。证明只覆盖包络成立且轨迹不离开的区域。<br><br>将候选不变椭球与斜率界的有效域比较，不能从局部采样外推。<br><br>非线性包络 · §4.3 · Nonlinear System Analysis via LDIs · 书页 54 · PDF 66	lmi-control::4
+每个模式都稳定为何切换后仍有疑问？	各自的能量度量可能不同。公共 P≻0 同时满足 AᵢᵀP+PAᵢ≺0，才能用这一个能量证明任意切换下统一下降。<br><br>求各顶点最大特征值的最坏值，不能只看平均。<br><br>共同二次型 · §5.1 · Quadratic Stability · 书页 61 · PDF 73	lmi-control::5
+如何确保椭球内不超出某个状态限值？	对 xᵀQ⁻¹x≤1，线性输出 cᵀx 的最大绝对值为 √(cᵀQc)。<br><br>先验证集合正向不变，再把初值和输出限值分别代入。<br><br>不变集 · §5.2 · Invariant Ellipsoids · 书页 68 · PDF 80	lmi-control::5
+怎样从储能函数推出能量增益上界？	若 V̇+zᵀz−γ²wᵀw≤0，零初值下积分并舍去非负终值即可得输出二范数不超过 γ 倍输入二范数。<br><br>非零初态保留 V(0)。能量界不等于逐点峰值界。<br><br>耗散与增益 · §6.3 · Input-to-Output Properties · 书页 89 · PDF 101	lmi-control::6
+状态反馈 u=Kx 如何避免 PBK？	取 Q=P⁻¹，原不等式左右合同乘 Q，令 Y=KQ，得到 AQ+BY 加其转置负定。<br><br>用 KQ=Y 解回 K。原闭环用 A+BK，负反馈约定要同步换号。<br><br>变量代换 · §7.1 · Static State-Feedback Controllers · 书页 99 · PDF 111	lmi-control::7
+多模型下能否每个顶点用独立 Y？	若需要一个固定增益，共用 Q 和 Y 可恢复同一 K。不同 Yᵢ 一般恢复出不同控制器。<br><br>除非参数可测且已证明调度规律，否则不能把多个控制器当成一个。<br><br>反馈公共性 · §7.2 · State Properties · 书页 100 · PDF 112	lmi-control::7
+标量非线性落在 [0,k] 如何写成二次约束？	通过原点且斜比在该区间时，φ(v)(kv−φ(v))≥0。可借非负乘子将它并入耗散条件。<br><br>常值偏置会破坏过原点假设。核对反馈连接的正负号。<br><br>扇区限制 · §8.1 · Analysis of Lur’e Systems · 书页 119 · PDF 131	lmi-control::8
+积分非负能否推出每一时刻非负？	约束作用在整段信号的积分上，局部负值可以被其他时段补偿。<br><br>使用有限时域耗散证明时先确认积分条件在哪些时间区间成立。<br><br>积分二次约束 · §8.2 · Integral Quadratic Constraints · 书页 122 · PDF 134	lmi-control::8
+离散标量乘性噪声如何影响稳定？	xₖ₊₁=(a+bξₖ)xₖ，噪声独立于当前状态、零均值单位方差时，二阶矩每步乘 a²+b²。均方衰减要求它小于 1。<br><br>a=0.8、b=0.7 时均值衰减而二阶矩倍率为 1.13。<br><br>均方稳定 · §9.1 · Analysis of Systems with Multiplicative Noise · 书页 131 · PDF 143	lmi-control::9
+为什么把当前值与延迟值一起放进矩阵？	固定时滞系统能量可加入过去区间的二次积分，求导后同时出现当前项和负的延迟端点项。<br><br>若延迟随时间变化，积分下限求导还会带来 1−ḣ，需重新推导。<br><br>时滞证书 · §10.4 · Linear Systems with Delays · 书页 144 · PDF 156	lmi-control::10

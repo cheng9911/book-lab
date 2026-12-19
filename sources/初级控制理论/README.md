@@ -1,0 +1,18 @@
+# 初级控制理论
+
+[上一级](../README.md) · [上游路径](https://github.com/ZhaoyongLiu/Books-on-automatic-control/tree/cbf865652c85a59a33f9ddd660dbcf85b7b254af/%E5%88%9D%E7%BA%A7%E6%8E%A7%E5%88%B6%E7%90%86%E8%AE%BA)
+
+- [PID/](PID/README.md)
+- [工业自动化/](%E5%B7%A5%E4%B8%9A%E8%87%AA%E5%8A%A8%E5%8C%96/README.md)
+- [控制工程基础/](%E6%8E%A7%E5%88%B6%E5%B7%A5%E7%A8%8B%E5%9F%BA%E7%A1%80/README.md)
+- [控制科学与工程导论/](%E6%8E%A7%E5%88%B6%E7%A7%91%E5%AD%A6%E4%B8%8E%E5%B7%A5%E7%A8%8B%E5%AF%BC%E8%AE%BA/README.md)
+- [控制系统的行业应用/](%E6%8E%A7%E5%88%B6%E7%B3%BB%E7%BB%9F%E7%9A%84%E8%A1%8C%E4%B8%9A%E5%BA%94%E7%94%A8/README.md)
+- [控制系统计算机辅助设计/](%E6%8E%A7%E5%88%B6%E7%B3%BB%E7%BB%9F%E8%AE%A1%E7%AE%97%E6%9C%BA%E8%BE%85%E5%8A%A9%E8%AE%BE%E8%AE%A1/README.md)
+- [故障诊断与容错控制/](%E6%95%85%E9%9A%9C%E8%AF%8A%E6%96%AD%E4%B8%8E%E5%AE%B9%E9%94%99%E6%8E%A7%E5%88%B6/README.md)
+- [数字控制/](%E6%95%B0%E5%AD%97%E6%8E%A7%E5%88%B6/README.md)
+- [状态估计/](%E7%8A%B6%E6%80%81%E4%BC%B0%E8%AE%A1/README.md)
+- [系统辨识/](%E7%B3%BB%E7%BB%9F%E8%BE%A8%E8%AF%86/README.md)
+- [线性矩阵不等式/](%E7%BA%BF%E6%80%A7%E7%9F%A9%E9%98%B5%E4%B8%8D%E7%AD%89%E5%BC%8F/README.md)
+- [线性系统/](%E7%BA%BF%E6%80%A7%E7%B3%BB%E7%BB%9F/README.md)
+- [输出调节/](%E8%BE%93%E5%87%BA%E8%B0%83%E8%8A%82/README.md)
+- [非线性系统/](%E9%9D%9E%E7%BA%BF%E6%80%A7%E7%B3%BB%E7%BB%9F/README.md)

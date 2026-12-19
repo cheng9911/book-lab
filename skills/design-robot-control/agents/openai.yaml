@@ -1,0 +1,4 @@
+interface:
+  display_name: "机器人学：建模、规划与控制"
+  short_description: "诊断冗余臂跟踪漂移、估算接触力和阻抗与视觉伺服的方向校核，附复核案例和原书定位"
+  default_prompt: "请用 $design-robot-control 帮我做诊断冗余臂跟踪漂移，列出假设并用算例验证。"

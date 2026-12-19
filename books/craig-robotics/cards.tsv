@@ -1,0 +1,28 @@
+#separator:tab
+#html:true
+#tags column:3
+向量左上标为什么不能省？	它说明数值分量由哪套基表示。同一个几何向量在两个坐标系的分量通常不同。<br><br>在工具系写出夹爪开合方向，再变到基座系并比较长度。<br><br>坐标标记 · §1.3 · Notation · 书页 16 · PDF 24	craig-robotics::1
+为什么同一变换对点和方向作用不同？	点坐标需计入原点平移，方向取两点之差，平移相消。齐次末分量分别为 1 和 0。<br><br>将同一纯平移作用于两者，方向应保持不变。<br><br>点与方向 · §2.3 · Mappings: Changing Descriptions From Frame To Frame · 书页 24 · PDF 32	craig-robotics::2
+如何隔离未知工具变换？	若已知基座到法兰 A 与基座到工具 B，满足 AX=B，则 X=A⁻¹B。<br><br>用多组姿态反求 X。若结果随姿态漂移，先查采样同步和坐标约定。<br><br>变换方程 · §2.7 · Transform Equations · 书页 37 · PDF 45	craig-robotics::2
+固定轴与动轴角如何互相核查？	相同的主动旋转约定下，依次绕固定轴 X、Y、Z 旋转，与倒序绕动轴 Z、Y、X 对应，角度也要倒序。<br><br>让三个角都非零，比较旋转矩阵。单轴测试不足以发现顺序错误。<br><br>姿态表示 · §2.8 · More On Representation Of Orientation · 书页 39 · PDF 47	craig-robotics::2
+Craig 表中的 a 和 α 属于哪一段？	相邻变换按 Rx(αᵢ₋₁) Tx(aᵢ₋₁) Rz(θᵢ) Tz(dᵢ) 构造。关节 i 的轴沿 zᵢ。<br><br>给轴编号再填表。直接把同一行送入标准 DH 函数会改变几何。<br><br>改进 DH · §3.4 · Convention For Affixing Frames To Links · 书页 67 · PDF 75	craig-robotics::3
+电机编码器就是关节角吗？	减速、传动耦合和零偏共同决定执行器坐标到关节坐标的映射。先完成该映射再作正解。<br><br>只动一台电机，检查实测变化涉及哪些关节。<br><br>执行器空间 · §3.6 · Actuator Space, Joint Space, And Cartesian Space · 书页 76 · PDF 84	craig-robotics::3
+为什么求出余弦仍需保留正负根？	同一余弦对应两种正弦符号。用 atan2 组合正弦和余弦，才能恢复两个象限分支。<br><br>把每个分支代回未经平方的原方程，排除增根。<br><br>代数消元 · §4.5 · Algebraic Solution By Reduction To Polynomial · 书页 113 · PDF 121	craig-robotics::4
+重复回到同一点能证明绝对准确吗？	重复性描述多次落点的离散程度，准确性还取决于均值与目标之差。稳定零偏可造成两者显著不同。<br><br>固定接近方向后测均值和标准差，再反向接近查回差。<br><br>重复定位 · §4.10 · Repeatability And Accuracy · 书页 127 · PDF 135	craig-robotics::4
+转轴对工具点的线速度列怎么写？	同一坐标下取单位轴 z、轴上一点 o 和工具点 p。转轴列为 z×(p−o)，移动轴列为 z。<br><br>差分时扰动量用弧度。若 p 在转轴上，该列线量应为零。<br><br>几何雅可比 · §5.7 · Jacobians · 书页 149 · PDF 157	craig-robotics::5
+为什么匀速直线可能要求无限关节速度？	目标在趋近消失的速度方向上有非零投影时，对应逆映射的放大倍数随最小有效奇异值趋零而增长。<br><br>求残差和关节峰速。允许误差时可用阻尼，严格路径则需换构型或重规划。<br><br>奇异构型 · §5.8 · Singularities · 书页 151 · PDF 159	craig-robotics::5
+已知末端载荷怎样求等效关节力矩？	用同点同系的扳手 F 与雅可比 J，外载广义力为 JᵀF。静止抵抗外载需取相反号并考虑重力。<br><br>比较 FᵀJq̇ 与 (JᵀF)ᵀq̇，同时明确力由谁施加给谁。<br><br>虚功法 · §5.9 · Static Forces In Manipulators · 书页 153 · PDF 161	craig-robotics::5
+质心惯量能直接用于关节轴吗？	先把惯量旋转到同一基。质心偏置 r 时增加 m[(rᵀr)I−rrᵀ]。<br><br>沿偏置方向的转动惯量增量应为零。<br><br>移轴定理 · §6.3 · Mass Distribution · 书页 167 · PDF 175	craig-robotics::6
+外推和内推各传递什么？	向外传递角速度、角加速度和线加速度以求惯性力，再向内累计邻杆作用和力矩，投影到关节轴。<br><br>单杆静止时绕铰点验算重力矩，检查重力是否重复施加。<br><br>牛顿欧拉递推 · §6.5 · Iterative Newton-Euler Dynamic Formulation · 书页 173 · PDF 181	craig-robotics::6
+静止起停的三次位置律如何缩放？	τ=t/T，q=q₀+Δq(3τ²−2τ³)。峰速为 1.5倍位移绝对值除以 T，峰加速度为 6倍位移绝对值除以 T²。<br><br>接上静止段时端点加速度有跳变。若要连续加速度，可增加端点约束并提高次数。<br><br>三次轨迹 · §7.3 · Joint-Space Schemes · 书页 203 · PDF 211	craig-robotics::7
+只检查起点终点的逆解会漏掉什么？	中间点可能落入工作空间空洞、跨越分支或逼近奇异。关节空间直插也不保证工具直线。<br><br>对整段检查可达、分支连续、关节速度和碰撞。<br><br>笛卡尔插值 · §7.4 · Cartesian-Space Schemes · 书页 216 · PDF 224	craig-robotics::7
+小变形下关节柔度如何映射？	无预载、结构视作刚体时，末端柔度近似 J Kq⁻¹Jᵀ。它把外力映射成末端小位移。<br><br>在多个姿态施加相同载荷，比较柔度方向。还要检查连杆挠曲。<br><br>末端刚度 · §8.7 · Stiffness And Deflections · 书页 247 · PDF 255	craig-robotics::8
+怎样从期望阻尼比反求反馈增益？	对理想惯量 m 和 PD 闭环，特征式 ms²+Kd s+Kp。取 Kp=mωₙ²、Kd=2mζωₙ。<br><br>若已有黏性阻尼，先从所需总阻尼中扣除。再核查采样和饱和。<br><br>二阶响应 · §9.3 · Second-Order Linear Systems · 书页 264 · PDF 272	craig-robotics::9
+为什么把模型项与伺服项分开？	先求希望的加速度，再用惯量和偏置把它转成力矩。内层模型误差会破坏外层假定的二阶误差方程。<br><br>在轻载和重载两端复算响应，不能只验一个工作点。<br><br>控制律分解 · §9.5 · Control-Law Partitioning · 书页 273 · PDF 281	craig-robotics::9
+能量导数非正就能说明回到目标吗？	非正首先说明能量不增长。证明渐近收敛还要分析导数为零处能长期停留的运动。<br><br>无阻尼弹簧能量守恒但持续振荡，可作反例。<br><br>能量法 · §10.7 · Lyapunov Stability Analysis · 书页 303 · PDF 311	craig-robotics::10
+插入导向孔后如何切换任务约束？	在与接触面相适应的坐标中分配位置和力通道。接触状态变化时更新约束方向。<br><br>画出自由空间、首次接触、滑动三个阶段。约束法向上避免同时强制不相容的位置与力。<br><br>混合位置与力 · §11.4 · The Hybrid Position/Force Control Problem · 书页 323 · PDF 331	craig-robotics::11
+一条移动命令还隐含哪些状态？	工具、工件系、插补方式、速度、终点容差和外部信号共同决定执行结果。<br><br>将同一目标分别用关节点到点与工具直线重放，检查扫掠区域。<br><br>机器人语言 · §12.4 · Requirements Of A Robot Programming Language · 书页 344 · PDF 352	craig-robotics::12
+仿真通过后为什么还会整体偏移？	离线模型与现场工装、基座和工具间的注册误差会传入所有目标。<br><br>比较多组姿态的误差方向，区分固定工装偏移和随腕转动的工具偏移。<br><br>离线编程 · §13.2 · Central Issues In Olp Systems · 书页 355 · PDF 363	craig-robotics::13
+半角代换漏掉哪个角？	t=tan(θ/2) 可把三角式转成有理式。θ=π 模 2π 时没有有限 t。<br><br>把这一角度单独代回原式。<br><br>半角代换 · §A · Trigonometric identities · 书页 372 · PDF 380	craig-robotics::A
+为什么存在多套三角度约定？	先区分相邻轴不同的轴序，再区分固定轴和动轴。角序和旋转语义都决定结果。<br><br>从姿态矩阵往返，验矩阵一致即可，奇异处三元组不唯一。<br><br>角序核验 · §B · The 24 angle-set conventions · 书页 374 · PDF 382	craig-robotics::B
+a cosθ+b sinθ=c 如何先判可解？	令 r=√(a²+b²)。r&gt;0 时化为 r cos(θ−atan2(b,a))=c，检查 c 的绝对值是否超过 r。<br><br>r=0 时单独检查 c，零则任意角都可，否则无解。<br><br>单角求解 · §C · Some inverse-kinematic formulas · 书页 377 · PDF 385	craig-robotics::C
