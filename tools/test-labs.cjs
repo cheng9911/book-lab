@@ -8,6 +8,13 @@ const data=JSON.parse(read('lessons.js').split('const course = ')[1].trim().slic
 const cards=JSON.parse(read('data.js').split('const bookData = ')[1].trim().slice(0,-1))
 const {lessons:L,chapters:C,refs}=data
 const near=(x,y,t=1e-7)=>assert.ok(Math.abs(x-y)<=t*Math.max(1,Math.abs(y)),x+' vs '+y)
+const ex=trajectory('s',[10,10,20,30])
+near(ex.vp,9.085602964)
+near(ex.ap,16.509636244)
+near(ex.vp*ex.T/2,10)
+near(ex.state(ex.T/4)[2],ex.ap)
+near(ex.state(ex.T/2)[1],ex.vp)
+
 for(const [k,a] of Object.entries(C)){
  assert.deepEqual(a.lessons,cards.ch[k].c)
  for(const [i,r] of Object.entries(cards.ch[k].toc))assert.deepEqual(refs.sections[i],r)

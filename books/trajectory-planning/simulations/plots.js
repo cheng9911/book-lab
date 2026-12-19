@@ -20,10 +20,10 @@ function experiment(id,L){
  const lab=document.getElementById('lab'),$=s=>lab.querySelector(s),p=L.lab
  const isS=id==='3.4',isZ=id==='7.4.2'
  const fields=p?[[p.x,p.min,p.max,p.step,p.value]]:isS?
- [['行程 mm',0,500,1,100],['限速 mm/s',5,500,5,200],['限加速度 mm/s²',50,2000,10,500],['限 jerk mm/s³',100,20000,100,5000]]:
+ [['行程 mm',0,500,1,100],['限速 mm/s',5,500,5,200],['限加速度 mm/s²',10,2000,10,500],['限 jerk mm/s³',10,20000,10,5000]]:
  isZ?[['设计频率 Hz',1,40,.1,8],['阻尼比',0,.45,.01,.05],['实际 / 设计频率',.6,1.4,.01,1.1]]:
  [['位移 mm',-300,300,1,100],['时长 s',.1,4,.01,1.2]]
- const presets=isS?{'临界达速':[100,200,500,5000],'极短行程':[5,200,500,5000],'短程有平顶':[50,200,500,5000],'低限速':[10,20,500,5000],'长程巡航':[150,200,500,5000]}:isZ?{'无失配':[8,.05,1],'高 10%':[8,.05,1.1],'低 10%':[8,.05,.9]}:{}
+ const presets=isS?{'临界达速':[100,200,500,5000],'原书例 3.13':[10,10,20,30],'极短行程':[5,200,500,5000],'短程有平顶':[50,200,500,5000],'低限速':[10,20,500,5000],'长程巡航':[150,200,500,5000]}:isZ?{'无失配':[8,.05,1],'高 10%':[8,.05,1.1],'低 10%':[8,.05,.9]}:{}
  lab.innerHTML=`<div class="fields">${fields.map(([s,l,h,k,v],i)=>`<label>${s}<input aria-label="${s} 数值" type="number" min="${l}" max="${h}" step="${k}" value="${v}" id="v${i}"><input type="range" aria-label="${s}" min="${l}" max="${h}" step="${k}" value="${v}" id="r${i}"></label>`).join('')}</div>
  <div class="toolbar">${Object.keys(presets).map(k=>`<button data-key="${k}">${k}</button>`).join('')}</div>
  <div class="toolbar">${p?'':'<button class="solid" id="play">播放动画</button><button id="pause">暂停</button>'}<button id="reset">重置</button>${p||isZ?'':`<label><input type="checkbox" id="compare">对比${isS?'梯形速度':'三次运动律'}</label>`}</div>
