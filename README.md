@@ -1,6 +1,6 @@
 # 工程书架 · Book Lab
 
-[打开书架](https://cheng9911.github.io/book-lab/) · [轨迹规划学习台](https://cheng9911.github.io/book-lab/books/trajectory-planning/)
+[打开书架](https://books.jcsun.cc/) · [轨迹规划学习台](https://books.jcsun.cc/books/trajectory-planning/)
 
 每本书有独立的学习台、笔记和配套资源。所有交互在浏览器本地运行，复习记录按书分开保存。
 
@@ -27,4 +27,3 @@ python skills/plan-robot-trajectories/scripts/profile.py 0 100 200 500 5000 --ki
 2. 在 `catalog.js` 增加条目，书名、作者和主题可用于搜索。shortcuts 指向书内锚点，resources 指向本书文件。
 3. 笔记和技能分别放在 `notes/<slug>/`、`skills/<skill-name>/`。公开前检查压缩包、路径和数据范围。
 4. 在根目录用 `python -m http.server 8080 --bind 127.0.0.1` 本地预览。推送到 main 后由 GitHub Pages 发布根目录。
-
