@@ -42,3 +42,4 @@ for(const [id,lesson] of Object.entries(lessons)){
 }
 
 require('./area-figures.cjs')(base)
+require('./intro-figures.cjs')(base)

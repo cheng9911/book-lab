@@ -42,8 +42,8 @@ function sourceTable(){
 }
 function layerArticle(g){
  const byKey=k=>partFor(unit,k)
- const graphic=['3.2','3.4','3.4.3'].includes(current)?`<figure><img src="figures/area-${current}.svg" width="512" height="224" alt="${({'3.2':'两块三角形各 40 mm，0.4 秒时碰到限速','3.4':'加速和减速各 50 mm，中点达到 200 mm/s','3.4.3':'两侧各 2.5 mm，峰速约 31.50 mm/s'})[current]}">
- <figcaption>自编算例　·　${({'3.2':'80 mm 临界行程，理想梯形退化为三角形','3.4':'100 mm 双 S，峰顶没有水平线段','3.4.3':'5 mm 双 S，图中纵轴按实际峰速缩放'})[current]}</figcaption></figure>`:''
+ const graphic=g.graphic?`<figure><img src="figures/${g.graphic}" width="512" height="224" alt="${esc(g.caption)}">
+ <figcaption>自编算例　·　${esc(g.caption)}</figcaption></figure>`:''
  function section(k){
   const part=byKey(k)
   const links=current==='3.4'&&['stages','lab','example','derive'].includes(k)?

@@ -40,10 +40,10 @@ for i,v in G.items():
     save(notes/image,read(book/image))
     illustrated=body.replace('## 07 图形可视化','## 07 图形可视化\n\n!['+v['title']+' · 参数图](../'+image+')')
     if 'guide' in v:
-        name='area-'+i+'.svg'
+        name=v['guide'].get('graphic','area-'+i+'.svg')
         if (book/'figures'/name).exists():
             save(notes/'figures'/name,read(book/'figures'/name))
-            illustrated=illustrated.replace('## 02 研究背景',f'![速度图的两部分面积](../figures/{name})\n\n## 02 研究背景')
+            illustrated=illustrated.replace('## 02 研究背景',f'![{v["guide"].get("caption","示意图")}](../figures/{name})\n\n## 02 研究背景')
         q,a=v['guide']['check']
         _,s,t=data['refs']['sections'][i]
         supplement=f'\n\n**小节起点**　书页 {s}，PDF {t}。\n\n'+ '\n'.join(f'- {label} · 书页 {x}，PDF {y}' for x,y,label in data['refs']['checkedClaims'][i])
@@ -80,3 +80,7 @@ for folder,name in [(notes,'notes'),(skill,'skill'),(book/'codes','codes')]:
         for path,raw in src.items():z.writestr(zipfile.ZipInfo(path),raw,compress_type=zipfile.ZIP_DEFLATED)
     with zipfile.ZipFile(book/(name+'.zip')) as z:assert {s:z.read(s) for s in z.namelist()}==src
     print(name,len(src),'verified')
+
+# Use the same reviewed prompts on the graph and in both flashcard formats.
+import runpy
+runpy.run_path(str(Path(__file__).with_name('sync-review.py')))
