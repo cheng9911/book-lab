@@ -85,6 +85,7 @@ for(const [id,c] of Object.entries(cards)){
  if(chars<(main[id]?1900:480))throw Error('content review needed '+id+' '+chars)
  min=Math.min(min,chars)
 }
+require('./reading.cjs')(graph,refs)
 const cssdir=path.resolve(__dirname,'node_modules/katex')
 const css=fs.readFileSync(cssdir+'/dist/katex.min.css','utf8').replace(/,url\(fonts\/[^)]*\.(woff|ttf)\) format\("[^"]+"\)/g,'')
 write('math/katex.min.css',css)

@@ -39,6 +39,17 @@ for i,v in G.items():
     image='figures/'+i+'.svg'
     save(notes/image,read(book/image))
     illustrated=body.replace('## 07 图形可视化','## 07 图形可视化\n\n!['+v['title']+' · 参数图](../'+image+')')
+    if 'guide' in v:
+        name='area-'+i+'.svg'
+        if (book/'figures'/name).exists():
+            save(notes/'figures'/name,read(book/'figures'/name))
+            illustrated=illustrated.replace('## 02 研究背景',f'![速度图的两部分面积](../figures/{name})\n\n## 02 研究背景')
+        q,a=v['guide']['check']
+        _,s,t=data['refs']['sections'][i]
+        supplement=f'\n\n**小节起点**　书页 {s}，PDF {t}。\n\n'+ '\n'.join(f'- {label} · 书页 {x}，PDF {y}' for x,y,label in data['refs']['checkedClaims'][i])
+        supplement+=f'\n\n### 自检\n\n{q}\n\n**解答**　{a}'
+        illustrated+=supplement
+        body+=supplement
     save(notes/'02 核心概念卡片'/v['note'],wikilinks(illustrated)+'\n\n## 关联阅读\n\n'+related+'\n\n[['+back+']] · [[全书总览地图]]')
     save(skill/'references'/'lessons'/(i+'.md'),normal(body)+'\n\n[返回章节](../ch'+v['chapter']+'.md)')
 for k,ch in C.items():

@@ -82,3 +82,64 @@ dialog::backdrop{background:#0b292966}#close{float:right}#body input[type=search
  #get{padding:0}
 }
 @media print{header,aside,button,.jump,.toolbar{display:none!important}#layout{display:block}main{padding:0}pre{white-space:pre-wrap;max-height:none}}
+/* Five-step reading pilot */
+#chapters .begin{font-weight:650;background:#e2f0e8;color:var(--green);margin:12px 0 3px}
+.path-card{margin:22px 0 36px;padding:24px;background:#f0f7f3;border-top:3px solid #227467}
+.path-card h2{margin:.25em 0}.path-card li{margin-bottom:14px}.path-card b,.task b,.task a{display:block}
+.path-card a:not(.pill){color:var(--ink)}.path-card b,.task b{color:var(--green)}
+.guided main{max-width:calc(780px + 8vw);padding-inline:4vw}
+.guided h1{margin-bottom:4px}
+.stepline{font-size:14px;letter-spacing:.02em}
+.lead h2{margin:24px 0 8px;font-size:clamp(20px,2vw,25px);line-height:1.45}
+.lead p{margin:10px 0}.lead p:first-of-type{font-size:1.08em}
+.lead p:has(>strong:first-child){color:#405854;font-size:15px}
+.prereqs{margin:16px 0;border-left:3px solid #9ec9b9;padding:0 14px}
+.term{font-size:15px}.term summary,.self summary{color:var(--green);cursor:pointer;font-weight:600}
+.term button{margin:0 0 6px 12px;padding:1px 8px}
+.readby{display:flex;align-items:center;gap:10px;border-top:1px solid var(--line);padding-top:16px;margin:20px 0}
+.readby b{margin-right:auto;font-size:19px}.readby button{padding:.2em .7em}
+.guided figure{margin:10px 0 20px}.guided figure img{height:auto;width:100%;display:block;max-width:620px;margin:auto}.guided figcaption{text-align:center;margin-top:6px}
+.guided table{max-width:100%}.guided th,.guided td{white-space:normal;min-width:72px;padding:9px}
+.self{background:#fff6e8;border-left:3px solid #e3a35c;padding:15px 19px;margin:24px 0}
+.self p,.next p{margin:6px 0}.self strong{color:#954b10}
+.layer{border-top:1px solid var(--line)}
+.layer>summary{cursor:pointer;padding:15px 0;font-size:19px;color:var(--green);font-weight:650}
+.layer>summary small{display:block;margin-left:22px;font-weight:400}
+.layer[open]{padding-bottom:28px}.layer[open]>summary{background:#f3f8f5;padding-left:12px}
+.layer section{padding-top:16px}.layer section h2{font-size:20px}
+.next{margin-top:16px;background:#e7f4ee;padding:18px 22px;border-radius:9px}
+.next a{display:block;font-weight:650;font-size:18px}
+.links{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;margin:12px 0}
+.task{margin:8px 0}.task b{padding-left:7px}.task a{padding:4px 10px}.task br{display:none}
+#fold{border:0;padding:3px 6px}#fold b{display:none}
+.return{margin-bottom:14px;background:var(--light)}
+@media(min-width:1101px){
+ .guided.focused #layout{grid-template-columns:clamp(236px,20vw,296px) minmax(0,1fr) 70px}
+ .guided.focused #outline>*:not(#fold),.guided.focused #fold span{display:none}
+ .guided.focused #fold b{display:inline}
+}
+@media(max-width:840px){
+ .guided main{padding-inline:5vw}.guided .crumb{font-size:13px;gap:5px}
+ .lead h2{margin-top:16px}.lead p:first-of-type{font-size:16px}
+ .guided th,.guided td{font-size:13px;padding:6px}.path-card{padding:14px}
+}
+@media print{
+ .guided main{max-width:none;padding:0}
+ .guided details::details-content{display:block;content-visibility:visible}
+ .guided .katex-display,.guided table,.guided pre{overflow:visible;white-space:normal}
+ .guided pre{white-space:pre-wrap;overflow-wrap:anywhere;color:#102f31;background:none}
+ .guided img,.guided tr,.guided .plot{break-inside:avoid}
+}
+
+.on-demand{border:1px solid #c8ddd4;border-radius:9px;margin-top:16px;padding:12px 16px}
+.on-demand>summary{color:var(--green);font-weight:650;cursor:pointer}
+.on-demand small{font-weight:400}
+.guided .katex-display{max-width:100%;overflow-x:auto}
+@media print{.guided .katex-display{overflow:visible;font-size:90%}}
+
+.lead h2{text-wrap:balance}
+.guided .lead p{overflow-wrap:normal}
+.guided #sec1 h3{font-size:19px;margin:22px 0 8px}
+.guided #sec1 th,.guided #sec1 td{font-variant-numeric:tabular-nums}
+.guided .layer .links a{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:560px){.guided #sec1 table{white-space:normal}.guided #sec1 th,.guided #sec1 td{min-width:64px}}

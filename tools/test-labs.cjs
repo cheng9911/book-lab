@@ -44,4 +44,19 @@ near(trajectory('trap',[100,200,500,5000]).T,.9)
 near(poly(5,[100,1.2]).state(.6)[1],156.25)
 near(shape([8,.05,1]).R,0);near(shape([8,.05,1.1]).R,.14320946)
 assert.throws(()=>poly(5,[0,0]));assert.throws(()=>trajectory('s',[1,0,2,3]));assert.throws(()=>shape([2,1,1]))
+assert.deepEqual(data.pathway.steps.map(s=>s.id),['1.1','1.6','3.2','3.4','3.4.3'])
+assert.equal(data.route.length,9)
+for(const {id} of data.pathway.steps){
+ const u=L[id]
+ assert.ok(u.guide.question.endsWith('？')&&u.guide.answer&&refs.checkedClaims[id].length)
+ assert.deepEqual(u.parts.map(p=>p.key).sort(),Object.values(data.pathway.layers).flat().sort())
+ u.parts.forEach((p,i)=>assert.ok(p.legacy===i&&p.origin&&p.layer))
+}
+for(const [D,cruise,peak] of [[5,0,5000*Math.cbrt(5/10000)**2],[100,0,200],[120,.1,200],[150,.25,200]]){
+ const plan=trajectory('s',[D,200,500,5000])
+ near(plan.vp,peak);near(plan.H[3],cruise)
+ near(plan.state((plan.T-cruise)/2)[0],(D-peak*cruise)/2)
+ near((plan.T+cruise)/2*peak,D)
+}
+near(trajectory('trap',[80,200,500,5000]).state(.4)[0],40)
 console.log(Object.keys(L).length,'lessons,',Object.keys(refs.sections).length,'headings,',Object.keys(C).length,'chapters and appendices. Lab checks passed.')

@@ -40,3 +40,5 @@ for(const [id,lesson] of Object.entries(lessons)){
  const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 630 ${charts.length*gap}" width="630" height="${charts.length*gap}" ${style} fill="#1d3c3b"><rect width="100%" height="100%" fill="#f5f9f7"/>${charts.map((c,i)=>`<g transform="translate(0 ${i*gap})">${c}</g>`).join('')}</svg>\n`
  fs.writeFileSync(path.join(base,'figures',id+'.svg'),svg)
 }
+
+require('./area-figures.cjs')(base)
