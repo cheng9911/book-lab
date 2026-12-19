@@ -1,0 +1,4 @@
+interface:
+  display_name: "机器人与自动机械轨迹规划"
+  short_description: "用运动规律、样条、进给与振动分析方法设计轨迹并审查实现"
+  default_prompt: "请用 $plan-robot-trajectories 选择运动规律，推导参数并检查约束。"
