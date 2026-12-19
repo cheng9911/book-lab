@@ -1,6 +1,6 @@
 # 工程书架 · Book Lab
 
-[打开书架](https://books.jcsun.cc/) · [轨迹规划学习台](https://books.jcsun.cc/books/trajectory-planning/)
+[打开书架](https://books.jcsun.cc/) · [轨迹规划学习台](https://books.jcsun.cc/books/trajectory-planning/) · [新增书籍与更新数据的工作流](WORKFLOW.md)
 
 每本书有独立的学习台、笔记和配套资源。所有交互在浏览器本地运行，复习记录按书分开保存。
 
@@ -21,9 +21,6 @@ python skills/plan-robot-trajectories/scripts/profile.py 0 100 200 500 5000 --ki
 
 仓库不含原书 PDF 或其全文数据。学习台支持选择自己的 PDF 在当前页面跳转，页码以 513 页版本为准。试算只用于运动学复核，具体应用还需要验证驱动及结构约束。
 
-## 添加一本书
+## 维护书架
 
-1. 新增 `books/<slug>/index.html` 和该书的数据与资源。用相对链接返回书架，为 localStorage 选择唯一键。
-2. 在 `catalog.js` 增加条目，书名、作者和主题可用于搜索。shortcuts 指向书内锚点，resources 指向本书文件。
-3. 笔记和技能分别放在 `notes/<slug>/`、`skills/<skill-name>/`。公开前检查压缩包、路径和数据范围。
-4. 在根目录用 `python -m http.server 8080 --bind 127.0.0.1` 本地预览。推送到 main 后由 GitHub Pages 发布根目录。
+新增书籍、补充概念卡、勘误或换版时，请按 [工程书架维护工作流](WORKFLOW.md) 确定受影响的文件。文档包含目录和数据字段说明、发布前检查清单、飞书备份步骤及可复制的维护指令。
