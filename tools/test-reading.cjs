@@ -47,6 +47,23 @@ const url=process.env.BOOK_URL||pathToFileURL(path.resolve(__dirname,'../books/t
     await p.click('#mini');await p.click('#body a[href="#3.4/derive"]')
     await fits('#sec5')
    }
+   await go('3.4/6')
+   for(const [preset,speed,accel] of [
+    ['极短行程','未达限速，无巡航段','未达加速度上限，无恒加速平台'],
+    ['加速度临界','未达限速，无巡航段','刚好触及加速度上限，无恒加速平台'],
+    ['短程有平顶','未达限速，无巡航段','达到加速度上限，有恒加速平台'],
+    ['低限速','达到限速，有巡航段','未达加速度上限，无恒加速平台'],
+    ['临界达速','刚好达到限速，无巡航段','达到加速度上限，有恒加速平台']
+   ]){
+    await p.click('[data-key="'+preset+'"]')
+    const result=await p.innerText('#stats')
+    assert(result.includes(speed)&&result.includes(accel),result)
+    assert.equal(await p.locator('#curves svg').count(),4)
+    assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1))
+   }
+   await p.fill('#v0','0')
+   assert.match(await p.innerText('#stats'),/零行程，维持静止/)
+   await p.click('[data-key="临界达速"]')
    console.log(width,'first screen, path, widths and menu passed')
   }
   for(const [n,k] of [[5,'derive'],[6,'lab'],[9,'code'],[13,'exercise']]){

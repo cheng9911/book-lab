@@ -59,6 +59,19 @@ for(const [D,cruise,peak] of [[5,0,5000*Math.cbrt(5/10000)**2],[100,0,200],[120,
  near(plan.state((plan.T-cruise)/2)[0],(D-peak*cruise)/2)
  near((plan.T+cruise)/2*peak,D)
 }
+// Equal zero-duration segments can correspond to different active bounds.
+for(const [D,V,vp,ap,flat,cruise] of [
+ [5,200,31.498026247,396.850262992,0,0],
+ [10,200,50,500,0,0],
+ [50,200,135.078105936,500,.17015621187,0],
+ [10,20,20,Math.sqrt(20*5000),0,.5-2*Math.sqrt(20/5000)],
+ [10,50,50,500,0,0],
+ [15,50,50,500,0,.1]
+]){
+ const p=trajectory('s',[D,V,500,5000])
+ near(p.vp,vp);near(p.ap,ap);near(p.H[1],flat);near(p.H[5],flat);near(p.H[3],cruise)
+ near(p.state(p.H[0])[2],ap);near(p.state(p.T/2)[1],vp);near(p.state(p.T/2)[0],D/2)
+}
 const boundary=trajectory('s',[100,200,500,5000])
 near(boundary.state(.1)[1],25)
 near(boundary.state(.4)[1],175)

@@ -23,7 +23,7 @@ function experiment(id,L){
  [['行程 mm',0,500,1,100],['限速 mm/s',5,500,5,200],['限加速度 mm/s²',10,2000,10,500],['限 jerk mm/s³',10,20000,10,5000]]:
  isZ?[['设计频率 Hz',1,40,.1,8],['阻尼比',0,.45,.01,.05],['实际 / 设计频率',.6,1.4,.01,1.1]]:
  [['位移 mm',-300,300,1,100],['时长 s',.1,4,.01,1.2]]
- const presets=isS?{'临界达速':[100,200,500,5000],'原书例 3.13':[10,10,20,30],'极短行程':[5,200,500,5000],'短程有平顶':[50,200,500,5000],'低限速':[10,20,500,5000],'长程巡航':[150,200,500,5000]}:isZ?{'无失配':[8,.05,1],'高 10%':[8,.05,1.1],'低 10%':[8,.05,.9]}:{}
+ const presets=isS?{'临界达速':[100,200,500,5000],'原书例 3.13':[10,10,20,30],'极短行程':[5,200,500,5000],'加速度临界':[10,200,500,5000],'短程有平顶':[50,200,500,5000],'低限速':[10,20,500,5000],'长程巡航':[150,200,500,5000]}:isZ?{'无失配':[8,.05,1],'高 10%':[8,.05,1.1],'低 10%':[8,.05,.9]}:{}
  lab.innerHTML=`<div class="fields">${fields.map(([s,l,h,k,v],i)=>`<label>${s}<input aria-label="${s} 数值" type="number" min="${l}" max="${h}" step="${k}" value="${v}" id="v${i}"><input type="range" aria-label="${s}" min="${l}" max="${h}" step="${k}" value="${v}" id="r${i}"></label>`).join('')}</div>
  <div class="toolbar">${Object.keys(presets).map(k=>`<button data-key="${k}">${k}</button>`).join('')}</div>
  <div class="toolbar">${p?'':'<button class="solid" id="play">播放动画</button><button id="pause">暂停</button>'}<button id="reset">重置</button>${p||isZ?'':`<label><input type="checkbox" id="compare">对比${isS?'梯形速度':'三次运动律'}</label>`}</div>
@@ -53,7 +53,9 @@ function experiment(id,L){
   duration=obj.T
   let summary='',names=['位置 mm','速度 mm/s','加速度 mm/s²','加加速度 mm/s³']
   if(isS){
-   summary=`<b>总时长 ${fmt(duration)} s　峰速 ${fmt(obj.vp)}　峰加速度 ${fmt(obj.ap)}</b><br>七段时长（s）　${obj.H.map(fmt).join(' / ')}<br>${duration===0?'零行程，维持静止。':(obj.H[3]>0?'有巡航段':'无巡航段')+' · '+(obj.H[1]>1e-10?'有恒加速平台':'无恒加速平台')+' · '+(Math.abs(obj.vp-v[1])<1e-8?'达到限速':'未达限速')}`
+   const speed=obj.H[3]>0?'达到限速，有巡航段':Math.abs(obj.vp-v[1])<1e-8?'刚好达到限速，无巡航段':'未达限速，无巡航段'
+   const accel=obj.H[1]>1e-10?'达到加速度上限，有恒加速平台':Math.abs(obj.ap-v[2])<1e-8?'刚好触及加速度上限，无恒加速平台':'未达加速度上限，无恒加速平台'
+   summary=`<b>总时长 ${fmt(duration)} s　峰速 ${fmt(obj.vp)} mm/s　峰加速度 ${fmt(obj.ap)} mm/s²</b><br>七段时长（s）　${obj.H.map(fmt).join(' / ')}<br>${duration===0?'零行程，维持静止。':speed+'。<br>'+accel+'。'}`
   }else if(isZ){
    const {a,b,d,R,at}=obj
    summary=`<b>残振　ZV ${fmt(100*R)}%　ZVD ${fmt(100*R*R)}%</b><br>延迟 ${fmt(d*1000)} / ${fmt(d*2000)} ms<br>ZV 权重　${[a,b].map(fmt).join(' / ')}<br>ZVD 权重　${[a*a,2*a*b,b*b].map(fmt).join(' / ')}<br>灰虚线为原响应，绿线为 ZV，橙线为 ZVD。`
