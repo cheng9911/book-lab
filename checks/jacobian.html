@@ -1,0 +1,72 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>伸直的手臂 · Craig §5.7–5.10</title>
+<style>
+*{box-sizing:border-box}body{background:#f6f6f0;margin:0;color:#183642;font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif}main{max-width:1040px;margin:auto;padding:24px}header{padding-bottom:14px;border-bottom:1px solid #bccdc9}small{font-weight:650;color:#0a7164;letter-spacing:.05em}h1{line-height:1.35}h1,h2,p{margin:0}h1{font-size:clamp(24px,4vw,35px);margin:3px 0 7px}h2{font-size:20px}section,article,aside{border:1px solid #d4dfdb;padding:16px;border-radius:15px;background:white}section,aside,.pair{margin-top:16px}.pair,.ranges{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}.ranges{grid-template-columns:repeat(3,1fr);margin-top:15px}article,section,.ranges>*{min-width:0}.row{display:flex;flex-wrap:wrap;gap:8px}button{font:inherit;font-size:15px;padding:7px 12px;cursor:pointer;border:1px solid #669d96;background:white;color:#085952;border-radius:9px}button:hover,button[aria-pressed=true]{background:#086d63;color:white}input{width:100%;accent-color:#087366;margin:6px 0;display:block}output{font-weight:700;color:#076e60;float:right}svg{display:block;width:100%;background:#f8faf9;border-radius:10px;margin:.6em 0}article p{font-size:15px}@media(min-width:721px) and (max-width:960px){article h2+p{min-height:3.4em}}strong{color:#aa4224}b{color:#006b63}code{display:block;font:600 16px/1.6 ui-monospace,Consolas,monospace;overflow-wrap:anywhere;padding:8px 10px;background:#eff5f1;border-radius:7px;margin:6px 0}aside{background:#173d44;color:white}aside details{margin-top:.5em;color:#e3f7e9}summary{cursor:pointer;font-weight:bold}footer{font-size:14px;margin-top:14px;color:#496168}
+@media(max-width:720px){main{padding:14px}.pair,.ranges{grid-template-columns:1fr}.ranges{gap:6px}article,section{padding:12px}}@media print{body{background:white}section .row,input{display:none}.pair{grid-template-columns:1fr 1fr}aside,aside details{color:#183642;background:white}article,aside{break-inside:avoid}main{padding:0}}
+
+select{font:inherit;color:#153a46;border:1px solid #779996;border-radius:8px;padding:5px 10px;min-height:42px}table{border-collapse:collapse;width:100%;font-size:clamp(13px,2.4vw,18px);text-align:center;font-variant-numeric:tabular-nums}td,th{padding:8px 2px;border-bottom:1px solid #d7e1e0}th{color:#567676;font-size:14px}td.hot{background:#ffe8cd;color:#8e300c}#explain{margin:10px 0}h2{font-size:19px}.strip{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.strip svg{aspect-ratio:1/1}#info{font-size:15px;margin-top:8px}.pair{align-items:stretch}#fixture{color:#91502b}#result{background:#173d44;color:white;padding:12px;border-radius:12px;margin:14px 0 4px}#matrix{padding:10px 0}#badge{display:inline-block;border:1px solid #fff;border-radius:6px;font-size:14px;padding:2px 7px;margin-right:5px}.pair strong{color:#9c4825} .row+ .row{margin-top:10px}#result p{margin:4px 0}#result strong{color:#ffcd92}#result span{font-weight:600}details p{margin-top:8px}@media(max-width:480px){select{font-size:16px}.strip{gap:2px}button{font-size:14px;padding:6px 9px}article p{font-size:15px}}
+
+#drawing{max-width:510px;margin:auto}#drawing svg{margin:.25em auto}article{min-width:0}#bench{padding:12px;background:#e8f4ef;border-radius:9px;margin:10px 0}article p+p{margin-top:6px}table{font-size:15px}article summary{font-size:15px}button.active{background:#086d63;color:white}#note{min-height:3em;margin-top:12px}
+
+#out{background:#ecf5ec;padding:10px 14px;border-radius:10px;margin-top:12px}#out p+ p{margin-top:5px}#j{font:15px/1.65 monospace;white-space:pre;margin:4px 0;overflow:auto}svg text{font:15px system-ui;fill:#3d5963}#state{font-weight:bold}svg{max-height:365px}article details{padding-top:8px}.ranges label{font-size:15px}#out,#power{font-variant-numeric:tabular-nums}header p{max-width:850px}
+.book-links{display:flex;justify-content:space-between;gap:4px 12px;flex-wrap:wrap;font-size:14px}.book-links a{font-weight:600;color:#066957;text-decoration:none;padding:4px 0}.book-links a:hover{text-decoration:underline}.book-ref{color:#53676d;font-size:13px;margin:3px 0 14px}@media print{.book-links{display:none}}</style>
+<main><div class="book-links"><a href="./#craig-robotics">← 交互复算</a><a href="../books/craig-robotics/#chapter-5">机器人学导论 · 第 5 章 →</a></div><div class="book-ref">§5.7–5.10 · 书 149–157 / PDF 157–165</div><header><small>CRAIG　/　第 5 章　·　平面两杆　/　独立核查</small>
+<h1>手臂伸直后，还能往哪动？</h1>
+<p>两根杆摆成一直线，两个转轴瞬时都只能带着尖端横向走。沿杆的力对两个关节都没有力臂。切换「伸直向前」与「伸直横移」，看同一姿态下哪个方向能动。</p></header>
+<section><div class="row" id="presets"></div>
+<div class="ranges"><label>肩角 q₁ <output></output><input aria-label="肩角" type="range" min="-180" max="180" step="0.5"></label><label>肘角 q₂ <output></output><input aria-label="肘角" type="range" min="-180" max="180" step="0.5"></label><label>目标方位 φ <output></output><input aria-label="目标方位" type="range" min="-180" max="180" step="0.5"></label></div>
+<p id="info"></p><div id="out" aria-live="polite"><p id="state"></p><p id="rates"></p></div></section>
+<div class="pair"><article><h2>杆的位置与指定方向</h2><p>绿线为两根杆，橙箭头表示基座系目标方向。虚线圆表示最大伸展范围。</p>
+<svg id="arm" viewBox="0 0 364 354" role="img" aria-label="两杆当前位置与目标方向"></svg>
+<p id="torque"></p></article>
+<article><h2>哪些速度能用有限关节速率做到？</h2><p>令两关节速率的平方和不超过 1 (rad/s)²。绿色为尖端能达到的速度集合，橙点为目标。</p>
+<svg id="ellipse" viewBox="0 0 364 354" role="img" aria-label="末端线速度椭圆与目标速度"></svg>
+<p id="radius"></p></article></div>
+<section><h2>复算 · 目标与实际分开</h2>
+<p id="power"></p>
+<details><summary>看当前的雅可比、奇异值和取解方法</summary>
+<p>每列取从关节到尖端的向量，逆时针转 90°。第一列绕肩，第二列绕肘。下表按基座 x、y 分行，单位 m/rad。</p>
+<pre id="j"></pre><p id="cond"></p>
+<p>满秩时解 J q̇ = v。秩为一时，沿两列的公共直线投影，取最小范数解 q̇ = Jᵀv / ‖J‖²<sub>F</sub>。此时报告投影残差。若超出图中速率预算，两关节等比缩小，得到沿同方向的可实现速度。力矩单独按 τ = JᵀF 算。</p></details></section>
+<aside>自检 · 在「近伸直」下，肘角再向零靠近一半，保持肩角为肘角的负一半。尖端沿 x 轴向前，所需关节速率如何变？
+<details><summary>看解释</summary><p>等长时 x = 2L cos q₁。对时间求导，q̇₁ = −vₓ / (2L sin q₁)，q̇₂ = −2q̇₁。小角度减半时，分母也近似减半，所需速率约加倍。恰好伸直时，这一非零轴向目标已无精确解。</p></details></aside>
+<footer>第三版书 149–157 / PDF 157–165，练习 5.8 见书 160、381。自编数值。图中固定任务为二维位置。力与速度仅为虚功比较，忽略重力和动力学，未考虑材料强度、刚度、碰撞及真实轴限速。不能据此推出无限承载能力。</footer></main>
+<script>
+const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],{PI,cos,sin,hypot,sqrt,abs,max,min}=Math,rad=PI/180
+const sets=[['弯肘前伸',30,-60,0],['近伸直',1,-2,0],['伸直向前',0,0,0],['伸直横移',0,0,90],['折回肩点',0,180,0],['各向同性',0,-135,30,Math.SQRT2]]
+let L=.25,ratio=1
+function solve(a,b,t,k){
+const l=L*k,x1=l*cos(a),y1=l*sin(a),x2=L*cos(a+b),y2=L*sin(a+b),x=x1+x2,y=y1+y2,xx=.05*cos(t),yy=.05*sin(t)
+const A=-y,B=-y2,C=x,D=x2,d=l*L*sin(b),s=A*A+B*B+C*C+D*D,hi=sqrt((s+sqrt(max(0,s*s-4*d*d)))/2),lo=abs(d)/hi,one=lo<1e-12
+let f=A*xx+C*yy,g=B*xx+D*yy
+let u=one?f/s:(D*xx-B*yy)/d,v=one?g/s:(A*yy-C*xx)/d,U=200*f,V=200*g
+let speed=hypot(u,v),h=1/max(1,speed),p=(A*u+B*v),q=(C*u+D*v),err=hypot(xx-p,yy-q)
+return {x1,y1,x,y,xx,yy,A,B,C,D,d,hi,lo,one,u,v,U,V,p,q,err,h,speed}
+}
+const n=(v,m=3)=>(abs(v)<.5*10**(-m)?0:v).toFixed(m),vec=(x,y,m=3)=>'('+n(x,m)+', '+n(y,m)+')'
+function draw(){
+let [a,b,t]=all('input').map((r,i)=>{all('output')[i].textContent=r.value+'°';return +r.value*rad})
+let {x1,y1,x,y,xx,yy,A,B,C,D,d,hi,lo,one,u,v,U,V,p,q,err,h,speed}=solve(a,b,t,ratio)
+let lost=err>1e-9
+$('#info').textContent='杆长 '+n(L*ratio,4)+' m 与 0.2500 m　·　指定线速度 0.05 m/s，另考察同方向输出 10 N 的静力矩。'
+$('#state').innerHTML=one?(lost?'<strong>秩 1　·　指定速度无精确解</strong>，先去掉无法产生的分量。':'<b>秩 1　·　目标沿可动方向，有无穷多组解。</b>'):speed>1+1e-9?'<strong>秩 2　·　理论可解，超过图示速率预算。</strong>':'<b>秩 2　·　目标在速率预算内。</b>'
+$('#rates').textContent=(one?'最小范数最小二乘':'精确解')+' q̇ = '+vec(u,v)+' rad/s，范数 '+n(speed)+'，未限速残差 '+n(err,5)+' m/s。'
+$('#torque').textContent='尖端位置 '+vec(x,y,5)+' m。输出该力需关节力矩 '+vec(U,V)+' N·m。'
+$('#radius').textContent='目标 '+vec(xx,yy)+' m/s。按图示速率约束处理后为 '+vec(h*p,h*q)+' m/s（蓝点）。'
+$('#power').textContent='用实际速度核对功率。末端 F·v = '+n(200*h*(xx*p+yy*q),5)+' W，关节 τ·q̇ = '+n(h*(U*u+V*v),5)+' W。'+(lost?'直接用无法达到的目标速度会算错功率。':'')
+$('#j').textContent=[vec(A,B,6),vec(C,D,6)].join('\n')
+$('#cond').textContent='行列式 '+n(d,6)+' m²/rad²，奇异值 '+vec(hi,lo,6)+' m/rad。'+(one?'速度集合退化为线段。':'长短轴比 '+n(hi/lo,3)+'。')
+const green='#037563',orange='#ba4a1d',blue='#2053a4',mid=180,ym=177
+const cir=(x,y,r,c)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>',path=(p,c,w,extra='')=>'<path d="M'+p.join(' L')+'" fill="none" stroke="'+c+'" stroke-width="'+w+'" stroke-linecap="round" '+extra+'/>'
+const label=(x,y,s)=>'<text x="'+x+'" y="'+y+'">'+s+'</text>',axis=(unit,u,scale)=>path([[16,ym],[348,ym]],'#b0c4bf',1)+path([[mid,18],[mid,333]],'#b0c4bf',1)+label(341,169,'x')+label(188,22,'y')+label(10,24,unit)+path([[16,330],[16+scale*u,330]],'#335361',3)+label(16,318,u+' '+unit)
+let m=215,H=mid+m*x,K=ym-m*y
+let j=H+25*cos(t),k=K-25*sin(t)
+$('#arm').innerHTML=axis('m',.1,m)+'<circle cx="180" cy="177" r="'+(m*L*(1+ratio))+'" fill="none" stroke="#73958d" stroke-dasharray="4 5"/>'+path([[mid,ym],[mid+m*x1,ym-m*y1],[H,K]],green,8)+cir(mid,ym,9,'#163f49')+cir(mid+m*x1,ym-m*y1,8,'#163f49')+cir(H,K,6,orange)+path([[H,K],[j,k]],orange,3)+path([-.5,.5].map(l=>[j-9*cos(t+l),k+9*sin(t+l)]).flatMap((r,i)=>i?[[j,k],r]:[r]),orange,3)
+let e=195,poly=[]
+for(let i=0;i<=240;i++){let r=i*PI/120;poly.push([mid+e*(A*cos(r)+B*sin(r)),ym-e*(C*cos(r)+D*sin(r))])}
+$('#ellipse').innerHTML=axis('m/s',.1,e)+path(poly,green,2).replace('fill="none"','fill="#32af8d35"')+cir(mid+e*xx,ym-e*yy,6,orange)+cir(mid+e*h*p,ym-e*h*q,3,blue)
+}
+function preset(i){let [_,a,b,t,k]=sets[i];ratio=k||1;all('input').forEach((r,j)=>r.value=[a,b,t][j]);all('button').forEach((r,j)=>r.setAttribute('aria-pressed',j===i));draw()}
+sets.forEach(([name],i)=>{let b=document.createElement('button');b.id='pose'+i;b.textContent=name;$('#presets').append(b);b.onclick=()=>preset(i)})
+all('input').forEach(r=>r.oninput=()=>{all('button').forEach(b=>b.setAttribute('aria-pressed','false'));draw()})
+preset(1)
+</script></html>

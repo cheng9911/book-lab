@@ -1,0 +1,52 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>末端偏移来自哪里 · Craig 例 8.4 独立复核</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f5f1;color:#193741;font:16px/1.7 system-ui,"Microsoft YaHei",sans-serif}main{width:min(975px,93%);margin:24px auto}header{padding:22px 28px;border-radius:20px;background:#123842;color:white}header small{color:#a4dfce;letter-spacing:1px}h1{line-height:1.3;font-size:clamp(22px,4.6vw,34px);margin:12px 0}h2{font-size:19px;margin:0 0 10px}p{margin:10px 0}header p{margin-bottom:0}#panel{display:grid;grid-template-columns:1fr 1.45fr;gap:18px;margin-top:16px}section,aside{padding:20px;background:white;border:1px solid #d9e3dc;border-radius:18px;min-width:0}button{font:inherit;font-size:14px;background:#e5f1ec;border:none;color:#0a594f;border-radius:8px;padding:8px 11px;cursor:pointer}button:hover{background:#c7e9db}nav{display:flex;gap:6px;flex-wrap:wrap}input{width:100%;accent-color:#00716c;cursor:pointer;min-height:28px}output{float:right;font-weight:bold;color:#0c6a65}label{display:block;margin-top:15px}svg{display:block;width:100%}small,footer{font-size:14px;color:#526769}#sum{font-size:30px;font-weight:700;color:#114e58}#split{display:flex;height:16px;border-radius:4px;background:#e9a240;overflow:hidden}#share{background:#087875}#nums,#qa{font-variant-numeric:tabular-nums}b{color:#006a66}i{color:#995320;font-weight:600;font-style:normal}#qa{background:#f4f8f4;padding:12px;font-size:15px}aside{margin-top:16px}footer{margin:20px 5px}summary{font-weight:bold;cursor:pointer}table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:9px 5px;border-bottom:1px solid #dce8e7;text-align:right}td:first-child,th:first-child{text-align:left}.wide{overflow:auto}.wide table{min-width:450px}@media(max-width:735px){#panel{grid-template-columns:1fr}section:first-child{order:2}section,aside,header{padding:16px}main{margin:12px auto}.wide table{min-width:0}thead{display:none}td,td:first-child{display:flex;justify-content:space-between;align-items:center}td:first-child{background:#edf5f0;font-weight:600}td:nth-child(2):before{content:"内宽 / mm"}td:nth-child(3):before{content:"梁刚度 / N·m⁻¹"}td:nth-child(4):before{content:"梁下沉 / mm"}h1{margin:6px 0}header small{letter-spacing:0}}@media print{main{width:auto}section,aside{break-inside:avoid}*{print-color-adjust:exact}}
+.book-links{display:flex;justify-content:space-between;gap:4px 12px;flex-wrap:wrap;font-size:14px}.book-links a{font-weight:600;color:#066957;text-decoration:none;padding:4px 0}.book-links a:hover{text-decoration:underline}.book-ref{color:#53676d;font-size:13px;margin:3px 0 14px}@media print{.book-links{display:none}}</style><main><div class="book-links"><a href="./#craig-robotics">← 交互复算</a><a href="../books/craig-robotics/#chapter-8">机器人学导论 · 第 8 章 →</a></div><div class="book-ref">例 8.4 · 书 247–250 / PDF 255–258</div>
+<header><small>CRAIG　/　08　机构设计　·　例 8.4</small><h1>加厚连杆，为什么末端仍然下沉？</h1><p>横向力让方管弯曲，也会扭转减速器前面的细轴。试把输入轴直径加倍，再比较两种变形。</p></header>
+<div id="panel"><section><h2>改变一个条件</h2>
+<nav><button id="orig">题面尺寸</button><button id="thin">按印刷内宽</button><button id="double">轴径加倍</button><button id="even">两项相等</button></nav>
+<label for="diam">输入轴直径 <output id="dv"></output></label><input type="range" id="diam" min="5" max="18" value="5" step=".5">
+<label for="ratio">减速比 <output id="rv"></output></label><input type="range" id="ratio" min="10" max="220" value="10" step="0.01">
+<label for="wall">单边壁厚 <output id="tv"></output></label><input type="range" id="wall" min="2" max="18" value="10" step=".5">
+<label for="force">横向力 <output id="fv"></output></label><input type="range" id="force" min="10" max="120" value="100" step="5">
+<small>固定钢方管外宽 50 mm、臂长 500 mm，钢轴长 300 mm。按钮均由题面尺寸开始，只改所选一项。</small></section>
+<section aria-live="polite"><h2>末端沿力方向的位移</h2><div id="sum"></div>
+<svg viewBox="0 0 360 165" role="img" aria-label="未变形的水平线、轴扭转后的直线与再叠加梁弯曲后的曲线">
+<path d="M35 30H317" stroke="#6f8583" stroke-width="2" stroke-dasharray="5 4"/><path id="turn" stroke="#087875" stroke-width="4" fill="none"/><path id="bend" stroke="#db8719" stroke-width="3" fill="none"/>
+<circle cx="35" cy="30" r="12" fill="#183942"/><circle cx="35" cy="30" r="4" fill="white"/><path d="M334 30v94m-6-9 6 9 6-9" stroke="#25434a" stroke-width="2" fill="none"/>
+<g font-size="13" fill="#24494c"><text x="238" y="20">卸载基准</text><text x="326" y="21">F</text><text x="16" y="58">关节</text><text x="100" y="156">臂长 500 mm　·　变形放大示意</text></g></svg>
+<div id="split"><span id="share"></span></div><p id="nums"></p><p id="qa"></p><small>每次调参均把总下沉放大至图内同一高度，比较绝对位移请看读数。两条线接近时可能重叠。</small></section></div>
+<aside><h2>为什么三种读法不同？</h2><div class="wide"><table><thead><tr><th>固定 100 N 的对照</th><th>内宽 / mm</th><th>梁刚度 / N·m⁻¹</th><th>梁下沉 / mm</th></tr></thead><tbody>
+<tr><td>书 250 印值</td><td>40</td><td>369 000</td><td>约 0.27</td></tr><tr><td>保留内宽，恢复 L³</td><td>40</td><td>1 476 000</td><td>0.06775</td></tr><tr><td>再按两侧扣壁厚</td><td>30</td><td>2 176 000</td><td>0.04596</td></tr></tbody></table></div>
+<p>书 249 式 8.24 的分母为 4L³，书 250 式 8.25 代入时却写成 4(0.5)。常规单边壁厚 10 mm 在截面左右各占一次。上方所有动态计算均使用 L³。</p>
+<details><summary>看折算步骤和边界</summary><p>全用米、牛顿和弧度。弹性模量 E = 200 GPa，剪切模量 G = 75 GPa。实心圆轴的扭转刚度 k = Gπd⁴/(32 × 0.30)，理想齿轮使输出端等效刚度变为 n²k。末端载荷引入力矩 FL，引起转角 FL/(n²k)，再乘臂长 L 得末端偏移。</p><p>方管截面惯性矩 I = (外宽⁴ − 内宽⁴)/12，梁变形为 FL³/(3EI)。两项沿同一方向相加。图中距离根部比例为 u 的梁挠度取端点值的 u²(3−u)/2 倍。该结果基于小变形、刚性齿轮、静载与理想弹性，不含齿隙、轴承和支架变形。材料强度、疲劳和真实承载能力未评估。</p></details></aside>
+<footer>第 3 版 · 书 247–250 / PDF 255–258　｜　本站独立推导和重绘，仅供模型核查。原页疑点未经出版方确认。</footer></main>
+<script>
+const steps=document.querySelector('details')
+let wasOpen
+window.onbeforeprint=()=>{wasOpen=steps.open;steps.open=true}
+window.onafterprint=()=>steps.open=wasOpen
+function bends(F,L,d,n,B,t,E,G){
+ const w=B-2*t,ks=G*Math.PI*d**4/(32*.3),kb=E*(B**4-w**4)/(4*L**3),torque=F*L
+ const ko=ks*n*n,angle=torque/ko,b=1000*F/kb,s=1000*L*angle
+ return {w,ks,kb,torque,ko,angle,b,s,total:b+s,frac:1/(1+ko/(L*L*kb)),ratio:L*Math.sqrt(kb/ks)}
+}
+const el=id=>document.getElementById(id),ui=['diam','ratio','wall','force'].map(el)
+function redraw(){
+ let [d,n,t,F]=ui.map(a=>+a.value),a=bends(F,.5,d/1000,n,.05,t/1000,2e11,7.5e10)
+ ;[d+' mm',n+' ∶ 1',t+' mm',F+' N'].forEach((s,i)=>el(['dv','rv','tv','fv'][i]).value=s)
+ el('sum').textContent=a.total.toFixed(5)+' mm'
+ el('turn').setAttribute('d','M35 30L317 '+(30+100*a.frac))
+ let y='M35 30'
+ for(let j=1;j<=80;j++){let u=j/80;y+=' L'+(35+282*u)+' '+(30+100*(a.frac*u+(1-a.frac)*u*u*(3-u)/2))}
+ el('bend').setAttribute('d',y)
+ el('share').style.width=100*a.frac+'%'
+ el('nums').innerHTML='<b>轴扭转 '+a.s.toFixed(5)+' mm</b> · '+(a.frac*100).toFixed(2)+'%<br><i>梁弯曲 '+a.b.toFixed(5)+' mm</i> · '+(100-100*a.frac).toFixed(2)+'%'
+ el('qa').textContent=(Math.abs(a.frac-.5)<.001?'两项相近。':a.frac>.5?'轴的扭转贡献更大。':'梁的弯曲贡献更大。')+'内宽 '+Math.round(a.w*1000)+' mm。关节转角 '+(a.angle*1000).toFixed(4)+' mrad。当前尺寸下，两项相等时减速比约 '+a.ratio.toFixed(2)+'。'
+ return a
+}
+ui.forEach(i=>i.oninput=redraw)
+;['orig','thin','double','even'].forEach((s,i)=>el(s).onclick=()=>{ui.forEach((e,j)=>e.value=[i===2?10:5,i===3?188.32:10,i===1?5:10,100][j]);redraw()})
+redraw()
+</script></html>

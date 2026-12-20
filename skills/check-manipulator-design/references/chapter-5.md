@@ -30,15 +30,39 @@
 
 §5.9 · Static Forces In Manipulators · 书页 153 · PDF 161
 
+<!-- review:start -->
+## 本站补讲与交互复算
+
+### §5.2 速度在谁看来为零？
+
+点固定在转盘上，转盘坐标读数恒定。静止观察者还会看到原点速度和转动带来的 ω × r。半径 0.2 m、角速率 3 rad/s、轴心固定时，点的切向速率为 0.6 m/s。只有先注明相对哪个坐标系求导，再统一表达轴，才能将各项相加。
+
+Notation for Time-Varying Position and Orientation · 起页 135 / PDF 143
+
+### §5.6 上一杆的转动如何传到下一根轴？
+
+刚性连接上从 A 到 B 的速度递推为 v_B = v_A + ω × (p_B − p_A)。所有量须用同一组轴表达。若两点相隔 100 mm，角速度为绕 z 的 2 rad/s，位移沿正 x，则新增正 y 速度 200 mm/s。移动副还要加入沿自身轴的滑动速度。
+
+Velocity "Propagation" from Link to Link · 起页 144 / PDF 152
+
+### [手臂伸直后，还能往哪动？](https://books.jcsun.cc/checks/jacobian.html)
+
+让两杆逐渐伸直，比较能产生的末端速度与沿杆施力所需的关节力矩。
+
+§5.7–5.10 · 书 149–157 / PDF 157–165
+<!-- review:end -->
+
 ## 定位表
 
 | 节 | 主题 | 书页 | PDF |
 |---|---|---|---|
 | 5 | Jacobians: velocities and static forces | 135 | 143 |
 | 5.1 | Introduction | 135 | 143 |
+| 5.2 | Notation for Time-Varying Position and Orientation | 135 | 143 |
 | 5.3 | Linear And Rotational Velocity Of Rigid Bodies | 138 | 146 |
 | 5.4 | More On Angular Velocity | 141 | 149 |
 | 5.5 | Motion Of The Links Of A Robot | 144 | 152 |
+| 5.6 | Velocity "Propagation" from Link to Link | 144 | 152 |
 | 5.7 | Jacobians | 149 | 157 |
 | 5.8 | Singularities | 151 | 159 |
 | 5.9 | Static Forces In Manipulators | 153 | 161 |

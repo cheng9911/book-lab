@@ -1,0 +1,111 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>24 种转角约定 · Craig §2.8 与附录 B</title>
+<style>
+*{box-sizing:border-box}body{background:#f6f6f0;margin:0;color:#183642;font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif}main{max-width:1040px;margin:auto;padding:24px}header{padding-bottom:14px;border-bottom:1px solid #bccdc9}small{font-weight:650;color:#0a7164;letter-spacing:.05em}h1,h2,p{margin:0}h1{font-size:clamp(24px,4vw,35px);margin:3px 0 7px}h2{font-size:20px}section,article,aside{border:1px solid #d4dfdb;padding:16px;border-radius:15px;background:white}section,aside,.pair{margin-top:16px}.pair,.ranges{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}.ranges{grid-template-columns:repeat(3,1fr);margin-top:15px}article,section,.ranges>*{min-width:0}.row{display:flex;flex-wrap:wrap;gap:8px}button{font:inherit;font-size:15px;padding:7px 12px;cursor:pointer;border:1px solid #669d96;background:white;color:#085952;border-radius:9px}button:hover,button[aria-pressed=true]{background:#086d63;color:white}input{width:100%;accent-color:#087366;margin:6px 0;display:block}output{font-weight:700;color:#076e60;float:right}svg{display:block;width:100%;background:#f8faf9;border-radius:10px;margin:.6em 0}article p{font-size:15px}@media(min-width:721px) and (max-width:960px){article h2+p{min-height:3.4em}}strong{color:#aa4224}b{color:#006b63}code{display:block;font:600 16px/1.6 ui-monospace,Consolas,monospace;overflow-wrap:anywhere;padding:8px 10px;background:#eff5f1;border-radius:7px;margin:6px 0}aside{background:#173d44;color:white}aside details{margin-top:.5em;color:#e3f7e9}summary{cursor:pointer;font-weight:bold}footer{font-size:14px;margin-top:14px;color:#496168}
+@media(max-width:720px){main{padding:14px}.pair,.ranges{grid-template-columns:1fr}.ranges{gap:6px}article,section{padding:12px}}@media print{body{background:white}section .row,input{display:none}.pair{grid-template-columns:1fr 1fr}aside,aside details{color:#183642;background:white}article,aside{break-inside:avoid}main{padding:0}}
+
+select{font:inherit;color:#153a46;border:1px solid #779996;border-radius:8px;padding:5px 10px;min-height:42px}table{border-collapse:collapse;width:100%;font-size:clamp(13px,2.4vw,18px);text-align:center;font-variant-numeric:tabular-nums}td,th{padding:8px 2px;border-bottom:1px solid #d7e1e0}th{color:#567676;font-size:14px}td.hot{background:#ffe8cd;color:#8e300c}#explain{margin:10px 0}h2{font-size:19px}.strip{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.strip svg{aspect-ratio:1/1}#info{font-size:15px;margin-top:8px}.pair{align-items:stretch}#fixture{color:#91502b}#result{background:#173d44;color:white;padding:12px;border-radius:12px;margin:14px 0 4px}#matrix{padding:10px 0}#badge{display:inline-block;border:1px solid #fff;border-radius:6px;font-size:14px;padding:2px 7px;margin-right:5px}.pair strong{color:#9c4825} .row+ .row{margin-top:10px}#result p{margin:4px 0}#result strong{color:#ffcd92}#result span{font-weight:600}details p{margin-top:8px}@media(max-width:480px){select{font-size:16px}.strip{gap:2px}button{font-size:14px;padding:6px 9px}article p{font-size:15px}}
+.book-links{display:flex;justify-content:space-between;gap:4px 12px;flex-wrap:wrap;font-size:14px}.book-links a{font-weight:600;color:#066957;text-decoration:none;padding:4px 0}.book-links a:hover{text-decoration:underline}.book-ref{color:#53676d;font-size:13px;margin:3px 0 14px}@media print{.book-links{display:none}}</style><main><div class="book-links"><a href="./#craig-robotics">← 交互复算</a><a href="../books/craig-robotics/#chapter-2">机器人学导论 · 第 2 章 →</a></div><div class="book-ref">§2.8、附录 B · 书 39–46、374–376 / PDF 47–54、382–384</div>
+<header><small>CRAIG　/　02.8　　附录 B 对照</small>
+<h1>转角变了，姿态也变了吗？</h1>
+<p>选择三次转动使用的轴，观察每一步对坐标系的影响。试着让中间角达到奇异值，再用另一组角还原同一姿态。</p></header>
+<section>
+<div class="row"><select id="type" aria-label="轴的参照"><option value="1">随动轴 · 右乘</option><option value="0">固定轴 · 左乘</option></select>
+<select id="order" aria-label="实际转动顺序"></select>
+<button id="swap">换成等价约定</button><button id="gimbal">到达奇异值</button></div>
+<div class="ranges" id="angles"></div>
+<div class="row"><button id="sample">例 2.7 · 两个 30°</button><button id="check">查书 374 的符号</button><button id="same">改角度，保姿态</button><button id="reset">重置</button></div>
+<p id="info"></p>
+</section>
+<div class="pair"><article>
+<h2>正向计算</h2><code id="formula"></code>
+<div class="strip" id="pictures"></div>
+<p>灰色虚线为初始方向。<span style="color:#a13822">X 朱红</span>、<b>Y 青绿</b>、<span style="color:#4a5caf">Z 蓝</span>。视图采用平行投影，箭头长度受视角影响。</p>
+<p id="explain"></p></article>
+<article><h2>把结果代回去</h2><div id="matrix"></div><p id="inverse"></p><p id="fixture"></p></article></div>
+<div id="result" aria-live="polite"></div>
+<details><summary>手算时如何检查乘法顺序？</summary>
+<p>把要转的向量写成列。绕外部固定轴转动要把新旋转放在最左边。若轴跟着刚体，新的局部旋转放在最右边。把轴和角一起反序，同时互换两种约定，最终的矩阵乘积不变，中途的姿态一般不同。</p>
+<p>表里每列是转动后的一根单位轴在初始基中的分量。逆算时先约定一个主分支。首尾轴不同时，中间角取 −90° 至 90°。首尾相同时取 0° 至 180°。程序的奇异判据是相应的余弦或正弦绝对值小于 10⁻¹²，适用于本页生成的无噪声矩阵。</p>
+</details>
+<footer>原书定位　Craig 第 3 版，书 39–46 / PDF 47–54、书 374–376 / PDF 382–384。自编计算图，使用初等矩阵连乘，逆算统一换基到 ZYX 或 ZYZ。与印刷表的对照仅为独立复核。</footer></main>
+<script>const {cos,sin,PI,sqrt,hypot,atan2,abs}=Math,deg=PI/180
+const axes='XYZ',I=[[1,0,0],[0,1,0],[0,0,1]]
+const seq=Array.from('XYZ',i=>Array.from('XYZ').filter(j=>j!==i).map(j=>Array.from('XYZ').filter(k=>k!==j).map(k=>i+j+k))).flat(2)
+const tr=A=>A[0].map((_,j)=>A.map(r=>r[j])),dot=(x,y)=>x.reduce((a,v,i)=>a+v*y[i],0)
+const mul=(A,B)=>A.map(r=>tr(B).map(c=>dot(r,c)))
+const distance=(A,B)=>hypot(...A.flat().map((v,i)=>v-B.flat()[i]))
+const rot=(k,t)=>{let n=axes.indexOf(k),i=(n+1)%3,j=(n+2)%3,M=I.map(r=>r.slice())
+ M[i][i]=M[j][j]=cos(t);M[i][j]=-sin(t);M[j][i]=sin(t);return M}
+function product(order,u,moving){
+ let M=I,steps=[]
+ for(let i=0;i<3;i++){let R=rot(order[i],u[i]);M=moving?mul(M,R):mul(R,M);steps.push(M)}
+ return steps
+}
+function recover(A,order,moving){
+ let [i,j,k]=Array.from(order).map(x=>axes.indexOf(x))
+ if(!moving)[i,k]=[k,i]
+ let l=3-i-j,s=(j+1)%3===i?1:-1
+ let Q=[I[l].map(x=>x*s),I[j],I[i]],R=mul(mul(Q,A),tr(Q)),[[r11,r12,r13],[r21,r22,r23],[r31,r32,r33]]=R
+ let rep=i===k,h=rep?hypot(r31,r32):hypot(r11,r21),lock=h<1e-12
+ let b=rep?atan2(h,r33):atan2(-r31,h),a,g
+ if(!lock){
+  a=rep?atan2(r23,r13):atan2(r21,r11)
+  g=rep?atan2(r32,-r31):atan2(r32,r33)
+ }else{
+  a=0
+  g=rep?(r33>0?atan2(-r12,r11):atan2(r12,-r11)):(r31<0?1:-1)*atan2(r12,r22)
+ }
+ let out=[a,b,rep?g:s*g]
+ if(!moving)out.reverse()
+ return {out,h,lock,rep,error:distance(product(order,out,moving)[2],A)}
+}
+function demo(order,u,moving){
+ let steps=product(order,u,moving),R=steps[2],rev=[...order].reverse().join('')
+ return {steps,R,rev,same:distance(R,product(rev,[...u].reverse(),!moving)[2]),other:distance(R,product(order,u,!moving)[2]),...recover(R,order,moving)}
+}
+const $=k=>document.getElementById(k),ots=t=>Math.abs(t)<.0000001?'0°':(+t.toFixed(4))+'°'
+$('order').innerHTML=seq.map(q=>'<option value="'+q+'">'+q.split('').join(' → ')+'</option>').join('')
+$('angles').innerHTML=[0,1,2].map(i=>'<label><span id="k'+i+'"></span><output id="v'+i+'"></output><input id="u'+i+'" type="range" min="-180" max="180" step="1"></label>').join('')
+function draw(R,n){
+ let svg='<svg viewBox="0 0 150 150" role="img" aria-label="第 '+n+' 次转动后"><text x="8" y="18" font-size="15" fill="#526978">'+n+'</text>'
+ let project=([x,y,z])=>[75+48*(.8*x-.6*y),75+48*(.36*x+.48*y-.8*z)]
+ for(let v of tr(I))svg+='<path d="M75 75L'+project(v).join(' ')+'" stroke="#9caeae" stroke-width="2" stroke-dasharray="3 3"/>'
+ tr(R).forEach((v,i)=>{
+ let [x,y]=project(v),k=['#b64727','#047061','#4859b2'][i],t=atan2(y-75,x-75)
+ svg+='<path d="M75 75L'+x+' '+y+'" stroke-width="3" stroke="'+k+'"/><path d="M-7 -4L2 0 -7 4Z" transform="translate('+x+' '+y+') rotate('+t/deg+')" fill="'+k+'"/><text text-anchor="middle" x="'+(x+12*cos(t))+'" y="'+(y+12*sin(t)+5)+'" font-size="16" font-weight="bold" stroke="white" stroke-width="2" paint-order="stroke" fill="'+k+'">'+axes[i]+'</text>'
+ })
+ return svg+'</svg>'
+}
+const vals=()=>[0,1,2].map(i=>+$('u'+i).value)
+function set(s,m,a){$('type').value=+m;$('order').value=s;a.forEach((v,i)=>$('u'+i).value=v);render()}
+function render(){
+ let s=$('order').value,m=+$('type').value,a=vals(),ang=a.map(x=>x*deg),d=demo(s,ang,m)
+ a.forEach((v,i)=>{$('v'+i).textContent=ots(v);$('k'+i).textContent='第 '+(i+1)+' 次 · '+s[i]+' 轴'})
+ let terms=a.map((v,i)=>'R'+s[i]+'('+ots(v)+')')
+ $('formula').textContent='R = '+(m?terms:terms.reverse()).join(' · ')
+ $('pictures').innerHTML=d.steps.map((R,i)=>draw(R,i+1)).join('')
+ $('info').textContent='等价写法为'+(m?'固定轴 ':'随动轴 ')+d.rev+'，按时间先后输入 '+[...a].reverse().map(ots).join('、')+'。'
+ $('explain').innerHTML='若只切换轴的参照，沿用原顺序和原角度，矩阵差的 Frobenius 范数为 <b>'+d.other.toFixed(5)+'</b>。同时反转轴序和角序后，差为 '+d.same.toExponential(1)+'。'
+ let relevant=m?s==='ZYX':s==='XYZ'
+ $('matrix').innerHTML='<table><tr><th></th><th>新 X</th><th>新 Y</th><th>新 Z</th></tr>'+d.R.map((r,i)=>'<tr><th>'+axes[i]+'</th>'+r.map((q,j)=>'<td class="'+(relevant&&i===1&&j>0?'hot':'')+'">'+(abs(q)<.00005?'0.0000':q.toFixed(4))+'</td>').join('')+'</tr>').join('')+'</table>'
+ $('inverse').innerHTML='按当前顺序反解出 <b>'+d.out.map(x=>ots(x/deg)).join('、')+'</b>。'
+ if(relevant){
+ let [p,b,g]=m?ang:[...ang].reverse(),t=sin(p)*sin(b)
+ let approx=[-t*sin(g)+cos(p)*cos(g),-t*cos(g)-cos(p)*sin(g)]
+ $('fixture').textContent='书 374 随动 ZYX 表中两处按印刷符号算出 '+approx.map(x=>x.toFixed(4)).join('、')+'。橙色格为按式 2.63 直接连乘的结果。'
+ }else $('fixture').textContent='按新 X、Y、Z 三列分别检查方向，再检查正交性和右手性。'
+ $('result').innerHTML='<span id="badge">'+(d.lock?'奇异 · 多组解':'常规主分支')+'</span>中间角的'+(d.rep?'正弦':'余弦')+'绝对值为 '+d.h.toFixed(5)+'。<p>以反解角重新生成矩阵，与原矩阵的误差为 <strong>'+d.error.toExponential(2)+'</strong>。</p>'+(d.lock?'首尾角只能确定一个组合。点击“改角度，保姿态”观察中间过程。':'可选“到达奇异值”，让首尾两根转轴对齐或反向。')
+ $('same').disabled=!d.lock;$('same').style.opacity=d.lock?1:.42
+}
+$('type').onchange=$('order').onchange=$('angles').oninput=render
+$('swap').onclick=()=>set([...$('order').value].reverse().join(''),!+$('type').value,vals().reverse())
+$('sample').onclick=()=>set('ZYX',true,[30,0,30])
+$('check').onclick=()=>set('ZYX',true,[90,30,30])
+$('gimbal').onclick=()=>{let s=$('order').value,a=vals();a[1]=s[0]===s[2]?0:90;set(s,+$('type').value,a)}
+$('same').onclick=()=>{
+ let s=$('order').value,m=+$('type').value,a=vals(),R=product(s,a.map(x=>x*deg),m)[2],wrap=x=>(x+540)%360-180
+ for(let j of [-30,30]){let b=[wrap(a[0]+30),a[1],wrap(a[2]+j)]
+ if(distance(R,product(s,b.map(x=>x*deg),m)[2])<1e-9){set(s,m,b);return}}
+}
+$('reset').onclick=()=>set('ZYX',true,[35,50,-20]);$('reset').click()
+</script></html>

@@ -16,7 +16,7 @@ function toc(){
  <button onclick="search()">⌕　搜索教材与公式</button>
  <div class="group">学习进度　${totals()} / ${ids.length} 节</div><progress value="${totals()}" max="${ids.length}"></progress>
  ${steps.length?'<a class="begin" href="#route">从零理解双 S · 5 步 →</a>':''}
- <a href="#route">学习路线与章节测试 →</a>${saveOK?'':'<small>仅本页暂存进度</small>'}<hr>`+
+ <a href="#route">学习路线与章节测试 →</a><a href="../../checks/corner.html">§8.11 转角过渡复算 →</a>${saveOK?'':'<small>仅本页暂存进度</small>'}<hr>`+
  allCh.map(k=>`<details ${k===chapter?'open':''}><summary>${k}　${chap[k].title}</summary>
  <a class="${k===chapter&&!unit?'chosen':''}" href="#ch-${k}">本章导读与全部小节</a>
  ${chap[k].lessons.map(i=>`<a class="${current===i?'chosen':''}" href="#${i}">${completed[i]?'✓ ':''}${i}　${units[i].title}</a>`).join('')}
@@ -129,7 +129,7 @@ function jump(type){
 }
 function routePage(){
  el('text').innerHTML=`<div class="crumb">轨迹规划　/　学习管理</div><h1>从单轴到空间路径</h1>
- ${studyRoute()}<h2>全书主线 · 九节</h2><p>先按下列九个问题走完主线，再从每章目录回到其他推导。每一节可单独标记，章节测试按提交结果记录。</p>
+ ${studyRoute()}<p><a href="../../checks/corner.html">§8.11 交互复算 · 速度连续，过弯时加速度为何突变？ →</a></p><h2>全书主线 · 九节</h2><p>先按下列九个问题走完主线，再从每章目录回到其他推导。每一节可单独标记，章节测试按提交结果记录。</p>
  <div class="toolbar">${route.map(chip).join('')}</div>${allCh.map(k=>`<section><h2><a href="#ch-${k}">${chapterLabel(k)}　${chap[k].title}</a></h2>
  <p>${bookData.ch[k].q}</p><small>已学 ${chap[k].lessons.filter(i=>completed[i]).length} / ${chap[k].lessons.length}</small>
  <div class="toolbar">${chap[k].lessons.map(chip).join('')}</div><a href="#test-${k}">${completed['test-'+k]?'✓ 已通过，重新测试':'开始章节测试'} →</a></section>`).join('')}`
@@ -177,7 +177,7 @@ function render(scroll=true){
  }).join('')
  const source=unit?`原书 §${h}　·　书页 ${section[1]}　·　${pdfLink(section[2])}${refs.evidence[h][1]!==section[2]?'　·　详见 '+pdfLink(refs.evidence[h][1]):''}`:'按书中顺序　·　'+(doc.parts.length-1)+' 个编号小节'
  el('text').innerHTML=`<div class="crumb"><a href="#route">学习路线</a> / <a href="#ch-${k}">${chapterLabel(k)}　${ch.title}</a> ${unit?' / '+h:''}</div>
- <h1>${esc(title)}</h1>${guided?'<div class="stepline"><a href="#route">从零理解双 S　·　第 '+(unit.guide.index+1)+' / '+steps.length+' 步</a></div>':`<div class="sub">${source}　<button class="mobile" id="mini">本页目录</button></div>
+ <h1>${esc(title)}</h1>${current==="8.11"?'<a href="../../checks/corner.html">比较四次与五次 Bézier 转角过渡 →</a>':""}${guided?'<div class="stepline"><a href="#route">从零理解双 S　·　第 '+(unit.guide.index+1)+' / '+steps.length+' 步</a></div>':`<div class="sub">${source}　<button class="mobile" id="mini">本页目录</button></div>
  <div class="jump">${unit?'<b>本节实验</b>'+[['lab','调参看图'],['code','查看代码'],['exercise','练习']].map(([key,title])=>blockLink(doc.parts.findIndex((_,i)=>legacyType(i)===key),title+' ↘')).join(''):'<b>进入本章教程</b>'+ch.lessons.map(chip).join('')}</div>`}
  ${article}<footer><h3>${unit?'关联知识':'本章教程'}</h3><div class="toolbar">${related.map(chip).join('')}</div>
  <div class="toolbar">${unit?'<button class="solid" id="finish">'+(completed[h]?'已学完 · 撤销':'标记学完')+'</button>':''}<a class="pill" href="#test-${k}">章节测试</a><button onclick="downloads()">下载资料</button></div>

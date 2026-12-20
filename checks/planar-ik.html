@@ -1,0 +1,88 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>两组逆解 · Craig §4.1–4.4</title>
+<style>
+*{box-sizing:border-box}body{background:#f6f6f0;margin:0;color:#183642;font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif}main{max-width:1040px;margin:auto;padding:24px}header{padding-bottom:14px;border-bottom:1px solid #bccdc9}small{font-weight:650;color:#0a7164;letter-spacing:.05em}h1,h2,p{margin:0}h1{font-size:clamp(24px,4vw,35px);margin:3px 0 7px}h2{font-size:20px}section,article,aside{border:1px solid #d4dfdb;padding:16px;border-radius:15px;background:white}section,aside,.pair{margin-top:16px}.pair,.ranges{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}.ranges{grid-template-columns:repeat(3,1fr);margin-top:15px}article,section,.ranges>*{min-width:0}.row{display:flex;flex-wrap:wrap;gap:8px}button{font:inherit;font-size:15px;padding:7px 12px;cursor:pointer;border:1px solid #669d96;background:white;color:#085952;border-radius:9px}button:hover,button[aria-pressed=true]{background:#086d63;color:white}input{width:100%;accent-color:#087366;margin:6px 0;display:block}output{font-weight:700;color:#076e60;float:right}svg{display:block;width:100%;background:#f8faf9;border-radius:10px;margin:.6em 0}article p{font-size:15px}@media(min-width:721px) and (max-width:960px){article h2+p{min-height:3.4em}}strong{color:#aa4224}b{color:#006b63}code{display:block;font:600 16px/1.6 ui-monospace,Consolas,monospace;overflow-wrap:anywhere;padding:8px 10px;background:#eff5f1;border-radius:7px;margin:6px 0}aside{background:#173d44;color:white}aside details{margin-top:.5em;color:#e3f7e9}summary{cursor:pointer;font-weight:bold}footer{font-size:14px;margin-top:14px;color:#496168}
+@media(max-width:720px){main{padding:14px}.pair,.ranges{grid-template-columns:1fr}.ranges{gap:6px}article,section{padding:12px}}@media print{body{background:white}section .row,input{display:none}.pair{grid-template-columns:1fr 1fr}aside,aside details{color:#183642;background:white}article,aside{break-inside:avoid}main{padding:0}}
+
+select{font:inherit;color:#153a46;border:1px solid #779996;border-radius:8px;padding:5px 10px;min-height:42px}table{border-collapse:collapse;width:100%;font-size:clamp(13px,2.4vw,18px);text-align:center;font-variant-numeric:tabular-nums}td,th{padding:8px 2px;border-bottom:1px solid #d7e1e0}th{color:#567676;font-size:14px}td.hot{background:#ffe8cd;color:#8e300c}#explain{margin:10px 0}h2{font-size:19px}.strip{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.strip svg{aspect-ratio:1/1}#info{font-size:15px;margin-top:8px}.pair{align-items:stretch}#fixture{color:#91502b}#result{background:#173d44;color:white;padding:12px;border-radius:12px;margin:14px 0 4px}#matrix{padding:10px 0}#badge{display:inline-block;border:1px solid #fff;border-radius:6px;font-size:14px;padding:2px 7px;margin-right:5px}.pair strong{color:#9c4825} .row+ .row{margin-top:10px}#result p{margin:4px 0}#result strong{color:#ffcd92}#result span{font-weight:600}details p{margin-top:8px}@media(max-width:480px){select{font-size:16px}.strip{gap:2px}button{font-size:14px;padding:6px 9px}article p{font-size:15px}}
+
+#drawing{max-width:510px;margin:auto}#drawing svg{margin:.25em auto}article{min-width:0}#bench{padding:12px;background:#e8f4ef;border-radius:9px;margin:10px 0}article p+p{margin-top:6px}table{font-size:15px}article summary{font-size:15px}button.active{background:#086d63;color:white}#note{min-height:3em;margin-top:12px}
+.book-links{display:flex;justify-content:space-between;gap:4px 12px;flex-wrap:wrap;font-size:14px}.book-links a{font-weight:600;color:#066957;text-decoration:none;padding:4px 0}.book-links a:hover{text-decoration:underline}.book-ref{color:#53676d;font-size:13px;margin:3px 0 14px}@media print{.book-links{display:none}}</style>
+<main><div class="book-links"><a href="./#craig-robotics">← 交互复算</a><a href="../books/craig-robotics/#chapter-4">机器人学导论 · 第 4 章 →</a></div><div class="book-ref">§4.1–4.4 · 书 101–113 / PDF 109–121</div><header><small>CRAIG　/　04.01–04.04　　平面 3R</small>
+<h1>笔尖能到，换个朝向还行吗？</h1><p>工具长 100 mm，先从目标笔尖沿朝向倒退 100 mm，找到腕心。只要腕心落在白色区域以外，换肘姿也无法达到这个目标。</p></header>
+<section>
+<div class="row" id="presets"></div>
+<div class="ranges" id="controls"></div>
+<div class="row"><label><input style="display:inline;width:auto" type="checkbox" id="block"> 圆障碍物</label><label><input style="display:inline;width:auto" type="checkbox" id="limit"> 第二轴限制在 0°–180°</label><label><input style="display:inline;width:auto" type="checkbox" id="equal"> 两杆等长</label></div>
+</section>
+<div class="pair">
+<article><h2>看腕心 · 机座平面 / mm</h2><div id="drawing"></div>
+<p>橙线从腕心 W 指向笔尖 P。<b>绿实线为非负肘角</b>，蓝虚线为负肘角。灰线表示被筛掉的构型。紫圈为障碍物。</p>
+<p id="geom"></p>
+</article>
+<article><h2>按目标求关节角</h2>
+<p id="goal"></p><div id="bench" aria-live="polite"></div>
+<div id="solutions"></div>
+<p id="why"></p><details><summary>怎样在纸上复算？</summary>用腕心距 r、两段杆长 L₁、L₂ 算 C = (r² − L₁² − L₂²)/(2 L₁ L₂)。C 是第二角的余弦。取正负两个正弦 S，第二角为 atan2(S, C)。首角等于腕心方位减去 atan2(L₂S, L₁ + L₂C)，末角补足笔尖朝向。等长折回原点需另选首角。</details>
+</article>
+</div><aside>自检　选择“外沿以内”，保持笔尖坐标，只把朝向改成 180°。为什么无解？<details><summary>查看几何解释</summary>笔尖仍在 (450, 0) mm，笔现在朝左，腕心须在 (550, 0) mm。两根杆总长只有 500 mm，连伸直也够不着。若切换成两根 300 mm 的杆，外沿移到 600 mm，结论会变化。</details></aside>
+<footer>原书定位　书 101–113 / PDF 109–121。自编尺寸与障碍物。仅检查静态零厚度线段与圆盘，不含自碰撞、关节外形和运动路径检查。连续族只演示一个代表。数值角按整圈等价归并，未模拟电缆绕圈及其余关节限位。</footer>
+</main><script>
+const $=id=>document.getElementById(id),{hypot,cos,sin,PI,sqrt,atan2,min,max,abs}=Math,rad=PI/180
+const origin=[0,0],center=[150,0],radius=32
+const plus=([x,y],l,a)=>[x+l*cos(a),y+l*sin(a)],dist=(p,q)=>hypot(p[0]-q[0],p[1]-q[1])
+function touches(p,q){
+ let x=q[0]-p[0],y=q[1]-p[1],t=max(0,min(1,((center[0]-p[0])*x+(center[1]-p[1])*y)/(x*x+y*y||1)))
+ return dist([p[0]+t*x,p[1]+t*y],center)<=radius+1e-9
+}
+function solve(x,y,a,equal,block,limit){
+ let P=[x,y],phi=a*rad,W=plus(P,-100,phi),r=hypot(...W),L=300,H=equal?300:200,lo=L-H,hi=L+H,raw=(r*r-L*L-H*H)/(2*L*H)
+ let state=r>hi+1e-9?'far':r<lo-1e-9?'near':r<1e-9?'free':abs(r-lo)<1e-9||abs(r-hi)<1e-9?'edge':'two',solutions=[]
+ if(state!=='far'&&state!=='near'){
+ let C=state==='free'?-1:state==='edge'?(abs(r-hi)<1e-9?1:-1):max(-1,min(1,raw))
+ for(let i of state==='two'?[1,-1]:[1]){
+ let S=i*sqrt(max(0,1-C*C)),q2=atan2(S,C),q1=state==='free'?PI/2:atan2(W[1],W[0])-atan2(H*S,L+H*C),q3=phi-q1-q2
+ let E=plus(origin,L,q1),wr=plus(E,H,q1+q2),tip=plus(wr,100,q1+q2+q3)
+ let fail=[]
+ if(limit&&q2<0)fail.push('超出第二轴限位')
+ if(block&&[touches(origin,E),touches(E,W),touches(W,P)].some(Boolean))fail.push('与圆盘接触')
+ solutions.push({E,q:[q1,q2,q3],fail,error:dist(tip,P)})
+ }}
+ return {P,W,r,L,H,lo,hi,C:raw,state,solutions}
+}
+const fmt=(x,d=2)=>String(+x.toFixed(d)),xy=P=>'('+P.map(x=>fmt(x)).join(', ')+')',deg=x=>fmt(atan2(sin(x),cos(x))/rad)
+function draw(d,block){
+ const loc=([x,y])=>[200+.259*x,198-.259*y]
+ let svg='<svg role="img" aria-label="腕心可达区域及两组关节姿态" viewBox="0 0 400 400">'
+ function line(a,b,c,w,dash=''){svg+='<polyline fill="none" points="'+loc(a).join(',')+' '+loc(b).join(',')+'" stroke="'+c+'" stroke-width="'+w+'" stroke-linecap="round" stroke-dasharray="'+dash+'"/>'}
+ function circle(p,r,f,c){let [x,y]=loc(p);svg+='<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+f+'" stroke="'+c+'" stroke-width="1.5"/>'}
+ function label(x,y,t){svg+='<text x="'+x+'" y="'+y+'" fill="#284654" font-size="14" stroke="white" stroke-width="3" paint-order="stroke" text-anchor="middle">'+t+'</text>'}
+ svg+='<rect width="400" height="400" fill="#dfe8e5"/>';circle(origin,d.hi*.259,'white','#8ba7a0');if(d.lo)circle(origin,d.lo*.259,'#dfe8e5','#8ba7a0')
+ for(let k of [-600,-300,0,300,600]){line([k,-600],[k,600],'#c7d7d5',1);line([-600,k],[600,k],'#c7d7d5',1);label(200+k*.259,384,k);label(20,203-k*.259,k)}
+ label(340,24,'X →');label(50,24,'Y ↑')
+ if(block)circle(center,radius*.259,'#e9bcde','#953674')
+ d.solutions.forEach(({E,fail},j)=>{let c=fail.length?'#94a0a6':j?'#3954af':'#027668'
+ line(origin,E,c,4,j?'6 4':'');line(E,d.W,c,4,j?'6 4':'');circle(E,5,'white',c)})
+ line(d.W,d.P,'#d05022',4);circle(origin,5,'#183642','white')
+ for(let [v,t,s]of [[d.W,'W',-1],[d.P,'P',1]]){
+ circle(v,5,t==='W'?'#173e45':'#d05022','white')
+ let [x,y]=loc(v),dx=(d.P[0]-d.W[0])*.14,dy=(d.W[1]-d.P[1])*.14;label(max(12,min(388,x+s*dx-dy*.8)),max(14,min(385,y+s*dy+dx*.8)),t)}
+ $('drawing').innerHTML=svg+'</svg>'
+}
+const cases=[['两种肘姿',300,300,90],['避开圆盘',300,300,90,1],['太近',150,0,0],['外沿以内',450,0,0],['伸直边界',600,0,0],['等长折回',100,0,0,0,1]]
+$('controls').innerHTML=['笔尖 X / mm','笔尖 Y / mm','工具朝向 / °'].map((t,i)=>'<label>'+t+'<output id="o'+i+'"></output><input id="q'+i+'" type="range" min="-'+(i===2?180:600)+'" max="'+(i===2?180:600)+'" step="1"></label>').join('')
+function render(){
+ let a=[0,1,2].map(i=>+$('q'+i).value),b=$('block').checked,d=solve(...a,$('equal').checked,b,$('limit').checked)
+ a.forEach((x,i)=>$('o'+i).textContent=x);draw(d,b)
+ $('geom').textContent='两段长 300、'+d.H+' mm，腕心半径范围 '+d.lo+' 到 '+d.hi+' mm。'
+ $('goal').textContent='P = '+xy(d.P)+' mm。倒退后 W = '+xy(d.W)+' mm。'
+ $('bench').innerHTML='<b>腕心距 '+fmt(d.r)+' mm</b>，C = '+fmt(d.C,6)+'。<br>'+({far:'超过外沿，无解',near:'进入内孔，无解',free:'无穷多组，示范首角 90°',edge:'两支合并为一组',two:'两组几何解'})[d.state]
+ $('solutions').innerHTML=d.solutions.map(({q,fail,error},j)=>'<code>关节角 '+q.map(deg).join('°，')+'°<br>'+(fail.length?'<strong>'+fail.join('、')+'</strong>':'<b>通过所选静态检查</b>')+'<br>笔尖回代误差 '+error.toExponential(1)+' mm</code>').join('')
+ $('why').textContent=({far:'把目标往回移或改变朝向。不能把大于 1 的 C 硬塞回范围。',near:'两根杆折到底也还有长度差，不能把 C 直接裁成 −1。',free:'首角自由，第二角 180°，第三角补足工具朝向。没有枚举整族的碰撞状态。',edge:'此时第二角的正弦为零，不能将同一姿态重复计数。',two:'两支来自第二角正弦的两个符号。先筛限制，再比较离当前关节读数有多远。'})[d.state]
+}
+function preset(i){
+ let [t,x,y,a,b,e]=cases[i];[x,y,a].forEach((v,i)=>$('q'+i).value=v)
+ $('equal').checked=!!e;$('block').checked=!!b;$('limit').checked=false;render()
+}
+cases.forEach(([t],i)=>{let b=document.createElement('button');b.textContent=t;b.id='case'+i;b.onclick=()=>preset(i);$('presets').append(b)})
+document.querySelector('section').oninput=render;preset(1)
+</script></html>

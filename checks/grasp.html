@@ -1,0 +1,30 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>两指与方块 · 动态抓持</title><style>
+*{box-sizing:border-box}body{margin:auto;padding:24px 16px 40px;max-width:760px;background:#f5f8f7;color:#163443;font:17px/1.65 "Microsoft YaHei",sans-serif}h1{font-size:clamp(24px,4vw,31px);line-height:1.4;margin:8px 0 12px}small{font-size:14px;color:#516b76}section{background:white;border-radius:14px;border:1px solid #dbe5e2;padding:18px;margin:16px 0}p{margin:.4em 0 0}button,summary,input{cursor:pointer}button{border-radius:7px;color:#1f4651;background:white;padding:8px;border:1px solid #b4cbca;font:inherit;min-width:48px}nav{display:flex;gap:5px;flex-wrap:wrap}button[aria-pressed=true]{background:#155b56;color:white}label{display:flex;justify-content:space-between;flex-wrap:wrap;font-weight:bold}output{font-variant-numeric:tabular-nums;color:#035d59}input{width:100%;accent-color:#155b56;margin:22px 0 10px;height:24px}#track{border-radius:5px;position:relative;height:10px;background:linear-gradient(to right,#efbcb0 16.667%,#7ecab7 16.667% 83.333%,#efbcb0 83.333%);margin:0 8px}#track div{width:4px;position:absolute;height:18px;top:-4px;background:#163443;transform:translateX(-50%)}.scale{margin:6px 8px 14px;display:flex;justify-content:space-between;font-size:14px}.row{display:grid;grid-template-columns:30px 1fr 76px;align-items:center;gap:5px;margin:9px 0}.bar{background:#edf2f1;height:18px;position:relative;border-radius:3px}.bar:after{content:"";background:#7a929a;position:absolute;left:13%;top:-4px;height:26px;width:1px}.bar i{background:#097265;position:absolute;height:100%;border-radius:3px}.row b{text-align:right;font-variant-numeric:tabular-nums}h2{font-size:20px;color:#006d62;margin:16px 0 0}summary{color:#144957;font-weight:bold}details{margin:15px 0}#hint{min-height:3.3em}sub{line-height:1}hr{margin:20px 0;border:0;border-top:1px solid #dbe5e2}
+.book-links{display:flex;justify-content:space-between;gap:4px 12px;flex-wrap:wrap;font-size:14px}.book-links a{font-weight:600;color:#066957;text-decoration:none;padding:4px 0}.book-links a:hover{text-decoration:underline}.book-ref{color:#53676d;font-size:13px;margin:3px 0 14px}@media print{.book-links{display:none}}</style><main><div class="book-links"><a href="./#modern-robotics">← 交互复算</a><a href="../books/modern-robotics/#chapter-12">现代机器人学 · 第 12 章 →</a></div><div class="book-ref">例 12.9 · 书 498–500 / PDF 518–520</div>
+<small>现代机器人学　/　例 12.9　·　书 498–500　/　PDF 518–520</small>
+<h1>静止时托不住，加速就能托住吗？</h1>
+<p>两指和方块一起向左加速。下指靠摩擦支撑，右上方的手指只能向左推。要让方块不转也不滑，需要三条力射线的系数都非负。</p>
+<section><label for="acc">向左加速度的大小 <output id="a" for="acc"></output></label><input id="acc" type="range" min="0" max="60" value="20" step="1" aria-describedby="hint"><div id="track"><div id="pin"></div></div>
+<div class="scale"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6 g</span></div>
+<nav aria-label="预设加速度"><button data-v="0">静止</button><button data-v="10">1 g</button><button data-v="20">2 g</button><button data-v="50">5 g</button><button data-v="60">6 g</button></nav>
+<div aria-live="polite"><h2 id="state"></h2><p id="hint"></p></div><hr>
+<strong>力系数除以重量 mg</strong><small>　左负、右正</small>
+<div id="bars"></div><small>k₁、k₂ 对应下指摩擦锥的左、右边。k₃ 对应上指的水平推力。零线左侧表示需要负系数。</small>
+</section>
+<details><summary>怎样手算当前读数？</summary><p>记 u = −aₓ/g，向左取正。原题下指 μ = 1，上指无摩擦。竖直、水平和质心力矩三式联立可得</p><p>k₁/(mg) = (u − 1)/(2√2)<br>k₂/(mg) = (5 − u)/(2√2)<br>k₃/(mg) = (u + 3)/2</p><p id="force"></p></details>
+<details><summary>为什么边界要单独看？</summary><p>在 1 g 和 5 g 时，下指合力恰在摩擦锥边上。即使方程有解，摩擦系数稍有降低也可能失效。这里没有加入执行器上限，也未排除不同接触状态的其他解。</p></details>
+<small>本站独立复算，仅检查理想刚体保持相对静止的可行性。图内数值无量纲，设 g = 9.81 m/s²。加速度范围用于数学演示。</small>
+</main><script>
+const $=id=>document.getElementById(id), buttons=document.querySelectorAll('button')
+function update(){
+ const u=+$('acc').value/10,k=[(u-1)/(2*Math.SQRT2),(5-u)/(2*Math.SQRT2),(3+u)/2],neg=u<1||u>5,edge=u===1||u===5
+ $('a').textContent=u.toFixed(1)+' g';$('pin').style.left=u/6*100+'%'
+ buttons.forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===$('acc').value))
+ $('state').textContent=neg?'无法保持原接触':edge?'临界可行':'存在保持接触的解'
+ $('state').style.color=neg?'#a43d17':edge?'#885700':'#006d62'
+ $('hint').textContent=u<1?'下指需要的向右分力超过摩擦上限，第一条射线系数为负。':u>5?'下指需要的向左分力超过摩擦上限，第二条射线系数为负。':edge?'有一条射线的系数刚好为零，下指的摩擦余量也为零。':'三个系数都大于零，合力提供向左加速度并平衡重力，合力矩为零。'
+ $('force').textContent='取 m = 1 kg，下指水平分力为 '+(9.81*(3-u)/2).toFixed(3)+' N（向右为正），竖直分力为 9.81 N。上指向左推 '+(k[2]*9.81).toFixed(3)+' N。'+(neg?'这组代数解超出了可用摩擦力。':'')
+ $('bars').innerHTML=k.map((v,i)=>'<div class="row"><span>k'+['₁','₂','₃'][i]+'</span><div class="bar"><i style="left:'+(13+Math.min(v,0)*18)+'%;width:'+Math.abs(v)*18+'%;background:'+(v<0?'#b24827':'#097265')+'"></i></div><b>'+v.toFixed(4)+'</b></div>').join('')
+}
+buttons.forEach(b=>b.onclick=()=>{$('acc').value=b.dataset.v;update()});$('acc').oninput=update;update()
+</script></html>

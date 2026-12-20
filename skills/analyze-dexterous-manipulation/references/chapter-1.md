@@ -10,6 +10,16 @@
 
 §1.2 · Multifingered Hands and Dextrous Manipulation · 书页 8 · PDF 26
 
+<!-- review:start -->
+## 本站补讲与交互复算
+
+### [夹得稳，就一定转得动吗？](https://books.jcsun.cc/checks/pinch.html)
+
+分别改变夹力与指尖速度，区分能否支撑重力和能否实现相反的切向速度。
+
+§1.2、§5.5.2 · 书 8–13、236–239 / PDF 26–31、254–257
+<!-- review:end -->
+
 ## 定位表
 
 | 节 | 主题 | 书页 | PDF |

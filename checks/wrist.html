@@ -1,0 +1,74 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>三关节平面臂 · Craig §3.4–3.5</title>
+<style>
+*{box-sizing:border-box}body{background:#f6f6f0;margin:0;color:#183642;font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif}main{max-width:1040px;margin:auto;padding:24px}header{padding-bottom:14px;border-bottom:1px solid #bccdc9}small{font-weight:650;color:#0a7164;letter-spacing:.05em}h1,h2,p{margin:0}h1{font-size:clamp(24px,4vw,35px);margin:3px 0 7px}h2{font-size:20px}section,article,aside{border:1px solid #d4dfdb;padding:16px;border-radius:15px;background:white}section,aside,.pair{margin-top:16px}.pair,.ranges{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}.ranges{grid-template-columns:repeat(3,1fr);margin-top:15px}article,section,.ranges>*{min-width:0}.row{display:flex;flex-wrap:wrap;gap:8px}button{font:inherit;font-size:15px;padding:7px 12px;cursor:pointer;border:1px solid #669d96;background:white;color:#085952;border-radius:9px}button:hover,button[aria-pressed=true]{background:#086d63;color:white}input{width:100%;accent-color:#087366;margin:6px 0;display:block}output{font-weight:700;color:#076e60;float:right}svg{display:block;width:100%;background:#f8faf9;border-radius:10px;margin:.6em 0}article p{font-size:15px}@media(min-width:721px) and (max-width:960px){article h2+p{min-height:3.4em}}strong{color:#aa4224}b{color:#006b63}code{display:block;font:600 16px/1.6 ui-monospace,Consolas,monospace;overflow-wrap:anywhere;padding:8px 10px;background:#eff5f1;border-radius:7px;margin:6px 0}aside{background:#173d44;color:white}aside details{margin-top:.5em;color:#e3f7e9}summary{cursor:pointer;font-weight:bold}footer{font-size:14px;margin-top:14px;color:#496168}
+@media(max-width:720px){main{padding:14px}.pair,.ranges{grid-template-columns:1fr}.ranges{gap:6px}article,section{padding:12px}}@media print{body{background:white}section .row,input{display:none}.pair{grid-template-columns:1fr 1fr}aside,aside details{color:#183642;background:white}article,aside{break-inside:avoid}main{padding:0}}
+
+select{font:inherit;color:#153a46;border:1px solid #779996;border-radius:8px;padding:5px 10px;min-height:42px}table{border-collapse:collapse;width:100%;font-size:clamp(13px,2.4vw,18px);text-align:center;font-variant-numeric:tabular-nums}td,th{padding:8px 2px;border-bottom:1px solid #d7e1e0}th{color:#567676;font-size:14px}td.hot{background:#ffe8cd;color:#8e300c}#explain{margin:10px 0}h2{font-size:19px}.strip{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.strip svg{aspect-ratio:1/1}#info{font-size:15px;margin-top:8px}.pair{align-items:stretch}#fixture{color:#91502b}#result{background:#173d44;color:white;padding:12px;border-radius:12px;margin:14px 0 4px}#matrix{padding:10px 0}#badge{display:inline-block;border:1px solid #fff;border-radius:6px;font-size:14px;padding:2px 7px;margin-right:5px}.pair strong{color:#9c4825} .row+ .row{margin-top:10px}#result p{margin:4px 0}#result strong{color:#ffcd92}#result span{font-weight:600}details p{margin-top:8px}@media(max-width:480px){select{font-size:16px}.strip{gap:2px}button{font-size:14px;padding:6px 9px}article p{font-size:15px}}
+
+#drawing{max-width:510px;margin:auto}#drawing svg{margin:.25em auto}article{min-width:0}#bench{padding:12px;background:#e8f4ef;border-radius:9px;margin:10px 0}article p+p{margin-top:6px}table{font-size:15px}article summary{font-size:15px}button.active{background:#086d63;color:white}#note{min-height:3em;margin-top:12px}
+.book-links{display:flex;justify-content:space-between;gap:4px 12px;flex-wrap:wrap;font-size:14px}.book-links a{font-weight:600;color:#066957;text-decoration:none;padding:4px 0}.book-links a:hover{text-decoration:underline}.book-ref{color:#53676d;font-size:13px;margin:3px 0 14px}@media print{.book-links{display:none}}</style>
+<main><div class="book-links"><a href="./#craig-robotics">← 交互复算</a><a href="../books/craig-robotics/#chapter-3">机器人学导论 · 第 3 章 →</a></div><div class="book-ref">例 3.3 · 书 69–71、74–76 / PDF 77–79、82–84</div>
+<header><small>CRAIG　/　03.04–03.05　　例 3.3</small>
+<h1>第三个关节在转，为什么腕心没动？</h1>
+<p>把一支长 100 mm 的笔装在第三关节上。只转动第三轴，观察绿色腕心和橙色笔尖。两者相差一个随手腕一起转动的工具偏移。</p></header>
+<section><div class="row"><button id="start">回到擦板点</button><button id="turn">只转第三轴 90°</button><button id="flat">三杆伸直</button><button id="wrong" aria-pressed="false">叠加错列结果</button></div>
+<div class="ranges" id="controls"></div></section>
+<div class="pair"><article><h2>机座俯视图 · mm</h2>
+<div id="drawing"></div>
+<p>深蓝为两段手臂。<b>绿点是第 3 系原点</b>，虚线圆为固定前两轴后笔尖的轨迹。<strong>橙线从腕心指向笔尖。</strong></p><p id="note" aria-live="polite"></p></article>
+<article><h2>从三行参数读到笔尖</h2>
+<p>按本书约定，第 i 行的长度是 aᵢ₋₁。先沿上一根 X 轴走，再绕本关节的 Z 轴转。本例所有扭角、轴向偏距为零。</p>
+<table><thead><tr><th>抵达</th><th>先走 / mm</th><th>再转</th><th>机座坐标 / mm</th></tr></thead><tbody id="rows"></tbody></table>
+<div id="bench"></div>
+<p id="eq"></p>
+<details><summary>另一种表为什么也能正确？</summary><p>在这个平面例子中，若每行先转本关节角，再沿新的 X 轴走，长度列应为 300、200、100 mm，三行直接到笔尖。若把这一列塞进本书的“先走再转”，得到的是另一条链。</p></details>
+</article></div>
+<aside>自检　只改变最后一个角时，笔尖和腕心的距离会变化吗？<details><summary>展开判断方法</summary>不会。两点的差为工具向量旋转后的结果，模长始终为 100 mm。若把笔尖换成位于轴心的测量球，距离为零，第三轴仍能改变工具朝向。</details></aside>
+<footer>原书定位　Craig 第 3 版，书 69–71、74–76 / PDF 77–79、82–84。尺寸、错列对照与擦板点均为本站自编。二维理想几何模型未计关节限位与碰撞。</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id),L=[300,200,100],rad=Math.PI/180
+const move=([x,y],t,l)=>[x+l*Math.cos(t*rad),y+l*Math.sin(t*rad)]
+function arm(q){
+ let psi=0,P=[0,0],w=[0,0],path=[P],wrong=[w]
+ for(let i=0;i<3;i++){
+ w=move(w,psi,L[i]);wrong.push(w);psi+=q[i];P=move(P,psi,L[i]);path.push(P)
+ }
+ return {psi,path,wrong,error:Math.hypot(w[0]-P[0],w[1]-P[1])}
+}
+function display(x){return String(+x.toFixed(1))}
+function pair(P){return '('+P.map(display).join(', ')+')'}
+function draw({path,wrong},bad){
+ let svg='<svg viewBox="0 0 400 400" role="img" aria-label="三个关节、腕心位置和笔尖圆轨迹，图下有坐标表">'
+ let pos=([x,y])=>[200+x*.28,200-y*.28]
+ function line(a,b,c,w=1,d=''){let [x,y]=pos(a),[u,v]=pos(b);svg+='<line x1="'+x+'" y1="'+y+'" x2="'+u+'" y2="'+v+'" stroke="'+c+'" stroke-width="'+w+'" stroke-linecap="round" stroke-dasharray="'+d+'"/>'}
+ function circle(p,r,c,f,w,d=''){let [x,y]=pos(p);svg+='<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+f+'" stroke="'+c+'" stroke-width="'+w+'" stroke-dasharray="'+d+'"/>'}
+ function txt(x,y,t){svg+='<text x="'+x+'" y="'+y+'" font-size="13" text-anchor="middle" fill="#557485">'+t+'</text>'}
+ for(let x=-600;x<=600;x+=200){
+ let c=x?'#dfe9e6':'#9fb6af'
+ line([x,-600],[x,600],c);line([-600,x],[600,x],c)
+ txt(200+.28*x,390,x);txt(15,205-.28*x,x)}
+ txt(365,20,'X →');txt(50,20,'Y ↑')
+ circle(path[2],28,'#098473','none',1.5,'5 4')
+ for(let i=1;i<=3;i++)line(path[i-1],path[i],i===3?'#cc561c':'#25455f',i===3?5:9)
+ circle(path[0],9,'#183642','white',3);circle(path[1],8,'#183642','white',3);circle(path[2],7,'white','#047663',2);circle(path[3],6,'white','#cc561c',2)
+ if(bad){for(let i=1;i<=3;i++)line(wrong[i-1],wrong[i],'#a33b79',3,'4 6');circle(wrong[3],9,'#a33b79','none',3)}
+ $('drawing').innerHTML=svg+'</svg>'
+}
+$('controls').innerHTML=[1,2,3].map(i=>'<label>关节 '+i+'<output id="o'+i+'"></output><input id="q'+i+'" type="range" min="-180" max="180" step="1"></label>').join('')
+const get=()=>[1,2,3].map(i=>+$('q'+i).value)
+function render(){
+ let q=get(),d=arm(q),bad=$('wrong').getAttribute('aria-pressed')==='true'
+ q.forEach((x,i)=>$('o'+(i+1)).textContent=x+'°');draw(d,bad)
+ $('rows').innerHTML=d.path.map((P,i)=>'<tr><td>'+(i<3?'第 '+(i+1)+' 系':'笔尖')+'</td><td>'+[0,...L][i]+'</td><td>'+(q[i]??0)+'°</td><td>'+pair(P)+'</td></tr>').join('')
+ $('bench').innerHTML='腕心 <b>'+pair(d.path[2])+'</b> mm<br>笔尖 <strong>'+pair(d.path[3])+'</strong> mm<br>累计朝向 '+d.psi+'°'
+ $('eq').textContent='从腕心再走 100 mm，沿机座 X、Y 分别增加 '+pair(move([0,0],d.psi,100))+' mm。'
+ $('note').innerHTML=bad?'<span style="color:#972e6b">紫色虚线将 300、200、100 错放进前三行。末点 '+pair(d.wrong[3])+' mm，偏差 '+display(d.error)+' mm。</span>'+(d.error<1e-7?'当前误差为零。试转第三轴，检查是否只是巧合。':''):'试点“三杆伸直”并叠加错列结果。两种写法的终点重合时，再只转第三轴。'
+}
+function set(q){q.forEach((v,i)=>$('q'+(i+1)).value=v);render()}
+$('start').onclick=()=>set([0,90,0])
+$('turn').onclick=()=>{let q=get();q[2]=(q[2]+630)%360-180;set(q)}
+$('flat').onclick=()=>set([0,0,0])
+$('wrong').onclick=()=>{let a=$('wrong');a.setAttribute('aria-pressed',a.getAttribute('aria-pressed')!=='true');render()}
+$('controls').oninput=render;$('start').click()
+</script></html>

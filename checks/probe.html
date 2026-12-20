@@ -1,0 +1,84 @@
+<!DOCTYPE html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>固定针尖，转动探针 · 三杆逆解</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:28px 18px;color:#152f38;background:#f4f5ef;font:16px/1.65 system-ui,sans-serif;max-width:1120px;font-variant-numeric:tabular-nums}
+small{font-weight:650;letter-spacing:.1em;color:#17635d}h1{font-size:clamp(24px,4vw,37px);letter-spacing:-.03em;margin:4px auto}p{margin:0 0 12px}
+main{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:22px;align-items:start;margin:18px 0}
+figure,section{background:#fff;margin:0;border:1px solid #d7ded9;border-radius:18px;padding:20px;min-width:0}figure{padding:8px 12px 17px}svg{display:block;width:100%;font:20px system-ui;fill:#3a5361}
+figcaption{font-size:14px;color:#415562;padding:0 10px}label{display:flex;justify-content:space-between;font-weight:650}input{width:100%;accent-color:#126e63;cursor:pointer;margin:8px auto 20px;height:22px}output{color:#146961}
+button{padding:8px 11px;cursor:pointer;background:#fff;border:1px solid #91ada9;border-radius:9px;color:#194c49;font:inherit;font-size:14px}button:hover,button[aria-pressed=true]{background:#185d55;color:white}button:disabled{cursor:default;background:#efefef;color:#708081;border-color:transparent}
+nav{display:flex;flex-wrap:wrap;gap:6px}#state{font-weight:700;font-size:22px;color:#126e63}#state.no{color:#a63513}
+#calc{font-size:15px;margin:4px 0 8px}aside{border-top:1px solid #d8ded9;padding-top:12px}h2{font-size:17px;margin:0 0 6px}#angles{font:600 16px/1.7 system-ui;margin:9px 0}#why{font-size:15px;color:#324f5b}
+@media(max-width:800px){body{padding:14px}main{grid-template-columns:1fr;gap:10px}figure{padding:0 6px 8px}svg{max-height:370px}section{padding:14px}input{margin:5px auto 10px}nav{gap:4px}button{padding:7px 9px}}
+@media print{body{background:white;padding:0}main{grid-template-columns:1fr 1fr}nav,input,button{display:none}}
+.book-links{display:flex;justify-content:space-between;gap:4px 12px;flex-wrap:wrap;font-size:14px}.book-links a{font-weight:600;color:#066957;text-decoration:none;padding:4px 0}.book-links a:hover{text-decoration:underline}.book-ref{color:#53676d;font-size:13px;margin:3px 0 14px}@media print{.book-links{display:none}}</style>
+<header><small>机器人操作的数学导论　/　例 3.4 延伸</small><h1>固定针尖，转动探针</h1>
+<p>把针尖放在离基座 120 mm 处。朝右够不到，调转方向就能碰到。关键在于腕点落在哪里。</p>
+<nav><button data-p="120,0">朝右够不到</button><button data-p="120,180">调转方向</button><button data-p="240,65">任意朝向</button><button data-p="300,180">两支合并</button><button data-p="390,0">完全越界</button></nav></header>
+<main><div class="book-links"><a href="./#robotic-manipulation">← 交互复算</a><a href="../books/robotic-manipulation/#chapter-3">机器人操作的数学导论 · 第 3 章 →</a></div><div class="book-ref">例 3.4 · 书 96–98 / PDF 114–116</div><figure>
+<svg viewBox="0 0 560 460" role="img" aria-labelledby="desc"><title id="desc">三杆平面机构，浅绿色圆环表示腕点允许区域</title>
+<g transform="translate(235,225) scale(.625,-.625)">
+<circle r="240" stroke="#def0e9" stroke-width="200" fill="none"/>
+<g fill="none" stroke="#70a59c" stroke-width="1.8"><circle r="140"/><circle r="340"/></g>
+<path d="M-352 0H487M0 -346V344" stroke="#98aeb1" stroke-width="1.5" stroke-dasharray="8 7"/>
+<path d="M475 -7L488 0L475 7M-7 334L0 346L7 334" fill="#73868f"/>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+<circle id="orbit" r="40" stroke="#b76b2e" stroke-width="3" stroke-dasharray="5 6"/>
+<path id="alt" stroke="#7093a8" stroke-width="5" stroke-dasharray="10 9"/>
+<path id="links" stroke="#205469" stroke-width="12"/>
+<path id="probe" stroke="#bf5215" stroke-width="9"/>
+</g>
+<circle cx="0" r="12" fill="#183e51"/><circle id="elbow" r="11" fill="white" stroke="#205469" stroke-width="5"/>
+<circle id="wrist" r="11" fill="#127264" stroke="white" stroke-width="3"/>
+<circle id="target" r="9" fill="#b3420b" stroke="white" stroke-width="2"/>
+</g>
+<text x="248" y="38">y</text><text x="536" y="209">x</text>
+<text x="16" y="450">mm</text><text x="80" y="100" fill="#216758">腕点可达</text>
+<g font-size="19" text-anchor="middle" stroke="white" stroke-width="5" paint-order="stroke">
+<text x="167" y="253">基座</text><text id="wl" fill="#146951">腕点</text><text id="tl" fill="#ab420a">针尖</text></g>
+</svg><figcaption>前两杆长 240、100 mm，橙色探针长 40 mm。橙色虚圆是针尖固定、朝向变化时腕点的轨迹。蓝色虚线为另一组肘形。无解时只显示期望的探针。</figcaption></figure>
+<section><label for="radius">针尖到基座 <output id="rr"></output></label><input type="range" id="radius" min="0" max="410" value="120">
+<label for="phi">探针朝向 <output id="pp"></output></label><input type="range" id="phi" min="-180" max="180" value="0">
+<div aria-live="polite"><div id="state"></div><div id="calc"></div><p id="why"></p></div>
+<nav><button id="one">第二角为正</button><button id="two">第二角为负</button></nav><div id="angles"></div>
+<aside><h2 id="area"></h2><div id="range"></div></aside></section></main>
+<h2>试着预判</h2><p>保持半径 300 mm，朝向由 180° 减小到 170°。腕点退出最远边界，两个肘形重新分开。即使当前位置能配合所有朝向，边界处也可能丧失某个方向的瞬时速度。</p>
+<details><summary>纸笔复算与适用条件</summary><p>三根轴都可整圈转动，不计碰撞。从基座沿正 x 取针尖位置 (r, 0)，探针方向从正 x 逆时针量。腕点 W = (r − 40 cos φ, −40 sin φ)。记 d 为腕点距离，必须在 [140, 340] mm 内。第二角余弦 C = (d² − 240² − 100²) / 48000，第二角取 ±arccos C。第一角等于腕点方位减去 atan2(100 sin θ₂, 240 + 100 cos θ₂)，第三角由 φ 减去前两角。显示角度按一圈折算。把三个转角按累积角画回去，就得到两根蓝杆和橙色探针。</p></details>
+<footer><small>本站自编参数　·　书 96–98 页 / PDF 114–116 页　·　独立复算</small></footer>
+<script>
+const $=id=>document.getElementById(id),{sin,cos,hypot,acos,atan2,PI,abs,max,min}=Math
+let branch=1,sol=null
+function set(id,a){for(let k in a)$(id).setAttribute(k,a[k])}
+function put(id,s){$(id).textContent=s}
+const deg=x=>{let v=atan2(sin(x),cos(x))*180/PI;return (abs(v)<.005?0:v).toFixed(2)+'°'}
+function draw(){
+ const r=+$('radius').value,f=+$('phi').value,t=f*PI/180,x=r-40*cos(t),y=-40*sin(t),d=hypot(x,y),ok=d>=140-1e-8&&d<=340+1e-8,touch=abs(d-140)<1e-8||abs(d-340)<1e-8
+ const low=abs(r-40),high=r+40
+ put('rr',r+' mm');put('pp',f+'°')
+ for(let b of document.querySelectorAll('[data-p]'))b.setAttribute('aria-pressed',b.dataset.p===r+','+f)
+ set('orbit',{cx:r});set('wrist',{cx:x,cy:y,fill:ok?'#127264':'#ac3011'});set('target',{cx:r})
+ set('probe',{d:'M'+x+' '+y+'L'+r+' 0'})
+ let h=y>1e-9?-1:1
+ set('wl',{x:235+.625*x,y:225-.625*y+h*35+6});set('tl',{x:235+.625*r,y:231-h*35})
+ set('wl',{fill:ok?'#146951':'#ac3011'})
+ put('state',ok?touch?'边界 · 两支合并':'可达 · 两组关节角':'当前朝向无解')
+ $('state').className=ok?'':'no'
+ put('calc','腕点 ('+x.toFixed(1)+', '+(abs(y)<.05?0:y).toFixed(1)+') mm，距基座 '+d.toFixed(2)+' mm。')
+ put('why',!ok?d<140?'腕点太近。前两杆完全折回仍有 140 mm。':'腕点太远。前两杆伸直只有 340 mm。':touch?d<200?'前两杆完全折回，第二角正负 180° 重合。':'前两杆完全伸直，第二角为零。':'腕点落在绿色圆环内部。切换肘形，针尖和探针方向保持不变。')
+ put('area',low>=140&&high<=340?'这个位置允许任意朝向':low>340||high<140?'这个位置没有可行朝向':'这个位置只能选部分朝向')
+ put('range','转一圈，腕点距离覆盖 '+low+'–'+high+' mm。与允许区间 140–340 mm 比较，判断整个虚圆是否在环内。')
+ for(let [k,b] of [['one',1],['two',-1]]){$(k).disabled=!ok||touch;set(k,{'aria-pressed':ok&&!touch&&b===branch})}
+ set('links',{d:''});set('alt',{d:''});set('elbow',{visibility:'hidden'});put('angles','');sol=null
+ if(!ok)return
+ const angle=acos(max(-1,min(1,(d*d-67600)/48000)))
+ for(let b of [branch,-branch]){
+ let v=b*angle,u=atan2(y,x)-atan2(100*sin(v),240+100*cos(v)),w=t-u-v,X=240*cos(u),Y=240*sin(u)
+ let path='M0 0L'+X+' '+Y+'L'+x+' '+y
+ if(b===branch){
+ sol=[u,v,w];set('links',{d:path});set('elbow',{cx:X,cy:Y,visibility:'visible'});put('angles','从基座起　'+sol.map(deg).join('　'))
+ }else if(!touch)set('alt',{d:path})
+ }}
+$('one').onclick=()=>{branch=1;draw()};$('two').onclick=()=>{branch=-1;draw()}
+$('radius').oninput=$('phi').oninput=draw
+for(let b of document.querySelectorAll('[data-p]'))b.onclick=()=>{[$('radius').value,$('phi').value]=b.dataset.p.split(',');draw()}
+draw()
+</script></html>

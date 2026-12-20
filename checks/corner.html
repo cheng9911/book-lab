@@ -1,0 +1,79 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>转角过渡复算 · 第八章</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f6f8;color:#142e42;font:16px/1.65 "Microsoft YaHei",sans-serif}
+main{max-width:1110px;margin:auto;padding:30px 22px}header{display:flex;justify-content:space-between;gap:12px;font-size:14px;font-weight:600;color:#486279}
+h1{font-size:clamp(25px,4vw,37px);margin:13px 0 5px;line-height:1.4}p{margin:5px 0 14px}h2{font-size:18px;margin:0 0 10px}
+.controls,.graphs,.values{display:grid;gap:15px;margin:22px 0;grid-template-columns:repeat(2,minmax(0,1fr))}.controls{grid-template-columns:1fr 1fr auto;align-items:center}
+.panel,details{background:white;border:1px solid #dbe5ea;border-radius:14px;padding:18px 20px;min-width:0}
+label{display:flex;justify-content:space-between;align-items:center;color:#39566d}output{font-weight:700;font-size:18px;color:#123b59;font-variant-numeric:tabular-nums}
+input{accent-color:#175e83;width:100%;height:19px;margin:7px 0;cursor:pointer}button{background:#155472;color:white;padding:10px 16px;border:0;border-radius:7px;cursor:pointer;font-size:15px}
+.legend{display:flex;gap:20px;align-items:center;flex-wrap:wrap;font-size:14px}.legend span:before{content:'';display:inline-block;width:30px;margin:0 8px 4px 0;border-top:3px solid currentColor}
+.legend span:first-child:before{border-top-style:dashed} .q4{color:#a74213}.q5{color:#006e68}
+svg{display:block;width:100%;height:auto;overflow:visible}svg text{font-size:15px;fill:#344f65}
+small{display:block;font-size:14px;color:#486279}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}td,th{padding:8px;text-align:right;border-bottom:1px solid #e2e9ed}td:first-child,th:first-child{text-align:left}
+#finding{border-left:4px solid #14716d;padding:10px 15px;background:#e5f1ee;margin:14px 0}
+details{margin-top:20px}summary{cursor:pointer;font-weight:bold}details p{margin-top:12px}.numeric{overflow:auto}
+@media(max-width:760px){main{padding:16px 12px}.graphs,.controls,.values{grid-template-columns:1fr;gap:12px}.panel,details{padding:14px}header{font-size:12px}td,th{font-size:14px;padding:5px}svg text{font-size:17px}.legend{gap:10px}.graphs{margin:12px 0}.controls{margin:15px 0}}
+@media print{main{padding:0}.controls{display:flex;justify-content:space-around}input,button{display:none}.graphs{grid-template-columns:1fr 1fr}.panel,details{break-inside:avoid}}
+.book-links{display:flex;justify-content:space-between;gap:4px 12px;flex-wrap:wrap;font-size:14px}.book-links a{font-weight:600;color:#066957;text-decoration:none;padding:4px 0}.book-links a:hover{text-decoration:underline}.book-ref{color:#53676d;font-size:13px;margin:3px 0 14px}@media print{.book-links{display:none}}</style>
+<main><div class="book-links"><a href="./#trajectory-planning">← 交互复算</a><a href="../books/trajectory-planning/#8.11">轨迹规划 · 第 8 章 →</a></div><div class="book-ref">§8.11 · 书 406–414 / PDF 411–419</div>
+<header><span>轨迹规划　/　第 8 章 §8.11</span><span>独立复核 · 自编算例</span></header>
+<h1>速度连续，加速度为何会跳？</h1>
+<p>工具沿水平线向右运动，再向左转弯。比较四次与五次 Bézier 过渡。两边都按相同的进度率行进，观察过渡段的入口和出口。</p>
+<div class="panel controls">
+<div><label for="angle">方向变化角 <output id="ang"></output></label><input id="angle" type="range" min="0" max="179" step="1" value="90"></div>
+<div><label for="radius">切除长度 δ <output id="rad"></output></label><input type="range" id="radius" min="0.1" max="2" step="0.05" value="0.5"></div>
+<button id="reset" type="button">恢复 90° 示例</button></div>
+<div class="legend"><span class="q4">四次过渡</span><span class="q5">五次过渡</span><span style="color:#7f8b96">原折线</span></div>
+<div class="graphs">
+<section class="panel"><h2>路径与切除范围</h2><svg viewBox="0 0 450 322" role="img" aria-label="两种转角过渡路径及以角点为中心的容差圆" id="geometry"></svg><small>坐标单位为 mm。虚线圆以原角点为中心，半径为 δ，入口和出口均在圆上。视图随 δ 等比缩放。</small></section>
+<section class="panel"><h2>直线与曲线交接时的加速度大小</h2><svg viewBox="0 0 450 322" role="img" aria-label="两种过渡在各自局部进度上的加速度大小" id="signal"></svg><small>横轴是各自过渡段的局部进度，0 为入口、1 为出口，灰底表示直线。两方案所花时间分别见下表。</small></section></div>
+<section class="panel"><h2>固定全局进度率 1 mm/s 的对照</h2>
+<div class="numeric"><table><thead><tr><th>测量项</th><th class="q4">四次</th><th class="q5">五次</th></tr></thead><tbody id="stats"></tbody></table></div>
+<div id="finding" aria-live="polite"></div>
+<small>进度率固定时实际速度仍会有波动。峰值取 801 个等间隔点估计，接缝跳变量按端点公式计算。仅考虑几何与给定时钟，未加入机器的动力学、采样与执行器约束。</small></section>
+<details><summary>复算方法、边界与出处</summary>
+<p>原书书页 406–414 / PDF 页 411–419，图 8.42–8.47。这里单独取一个平面转角，不考虑相邻转角的重叠。令入口和出口方向为单位向量 a、b，r = ‖a + b‖。四次过渡的参数跨度为 6δr/(4+r)，五次为 30δr/(16+7r)，均记为 α。</p>
+<p>起点为 −δa，终点为 δb。四次的次首、次末控制点分别从两端沿 a 前进 α/4、沿 b 后退 α/4，中间点取原角点。五次则从两端各取两个控制点，间距 α/5。两种曲线端点一阶参数导数的模均为 α。以 1 mm/s 的进度率用 α 秒走完，就能与速度为 1 mm/s 的直线相接。</p>
+<p>四次首端二阶参数导数是 (12δ−6α)a，末端是它的反向系数乘 b。五次首末二阶导数都为零。除以时长平方即得加速度。若进度率再乘 2，加速度乘 4。若进度率会变，还需计入切向项。</p>
+<p>试着把角度提高到 170°，再将 δ 减半。几何尺寸变小，峰值加速度反而升高。180° 时两切点重合、α 为零，需要另行安排停车折返或重规划。多个转角连续时还需检查同一条直线上的两侧切除长度之和。</p>
+</details>
+</main>
+<script>
+'use strict'
+const el=id=>document.getElementById(id),scale=(a,v)=>v.map(t=>a*t),add=(a,b)=>a.map((x,i)=>x+b[i]),sub=(a,b)=>add(a,scale(-1,b)),norm=a=>Math.hypot(...a),d=P=>P.slice(1).map((v,i)=>scale(P.length-1,sub(v,P[i]))),evalAt=(P,t)=>{let p=P;while(p.length>1)p=p.slice(1).map((v,i)=>add(scale(1-t,p[i]),scale(t,v)));return p[0]}
+const path=(pts,color,width=3,dash='none')=>'<polyline points="'+pts.map(v=>v.map(x=>x.toFixed(3)).join(',')).join(' ')+'" stroke="'+color+'" stroke-width="'+width+'" stroke-dasharray="'+dash+'" fill="none" stroke-linejoin="round"/>'
+const text=(x,y,s,anchor='middle')=>'<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'">'+s+'</text>'
+const dot=(x,y,r=4)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="#233f54" stroke="white" stroke-width="1.4"/>'
+const fmt=v=>Math.abs(v)<1e-10?'0':v.toFixed(4)
+function draw(){
+let theta=Number(el('angle').value),rad=Number(el('radius').value),a=[1,0],b=[Math.cos(theta*Math.PI/180),Math.sin(theta*Math.PI/180)],r=norm(add(a,b)),p=scale(-rad,a),q=scale(rad,b)
+el('ang').textContent=theta+'°';el('rad').textContent=rad.toFixed(2)+' mm'
+let series=[4,5].map(n=>{
+let L=rad*r*(n===4?6/(4+r):30/(16+7*r)),l=scale(L/n,a),h=scale(L/n,b)
+let P=n===4?[p,add(p,l),[0,0],sub(q,h),q]:[p,add(p,l),add(p,scale(2,l)),sub(q,scale(2,h)),sub(q,h),q]
+let V=d(P).map(v=>scale(1/L,v)),A=d(V).map(v=>scale(1/L,v))
+let grid=Array.from({length:801},(_,i)=>i/800),vel=grid.map(t=>norm(evalAt(V,t))),acc=grid.map(t=>norm(evalAt(A,t)))
+return {L,P,acc,top:Math.max(...acc),speed:Math.max(...vel),low:Math.min(...vel),jump:n===4?Math.abs(12*rad-6*L)/(L*L):0,cut:norm(evalAt(P,.5)),c:n===4?'#ac4414':'#006e68',dash:n===4?'7 4':'none'}
+})
+let loc=v=>[225+133*v[0]/rad,159-133*v[1]/rad]
+let g='<circle cx="225" cy="159" r="133" fill="#f4f9fc" stroke="#8fa3b0" stroke-dasharray="4 4"/>'+path([loc(scale(1.15,p)),loc([0,0]),loc(scale(1.15,q))],'#89949e',2)
+for(let {P,c,dash} of series)g+=path(Array.from({length:121},(_,i)=>loc(evalAt(P,i/120))),c,3,dash)
+g+=dot(...loc(p))+dot(...loc(q))+dot(225,159)+text(225,185,'角点')+text(92,186,'入口')
+let [X,Y]=loc(q);g+=text(X,Y-10,'出口')+text(225,317,'δ = '+rad.toFixed(2)+' mm')
+el('geometry').innerHTML=g
+let peak=Math.max(...series.map(m=>m.top)),bound=peak<1e-8?1:Math.ceil(peak*10)/10
+let x=t=>117+260*t,y=v=>266-218*v/bound
+let s='<rect x="62" y="48" width="55" height="218" fill="#edf2f6"/><rect x="377" y="48" width="55" height="218" fill="#edf2f6"/>'+text(18,24,'加速度 / (mm/s²)','start')
+for(let j=0;j<=4;j++)s+=path([[62,y(bound*j/4)],[432,y(bound*j/4)]],'#d5dfe6',1)+text(55,y(bound*j/4)+5,Number((bound*j/4).toFixed(2)),'end')
+for(let z of [0,.5,1])s+=text(x(z),290,z)
+s+=text(247,318,'局部进度')
+for(let {acc,c,dash,jump} of series){s+=path([[62,266],[117,266],...acc.map((v,i)=>[x(i/800),y(v)]),[377,266],[432,266]],c,3,dash);if(jump>1e-8)s+=dot(117,y(jump),3.5)+dot(377,y(jump),3.5)}
+el('signal').innerHTML=s
+el('stats').innerHTML=[['过渡时长 / s','L'],['中点距角点 / mm','cut'],['最小速度 / (mm/s)','low'],['最大速度 / (mm/s)','speed'],['接缝跳变量 / (mm/s²)','jump'],['峰值加速度 / (mm/s²)','top']].map(([title,key])=>'<tr><td>'+title+'</td>'+series.map(m=>'<td data-key="'+key+'">'+fmt(m[key])+'</td>').join('')+'</tr>').join('')
+el('finding').textContent=theta===0?'两段同向，路径仍是直线，两种过渡都不需要加速度。':'四次过渡的接缝加速度跳变量为 '+fmt(series[0].jump)+' mm/s²。五次过渡把两端加速度降至零。'+(theta>=150?'接近折返时可用进度跨度很短，需同时检查段内峰值。':'将切除长度减半，段内峰值加速度会翻倍。')
+}
+for(let id of ['angle','radius'])el(id).addEventListener('input',draw)
+el('reset').onclick=()=>{el('angle').value=90;el('radius').value=.5;draw()}
+draw()
+</script></html>

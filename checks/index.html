@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>交互复算 · 工程书架</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f6f6ef;color:#113c39;font:16px/1.7 "Microsoft YaHei",sans-serif}
+main{width:min(1060px,92%);margin:auto;padding-bottom:60px}
+header,.row,nav,.meta{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+header{padding:20px 0;border-bottom:1px solid #ccd9cf;font-size:14px}
+a{color:#066859;text-decoration:none}a:hover{text-decoration:underline}
+h1{font:600 clamp(32px,5vw,52px)/1.4 SimSun,serif;letter-spacing:2px;margin:30px 0 6px}
+p,h2,h3{margin:0}
+small,.meta,footer{font-size:14px;color:#536e68}
+nav{justify-content:flex-start;margin:22px 0 12px;gap:7px}
+nav a{padding:7px 12px;border:1px solid #c7d6ce;border-radius:7px;font-size:14px}
+nav [aria-current]{background:#095d52;color:white}
+input{width:min(100%,320px);border:1px solid #c2d1c8;border-radius:8px;font:inherit;padding:9px 14px;color:inherit}
+section{margin:30px 0 42px}h2{font-size:22px}h3{font-size:19px;line-height:1.5}
+.meta{margin:5px 0 12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.case{background:white;border:1px solid #d5dfd8;border-radius:14px;padding:20px 22px;display:flex;flex-direction:column;gap:10px;color:inherit}
+.case:only-child{grid-column:1/-1}.case:hover{border-color:#007165;text-decoration:none;box-shadow:0 3px 14px #174c430c}
+.case:hover h3{color:#007165}
+.case p{font-size:15px;color:#475e5b;flex:1}.case span{color:#00675b;font-size:14px;font-weight:bold}
+.case small{font-variant-numeric:tabular-nums;color:#8a4e25}
+footer{border-top:1px solid #ccd9cf;padding-top:18px}
+@media(max-width:740px){.grid{grid-template-columns:1fr}h1{margin-top:16px}section{margin-top:18px}nav a{font-size:13px;padding:5px 8px}.case{padding:16px}input{width:100%}}
+</style>
+<main>
+<header><a href="../">← 工程书架</a><a href="../books/trajectory-planning/#route">从零理解双 S →</a></header>
+<h1>交互复算</h1>
+<p>先选一个问题，猜一猜结果，再改变参数，用图和数字检查你的判断。</p>
+<nav aria-label="按书筛选"></nav>
+<div class="row"><input type="search" aria-label="检索复算专题" placeholder="搜索问题、公式、节号或作者"><small id="matches" aria-live="polite"></small></div>
+<div id="list"></div>
+<footer>书页按纸面页码，PDF 页从文件第一页开始计数。这里列出的是各书原页核查的进度，分母包括章、节和附录编号。复算图与说明由本站独立制作，印刷差异未经出版方确认。五节双 S 路线待真实试读，全书教学验收尚未完成。</footer>
+</main>
+<script src="../catalog.js"></script><script src="data.js"></script>
+<script>
+const all=catalog.filter(b=>bookChecks[b.slug])
+const nav=document.querySelector('nav'), input=document.querySelector('input')
+nav.innerHTML='<a href="#all">全部</a>'+all.map(b=>'<a href="#'+b.slug+'">'+b.title+'</a>').join('')
+const norm=s=>s.toLowerCase().replace(/[§\s]/g,'')
+function show(){
+ const book=location.hash.slice(1)
+ const scope=Object.hasOwn(bookChecks,book)?book:'all'
+ for(const a of nav.children) {
+   if(a.hash==='#'+scope)a.setAttribute('aria-current','page')
+   else a.removeAttribute('aria-current')
+ }
+ let n=0
+ document.querySelector('#list').innerHTML=all.map(b=>{
+   if(scope!=='all'&&b.slug!==scope)return ''
+   const {items,checked,total,claims,edition}=bookChecks[b.slug]
+   const found=items.filter(r=>norm([b.title,b.authors,edition,...r].join(' ')).includes(norm(input.value)))
+   if(!found.length)return ''
+   n+=found.length
+   return `<section><div class="row"><h2>${b.title}</h2><a href="../books/${b.slug}/">进入学习台 →</a></div>
+   <div class="meta"><span>${edition}</span><span>原书核查 ${checked} / ${total} 项 · ${claims} 条论据</span></div>
+   <div class="grid">${found.map(([id,k,q,ref,tip])=>`<a class="case" href="${id}.html"><small>${ref}</small><h3>${q}</h3><p>${tip}</p><span>打开复算 →</span></a>`).join('')}</div></section>`
+ }).join('')
+ document.querySelector('#matches').textContent=n?n+' 个交互专题':'没有找到，试试“速度”或“抓持”。'
+}
+input.addEventListener('input',show)
+addEventListener('hashchange',()=>{input.value='';show()})
+addEventListener('pageshow',show)
+show()
+</script></html>

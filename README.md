@@ -4,6 +4,19 @@
 
 每本书有独立的学习台、笔记和配套资源。所有交互在浏览器本地运行，复习记录按书分开保存。
 
+## [交互复算](https://books.jcsun.cc/checks/)
+
+四本书共 20 个交互专题。打开后可以改参数、对照公式和检查边界。各书的原页核查计数按原书编号统计，包含章、节与附录。它与教材验收分开记录。
+
+| 版本 | 原页核查 | 专题示例 |
+|---|---:|---|
+| 轨迹规划 · 2008 | 148 / 148 | [四次与五次转角过渡](https://books.jcsun.cc/checks/corner.html) |
+| Murray 等 · 1994 | 184 / 184 | [四步换向与李括号](https://books.jcsun.cc/checks/bracket.html) |
+| Modern Robotics · 第一版更新预印本 | 278 / 278 | [四杆机构装配分支](https://books.jcsun.cc/checks/four-bar.html) |
+| Craig · 第三版 | 115 / 127 | [插销入孔与约束切换](https://books.jcsun.cc/checks/peg.html) |
+
+《现代机器人学》补入 54 个小节，《机器人学导论》补入 18 个小节，章内和搜索结果可直接查阅本站补讲。同步更新四书笔记与 Skill。五节双 S 路线仍待真实试读，三种语言算例未作运行验证。
+
 ## 01　自动机械与机器人轨迹规划
 
 Luigi Biagiotti 与 Claudio Melchiorri 著，*Trajectory Planning for Automatic Machines and Robots*，Springer，2008。[出版信息](https://doi.org/10.1007/978-3-540-85629-0)

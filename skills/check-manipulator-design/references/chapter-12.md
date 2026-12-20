@@ -10,12 +10,23 @@
 
 §12.4 · Requirements Of A Robot Programming Language · 书页 344 · PDF 352
 
+<!-- review:start -->
+## 本站补讲与交互复算
+
+### §12.2 示教、显式编程和任务级编程怎样区分？
+
+同样是抓取螺栓，示教记录人选好的位置，显式程序规定抓取顺序、信号判断和失败分支，任务级描述则要求系统自行选择抓点和路径。区分时问一句，工件换了朝向，由谁决定下一次怎么抓？有循环指令的示教器仍可能依赖人逐点规划。
+
+The Three Levels of Robot Programming · 起页 340 / PDF 348
+<!-- review:end -->
+
 ## 定位表
 
 | 节 | 主题 | 书页 | PDF |
 |---|---|---|---|
 | 12 | Robot programming languages and systems | 339 | 347 |
 | 12.1 | Introduction | 339 | 347 |
+| 12.2 | The Three Levels of Robot Programming | 340 | 348 |
 | 12.3 | A Sample Application | 342 | 350 |
 | 12.4 | Requirements Of A Robot Programming Language | 344 | 352 |
 | 12.5 | Problems Peculiar To Robot Programming Languages | 347 | 355 |

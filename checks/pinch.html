@@ -1,0 +1,55 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>两指夹持 · 载荷与瞬时转动</title>
+<style>
+*{box-sizing:border-box}body{font:16px/1.75 system-ui,"Microsoft YaHei",sans-serif;color:#173639;margin:0;background:#f4f5f0}main{max-width:1050px;margin:auto;padding:30px 18px}h1,h2,p{margin:0 0 12px}h1{font-size:clamp(25px,4vw,38px);line-height:1.3}h2{font-size:19px}small{font-size:14px;color:#446164}section{display:grid;grid-template-columns:1.05fr 1fr;gap:14px;margin:18px 0}article{padding:20px;background:white;border-radius:15px;border:1px solid #d9e2dc;min-width:0}label{display:block;font-weight:600;margin:6px 0 12px}input,select{width:100%;accent-color:#076d63}button,select{padding:8px 11px;border-radius:9px;border:1px solid #acc0b7;background:white;color:#134a4a;font:inherit}button{cursor:pointer;margin:3px 4px 3px 0}button:hover{background:#e3eee6}output{float:right;color:#036459;font-variant-numeric:tabular-nums}svg{max-width:100%;display:block;margin:0 auto}text{fill:#213f42;font-size:15px}.result{border-left:4px solid #087c69;padding:10px 14px;background:#edf6ef;margin:8px 0 12px;font-size:16px}.warn{background:#fff3e5;border-color:#be591d}b{display:block;font-size:18px}details{margin-top:12px}summary{cursor:pointer;color:#09685d;font-weight:600} @media(max-width:760px){section{display:block}article{margin-bottom:12px;padding:15px}main{padding:16px 12px}} @media print{section{display:block}article{break-inside:avoid}button{display:none}}
+.book-links{display:flex;justify-content:space-between;gap:4px 12px;flex-wrap:wrap;font-size:14px}.book-links a{font-weight:600;color:#066957;text-decoration:none;padding:4px 0}.book-links a:hover{text-decoration:underline}.book-ref{color:#53676d;font-size:13px;margin:3px 0 14px}@media print{.book-links{display:none}}</style><main><div class="book-links"><a href="./#robotic-manipulation">← 交互复算</a><a href="../books/robotic-manipulation/#chapter-1">机器人操作的数学导论 · 第 1 章 →</a></div><div class="book-ref">§1.2、§5.5.2 · 书 8–13、236–239 / PDF 26–31、254–257</div>
+<small>原书核查 · Murray 等 §1.2 / §5.5.2 · 自编平面模型</small>
+<h1>加大夹力，能让零件转起来吗？</h1>
+<p>夹力决定接触能传递多大的切向力。要让零件绕中心转动，左右接触点还得能沿相反方向运动。先看两项判据，再切换下方工况。</p>
+<div><button id="lock">夹稳但转不动</button><button id="weak">能动但托不住</button><button id="edge">恰到静摩擦边界</button><button id="both">两项都满足</button></div>
+<section><article><h2>01　给两指分配负载</h2>
+<p>接触点距中心各 20 mm。每指水平向内压紧，载荷 W 竖直向下。另有顺时针外力矩 M，负值代表反向。</p>
+<div id="controls"></div>
+<small>两接触点高度相同，物体静止，无水平外力。忽略手指自身重量，采用库仑静摩擦。</small>
+</article><article><h2>02　两指静摩擦够吗？</h2>
+<div id="force" class="result" aria-live="polite"></div>
+<svg width="410" viewBox="0 0 380 274" role="img" aria-label="横轴为外力矩，纵轴为向下载荷，三角形内满足静力条件">
+<g id="grid"></g><path id="zone" fill="#bce6d6" stroke="#167368" stroke-width="1.8" />
+<path d="M46 24V215H354 M200 24V215" stroke="#3c585a" fill="none" stroke-width="1.4"/>
+<text x="10" y="15">W（N）</text><text x="200" y="265" text-anchor="middle">外力矩 M（N·m）</text>
+<g id="target"><circle r="8" fill="white" stroke="#253c42" stroke-width="1.6"/><circle r="4" fill="#b73c0e"/></g></svg>
+<small>绿色区域含边界。圆点是当前载荷组合。力矩越大，两指分担越不均匀。</small>
+</article></section>
+<article><h2>03　谁能做出所需的接触速度？</h2>
+<p>只考察当前一瞬间。要求物体中心静止，逆时针转速为 0.5 rad/s，两侧接触均不滑移。</p>
+<label>手指的竖向驱动<select id="drive"><option value="sync">共用驱动，左右速度必须相同</option><option value="free">独立驱动，每侧允许 ±15 mm/s</option></select></label>
+<div class="result" id="speed" aria-live="polite"></div>
+<p>左接触点在中心以左，速度为 −20 × 0.5 = −10 mm/s，右侧为 +10 mm/s。共用驱动只能给出一对相同的速度。独立驱动在本例中可同时满足这两个要求。</p>
+<details><summary>展开纸笔复算与适用条件</summary>
+<p>以向上为切向力正方向。写出 F左 + F右 = W 和 0.02 × (F右 − F左) = M，力用 N，长度用 m。相加和相减得 F右 = (W + M/0.02)/2，F左 = (W − M/0.02)/2。负值表示该指需要向下施力。</p>
+<p>每指切向力的绝对值最多为 μN。由于 W ≥ 0，两指中的较大绝对值为 (W + |M|/0.02)/2。两倍上限减去 W 再乘 0.02 就是可承受的最大力矩幅值。若结果小于零，连零力矩也不可承受。</p>
+<p>这两项分别检验静平衡和指定速度的瞬时相容性。没有检验任意方向的力封闭、加速转动、关节力矩、接触曲率和整段轨迹。恰在边界时没有裕量。</p>
+</details></article>
+<p><small>原书入口为书 8–13 / PDF 26–31，式 5.15、命题 5.8 和表 5.4 见书 236–239 / PDF 254–257。图和参数均为独立设计。</small></p></main>
+<script>
+const by=id=>document.getElementById(id),spec=[['N','每指法向力 N',1,15,0.5,'N',1],['mu','静摩擦系数 μ',0.1,0.8,0.05,'',2],['W','向下载荷 W',0,12,0.5,'N',1],['M','顺时针外力矩 M',-0.24,0.24,0.01,'N·m',2]]
+for(const [id,name,min,max,step]of spec)by('controls').insertAdjacentHTML('beforeend','<label for="'+id+'">'+name+'<output id="o'+id+'"></output><input type="range" id="'+id+'" min="'+min+'" max="'+max+'" step="'+step+'"></label>')
+const X=m=>200+310*m,Y=w=>215-7.5*w
+let grid=''
+for(let w=0;w<=24;w+=6)grid+='<path stroke="#dee6e5" d="M46 '+Y(w)+'H354"/><text x="36" y="'+(Y(w)+5)+'" text-anchor="end">'+w+'</text>'
+for(let m of [-.4,-.2,0,.2,.4])grid+='<text x="'+X(m)+'" y="237" text-anchor="middle">'+m+'</text>'
+by('grid').innerHTML=grid
+function update(){
+const [n,u,w,m]=spec.map(([id,name,min,max,step,unit,d])=>{let a=Number(by(id).value);by('o'+id).value=a.toFixed(d)+' '+unit;return a})
+let L=(w-50*m)/2,R=w-L,lim=n*u,margin=lim-Math.max(Math.abs(L),Math.abs(R)),v=margin< -1e-9?-1:margin>1e-9?1:0
+by('force').innerHTML='<b>'+(v<0?'无法静止承载':v>0?'静力平衡有余量':'恰在摩擦边界')+'</b>左指 '+L.toFixed(2)+' N，右指 '+R.toFixed(2)+' N。每指上限 ±'+lim.toFixed(2)+' N，最小余量 '+(v?margin:0).toFixed(2)+' N。'
+by('force').classList.toggle('warn',v<=0)
+by('zone').setAttribute('d','M'+X(-.04*lim)+' 215 L200 '+Y(2*lim)+' L'+X(.04*lim)+' 215 Z')
+by('target').setAttribute('transform','translate('+X(m)+' '+Y(w)+')')
+let free=by('drive').value==='free'
+by('speed').innerHTML='<b>'+(free?'速度相容':'速度不相容')+'</b>'+(!free?'提高法向力也不能让同速机构产生反向运动。':v<0?'手指能给出所需速度，但当前载荷已超出静摩擦范围。':v===0?'需要的速度可以给出，静力上没有扰动余量。':'两项局部检查均满足。启动时还要另算所需加速力矩。')
+by('speed').classList.toggle('warn',!free||v<=0)
+}
+function preset(n,u,w,m,kind){[n,u,w,m].forEach((a,i)=>by(spec[i][0]).value=a);by('drive').value=kind;update()}
+for(let [id,v] of Object.entries({lock:[10,.5,6,.04,'sync'],weak:[5,.5,6,.04,'free'],edge:[8,.5,6,.04,'free'],both:[10,.5,6,.04,'free']}))by(id).onclick=()=>preset(...v)
+document.addEventListener('input',update);by('lock').click()
+</script></html>

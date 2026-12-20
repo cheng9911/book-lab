@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>极点、初值与采样 · Craig 第 9 章</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#edf2ee;color:#193942;font:16px/1.65 system-ui,sans-serif}main{width:min(1030px,94%);margin:18px auto}header{padding:20px 23px;background:#163943;color:white;border-radius:15px}h1{font-size:clamp(22px,4vw,31px);line-height:1.4;margin:6px 0}header small{color:#aedbd4}p{margin:8px 0}nav{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}button{font:inherit;font-size:15px;background:#fff;border-radius:7px;color:#16474b;border:1px solid #cedbd6;padding:8px 13px;cursor:pointer}button[aria-pressed="true"]{background:#046960;color:#fff}button:hover{outline:2px solid #83b2ad}article{display:grid;grid-template-columns:1.6fr 1fr;gap:14px}section,aside{min-width:0;background:white;border-radius:15px;border:1px solid #dae3df;padding:18px}aside{margin-top:14px}h2{font-size:18px;margin:0 0 10px}svg{display:block;width:100%}#chart{font-variant-numeric:tabular-nums}#key{display:flex;flex-wrap:wrap;gap:6px 17px;font-size:14px}b{color:#046960}strong{color:#a4500e}i{color:#725094;font-weight:bold;font-style:normal}label{display:block;margin:14px 0 0}input{width:100%;accent-color:#00675d;cursor:pointer;min-height:26px}output{float:right;font-weight:bold;color:#046960}#summary{background:#e6f4ef;padding:10px 14px;border-radius:8px;margin-top:12px}#summary.warn{background:#fcf1df;color:#733b15}#read{font-size:14px;font-variant-numeric:tabular-nums}small,footer{font-size:14px;color:#4e656b}footer{margin:18px 0}summary{font-weight:bold;cursor:pointer}#cursor{margin:4px 0}#stats{display:grid;gap:4px;font-size:15px}.grid{display:grid;grid-template-columns:1fr 1fr 1fr;border-bottom:1px solid #d9e6e1;padding:5px 0}.grid span:not(:first-child){text-align:right}#eq{font-size:15px;background:#f1f5f3;padding:9px;border-radius:8px;overflow-wrap:anywhere} @media(max-width:740px){article{grid-template-columns:1fr}section,aside,header{padding:12px}main{margin:10px auto}nav{margin:9px 0;gap:4px}button{padding:7px 9px;font-size:14px}h2{margin-bottom:5px}}@media print{*{print-color-adjust:exact}article{grid-template-columns:1fr}button[aria-pressed="false"]{display:none}section,aside{break-inside:avoid}input{display:none}}
+.book-links{display:flex;justify-content:space-between;gap:4px 12px;flex-wrap:wrap;font-size:14px}.book-links a{font-weight:600;color:#066957;text-decoration:none;padding:4px 0}.book-links a:hover{text-decoration:underline}.book-ref{color:#53676d;font-size:13px;margin:3px 0 14px}@media print{.book-links{display:none}}</style>
+<main><div class="book-links"><a href="./#craig-robotics">← 交互复算</a><a href="../books/craig-robotics/#chapter-9">机器人学导论 · 第 9 章 →</a></div><div class="book-ref">例 9.2 · 书 264–278 / PDF 272–286</div>
+<header><small>CRAIG　第 3 版　/　09　线性控制</small><h1 id="title"></h1><div id="answer"></div></header>
+<nav aria-label="切换对照问题"><button id="ex">例 9.2 初值</button><button id="free">三种阻尼</button><button id="fast">快速采样</button><button id="edge">稳定边界</button><button id="slow">慢速采样</button></nav>
+<article>
+<section><h2 id="name"></h2><div id="key"></div>
+<svg viewBox="0 0 440 292" role="img" id="chart" aria-label="水平轴为时间，纵轴为位移或归一化误差，图中各线可通过下方读数比较"></svg>
+<label for="cursor">移动竖线读数 <output id="sec"></output></label><input id="cursor" type="range" min="0" max="1200" step="1" value="0"><div id="read" aria-live="polite"></div>
+</section>
+<section><h2 id="head"></h2><div id="stats"></div>
+<div id="settings" hidden>
+<label for="damp">阻尼比 ζ <output id="zz"></output></label><input id="damp" type="range" min="5" max="180" step="5">
+<label for="dt">采样周期 T <output id="ms"></output></label><input id="dt" type="range" min="10" max="350" step="5">
+</div>
+<div id="summary"></div><p id="eq"></p><small id="note"></small></section>
+</article>
+<aside><details><summary id="why"></summary><div id="deriv"></div></details></aside>
+<footer>书 264–278 / PDF 272–286。原书例 9.2 见书 268–269。曲线和采样算例为独立推导，原页差异未经出版方确认。计算不包含实机延迟、噪声、力矩限制及柔性模态。</footer>
+</main>
+<script>
+function response(w,z,x,v,t){
+ const a=z*w,c=v+a*x
+ if(z===1)return Math.exp(-a*t)*(x+c*t)
+ if(z<1){const b=w*Math.sqrt(1-z*z);return Math.exp(-a*t)*(x*Math.cos(b*t)+c*Math.sin(b*t)/b)}
+ const b=w*Math.sqrt(z*z-1),r=-w*w/(a+b)
+ return ((x+c/b)*Math.exp(r*t)+(x-c/b)*Math.exp((-a-b)*t))/2
+}
+function sample(z,h,u){
+ let x=1,v=0,t=0
+ for(let i=0;i<Math.floor(u/h);i++){
+   let a=-x-2*z*v
+   x+=h*v+.5*h*h*a;v+=h*a;t+=h
+ }
+ let r=u-t
+ return x+v*r-.5*r*r*(x+2*z*v)
+}
+function metric(z,h){
+ const d=1-2*z*h+.5*h*h,p=1-z*h-.25*h*h
+ return p*p<d?Math.sqrt(d):Math.abs(p)+Math.sqrt(p*p-d)
+}
+const $=id=>document.getElementById(id),{sqrt,exp,sin,cos,PI,abs}=Math
+let mode='ex',series=[],limit=8,range=1.3
+const num=(x,d=3)=>(abs(x)<.5*10**-d?0:x).toFixed(d)
+function update(){
+ const exam=mode==='ex',free=mode==='free',z=+$('damp').value/100,T=+$('dt').value/1000,h=4*T
+ const gap=h<Math.min(4*z,1/z)-1e-10,rad=metric(z,h),edge=abs(rad-1)<1e-9
+ $('settings').hidden=exam||free
+ $('summary').className=''
+ if(exam){
+ limit=8;range=1.25
+ const a=sqrt(3)/2
+ series=[['式 9.24',t=>response(1,.5,-1,0,t)],['按式 9.23 的系数',t=>exp(-t/2)*(-cos(a*t)+sin(a*t)/sqrt(3))],['按式 9.25 的相位',t=>2/sqrt(3)*exp(-t/2)*cos(a*t+2*PI/3)]]
+ $('title').textContent='三条曲线，哪条是从静止释放的？'
+ $('answer').textContent='先看起点，再看起点的切线。只有绿色实线从 −1 开始，且初速度为零。'
+ $('name').textContent='同一方程，三个不同的初态'
+ $('head').textContent='把 t = 0 代回去'
+ $('stats').innerHTML=[['写法','位置 / m','速度 / (m/s)'],['9.24','−1','0'],['9.23 代入','−1','+1'],['9.25 代入','−0.577','−0.577']].map(row=>'<div class="grid">'+row.map(v=>'<span>'+v+'</span>').join('')+'</div>').join('')
+ $('summary').textContent='式 9.23 的初速度条件中，正弦项求导应取正号。恢复静止条件后，正弦项的系数为 −1/√3。'
+ $('eq').textContent='取 μ = √3/2。正确的相位写法为 (2/√3) exp(−t/2) cos(μt + 5π/6)。'
+ $('note').textContent='原页式 9.25 用 120°。保持正振幅及加号写法时应取 150°。图中单位按 SI 解释。'
+ $('why').textContent='怎样不解微分方程就排除两条曲线？'
+ $('deriv').innerHTML='<p>写 x = exp(−t/2) [A cos(μt) + B sin(μt)]。位置条件给 A = −1，初速度为 −A/2 + μB，令它为零即可解出 B。若用原页式 9.23 后给出的 B = +1/√3，初速度就会是 +1。</p><p>再用振幅 R 和角度 φ 写成 R cos(μt + φ)。比较系数得到 R cos φ = −1 和 R sin φ = 1/√3，角在第二象限。只比较曲线衰减快慢无法发现这个差异。</p>'
+ }else if(free){
+ limit=3;range=1.2
+ series=[[1,'临界 1'],[.25,'欠阻尼 0.25'],[1.6,'过阻尼 1.6']].map(([r,s])=>[s,t=>response(4,r,1,0,t)])
+ $('title').textContent='阻尼越大，回零越快吗？'
+ $('answer').textContent='过大的阻尼会拖慢回零。三条曲线固定质量、刚度、起点和初速度，只改变速度阻力。'
+ $('name').textContent='从 1 m 静止释放，ωₙ = 4 rad/s'
+ $('head').textContent='从极点看衰减'
+ $('stats').innerHTML='欠阻尼　−1 ± 3.873i<br>临界阻尼　−4 双根<br>过阻尼　−1.404 与 −11.396<br><small>实部与虚部均以每秒计。</small>'
+ $('summary').textContent='过阻尼有一快一慢两个模态。快的很快消失，慢的决定了剩余位移衰减的速度。'
+ $('eq').textContent='m = 1 kg，k = 16 N/m。阻尼 b 依次取 8、2、12.8 N·s/m。'
+ $('note').textContent='注意欠阻尼曲线最早经过零点，但随后反向。第一次碰到零点和保持在容差内是不同要求。'
+ $('why').textContent='临界阻尼是否保证任何初态都不越过零点？'
+ $('deriv').innerHTML='<p>重根解为 [x₀ + (v₀ + ωₙx₀)t] exp(−ωₙt)。若 x₀ = 1 m，ωₙ = 4 rad/s，初速度改成 −6 m/s，括号变成 1 − 2t，在 0.5 s 过零。重根消除了反复振荡，仍需检查初速度。</p>'
+ }else{
+ limit=3;range=1.4
+ series=[['连续反馈',t=>response(4,z,1,0,t)],['采样并保持',t=>sample(z,h,4*t)]]
+ $('title').textContent='连续控制稳定，改成定时更新还稳定吗？'
+ $('answer').textContent='每次测量后，控制量要保持到下一次更新。物体仍在移动，旧指令可能继续把它推向错误方向。'
+ $('name').textContent='初始误差为 1，初速度为 0'
+ $('head').textContent='只改采样和阻尼'
+ $('stats').innerHTML='目标自然角频率 4 rad/s。圆点表示实际更新时刻。'
+ $('zz').value=num(z,2);$('ms').value=$('dt').value+' ms'
+ $('summary').className=gap?'':'warn'
+ $('summary').textContent='最大极点模 '+num(rad,5)+'　'+(gap?'小于 1，模型渐近稳定。':edge?'恰为 1，处在稳定边界。':'大于 1，模型不稳定。')
+ $('eq').textContent='h = ωₙT = '+num(h,2)+'。本模型要求 0 < h < '+num(Math.min(4*z,1/z),4)+'，即 T 小于 '+num(250*Math.min(4*z,1/z),2)+' ms。'
+ $('note').textContent=(edge&&abs(z-1)<1e-8?'这里 h = 1 时，位置读数恰好逐次减半，速度却有不衰减的交替分量。只看采样点的位移会看漏。':'检查采样点之间的曲线。')+' 纵轴固定为 ±1.4，超出部分截断显示，滑动读数仍可查看。'
+ $('why').textContent='怎样区分采样导致的发散与计算步长误差？'
+ $('deriv').innerHTML='<p>本例采用单位质量双积分器、无延迟、零参考与零阶保持。令 u = ωₙt，y 为归一化位置误差，v = dy/du。每次采样求 a = −y − 2ζv，保持 h 个无量纲时间。区间内严格有 y⁺ = y + hv + h²a/2，v⁺ = v + ha，无需数值积分。</p><p>对应转移矩阵的迹为 2 − 2ζh − h²/2，行列式为 1 − 2ζh + h²/2。二阶多项式的两根都在单位圆内，等价于 h² &gt; 0、4 − 4ζh &gt; 0、2ζh − h²/2 &gt; 0。这个边界只适用于当前模型。</p>'
+ }
+ $('key').innerHTML=series.map(([s],i)=>'<'+['b','strong','i'][i]+'>'+['━ ','┄ ','⋯ '][i]+s+'</'+['b','strong','i'][i]+'>').join('')
+ draw()
+}
+function draw(){
+ const t=+$('cursor').value/1200*limit,x=t=>52+372*t/limit,y=v=>137-108*v/range
+ const line=(x1,y1,x2,y2,color='#dce5e4')=>'<path stroke="'+color+'" d="M'+x1+' '+y1+'L'+x2+' '+y2+'"/>'
+ const dot=(X,Y,c,r=3)=>'<circle cx="'+X+'" cy="'+Y+'" r="'+r+'" fill="'+c+'" stroke="white" stroke-width=".8"/>'
+ const txt=(a,b,s,anchor='middle')=>'<text x="'+a+'" y="'+b+'" fill="#264851" font-size="14" text-anchor="'+anchor+'">'+s+'</text>'
+ let g='<defs><clipPath id="area"><rect x="48" y="28" width="380" height="218"/></clipPath></defs>'+txt(7,17,series.length===2?'归一化误差':'位移 / m','start')
+ for(let a of [-1,-.5,0,.5,1])g+=line(52,y(a),424,y(a),a?'#dce5e4':'#6f8989')+txt(43,y(a)+5,a,'end')
+ for(let j=0;j<=6;j++){let b=j*limit/6;g+=line(x(b),29,x(b),245)+txt(x(b),264,+b.toFixed(2))}
+ g+=txt(236,287,'时间 / s')+'<g clip-path="url(#area)">'+line(x(t),29,x(t),245,'#4f6171')
+ let palette=['#007569','#ba590c','#77539b']
+ series.forEach(([name,f],i)=>{
+ let pts=[]
+ for(let k=0;k<=600;k++){let u=k/600*limit;pts.push(x(u)+','+y(f(u)))}
+ g+='<polyline fill="none" stroke="'+palette[i]+'" stroke-width="2.5" stroke-dasharray="'+['none','7 4','2 4'][i]+'" points="'+pts.join(' ')+'"/>'
+ if(i===1&&series.length===2)for(let k=0;k<=limit*1000/(+$('dt').value);k++){let u=k*+$('dt').value/1000;g+=dot(x(u),y(f(u)),palette[i],2.6)}
+ g+=dot(x(t),y(f(t)),palette[i],4)
+ })
+ $('chart').innerHTML=g+'</g>';$('sec').value=num(t,3)+' s'
+ $('read').innerHTML=series.map(([s,f],i)=>s+'　'+num(f(t),5)+(series.length===2?'':' m')).join('<br>')
+}
+for(let b of document.querySelectorAll('button'))b.onclick=()=>{
+ mode=b.id;document.querySelectorAll('button').forEach(a=>a.setAttribute('aria-pressed',String(a===b)))
+ $('damp').value=100;$('dt').value=mode==='edge'?250:mode==='slow'?300:50;$('cursor').value=mode==='ex'?0:400
+ update()
+}
+$('cursor').oninput=draw
+$('dt').oninput=$('damp').oninput=()=>{document.querySelectorAll('button').forEach(a=>a.setAttribute('aria-pressed','false'));update()}
+let more=document.querySelector('details'),was
+onbeforeprint=()=>{was=more.open;more.open=true}
+onafterprint=()=>more.open=was
+$('ex').click()
+</script></html>

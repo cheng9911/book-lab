@@ -20,16 +20,46 @@ Craig 表中的 a 和 α 属于哪一段？
 
 §3.6 · Actuator Space, Joint Space, And Cartesian Space · 书页 76 · PDF 84
 
+<!-- review:start -->
+## 本站补讲与交互复算
+
+### §3.2 相邻两根轴相交，连杆长度就为零吗？
+
+这里的长度量的是两根关节轴的公法线距离。两轴相交时该距离为零，实体支架仍可很长。扭转角沿选定公法线按右手法则量取。两轴平行时公法线可沿轴滑移，需再约定坐标原点。核查时先画轴线，再填改进 DH 表。
+
+Link Description · 起页 62 / PDF 70
+
+### §3.9 如何从编码器读数找到工件上的工具尖？
+
+令 T_AB 把 B 坐标转到 A。基座 B、工位 S、腕 W、工具 T 满足 T_ST = T_BS⁻¹ T_BW T_WT。若三者轴平行，工位原点距基座 300 mm，腕心 420 mm，工具沿同轴伸出 50 mm，则工具在工位读数为 170 mm。用 300 + 170 = 420 + 50 反查变换方向。
+
+Where Is the Tool? · 起页 91 / PDF 99
+
+### [第三关节在转，为什么腕心没动？](https://books.jcsun.cc/checks/wrist.html)
+
+把笔尖放在轴外和轴上分别试一次。比较工具偏移对位置和朝向的不同影响。
+
+例 3.3 · 书 69–71、74–76 / PDF 77–79、82–84
+
+### [六轴全归零，为什么查不出下标错误？](https://books.jcsun.cc/checks/puma-matrix.html)
+
+分组转动关节，比较 PUMA 560 的逐段矩阵乘积与印刷展开式，再检查列向量长度。
+
+§3.7 · 书 78–83 / PDF 86–91
+<!-- review:end -->
+
 ## 定位表
 
 | 节 | 主题 | 书页 | PDF |
 |---|---|---|---|
 | 3 | Manipulator kinematics | 62 | 70 |
 | 3.1 | Introduction | 62 | 70 |
+| 3.2 | Link Description | 62 | 70 |
 | 3.3 | Link-Connection Description | 65 | 73 |
 | 3.4 | Convention For Affixing Frames To Links | 67 | 75 |
 | 3.5 | Manipulator Kinematics | 73 | 81 |
 | 3.6 | Actuator Space, Joint Space, And Cartesian Space | 76 | 84 |
 | 3.7 | Examples: Kinematics Of Two Industrial Robots | 77 | 85 |
 | 3.8 | Frames With Standard Names | 89 | 97 |
+| 3.9 | Where Is the Tool? | 91 | 99 |
 | 3.10 | Computational Considerations | 91 | 99 |

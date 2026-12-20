@@ -1,0 +1,76 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>同一夹具，三种速度 · 原书复算</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5f0;color:#14373b;font:16px/1.7 "Segoe UI","Microsoft YaHei",sans-serif}main{max-width:1090px;margin:auto;padding:32px 22px 60px}small{color:#456165;font-size:14px}h1,h2,p{margin:0 0 .65em}h1{font-size:clamp(25px,4vw,38px);line-height:1.3}h2{font-size:19px}button,input{font:inherit;accent-color:#0c7368}button{background:white;border:1px solid #a7c5bd;border-radius:9px;color:#174b48;cursor:pointer;padding:6px 13px;margin:3px 5px 3px 0}button:hover,button[aria-pressed=true]{background:#125952;color:white}section{display:grid;grid-template-columns:1.25fr 1fr;gap:16px;margin:18px 0}article{background:white;border-radius:14px;border:1px solid #d8e3db;padding:20px;min-width:0}svg{width:100%;display:block}svg text{font-size:15px;fill:#193c40}svg .hint{font-size:13px;fill:#506d6e}label{display:block;font-weight:600}input{width:100%;margin:4px 0 16px}output{float:right;color:#07675e;font-variant-numeric:tabular-nums}.key{display:inline-flex;align-items:center;gap:4px;margin-right:10px}.key:before{content:'';height:3px;width:18px;background:var(--ink)}.good,.warn{border-left:4px solid #15776c;background:#e9f4ee;padding:12px 15px;margin:12px 0 0}.warn{border-color:#b2541f;background:#fff2e7}.wide{max-width:100%;overflow:auto}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:15px;text-align:left;white-space:nowrap}td,th{padding:9px;border-bottom:1px solid #d9e4dc}th{background:#eef4ef}summary{color:#075d55;cursor:pointer;font-weight:bold}details{margin:15px 0}a{color:#075d55}p:last-child{margin:0}code{font-size:15px} @media(max-width:780px){section{display:block}article{margin-bottom:12px;padding:14px}main{padding:22px 12px}table{font-size:14px}td,th{padding:7px}svg text{font-size:17px}button{font-size:15px}} @media print{button{display:none}article{break-inside:avoid}main{padding:0}.wide{overflow:visible}table{font-size:10pt}}
+@media screen and (max-width:680px){thead{position:absolute;width:1px;height:1px;clip-path:inset(100%);overflow:hidden}table,tbody,tr,td{display:block}tr{margin:12px 0;border:1px solid #d6e3de;border-radius:9px;overflow:hidden}td{display:flex;justify-content:space-between;padding:4px 10px}td:first-child{background:#eef4ef;font-weight:bold}td:not(:first-child):before{content:attr(data-col);color:#446164}td:last-child{border:0;color:#07675e}} .book-links{display:flex;justify-content:space-between;gap:4px 12px;flex-wrap:wrap;font-size:14px}.book-links a{font-weight:600;color:#066957;text-decoration:none;padding:4px 0}.book-links a:hover{text-decoration:underline}.book-ref{color:#53676d;font-size:13px;margin:3px 0 14px}@media print{.book-links{display:none}}</style>
+<main><div class="book-links"><a href="./#robotic-manipulation">← 交互复算</a><a href="../books/robotic-manipulation/#chapter-2">机器人操作的数学导论 · 第 2 章 →</a></div><div class="book-ref">例 2.5 · 书 54–57、61–63 / PDF 72–75、79–81</div><small>本地复算　/　Murray 第 2 章 · 例 2.5 与习题 18 延伸</small>
+<h1>同一夹具，为什么能算出三个线速度？</h1>
+<p>先看取的是哪个点，再看速度沿哪组轴分解。把力矩也换到对应原点，三种算法得到的功率应该相同。</p>
+<div id="presets"><button>初始姿态</button><button>转过 90°</button><button>转轴过 A</button><button>B 在转轴上</button><button>反向旋转</button></div>
+<section><article><h2>01　俯视图</h2>
+<svg viewBox="0 0 460 430" role="img" aria-label="固定系 A 的原点、转轴 Q 和工具中心 B，紫色表示空间速度的线分量，绿色表示工具中心速度，橙色表示向下的外力">
+<defs><pattern id="grid" patternUnits="userSpaceOnUse" width="40" height="40" x="30" y="7"><path d="M0 40V0H40" fill="none" stroke="#e1eae6"/></pattern>
+<marker id="arr1" orient="auto" viewBox="0 0 10 10" markerWidth="4" markerHeight="4" refX="8" refY="5"><path d="M0 0L10 5L0 10Z" fill="#007467"/></marker>
+<marker id="arr2" orient="auto" viewBox="0 0 10 10" markerWidth="4" markerHeight="4" refX="8" refY="5"><path d="M0 0L10 5L0 10Z" fill="#6646a4"/></marker>
+<marker id="arr3" orient="auto" viewBox="0 0 10 10" markerWidth="4" markerHeight="4" refX="8" refY="5"><path d="M0 0L10 5L0 10Z" fill="#bb511b"/></marker></defs>
+<rect x="12" y="10" width="436" height="409" rx="8" fill="url(#grid)"/>
+<path d="M19 287H438l-7 -4m7 4l-7 4 M230 411V20l-4 7m4 -7l4 7" fill="none" stroke="#8ea39f" stroke-width="1.5"/>
+<text x="407" y="276">x</text><text x="209" y="25">y</text>
+<path d="M30 356H70m-40 -4v8m40 -8v8" stroke="#456165" stroke-width="2"/>
+<text x="50" y="380" text-anchor="middle" class="hint">0.10 m</text>
+<circle id="track" cx="230" stroke="#789b92" stroke-dasharray="5 5" fill="none"/>
+<line id="arm" x1="230" stroke="#93afa6" stroke-width="10" stroke-linecap="round"/>
+<path id="hand" stroke="#285b52" stroke-width="3" fill="none"/>
+<circle id="ax" cx="230" r="6" fill="#17373b" stroke="white" stroke-width="1.5"/>
+<circle cx="230" cy="287" r="4.5" fill="#6646a4"/>
+<line id="load" stroke="#bb511b" stroke-width="3.5" marker-end="url(#arr3)"/>
+<line id="space" stroke="#6646a4" stroke-width="3" marker-end="url(#arr2)" x1="230" y1="287" y2="287"/>
+<line id="speed" stroke="#007467" stroke-width="4" marker-end="url(#arr1)"/>
+<circle id="end" r="5" fill="#007467" stroke="white" stroke-width="1.5"/>
+<g font-weight="bold" style="paint-order:stroke;stroke:white;stroke-width:4px"><text id="base" x="219" y="309" text-anchor="end">A</text><text id="axisLabel">Q</text><text id="tool">B</text></g>
+</svg>
+<small><span class="key" style="--ink:#6646a4">原点处速度场</span><span class="key" style="--ink:#007467">B 点速度</span><span class="key" style="--ink:#bb511b">B 点外力</span></small>
+<p><small>网格每格 0.10 m。速度每格 0.40 m/s，力每格 8 N。重合的点合并标记，零向量不画箭头。为区分同向箭头，橙色箭头略向右错开，实际作用点仍为 B。</small></p>
+</article><article><h2>02　改变关节和工具</h2><div id="sliders"></div><p>Q 位于 A 的正 y 轴。零位时 QB 沿正 y，俯视逆时针为正。B 处仅施加沿 A 的负 y 方向的力，无附加力偶。</p>
+<div class="good" id="status" aria-live="polite"></div></article></section>
+<article><h2>03　核对功率</h2><p>速度和力的两个分量依次为 x、y。力矩与角速度沿 z 轴。每行最后一列都由该行的数据独立计算，显示值经过四舍五入。</p>
+<div class="wide" tabindex="0"><table><thead><tr><th>表示 · 参考点 / 轴</th><th>线速度 (m/s)</th><th>力 (N)</th><th>力矩 (N·m)</th><th>功率 (W)</th></tr></thead><tbody id="data"></tbody></table></div>
+<div class="warn" id="mistake"></div>
+<details><summary>为什么要给空间表示补上力矩？</summary>
+<p>记 B 在 A 中的位置为 p，角速度为 ω。B 点速度等于空间线分量加上 ω × p。将同一力移至 A 处，需加力矩 p × f。标量三重积给出 f · (ω × p) = ω · (p × f)，正好补回点速度变化对功率的贡献。</p>
+<p>点“转轴过 A”再选非零转速，此时空间线分量等于零，全部功率都由力矩贡献。点“B 在转轴上”，外力作用点不动，功率为零。即使标量功率恰好相等，也不能据此确定所有坐标都正确。</p>
+</details>
+<small>书 54–57 / PDF 72–75，书 61–63 / PDF 79–81，书 78–79 / PDF 96–97。平面、固定竖轴、理想刚体，数据为自编。仅核算这一外力的瞬时功率。</small>
+</article></main><script>
+const id=s=>document.getElementById(s),settings=[['angle','转角 θ',-180,180,1,'°',0],['w','角速度 ω',-2,2,.1,'rad/s',1],['a','基座偏距 AQ',0,.4,.01,'m',2],['b','工具长度 QB',0,.2,.01,'m',2],['f','向下的力',0,10,.5,'N',1]]
+for(let [s,t,lo,hi,inc]of settings)id('sliders').insertAdjacentHTML('beforeend','<label for="'+s+'">'+t+'<output id="o'+s+'"></output></label><input type="range" id="'+s+'" min="'+lo+'" max="'+hi+'" step="'+inc+'">')
+const btn=[...document.querySelectorAll('button')],cases=[[0,2,.3,.2,10],[90,2,.3,.2,10],[90,2,0,.2,10],[90,2,.3,0,10],[90,-2,.3,.2,10]]
+function set(s,attr){for(let k in attr)id(s).setAttribute(k,attr[k])}
+function num(x,n=2){return (Math.abs(x)<.5*10**(-n)?0:x).toFixed(n)}
+function update(){
+let vals=settings.map(([s,t,lo,hi,inc,unit,n])=>{let v=+id(s).value;id('o'+s).value=num(v,n)+' '+unit;return v})
+btn.forEach((b,i)=>b.setAttribute('aria-pressed',cases[i].every((x,j)=>x===vals[j])))
+let [deg,w,a,b,f]=vals,h=deg*Math.PI/180,c=Math.cos(h),s=Math.sin(h),px=-b*s,py=a+b*c,Q=287-400*a,X=230+400*px,Y=287-400*py
+let vs=[w*a,0],vb=[-w*b,0],vh=[-w*b*c,-w*b*s],fa=[0,-f],fb=[-f*s,-f*c],m=-f*px
+set('track',{cy:Q,r:b*400});set('arm',{y1:Q,x2:X,y2:Y});set('ax',{cy:Q});set('end',{cx:X,cy:Y})
+set('hand',{d:'M-14 -10 V5 H14 V-10',transform:'translate('+X+' '+Y+') rotate('+(-deg)+')'})
+set('space',{x2:230+100*vs[0],visibility:w*a?'visible':'hidden'})
+set('speed',{x1:X,y1:Y,x2:X+100*vh[0],y2:Y-100*vh[1],visibility:w*b?'visible':'hidden'})
+set('load',{x1:X+11,y1:Y,x2:X+11,y2:Y+f*5,visibility:f?'visible':'hidden'})
+id('base').textContent=a===0?(b===0?'A/Q/B':'A/Q'):'A'
+id('axisLabel').textContent=a?(b?'Q':'Q/B'):''
+set('axisLabel',{x:X>=230?212:248,y:Q-9,'text-anchor':'middle'})
+id('tool').textContent=b?(Math.hypot(X-230,Y-287)<1?'':'B'):''
+if(b&&Math.hypot(X-230,Y-287)<1)id('base').textContent='A/B'
+set('tool',{x:X>=230?X+23:X-23,y:Y-12,'text-anchor':'middle'})
+const rows=[['空间 · A / A',vs,fa,m],['体 · B / B',vb,fb,0],['混合 · B / A',vh,fa,0]]
+let P=rows.map(([t,v,F,M])=>v[0]*F[0]+v[1]*F[1]+w*M)
+let fmt=v=>'('+v.map(a=>num(a,3)).join(', ')+')'
+id('data').innerHTML=rows.map(([t,v,F,M],i)=>'<tr><td>'+t+'</td><td>'+fmt(v)+'</td><td>'+fmt(F)+'</td><td>'+num(M,3)+'</td><td><b>'+num(P[i],3)+'</b></td></tr>').join('')
+id('status').textContent='B 在 A 中的位置为 '+fmt([px,py])+' m。外力功率 '+num(P[2],3)+' W。'+(Math.abs(P[2])<1e-10?'此刻外力不做功。':P[2]>0?'外力向刚体输入能量。':'外力从刚体吸收能量。')
+const heads=document.querySelectorAll('th');document.querySelectorAll('#data tr').forEach(r=>Array.from(r.cells).forEach((cell,i)=>cell.dataset.col=heads[i].textContent));id('mistake').textContent='漏项检查　只把力旋转到 A，直接与空间线分量相乘，会得到 0 W。'+(Math.abs(P[2])<1e-10?'当前恰好看不出差别。试试“转过 90°”。':'漏掉的力矩功率为 '+num(w*m,3)+' W。')
+return {P,m,vs,vb,vh,px,py}
+}
+function preset(v){v.forEach((x,i)=>id(settings[i][0]).value=x);return update()}
+btn.forEach((b,i)=>b.onclick=()=>preset(cases[i]));document.addEventListener('input',update);preset(cases[1])
+</script></html>

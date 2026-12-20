@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>插销入孔 · Craig 第 11 章</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#edf2ee;color:#193942;font:16px/1.65 system-ui,sans-serif}main{width:min(1030px,94%);margin:18px auto}header{padding:20px 23px;background:#163943;color:white;border-radius:15px}h1{font-size:clamp(22px,4vw,31px);line-height:1.4;margin:6px 0}header small{color:#aedbd4}p{margin:8px 0}nav{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}button{font:inherit;font-size:15px;background:#fff;border-radius:7px;color:#16474b;border:1px solid #cedbd6;padding:8px 13px;cursor:pointer}button[aria-pressed="true"]{background:#046960;color:#fff}button:hover{outline:2px solid #83b2ad}article{display:grid;grid-template-columns:1.6fr 1fr;gap:14px}section,aside{min-width:0;background:white;border-radius:15px;border:1px solid #dae3df;padding:18px}aside{margin-top:14px}h2{font-size:18px;margin:0 0 10px}svg{display:block;width:100%}#chart{font-variant-numeric:tabular-nums}#key{display:flex;flex-wrap:wrap;gap:6px 17px;font-size:14px}b{color:#046960}strong{color:#a4500e}i{color:#725094;font-weight:bold;font-style:normal}label{display:block;margin:14px 0 0}input{width:100%;accent-color:#00675d;cursor:pointer;min-height:26px}output{float:right;font-weight:bold;color:#046960}#summary{background:#e6f4ef;padding:10px 14px;border-radius:8px;margin-top:12px}#summary.warn{background:#fcf1df;color:#733b15}#read{font-size:14px;font-variant-numeric:tabular-nums}small,footer{font-size:14px;color:#4e656b}footer{margin:18px 0}summary{font-weight:bold;cursor:pointer}#cursor{margin:4px 0}#stats{display:grid;gap:4px;font-size:15px}.grid{display:grid;grid-template-columns:1fr 1fr 1fr;border-bottom:1px solid #d9e6e1;padding:5px 0}.grid span:not(:first-child){text-align:right}#eq{font-size:15px;background:#f1f5f3;padding:9px;border-radius:8px;overflow-wrap:anywhere} @media(max-width:740px){article{grid-template-columns:1fr}section,aside,header{padding:12px}main{margin:10px auto}nav{margin:9px 0;gap:4px}button{padding:7px 9px;font-size:14px}h2{margin-bottom:5px}}@media print{*{print-color-adjust:exact}article{grid-template-columns:1fr}button[aria-pressed="false"]{display:none}section,aside{break-inside:avoid}input{display:none}}
+.book-links{display:flex;justify-content:space-between;gap:4px 12px;flex-wrap:wrap;font-size:14px}.book-links a{font-weight:600;color:#066957;text-decoration:none;padding:4px 0}.book-links a:hover{text-decoration:underline}.book-ref{color:#53676d;font-size:13px;margin:3px 0 14px}@media print{.book-links{display:none}}</style>
+<style>article{grid-template-columns:1fr 1fr}td,th{padding:7px 3px;border-bottom:1px solid #dce3df;text-align:left}table{width:100%;border-collapse:collapse;font-size:15px}.pos{color:#006b69;font-weight:700}.force{color:#944300;font-weight:700}#sense{font-weight:600}#next{background:#046960;color:#fff}section p{line-height:1.6}#answer{min-height:48px}@media(max-width:740px){article{grid-template-columns:1fr}#answer{min-height:0}}</style>
+<main><div class="book-links"><a href="./#craig-robotics">← 交互复算</a><a href="../books/craig-robotics/#chapter-11">机器人学导论 · 第 11 章 →</a></div><div class="book-ref">例 11.1 · 书 321–323 / PDF 329–331</div>
+<header><small>CRAIG　第 3 版　/　11　混合位置与力控制</small><h1>同一个 z 轴，什么时候看速度，什么时候看力？</h1><div id="answer"></div></header>
+<nav aria-label="选择接触阶段"><button id="p0">1　接近</button><button id="p1">2　贴面滑动</button><button id="p2">3　沿孔插入</button><button id="p3">4　触底</button></nav>
+<article>
+<section>
+<svg viewBox="0 0 405 277" role="img" aria-label="圆销接近、滑动、插入和触底的二维剖面，x 向右，z 向下">
+<defs><marker id="arr" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path fill="#0c6865" d="M0 0L6 3L0 6z"/></marker>
+<pattern id="hatch" width="9" height="9" patternUnits="userSpaceOnUse"><path d="M0 9L9 0" stroke="#cad6d7" stroke-width="2"/></pattern></defs>
+<path d="M14 135H255V237H315V135H391V262H14Z" fill="#edf2f3"/>
+<path d="M14 135H255V237H315V135H391V262H14Z" fill="url(#hatch)" stroke="#43636a" stroke-width="2"/>
+<path d="M285 19V256" stroke-dasharray="4 4" stroke="#849c9e"/>
+<g id="pin"><path d="M-36 -108H36V-89H-36Z" fill="#163943"/><rect x="-26" y="-89" width="52" height="89" rx="2" fill="#badcd5" stroke="#096a61" stroke-width="2"/><text y="-38" text-anchor="middle" fill="#123d3b" font-size="15">圆销</text></g>
+<path id="travel" stroke="#0c6865" stroke-width="3" marker-end="url(#arr)"/>
+<path id="contact" stroke="#be5915" stroke-width="5"/>
+<g fill="#0c565a" font-size="15"><path d="M33 30H72M33 30V71" stroke="#0c6865" stroke-width="2" marker-end="url(#arr)"/><text x="78" y="35">x</text><text x="29" y="88">z</text></g>
+<g font-size="16" fill="#213f47"><text x="32" y="181" id="scene"></text><text x="32" y="209" id="axis"></text><text x="32" y="236" id="watch"></text></g></svg>
+<small>模型为无摩擦、持续贴合的理想几何。为便于辨认，孔壁间隙在图中夸大。橙色标出承压面或导向壁。</small>
+<p id="summary"></p>
+<button id="next"></button>
+</section>
+<section>
+<h2 id="head"></h2><div><b>运动</b> 给速度或轨迹　·　<strong>力</strong> 给力或力矩</div>
+<table><thead><tr><th>方向</th><th>自然约束</th><th>选择</th><th>给定</th></tr></thead><tbody id="rows"></tbody></table>
+<p id="sense"></p>
+<div id="eq"></div>
+<small>自然约束只反映环境允许什么。给定零力矩，表示不希望施加该力矩。给定零角速度，表示主动维持姿态。</small>
+</section></article>
+<aside><details><summary>复核书 323 式 11.5，为什么应检查 x 和 z 的下标？</summary>
+<p>原页已经规定 vₓ = 0、vᵧ = 0，孔壁限制横向运动。忽略摩擦后，可自由滑动的轴向对应 f_z = 0。原式重复约束 fₓ，遗漏 f_z。切换第三阶段可查看按接触模型恢复的六项。</p>
+<p>书中给出触底检测，未列触底后完整控制量。第四阶段采用本站补充的理想平底、无摩擦、仍受侧壁约束的静止接触模型。单点触底、偏斜、间隙、摩擦与卡滞都会改变约束。</p>
+</details></aside>
+<footer>书 321–323 / PDF 329–331　·　例 11.1 独立图解。仅用于辨认接触状态，无实机阈值或控制指令。</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id)
+const states=[
+ [130,111,'111111','先按位置接近表面。此时沿 z 运动，观察接触力是否从零开始增大。','尚未接触','z 轴给接近速度','观察法向力','M180 66V117','','在空中，接触反力为零。把力误差当成已经贴合的反馈，会让控制器持续追赶一个不存在的接触力。','v接近','f_z 从基线增大，可作为接触候选。'],
+ [184,135,'110001','贴面后沿 z 保持压力，沿 x 滑动。观察 z 方向是否突然开始移动。','端面已贴合','z 轴给接触力','观察轴向速度','M220 92H269','M158 135H210','贴面时法向速度被挡住。孔口出现时支承改变，轴向速度可提供入孔线索。','f接触','v_z 出现向下分量，且位置与孔口相符。'],
+ [285,183,'001001','进入孔内后沿 z 给插入速度，横向不再要求继续滑动。观察轴向阻力是否上升。','孔壁导向','z 轴给插入速度','观察轴向阻力','M335 137V213','M255 136V183 M315 136V183','圆孔允许轴向滑动与绕孔轴旋转。指令把绕轴角速度设为零。两侧接触力和倾覆力矩目标取零。','v插入','f_z 上升是触底候选。还须区分孔底、卡滞和碰边。'],
+ [285,237,'000001','确认触底后结束推进。下面以仍保持接触、轴向切换到力目标为例。','触底后保持','z 轴不再推进','核对最终深度','','M255 136V237 M315 136V237 M259 237H311','原书在触底检测处结束。此处补充一个保持模型，用来区分检测到事件和确定事件原因。','f保持','若压力上升但深度不够，不能仅凭力信号宣布装配完成。']
+]
+let phase=0
+function draw(j){
+ phase=j;let [x,z,S,ans,scene,axis,watch,dir,mark,why,set,msg]=states[j]
+ $('answer').textContent=ans;$('pin').setAttribute('transform','translate('+x+' '+z+')')
+ $('scene').textContent=scene;$('axis').textContent=axis;$('watch').textContent=watch
+ $('contact').setAttribute('d',mark);$('travel').setAttribute('d',dir)
+ $('head').textContent=scene+'　·　六个方向'
+ $('summary').textContent=why;$('sense').textContent=msg
+ $('next').textContent=j===3?'返回接近阶段':'下一阶段　→'
+ $('eq').textContent='位置选择矩阵 S 的对角线为 ('+S.split('').join(', ')+')。力选择矩阵为 I − S。'
+ $('rows').innerHTML=[...'xyzxyz'].map((s,k)=>{
+ let rot=k>=3,pos=S[k]==='1',V=(rot?'ω':'v')+'<sub>'+s+'</sub>',F=(rot?'n':'f')+'<sub>'+s+'</sub>'
+ return '<tr><td>'+(rot?'绕 ':'沿 ')+s+'</td><td>'+(pos?F:V)+' = 0</td><td class="'+(pos?'pos':'force')+'">'+(pos?'运动':'力')+'</td><td>'+(k===2?set:k===0&&j===1?'v滑动':'0')+'</td></tr>'
+ }).join('')
+ for(let k=0;k<4;k++)$('p'+k).setAttribute('aria-pressed',String(j===k))
+}
+for(let j=0;j<4;j++)$('p'+j).onclick=()=>draw(j)
+$('next').onclick=()=>draw((phase+1)%4)
+draw(0)
+</script></html>

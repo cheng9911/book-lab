@@ -20,6 +20,22 @@
 
 §7.2.3 · Nonlinear controllability · 书页 328 · PDF 346
 
+<!-- review:start -->
+## 本站补讲与交互复算
+
+### [车轮从不横滑，为什么小车能侧移？](https://books.jcsun.cc/checks/bracket.html)
+
+先转再走与先走再转，终点并不一样。把每段时间减半，观察李括号对应的二阶位移。
+
+§7.2.2 · 书 323–324 / PDF 341–342
+
+### [拖车模型中，转向角算不算一个状态？](https://books.jcsun.cc/checks/trailers.html)
+
+在两种输入模型间切换。把首个夹角改成直角，检查秩停滞一层后能否继续增长。
+
+练习 7.14–15 · 书 352–353 / PDF 370–371
+<!-- review:end -->
+
 ## 定位表
 
 | 节 | 主题 | 书页 | PDF |

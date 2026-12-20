@@ -1,0 +1,82 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PUMA 560 · 八组逆解</title>
+<style>
+*{box-sizing:border-box}body{background:#f6f6f0;margin:0;color:#183642;font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif}main{max-width:1040px;margin:auto;padding:24px}header{padding-bottom:14px;border-bottom:1px solid #bccdc9}small{font-weight:650;color:#0a7164;letter-spacing:.05em}h1,h2,p{margin:0}h1{font-size:clamp(24px,4vw,35px);margin:3px 0 7px}h2{font-size:20px}section,article,aside{border:1px solid #d4dfdb;padding:16px;border-radius:15px;background:white}section,aside,.pair{margin-top:16px}.pair,.ranges{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}.ranges{grid-template-columns:repeat(3,1fr);margin-top:15px}article,section,.ranges>*{min-width:0}.row{display:flex;flex-wrap:wrap;gap:8px}button{font:inherit;font-size:15px;padding:7px 12px;cursor:pointer;border:1px solid #669d96;background:white;color:#085952;border-radius:9px}button:hover,button[aria-pressed=true]{background:#086d63;color:white}input{width:100%;accent-color:#087366;margin:6px 0;display:block}output{font-weight:700;color:#076e60;float:right}svg{display:block;width:100%;background:#f8faf9;border-radius:10px;margin:.6em 0}article p{font-size:15px}@media(min-width:721px) and (max-width:960px){article h2+p{min-height:3.4em}}strong{color:#aa4224}b{color:#006b63}code{display:block;font:600 16px/1.6 ui-monospace,Consolas,monospace;overflow-wrap:anywhere;padding:8px 10px;background:#eff5f1;border-radius:7px;margin:6px 0}aside{background:#173d44;color:white}aside details{margin-top:.5em;color:#e3f7e9}summary{cursor:pointer;font-weight:bold}footer{font-size:14px;margin-top:14px;color:#496168}
+@media(max-width:720px){main{padding:14px}.pair,.ranges{grid-template-columns:1fr}.ranges{gap:6px}article,section{padding:12px}}@media print{body{background:white}section .row,input{display:none}.pair{grid-template-columns:1fr 1fr}aside,aside details{color:#183642;background:white}article,aside{break-inside:avoid}main{padding:0}}
+
+select{font:inherit;color:#153a46;border:1px solid #779996;border-radius:8px;padding:5px 10px;min-height:42px}table{border-collapse:collapse;width:100%;font-size:clamp(13px,2.4vw,18px);text-align:center;font-variant-numeric:tabular-nums}td,th{padding:8px 2px;border-bottom:1px solid #d7e1e0}th{color:#567676;font-size:14px}td.hot{background:#ffe8cd;color:#8e300c}#explain{margin:10px 0}h2{font-size:19px}.strip{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.strip svg{aspect-ratio:1/1}#info{font-size:15px;margin-top:8px}.pair{align-items:stretch}#fixture{color:#91502b}#result{background:#173d44;color:white;padding:12px;border-radius:12px;margin:14px 0 4px}#matrix{padding:10px 0}#badge{display:inline-block;border:1px solid #fff;border-radius:6px;font-size:14px;padding:2px 7px;margin-right:5px}.pair strong{color:#9c4825} .row+ .row{margin-top:10px}#result p{margin:4px 0}#result strong{color:#ffcd92}#result span{font-weight:600}details p{margin-top:8px}@media(max-width:480px){select{font-size:16px}.strip{gap:2px}button{font-size:14px;padding:6px 9px}article p{font-size:15px}}
+
+.ranges{margin-top:6px}.matrix{background:#f7faf9;border-radius:8px;padding:6px;margin-top:10px}td{font-size:15px}svg{max-width:360px;margin:auto}#status{padding:10px;border-left:4px solid #bf6d31;margin:12px 0;background:#fff4e2}details{margin-top:8px}h2{margin-bottom:8px}.row{margin-bottom:12px}@media(max-width:720px){.ranges{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.book-links{display:flex;justify-content:space-between;gap:4px 12px;flex-wrap:wrap;font-size:14px}.book-links a{font-weight:600;color:#066957;text-decoration:none;padding:4px 0}.book-links a:hover{text-decoration:underline}.book-ref{color:#53676d;font-size:13px;margin:3px 0 14px}@media print{.book-links{display:none}}</style><style>main{overflow-wrap:anywhere}.scroll{overflow:auto}table{min-width:740px}th,td{white-space:nowrap;font-size:15px}td:first-child,th:first-child{position:sticky;left:0;background:#e5f1ed}td button{border:none;padding:4px 7px;background:none}tr.pick td{background:#fff0cd}td button:hover{color:white}button:focus-visible{outline:3px solid #d3920d}#row p{margin-top:8px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:14px}#check{color:#823517}#goal{margin-top:12px}</style>
+<main><div class="book-links"><a href="./#craig-robotics">← 交互复算</a><a href="../books/craig-robotics/#chapter-4">机器人学导论 · 第 4 章 →</a></div><div class="book-ref">§4.7 · 书 117–121 / PDF 125–129</div>
+<header><small>CRAIG　/　04.07　　PUMA 560</small>
+<h1>同一个腕位姿，能解出几组关节角？</h1><p>先用一组角生成目标，再只把目标矩阵交给逆解器。点表格第一列，检查每组角能否复现同一腕心和朝向。</p></header>
+<section><div class="row" id="presets"></div><div class="ranges" id="controls"></div>
+<p id="goal"></p></section>
+<section><h2 id="title"></h2><p id="count"></p><p id="hint">前两个符号是肩、肘的根号分支，末符号是第五角正弦的符号。0 表示分支合并或奇异。关节角单位为度。窄屏可左右滑动表格。</p>
+<div class="scroll" tabindex="0"><table><thead><tr><th>选取分支</th><th>角 1</th><th>角 2</th><th>角 3</th><th>角 4</th><th>角 5</th><th>角 6</th><th>位置差 / mm</th><th>旋转矩阵差</th></tr></thead><tbody id="body"></tbody></table></div>
+<div class="grid" id="row"><article><h2>复算这一组</h2><div id="verify"></div></article>
+<article><h2>为什么书 119 的符号重要？</h2><div id="check"></div></article></div>
+</section><aside>自检　“全零”时，某一组腕角为什么不能列完？<details><summary>看首尾角的组合</summary>第五角为零时，第四、第六轴同向，只约束两角之和。转动第四轴，再把第六轴反向转同样多，目标不变。这里为每个连续族选第四角为零的代表。第五角为 180° 时两轴反向，改为约束差。</details></aside>
+<footer>原书定位　书 78–83、117–121 / PDF 86–91、125–129。按图 3.21 建模，自编 a₂、a₃、d₃、d₄ 分别取 300、40、80、220 mm。只核对几何与矩阵，未含实际传动、关节限位、碰撞和路径。原书印式差异为独立复核意见。</footer></main>
+<script>
+const {PI,sin,cos,hypot,atan2,sqrt,max,abs}=Math,deg=PI/180
+const a2=300,a3=40,d3=80,d4=220
+const tr=A=>A[0].map((_,j)=>A.map(r=>r[j]))
+const dot=(a,b)=>a.reduce((s,v,i)=>s+v*b[i],0),mul=(A,B)=>A.map(a=>tr(B).map(b=>dot(a,b))),chain=(...a)=>a.reduce(mul)
+const R=A=>A.slice(0,3).map(r=>r.slice(0,3)),p=A=>A.slice(0,3).map(r=>r[3])
+const dif=(A,B)=>hypot(...A.flat().map((v,i)=>v-B.flat()[i]))
+const wrap=t=>atan2(sin(t),cos(t))
+function fk(q,n=6){
+ return [[0,0,0],[-90,0,0],[0,a2,d3],[-90,a3,d4],[90,0,0],[-90,0,0]].slice(0,n).map(([a,x,d],j)=>{
+ let c=cos(q[j]),s=sin(q[j]),C=cos(a*deg),S=sin(a*deg)
+ return [[c,-s,0,x],[s*C,c*C,-S,-S*d],[s*S,c*S,C,C*d],[0,0,0,1]]
+ }).reduce(mul)
+}
+function inverse(T,ref4=0){
+ const [x,y,z]=p(T),H=x*x+y*y-d3*d3,K=(H+z*z-a2*a2-a3*a3-d4*d4)/(2*a2),J=a3*a3+d4*d4-K*K
+ const tol=1e-8,roots=v=>v< -tol?[]:v<=tol?[0]:[sqrt(v),-sqrt(v)]
+ let result=[]
+ for(let u of roots(H)){
+ let a=atan2(y,x)-atan2(d3,u)
+ for(let t of roots(J)){
+ let c=atan2(a3,d4)-atan2(K,t),P=a3+a2*cos(c),Q=a2*sin(c)-d4,D=u*u+z*z
+ if(D<tol)throw Error('本组尺寸下不应出现肩肘完全抵消')
+ let s=(u*Q-z*P)/D,r=(u*P+z*Q)/D,printed=(z*Q-u*P)/D
+ let b=atan2(s,r)-c,U=mul(tr(R(fk([a,b,c],3))),R(T))
+ let h=hypot(U[0][2],U[2][2]),sing=h<1e-10
+ let d=sing?ref4:atan2(U[2][2],-U[0][2]),e=atan2(h,U[1][2])
+ let N=mul(tr(R(fk([a,b,c,d,e],5))),R(T))
+ let f=atan2(-N[2][0],N[0][0])
+ for(let j of sing?[0]:[0,1]){
+ let q=[a,b,c,d+j*PI,j?-e:e,f+j*PI].map(wrap),M=fk(q)
+ result.push({q,sing,branch:[Math.sign(u),Math.sign(t),sing?0:j?-1:1],r,s,printed,pos:dif(p(M),p(T)),rot:dif(R(M),R(T))})
+ }
+ }}
+ return {H,K,J,result}
+}
+const $=id=>document.getElementById(id),fmt=(n,k=4)=>String(+n.toFixed(k)),angle=a=>fmt(a/deg,3),ang=q=>q.map(angle).join('°，')+'°',point=p=>p.map(v=>fmt(v,3)).join(', ')
+let goal,answer
+function inspect(i){
+ let m=answer.result[i]
+ Array.from($('body').children).forEach((row,j)=>{row.className=j===i?'pick':'';row.firstChild.firstChild.setAttribute('aria-pressed',i===j)})
+ let V=fk(m.q)
+ $('verify').innerHTML='<p>六角为 '+ang(m.q)+'。</p><p>回代腕心 ('+point(p(V))+') mm。</p><p>第六系 X 在机座中为 ('+point(tr(R(V))[0])+')。</p><p>'+(m.sing?'该行仅为连续解族的一组代表。':'表中差值按未舍入角计算，抄下显示角再算会有舍入差。')+'</p>'
+ $('check').innerHTML='<p>由式 4.71 解得正弦 '+fmt(m.s)+'，余弦 '+fmt(m.r)+'，两者平方和为 '+fmt(m.s*m.s+m.r*m.r)+'。</p><p>若用式 4.72 印出的余弦 '+fmt(m.printed)+'，平方和为 '+fmt(m.s*m.s+m.printed*m.printed)+'。</p><p>'+(abs(m.printed-m.r)<1e-7?'这一组无法区分两种写法，切换到全零并选第一行。':'将式 4.72 分子中两个乘积间的减号改为加号，可恢复前一个结果。')+'</p>'
+}
+function render(){
+ let u=Array.from({length:6},(_,j)=>+$('q'+j).value);u.forEach((v,i)=>$('o'+i).textContent=fmt(v,3)+'°')
+ goal=fk(u.map(a=>a*deg));answer=inverse(goal)
+ let {H,K,J,result}=answer,n=result.filter(m=>m.sing).length
+ $('goal').innerHTML='目标腕心 <b>('+point(p(goal))+') mm</b>。目标 X 为 ('+point(tr(R(goal))[0])+')。'
+ $('title').textContent=n?(result.length-n)+' 组孤立解和 '+n+' 个连续族':result.length+' 组几何解'
+ $('count').textContent='肩分支根号内为 '+fmt(H,3)+' mm²，肘分支根号内为 '+fmt(J,3)+' mm²。'+(n?'每个连续族显示一个代表。':'')
+ $('body').innerHTML=result.map((m,i)=>'<tr><td><button data-i="'+i+'">'+(i+1)+'　'+m.branch.map(x=>x===0?'0':x>0?'+':'−').join(' ')+'</button></td>'+m.q.map(a=>'<td>'+angle(a)+'</td>').join('')+'<td>'+m.pos.toExponential(1)+'</td><td>'+m.rot.toExponential(1)+'</td></tr>').join('')
+ inspect(0)
+}
+$('body').onclick=e=>{if(e.target.matches('[data-i]'))inspect(+e.target.dataset.i)}
+$('controls').innerHTML=Array.from({length:6},(_,j)=>'<label>关节 '+(j+1)+'<output id="o'+j+'"></output><input type="range" min="-180" max="180" step="any" id="q'+j+'"></label>').join('')
+$('controls').oninput=render
+const elbow=-atan2(d4,a3)/deg
+;[['常规八解',30,10,-40,60,15,-35],['全零',0,0,0,0,0,0],['肘合并',0,0,elbow,30,40,30],['肩肘合并',0,90,elbow,30,40,30],['腕部半转',20,30,-20,40,180,-70]].forEach(([t,...a],i)=>{let b=document.createElement('button');b.id='p'+i;b.textContent=t;b.onclick=()=>{a.forEach((v,j)=>$('q'+j).value=v);render()};$('presets').append(b)})
+$('p0').click()
+</script></html>

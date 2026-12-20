@@ -36,10 +36,21 @@ const bookData = {
      1,
      9
     ],
+    "1.2": [
+     "The Mechanics and Control of Mechanical Manipulators",
+     4,
+     12
+    ],
     "1.3": [
      "Notation",
      16,
      24
+    ]
+   },
+   "supplements": {
+    "1.2": [
+     "机械臂的任务如何拆开检查？",
+     "给定笔尖终点，先用几何模型回答有没有关节解。再给时长，才有速度与加速度的约束。最后用质量、惯量和外力求驱动力矩。例如同一路径把时间减半，速度加倍、加速度变成四倍，重力项却保持不变。能摆出目标姿态，仍可能无法按时到达。"
     ]
    }
   },
@@ -66,6 +77,11 @@ const bookData = {
     ],
     "2.1": [
      "Introduction",
+     19,
+     27
+    ],
+    "2.2": [
+     "Descriptions: Positions, Orientations, and Frames",
      19,
      27
     ],
@@ -109,6 +125,12 @@ const bookData = {
      52,
      60
     ]
+   },
+   "supplements": {
+    "2.2": [
+     "同样的三个数，何时要加平移？",
+     "点的位置要说明原点，方向只依赖坐标轴。设两组轴平行，B 的原点在 A 系的 (10,0,0) mm。B 中坐标 (2,3,0) mm 的点换到 A 后是 (12,3,0) mm。若这三个数描述两点之差，两点平移相消，仍得 (2,3,0) mm。齐次坐标最后一项分别取 1 和 0。"
+    ]
    }
   },
   "3": {
@@ -133,6 +155,11 @@ const bookData = {
     ],
     "3.1": [
      "Introduction",
+     62,
+     70
+    ],
+    "3.2": [
+     "Link Description",
      62,
      70
     ],
@@ -166,10 +193,25 @@ const bookData = {
      89,
      97
     ],
+    "3.9": [
+     "Where Is the Tool?",
+     91,
+     99
+    ],
     "3.10": [
      "Computational Considerations",
      91,
      99
+    ]
+   },
+   "supplements": {
+    "3.2": [
+     "相邻两根轴相交，连杆长度就为零吗？",
+     "这里的长度量的是两根关节轴的公法线距离。两轴相交时该距离为零，实体支架仍可很长。扭转角沿选定公法线按右手法则量取。两轴平行时公法线可沿轴滑移，需再约定坐标原点。核查时先画轴线，再填改进 DH 表。"
+    ],
+    "3.9": [
+     "如何从编码器读数找到工件上的工具尖？",
+     "令 T_AB 把 B 坐标转到 A。基座 B、工位 S、腕 W、工具 T 满足 T_ST = T_BS⁻¹ T_BW T_WT。若三者轴平行，工位原点距基座 300 mm，腕心 420 mm，工具沿同轴伸出 50 mm，则工具在工位读数为 170 mm。用 300 + 170 = 420 + 50 反查变换方向。"
     ]
    }
   },
@@ -198,10 +240,30 @@ const bookData = {
      101,
      109
     ],
+    "4.2": [
+     "Solvability",
+     101,
+     109
+    ],
+    "4.3": [
+     "The Notion of Manipulator Subspace When n < 6",
+     107,
+     115
+    ],
+    "4.4": [
+     "Algebraic vs. Geometric",
+     109,
+     117
+    ],
     "4.5": [
      "Algebraic Solution By Reduction To Polynomial",
      113,
      121
+    ],
+    "4.6": [
+     "Pieper's Solution When Three Axes Intersect",
+     114,
+     122
     ],
     "4.7": [
      "Examples Of Inverse Manipulator Kinematics",
@@ -227,6 +289,24 @@ const bookData = {
      "Computational Considerations",
      127,
      135
+    ]
+   },
+   "supplements": {
+    "4.2": [
+     "目标在臂展之内为什么还可能无解？",
+     "两杆分别长 300、100 mm，忽略限位时腕心到基座的距离必须落在 200 至 400 mm。距离 150 mm 比最大臂展小，却落在内孔。距离 250 mm 通常有两个肘形。要把每支候选代回正解，再检查姿态、限位和干涉。"
+    ],
+    "4.3": [
+     "三个关节能否完成任意空间位姿？",
+     "平面三转轴机械臂可以指定平面位置和面内角。工具高度与另外两个转角由机构限制。若要求笔尖沿同一路径额外抬高 1 mm，调节求解器容差不能增加自由度。即使目标落在这个三维任务子空间内，还要排除奇异构型和超行程。"
+    ],
+    "4.4": [
+     "几何作图与消元怎样互查？",
+     "两杆各 1 m，腕点距基座 1 m。余弦定理给肘关节相对转角的余弦为 −1/2，得到 ±120°。在平面上以基座和腕点为圆心各画单位圆，两交点就是对应肘位。若代数法仅返回 +120°，检查开方时是否舍去了负号。"
+    ],
+    "4.6": [
+     "三个相交转轴为什么便于求逆解？",
+     "以最后三轴交于一点的球腕为例，绕其中任一轴旋转都不会移动交点。先从目标工具位姿扣除有方向的工具偏移，用前三轴求腕心，再用前三轴旋转矩阵的转置左乘目标旋转矩阵，分解剩余腕姿。若加工偏差使轴线错开，应再用实测模型检查残差。"
     ]
    }
   },
@@ -256,6 +336,11 @@ const bookData = {
      135,
      143
     ],
+    "5.2": [
+     "Notation for Time-Varying Position and Orientation",
+     135,
+     143
+    ],
     "5.3": [
      "Linear And Rotational Velocity Of Rigid Bodies",
      138,
@@ -268,6 +353,11 @@ const bookData = {
     ],
     "5.5": [
      "Motion Of The Links Of A Robot",
+     144,
+     152
+    ],
+    "5.6": [
+     "Velocity \"Propagation\" from Link to Link",
      144,
      152
     ],
@@ -295,6 +385,16 @@ const bookData = {
      "Cartesian Transformation Of Velocities And Static Forces",
      157,
      165
+    ]
+   },
+   "supplements": {
+    "5.2": [
+     "速度在谁看来为零？",
+     "点固定在转盘上，转盘坐标读数恒定。静止观察者还会看到原点速度和转动带来的 ω × r。半径 0.2 m、角速率 3 rad/s、轴心固定时，点的切向速率为 0.6 m/s。只有先注明相对哪个坐标系求导，再统一表达轴，才能将各项相加。"
+    ],
+    "5.6": [
+     "上一杆的转动如何传到下一根轴？",
+     "刚性连接上从 A 到 B 的速度递推为 v_B = v_A + ω × (p_B − p_A)。所有量须用同一组轴表达。若两点相隔 100 mm，角速度为绕 z 的 2 rad/s，位移沿正 x，则新增正 y 速度 200 mm/s。移动副还要加入沿自身轴的滑动速度。"
     ]
    }
   },
@@ -333,15 +433,30 @@ const bookData = {
      167,
      175
     ],
+    "6.4": [
+     "Newton's Equation, Euler's Equation",
+     171,
+     179
+    ],
     "6.5": [
      "Iterative Newton-Euler Dynamic Formulation",
      173,
      181
     ],
+    "6.6": [
+     "Iterative vs. Closed Form",
+     176,
+     184
+    ],
     "6.7": [
      "An Example Of Closed-Form Dynamic Equations",
      177,
      185
+    ],
+    "6.8": [
+     "The Structure of a Manipulator's Dynamic Equations",
+     180,
+     188
     ],
     "6.9": [
      "Lagrangian Formulation Of Manipulator Dynamics",
@@ -368,6 +483,20 @@ const bookData = {
      190,
      198
     ]
+   },
+   "supplements": {
+    "6.4": [
+     "只用惯量乘角加速度会漏掉什么？",
+     "在质心处，合力为 m a_C。用随体轴表达惯量时，合力矩为 I α + ω × (I ω)。绕主惯量轴转动时第二项为零。若 I 为对角阵且前两个主惯量不同，ω = (1,1,0) rad/s 时叉积的 z 分量为 I_y − I_x 乘以相应角速度乘积。即使角加速度为零，也可能需要力矩。"
+    ],
+    "6.6": [
+     "什么时候保留递推，什么时候展开方程？",
+     "给定一组位置、速度和加速度求关节力矩，可向外递推运动量，再向内传递力与力矩。若要判断哪个参数影响惯量耦合，显式矩阵更便于检查。作为交叉检验，在相同位姿和零速度下，将单位加速度的力矩减去静态力矩，逐列恢复惯量矩阵。两次必须保持相同外载。"
+    ],
+    "6.8": [
+     "为什么动力学方程里会有速度乘积？",
+     "连杆动能随构型变化。展开加速度时，既有角速度平方，也有两关节速度的乘积。理想刚体、无摩擦且外载不变时，把所有速度同时反号，二次项不变。只反转一个关节，含该关节的一次交叉因子会变号。用这个试验可以区分耦合项与黏性阻力。"
+    ]
    }
   },
   "7": {
@@ -392,6 +521,11 @@ const bookData = {
     ],
     "7.1": [
      "Introduction",
+     201,
+     209
+    ],
+    "7.2": [
+     "General Considerations in Path Description and Generation",
      201,
      209
     ],
@@ -430,6 +564,12 @@ const bookData = {
      225,
      233
     ]
+   },
+   "supplements": {
+    "7.2": [
+     "给定起点和终点，是否确定了整段运动？",
+     "两轴都从 0° 走到 90°，可以同时运动，也可以先后运动。两种方案的末端路径通常不同。还要指定在哪个空间插值、经由点是否必须精确穿过、是否允许停顿。焊缝跟踪应检查工具相对工件的轨迹误差，只查关节终点不足以验收。"
+    ]
    }
   },
   "8": {
@@ -466,6 +606,11 @@ const bookData = {
      234,
      242
     ],
+    "8.4": [
+     "Quantitative Measures of Workspace Attributes",
+     239,
+     247
+    ],
     "8.5": [
      "Redundant And Closed-Chain Structures",
      241,
@@ -490,6 +635,12 @@ const bookData = {
      "Force Sensing",
      253,
      261
+    ]
+   },
+   "supplements": {
+    "8.4": [
+     "可达面积大，是否意味着处处好操作？",
+     "在两杆完全伸直的边界，末端能到达目标，却不能瞬时沿杆向外运动。局部雅可比的最小奇异值降到零。比较两个设计时，先固定任务、速度上限与单位，再比较所需区域内的最弱方向。混合平移和转动分量时需先约定特征长度，否则换单位就会改变比较。"
     ]
    }
   },
@@ -548,6 +699,11 @@ const bookData = {
      276,
      284
     ],
+    "9.8": [
+     "Continuous vs. Discrete Time Control",
+     277,
+     285
+    ],
     "9.9": [
      "Modeling And Control Of A Single Joint",
      278,
@@ -557,6 +713,12 @@ const bookData = {
      "Architecture Of An Industrial-Robot Controller",
      284,
      292
+    ]
+   },
+   "supplements": {
+    "9.8": [
+     "采样频率超过信号频率两倍就能稳定吗？",
+     "信号能否重建和反馈能否稳定是两个问题。自编例取归一化双积分器，在采样点计算 a = −y − 2v，保持 h 个时间单位。精确更新为 y′ = y + hv + h²a/2，v′ = v + ha。取 h = 1 得 y′ = y/2、v′ = −y − v。位置样本趋零，速度仍可能来回振荡。"
     ]
    }
   },
@@ -706,6 +868,11 @@ const bookData = {
      339,
      347
     ],
+    "12.2": [
+     "The Three Levels of Robot Programming",
+     340,
+     348
+    ],
     "12.3": [
      "A Sample Application",
      342,
@@ -720,6 +887,12 @@ const bookData = {
      "Problems Peculiar To Robot Programming Languages",
      347,
      355
+    ]
+   },
+   "supplements": {
+    "12.2": [
+     "示教、显式编程和任务级编程怎样区分？",
+     "同样是抓取螺栓，示教记录人选好的位置，显式程序规定抓取顺序、信号判断和失败分支，任务级描述则要求系统自行选择抓点和路径。区分时问一句，工件换了朝向，由谁决定下一次怎么抓？有循环指令的示教器仍可能依赖人逐点规划。"
     ]
    }
   },
@@ -752,10 +925,21 @@ const bookData = {
      355,
      363
     ],
+    "13.3": [
+     "The 'Pilot' Simulator",
+     360,
+     368
+    ],
     "13.4": [
      "Automating Subtasks In Olp Systems",
      367,
      375
+    ]
+   },
+   "supplements": {
+    "13.3": [
+     "夹爪松开后，仿真器如何知道零件该往哪走？",
+     "若程序另写一句让零件移动到料盘，画面正确也检验不了释放动作。Pilot 案例提出的目标是让仿真环境根据抓持状态、重力和接触关系推演结果。试着移走料盘，若零件仍停在原高度，先查绑定关系和脚本中预设的落点。这里检验的是模型假设。"
     ]
    }
   },

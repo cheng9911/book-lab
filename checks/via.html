@@ -1,0 +1,111 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>经由点与穿点 · Craig §7.3、§7.6</title>
+<style>
+*{box-sizing:border-box}body{background:#f6f6f0;margin:0;color:#183642;font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif}main{max-width:1040px;margin:auto;padding:24px}header{padding-bottom:14px;border-bottom:1px solid #bccdc9}small{font-weight:650;color:#0a7164;letter-spacing:.05em}h1,h2,p{margin:0}h1{font-size:clamp(24px,4vw,35px);margin:3px 0 7px}h2{font-size:20px}section,article,aside{border:1px solid #d4dfdb;padding:16px;border-radius:15px;background:white}section,aside,.pair{margin-top:16px}.pair,.ranges{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}.ranges{grid-template-columns:repeat(3,1fr);margin-top:15px}article,section,.ranges>*{min-width:0}.row{display:flex;flex-wrap:wrap;gap:8px}button{font:inherit;font-size:15px;padding:7px 12px;cursor:pointer;border:1px solid #669d96;background:white;color:#085952;border-radius:9px}button:hover,button[aria-pressed=true]{background:#086d63;color:white}input{width:100%;accent-color:#087366;margin:6px 0;display:block}output{font-weight:700;color:#076e60;float:right}svg{display:block;width:100%;background:#f8faf9;border-radius:10px;margin:.6em 0}article p{font-size:15px}@media(min-width:721px) and (max-width:960px){article h2+p{min-height:3.4em}}strong{color:#aa4224}b{color:#006b63}code{display:block;font:600 16px/1.6 ui-monospace,Consolas,monospace;overflow-wrap:anywhere;padding:8px 10px;background:#eff5f1;border-radius:7px;margin:6px 0}aside{background:#173d44;color:white}aside details{margin-top:.5em;color:#e3f7e9}summary{cursor:pointer;font-weight:bold}footer{font-size:14px;margin-top:14px;color:#496168}
+@media(max-width:720px){main{padding:14px}.pair,.ranges{grid-template-columns:1fr}.ranges{gap:6px}article,section{padding:12px}}@media print{body{background:white}section .row,input{display:none}.pair{grid-template-columns:1fr 1fr}aside,aside details{color:#183642;background:white}article,aside{break-inside:avoid}main{padding:0}}
+
+select{font:inherit;color:#153a46;border:1px solid #779996;border-radius:8px;padding:5px 10px;min-height:42px}table{border-collapse:collapse;width:100%;font-size:clamp(13px,2.4vw,18px);text-align:center;font-variant-numeric:tabular-nums}td,th{padding:8px 2px;border-bottom:1px solid #d7e1e0}th{color:#567676;font-size:14px}td.hot{background:#ffe8cd;color:#8e300c}#explain{margin:10px 0}h2{font-size:19px}.strip{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.strip svg{aspect-ratio:1/1}#info{font-size:15px;margin-top:8px}.pair{align-items:stretch}#fixture{color:#91502b}#result{background:#173d44;color:white;padding:12px;border-radius:12px;margin:14px 0 4px}#matrix{padding:10px 0}#badge{display:inline-block;border:1px solid #fff;border-radius:6px;font-size:14px;padding:2px 7px;margin-right:5px}.pair strong{color:#9c4825} .row+ .row{margin-top:10px}#result p{margin:4px 0}#result strong{color:#ffcd92}#result span{font-weight:600}details p{margin-top:8px}@media(max-width:480px){select{font-size:16px}.strip{gap:2px}button{font-size:14px;padding:6px 9px}article p{font-size:15px}}
+
+#drawing{max-width:510px;margin:auto}#drawing svg{margin:.25em auto}article{min-width:0}#bench{padding:12px;background:#e8f4ef;border-radius:9px;margin:10px 0}article p+p{margin-top:6px}table{font-size:15px}article summary{font-size:15px}button.active{background:#086d63;color:white}#note{min-height:3em;margin-top:12px}
+
+#plots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}svg{margin:0}svg text{font:14px system-ui;fill:#315060}svg text.unit{font-weight:bold}#warning{color:#9c3927;margin:8px 0;font-weight:bold}#focus{border-radius:10px;background:#e9f6f1;padding:10px 13px;margin:12px 0 0}h1{line-height:1.35}#w{overflow:auto}table{white-space:nowrap}td,th{padding:7px 5px}.ranges{grid-template-columns:repeat(2,minmax(0,1fr))}#note{min-height:auto}details p{font-size:15px}@media(max-width:760px){#plots,.ranges{grid-template-columns:1fr}article{padding:10px}}#legend{margin-top:8px;font-size:15px}
+.book-links{display:flex;justify-content:space-between;gap:4px 12px;flex-wrap:wrap;font-size:14px}.book-links a{font-weight:600;color:#066957;text-decoration:none;padding:4px 0}.book-links a:hover{text-decoration:underline}.book-ref{color:#53676d;font-size:13px;margin:3px 0 14px}@media print{.book-links{display:none}}</style>
+<main><div class="book-links"><a href="./#craig-robotics">← 交互复算</a><a href="../books/craig-robotics/#chapter-7">机器人学导论 · 第 7 章 →</a></div><div class="book-ref">例 7.4 · 书 208–217、222–224 / PDF 216–225、230–232</div><header><small>CRAIG　/　例 7.4　·　独立复算</small>
+<h1>标了 35°，为什么轴没走到？</h1>
+<p>把 10°、35°、25°、10° 标在第 0、2、3、6 秒。若把折角削圆，轴会提前减速。若要求按时穿点，可以用三次样条，但还要检查越过目标的幅度和加速度。</p></header>
+<section><div id="steps" class="row"></div><div class="ranges">
+<label>查看时刻 <output id="time"></output><input id="t" type="range" min="0" max="6" step=".001" value="2"></label>
+<label>过渡加速度幅值 <output id="acc"></output><input id="a" type="range" min="10" max="200" step="1" value="50"></label>
+</div><div id="warning" role="alert"></div>
+<div id="focus" aria-live="polite"></div><p id="legend"><b>━━ 抛物线过渡</b>　<strong>┄┄ 穿点三次样条</strong>　○ 指定点</p>
+<div id="plots"></div><p id="note"></p></section>
+<div class="pair"><article><h2>同一时刻的运动状态</h2><div id="w"><table><thead><tr><th>方案</th><th>位置 °</th><th>速度 °/s</th><th>加速度 °/s²</th></tr></thead><tbody id="samples"></tbody></table></div><p>内部切换点取右侧加速度，终点取左侧。滑块只改变绿色曲线。虚线按两端静止、内节点速度和加速度连续求出，未施加绿色曲线的加速度限制。</p></article>
+<article><h2>先查各段时间能否排开</h2><div id="segments"></div><details><summary>为什么不能把负时长改成零？</summary><p>相邻的过渡需要占用同一段时间。如果已经重叠，直接删除负的直线段就会改变下一段起始时刻与位置。应重新选取段时长或可用加速度，再核对整条轨迹。</p></details></article></div>
+<section><h2>原页核对 · 切换后还要带上入口速度</h2><p>过渡开始时位置为 q₀，速度为 u，区内已过时间为 s。式 7.46、7.48 的位置行按印式少计 u·s。积分应得 q₀ + u·s + a·s²/2。下方按所选过渡的入口状态比较，不将误差带入下一段。</p><code id="diff"></code><p>只在静止起步时测试，看不出少掉这一项。换到第 2 秒或第 3 秒再比较。</p></section>
+<aside>自检 · 即使曲线能在第 2 秒准确到 35°，这里会不会是它的最大值？
+<details><summary>从速度看答案</summary><p>三次样条在第 2 秒仍以约 0.714°/s 前进，稍后才反向。因此穿过指定点不保证不会越过它。若 35° 是上限，还要找出每段内部所有速度为零的时刻并检查角度。</p></details></aside>
+<footer>原书第 3 版，书 208–217、222–224 / PDF 216–225、230–232。按题给位置与时间独立计算，三次样条为本站另作的对照。只考察单轴几何插值，无力矩、速度或加加速度可行性保证。</footer></main>
+<script>
+function plan(P,H,A){
+ const n=H.length,T=[0],b=Array(n+1).fill(0),v=[0],r=[],E=[]
+ if(!n||P.length!==n+1||!(A>0)||H.some(x=>!(x>0)))throw Error("检查行程、时长和加速度")
+ for(let h of H)T.push(T.at(-1)+h)
+ for(let i=0;i<n;i++){
+ let h=H[i],d=P[i+1]-P[i],k=(i===0)+(i===n-1),s=h*h-2*k*Math.abs(d)/A
+ if(s< -1e-12)throw Error("第 "+(i+1)+" 段没有足够时间起步或刹车")
+ let u=k?2*d/(h+Math.sqrt(Math.max(0,s))):d/h
+ v.push(u)
+ }
+ v.push(0)
+ for(let i=0;i<=n;i++)b[i]=Math.abs(v[i+1]-v[i])/A
+ let q=P[0],t=0
+ function append(h,u,a,tag){
+ if(h< -1e-10)throw Error("第 "+tag.split(' ')[1]+" 段的两端过渡重叠")
+ if(h>1e-12){E.push({q,t,u,h,a,tag});q+=u*h+.5*a*h*h;t+=h}
+ }
+ for(let i=0;i<=n;i++){
+ append(b[i],v[i],Math.sign(v[i+1]-v[i])*A,'过渡 '+(i+1))
+ if(i===n)break
+ let h=H[i]-b[i]*(i===0?1:.5)-b[i+1]*(i===n-1?1:.5)
+ r.push(h);append(h,v[i+1],0,'直线 '+(i+1))
+ }
+ function sample(t){
+ let z=E.find(e=>t<e.t+e.h-1e-11)||E.at(-1),s=Math.min(z.h,Math.max(0,t-z.t))
+ return [z.q+z.u*s+.5*z.a*s*s,z.u+z.a*s,z.a,z.tag,z.u*s]
+ }
+ return {T,b,v,r,E,sample}
+}
+function cubic(q,Q,u,v,h){
+ let d=Q-q,A=3*d/h**2-(2*u+v)/h,B=-2*d/h**3+(u+v)/h**2
+ return s=>[q+s*(u+s*(A+s*B)),u+s*(2*A+3*B*s),2*A+6*B*s]
+}
+function spline(P,H){
+ let n=H.length,T=[0],B=[0],D=[0],v=[0]
+ H.forEach(h=>T.push(T.at(-1)+h))
+ for(let i=1;i<n;i++){
+ let l=H[i-1],r=H[i],c=2/l+2/r-B[i-1]/l
+ B[i]=1/(r*c);D[i]=(3*((P[i]-P[i-1])/l**2+(P[i+1]-P[i])/r**2)-D[i-1]/l)/c
+ }
+ v[n]=0
+ for(let i=n-1;i>=1;i--)v[i]=D[i]-B[i]*v[i+1]
+ let F=H.map((h,i)=>cubic(P[i],P[i+1],v[i],v[i+1],h))
+ function sample(t){let i=T.slice(1).findIndex(x=>x>=t);if(i<0)i=n-1;return F[i](t-T[i])}
+ return {T,v,F,sample}
+}
+
+const $=s=>document.querySelector(s),P=[10,35,25,10],H=[2,1,3],C=spline(P,H),n=(v,k=3)=>(Math.abs(v)<.5*10**-k?0:v).toFixed(k)
+let p,time=2,acc=50
+const green='#006854',rust='#a03f22',tag=(x,y,t,a='start',k='')=>'<text class="'+k+'" x="'+x+'" y="'+y+'" text-anchor="'+a+'">'+t+'</text>',dot=(x,y,c,r=4)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" stroke="'+c+'" stroke-width="2" fill="#fff"/>'
+function chart(j,name,low,high){
+const X=t=>48+t*55,Y=v=>35+146*(high-v)/(high-low),path=(arr,c,w,d='')=>'<path stroke="'+c+'" stroke-width="'+w+'" stroke-dasharray="'+d+'" fill="none" d="M'+arr.join(' L')+'"/>'
+let body=tag(12,21,name,'start','unit')+tag(390,21,'时间 s','end')
+for(let v of [low,(low+high)/2,high])body+=path([[48,Y(v)],[378,Y(v)]],'#c8d9d8',1)+tag(41,Y(v)+5,n(v,0),'end')
+for(let q=0;q<=6;q++)body+=path([[X(q),35],[X(q),181]],'#d9e2df',1)+tag(X(q),201,q,'middle')
+let dots=Array.from({length:601},(_,i)=>i*.01)
+body+=path(dots.map(t=>[X(t),Y(C.sample(t)[j])]),rust,2.5,'6 4')
+if(p){
+let pts=[]
+for(let e of p.E)for(let l=0;l<=60;l++){let t=l*e.h/60;pts.push([X(e.t+t),Y([e.q+e.u*t+e.a*t*t/2,e.u+e.a*t,e.a][j])])}
+body+=path(pts,green,2.4)
+}
+body+=path([[X(time),31],[X(time),184]],'#375061',1.3,'3 3')
+if(j===0)C.T.forEach((t,i)=>body+=dot(X(t),Y(P[i]),'#273b56',5))
+body+=dot(X(time),Y(C.sample(time)[j]),rust)
+if(p)body+=dot(X(time),Y(p.sample(time)[j]),green)
+return '<svg viewBox="0 0 402 212" role="img" aria-label="'+name+'">'+body+'</svg>'
+}
+function draw(){
+ time=+$('#t').value;acc=+$('#a').value;$('#time').textContent=n(time)+' s';$('#acc').textContent=acc+' °/s²'
+ $('#warning').textContent='';p=null
+ try{p=plan(P,H,acc)}catch(e){$('#warning').textContent=e.message+'，暂停绘制过渡方案。'}
+ let v=C.sample(time),w=p?.sample(time),A=Math.max(60,acc),row=(s,r)=>'<tr><td>'+s+'</td>'+r.slice(0,3).map(x=>'<td>'+n(x)+'</td>').join('')+'</tr>'
+ $('#focus').innerHTML=(w?'<b>'+w[3]+'　'+n(w[0])+'°</b>　':'')+'穿点曲线 '+n(v[0])+'°'+(w?'　·　两者位置差 '+n(w[0]-v[0])+'°':'')
+ $('#samples').innerHTML=(p?row('过渡',w):'')+row('穿点',v)
+ $('#plots').innerHTML=chart(0,'位置 °',0,40)+chart(1,'速度 °/s',-25,25)+chart(2,'加速度 °/s²',-A,A)+'<div id="story"></div>'
+ $('#story').innerHTML=p?'<b>第 2 秒 · 35°</b><p>过渡方案偏离 '+n(p.sample(2)[0]-35)+'°。它的局部峰值为 '+n(p.sample(2+p.sample(2)[1]/acc)[0])+'°，出现在 '+n(2+p.sample(2)[1]/acc)+' s。</p><br><b>第 3 秒 · 25°</b><p>过渡方案偏离 '+n(p.sample(3)[0]-25)+'°。此处两侧都往回走，只是速度不同。</p>':'<p>先尝试 50 °/s²，再逐渐减小。两端能单独完成加减速，也可能因为中间过渡时间不足而无法连接。</p>'
+ $('#note').textContent='速度曲线的斜率代表加速度。图中竖直连接线表示加速度跳变，切换时刻没有唯一的双侧加速度。'
+ $('#segments').innerHTML=p?'<p>四个过渡时长（s）</p><code>'+p.b.map(v=>n(v,5)).join(' · ')+'</code><p>三段匀速时长（s）</p><code>'+p.r.map(v=>n(v,5)).join(' · ')+'</code><p>七段合计 '+n([...p.b,...p.r].reduce((a,b)=>a+b,0),6)+' s</p>':'<p>当前时长或加速度不满足分段条件。</p>'
+ $('#diff').textContent=!p?'当前无有效过渡。':w[3].startsWith('过渡')?'积分 '+n(w[0])+'°　省掉入口项 '+n(w[0]-w[4])+'°　差 '+n(w[4])+'°':'此时处于匀速段，请选择过渡区。'
+}
+;[['原题',2,50],['第 3 秒',3,50],['终点',6,50],['加快过渡',2,150],['过渡重叠',2,15]].forEach(([s,t,a],i)=>{let b=document.createElement('button');b.textContent=s;b.id='case'+i;b.onclick=()=>{$('#t').value=t;$('#a').value=a;draw()};$('#steps').append(b)})
+$('#a').oninput=$('#t').oninput=draw;draw()
+</script></html>

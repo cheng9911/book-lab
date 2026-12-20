@@ -40,6 +40,16 @@
 
 §3.5.1 · Redundant manipulators · 书页 129 · PDF 147
 
+<!-- review:start -->
+## 本站补讲与交互复算
+
+### [固定针尖，转动探针，什么时候没有逆解？](https://books.jcsun.cc/checks/probe.html)
+
+把目标沿工具方向退回一段探针长度。比较腕点落在内圆、环带、外圆时的可行分支。
+
+例 3.4 · 书 96–98 / PDF 114–116
+<!-- review:end -->
+
 ## 定位表
 
 | 节 | 主题 | 书页 | PDF |

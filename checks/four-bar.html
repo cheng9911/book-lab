@@ -1,0 +1,77 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'">
+<title>四杆机构 · 两个圆能否相交</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6f7;color:#1b3341;font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif}
+main{max-width:1010px;margin:auto;padding:30px 22px}h1{line-height:1.26;font-size:clamp(23px,4vw,32px);margin:8px 0}h2{font-size:20px;margin:4px 0;color:#0c6868}p{margin:6px 0 16px}.k{color:#516574;font-size:14px;letter-spacing:1px}section{display:grid;grid-template-columns:1.3fr 1fr;gap:14px;margin:18px 0}article,aside,details{background:white;border:1px solid #dbe5e6;padding:18px;border-radius:13px}article{padding:8px 12px}svg{display:block;width:100%;height:auto}label{display:flex;justify-content:space-between;font-weight:bold}
+input{width:100%;accent-color:#087476;margin:12px 0 17px}output,b{font-variant-numeric:tabular-nums}output{color:#076664}
+.buttons{display:flex;gap:8px;flex-wrap:wrap}button{font:inherit;font-size:15px;min-height:40px;border:1px solid #aac8c9;background:#fff;border-radius:8px;padding:4px 13px;color:#124c51;cursor:pointer}
+button:hover,button[aria-pressed=true]{background:#075c61;color:white}button:focus-visible{outline:3px solid #ffa94a}
+.note{padding:12px 14px;background:#edf7f5;border-radius:8px;margin:0 0 12px}#angles{font-weight:bold}#reason{font-size:15px}
+summary{font-weight:bold;cursor:pointer}footer{font-size:14px;color:#506372;margin:14px 0}article p{font-size:14px;text-align:center;margin:0}
+@media(max-width:780px){main{padding:15px}section{display:flex;flex-direction:column;gap:9px}aside{padding:13px}article{padding:4px 4px 10px}article svg{max-height:42vh}button{font-size:14px;padding:4px 9px}}
+@media print{button,input{display:none}article,aside,details{break-inside:avoid}}
+.book-links{display:flex;justify-content:space-between;gap:4px 12px;flex-wrap:wrap;font-size:14px}.book-links a{font-weight:600;color:#066957;text-decoration:none;padding:4px 0}.book-links a:hover{text-decoration:underline}.book-ref{color:#53676d;font-size:13px;margin:3px 0 14px}@media print{.book-links{display:none}}</style>
+<main><div class="book-links"><a href="./#modern-robotics">← 交互复算</a><a href="../books/modern-robotics/#chapter-7">现代机器人学 · 第 7 章 →</a></div><div class="book-ref">§7.3 · 书 255 / PDF 275</div><div class="k">现代机器人学　/　§7.3　·　原书核查图</div>
+<h1>给定输入角，四根杆能拼成几种形状？</h1>
+<p>左杆端点 A 已知，右端的活动铰 B 必须同时落在两个虚线圆上。每一个交点都是一种装配方式。</p>
+<div class="buttons" id="cases"></div>
+<section><article><svg role="img" aria-label="四杆装配图。标有固定铰 O 与 D、左杆端 A 和候选连杆端 B。" viewBox="0 0 480 410"></svg>
+<p>深色为地杆和输入杆。青色与橙色表示两种备选装配。<br>等比绘图，长度采用同一单位，预设切换时自动缩放。</p></article>
+<aside><div class="note" aria-live="polite"><h2 id="state"></h2><div id="reason"></div><div id="angles"></div></div>
+<label for="theta">输入角 θ <output id="th"></output></label><input type="range" min="0" max="360" step="1" id="theta" value="90">
+<label for="rod">连杆长 L₂ <output id="len"></output></label><input type="range" min="0.5" max="8" step=".1" id="rod" value="4">
+<div id="fields"></div><p class="k">输出角 φ 从水平向右起算，逆时针为正。忽略关节限位和杆件碰撞。</p>
+</aside></section>
+<details open><summary>用纸笔核对</summary>
+<p>以 O 为原点，D = (L₄, 0)，A = (L₁ cos θ, L₁ sin θ)。量出两圆心间距离 d = |AD|。连杆与右杆分别是半径 L₂ 和 L₃。两圆相交要求 |L₂ − L₃| ≤ d ≤ L₂ + L₃。圆心不同且取等号时恰有一个交点。圆心重合时另行比较半径。</p>
+<p id="paper"></p>
+<p>按原图杆长、输入 90° 时，A = (0, 4)，D = (2, 0)。候选点 (0, 0) 与 (3.2, 1.6) 到 A 都是 4，到 D 都是 2。前者与固定铰 O 在平面投影上重合。实际装配还要检查干涉。</p>
+</details><footer>独立重绘及复算 · 第一版更新预印本书 255 / PDF 275，式 7.22–7.25。式 7.25 后的文字把 γ² ≤ α² + β² 列为无解。但 α cos φ + β sin φ 的取值范围是 ±√(α² + β²) 之间，因此严格大于才无解。这是本站复核，未经出版方确认。</footer></main>
+<script>
+const $=s=>document.querySelector(s),{cos,sin,hypot,PI,atan2,abs,sqrt}=Math
+let l=4,g=2,r=2
+const sets=[['书中杆长',4,2,90,4],['两圆外切',4,2,180,4],['相离',4,2,90,1],['一圆在内',4,2,0,5],['内切',4,2,0,4],['圆心重合',2,2,0,2]]
+sets.forEach(([txt,L,G,t,k],i)=>{let b=document.createElement('button');b.textContent=txt;b.onclick=()=>{l=L;g=G;$('#theta').value=t;$('#rod').value=k;update(i)};$('#cases').append(b)})
+function model(deg,k){
+ const t=deg*PI/180,A=[l*cos(t),l*sin(t)],D=[g,0],dx=D[0]-A[0],dy=-A[1],d=hypot(dx,dy),lo=abs(k-r),hi=k+r,e=1e-9
+ let B=[],name,txt
+ if(d<e){name=lo<e?'无穷多解':'无解';txt=lo<e?'两个圆完全重合，输出角不受此闭环限制。':'同心圆半径不同。'}
+ else if(d<lo-e||d>hi+e){name='无解';txt=d<lo?'小圆完全落在大圆内部。':'两圆离得太远。'}
+ else{
+ let a=(k*k+d*d-r*r)/(2*d),h=sqrt(Math.max(0,k*k-a*a)),one=abs(d-lo)<e||abs(d-hi)<e
+ if(one)h=0
+ for(let sign of one?[1]:[1,-1])B.push([A[0]+(a*dx-sign*h*dy)/d,A[1]+(a*dy+sign*h*dx)/d])
+ name=one?'一组解':'两组解';txt=one?'两圆相切，两条装配分支在此相遇。':'两个交点都满足杆长约束。'
+ }
+ return {A,D,B,d,name,txt,lo,hi}
+}
+function update(i=-1){
+ let deg=+$('#theta').value,k=+$('#rod').value,{A,D,B,d,name,txt,lo,hi}=model(deg,k)
+ document.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',i===j))
+ $('#state').textContent=name;$('#reason').textContent=txt
+ $('#th').textContent=deg+'°';$('#len').textContent=k.toFixed(1)
+ $('#angles').textContent=B.length?'φ = '+B.map(([x,y])=>{let t=(atan2(y,x-g)*180/PI+360)%360;return (t>359.99999?0:t).toFixed(2)+'°'}).join(' 或 '):''
+ $('#fields').textContent='L₁ = '+l+'，L₃ = '+r+'，L₄ = '+g+'。圆心距 d = '+d.toFixed(3)
+ let a=2*r*(g-A[0]),b=-2*r*A[1],c=k*k-r*r-d*d,delta=a*a+b*b-c*c
+ $('#paper').textContent='当前允许的圆心距区间为 ['+lo.toFixed(1)+', '+hi.toFixed(1)+']。式 7.22 的 α² + β² − γ² = '+(abs(delta)<1e-9?0:delta).toFixed(3)+'。在 d > 0 时，正、零、负分别对应两解、一解、无解。'
+ let O=[0,0],points=[[A,k],[D,r],[O,0]],bounds=j=>[Math.min(...points.map(([p,t])=>p[j]-t)),Math.max(...points.map(([p,t])=>p[j]+t))]
+ let [x0,x1]=bounds(0),[y0,y1]=bounds(1),m=Math.min(390/(x1-x0),317/(y1-y0)),X=p=>240+m*(p[0]-(x1+x0)/2),Y=p=>205-m*(p[1]-(y1+y0)/2)
+ let s='',ink='#203948',col=['#08756a','#bf4b19']
+ function seg(p,q,color,w=5){s+='<path d="M'+X(p)+' '+Y(p)+' L'+X(q)+' '+Y(q)+'" stroke="'+color+'" stroke-width="'+w+'" stroke-linecap="round"/>'}
+ function circle(p,t,c,dash){s+='<circle cx="'+X(p)+'" cy="'+Y(p)+'" r="'+t+'" stroke="'+c+'" stroke-width="2" '+(dash?'fill="none" stroke-dasharray="6 5"':'fill="white"')+'/>'}
+ circle(A,m*k,'#5b9095',1);circle(D,m*r,'#8577ae',1)
+ seg(O,D,ink,9);seg(O,A,ink)
+ B.forEach((p,j)=>{seg(A,p,col[j]);seg(D,p,col[j])})
+ let tags=[]
+ for(let [p,t,c]of [[O,'O',ink],[D,'D',ink],[A,'A',ink],...B.map((p,j)=>[p,B.length>1?['B₁','B₂'][j]:'B',col[j]])]){
+ let found=tags.find(v=>hypot(X(v.p)-X(p),Y(v.p)-Y(p))<8)
+ if(found){found.t+='/'+t;continue}
+ tags.push({p,t,c});circle(p,6,c)
+ }
+ for(let {p,t,c} of tags)s+='<text x="'+X(p)+'" y="'+(Y(p)+(Y(p)>205?29:-15))+'" font-size="20" text-anchor="middle" fill="'+c+'" stroke="white" stroke-width="5" paint-order="stroke" font-weight="700">'+t+'</text>'
+ $('svg').innerHTML=s
+}
+document.querySelectorAll('input').forEach(el=>el.oninput=()=>update())
+update(0)
+</script></html>

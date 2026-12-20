@@ -1,0 +1,61 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>四步换向与李括号</title>
+<style>
+*{box-sizing:border-box}body{color:#183842;background:#f6f6f0;font:16px/1.65 system-ui,sans-serif;max-width:820px;margin:28px auto;padding:0 16px 30px}h1{font-size:clamp(23px,4.7vw,34px);line-height:1.35;margin:.4em 0}p{margin:12px 0}header,summary{color:#09695c;font-weight:bold}section{background:white;border:1px solid #c9dad4;border-radius:18px;padding:18px}button{border:1px solid #9fbab1;color:#173d46;background:white;border-radius:9px;padding:6px 12px;cursor:pointer;font-size:15px;min-height:39px}button[aria-pressed=true],button:hover{background:#14665e;color:white}nav{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}label{font-weight:600}output{float:right;color:#145c54}input{width:100%;margin:14px 0;accent-color:#126b60}svg{width:100%;display:block;margin:auto;max-width:590px}svg text{font-family:system-ui,sans-serif;fill:#23424e;font-size:16px}#line{background:#ecf6f2;padding:12px;border-radius:10px;font-size:15px}table{width:100%;font-variant-numeric:tabular-nums;border-collapse:collapse;margin-top:16px}td,th{padding:7px 3px;text-align:right;border-bottom:1px solid #dce5e2}td:first-child,th:first-child{text-align:left}details{margin-top:18px}summary{cursor:pointer}small{color:#526971}strong{color:#075f56}@media(max-width:500px){table{font-size:14px}section{padding:11px}body{margin-top:15px}button{font-size:14px;padding:6px 9px}svg text{font-size:18px}}@media print{*{print-color-adjust:exact}}
+.book-links{display:flex;justify-content:space-between;gap:4px 12px;flex-wrap:wrap;font-size:14px}.book-links a{font-weight:600;color:#066957;text-decoration:none;padding:4px 0}.book-links a:hover{text-decoration:underline}.book-ref{color:#53676d;font-size:13px;margin:3px 0 14px}@media print{.book-links{display:none}}</style>
+<div class="book-links"><a href="./#robotic-manipulation">← 交互复算</a><a href="../books/robotic-manipulation/#chapter-7">机器人操作的数学导论 · 第 7 章 →</a></div><div class="book-ref">§7.2.2 · 书 323–324 / PDF 341–342</div><header>原书核查　/　§7.2.2　·　李括号</header><h1>每一步都没有横滑，侧移从哪来？</h1>
+<p>小车能沿车头直行，也能原地转向。第一次直行和退回时，车头方向相差一个角度。两段里程大小相同，侧向分量却没抵消。试着颠倒顺序，再把每段时间减半。</p>
+<section>
+<nav><button id="rot" aria-pressed="true">先转向</button><button id="go" aria-pressed="false">先直行</button><button id="half">时间减半</button><button id="reset">复位</button></nav>
+<label for="dt">每段用时 ε</label><output id="time"></output><input id="dt" type="range" min=".025" max=".8" step="any" value=".4">
+<div id="seq"></div>
+<svg viewBox="0 0 460 320" role="img" aria-label="世界坐标中的两段直行轨迹。绿色为前进，棕色为倒车，虚线为起点到终点的净位移。"></svg>
+<nav id="steps"><button>起点</button><button>第 1 步</button><button>第 2 步</button><button>第 3 步</button><button>终点</button></nav>
+<div id="line" aria-live="polite"></div>
+<table><thead><tr><th>四步后</th><th>精确值</th><th>二阶近似</th></tr></thead><tbody></tbody></table>
+<p id="ratio"></p>
+<small>图按时间自动调整等比例坐标轴。虚线仅连接起点与终点，小车没有沿虚线行驶。蓝箭头表示当前车头方向，倒车时与行进方向相反。</small></section>
+<details><summary>按三角函数复算</summary>
+<p>初始位置为原点，车头朝 +x。转速 1 rad/s，直行速率 1 m/s，两者分段使用。先转向时，第一段直行沿 (cos ε, sin ε)，第二段倒车沿 (−1, 0)。因此 Δx = ε(cos ε − 1)，Δy = ε sin ε。先直行时两个位移都取相反数，末航向均为零。</p>
+<p>当 ε 很小，sin ε 约为 ε，cos ε − 1 约为 −ε²/2。于是侧移为二阶，前后残差为三阶。时间减半时，侧移约变为四分之一。即使把一次循环的净侧移除以总时长 4ε，所得平均侧向速度也会随 ε 趋零。</p></details>
+<p><small>自编算例 · 采用可原地转动、允许倒退、切换瞬时完成的理想独轮模型。普通前轮转向汽车有不同约束，不能照搬这四步。</small></p>
+<script>
+const $=s=>document.querySelector(s),steps=Array.from(document.querySelectorAll('#steps button'))
+let order=1,phase=4
+const names=['向前直行','向左转向','直线倒车','向右转回']
+function run(t,d){
+ let q=[[0,0,0]],ops=d===1?[1,0,3,2]:[0,1,2,3]
+ for(let i of ops){
+ let [x,y,a]=q.at(-1),l=i===0?t:i===2?-t:0
+ q.push([x+l*Math.cos(a),y+l*Math.sin(a),a+(i===1?t:i===3?-t:0)])}
+ return {q,ops}
+}
+const unit=x=>Math.abs(x)<1e-9?'0':x.toFixed(2)
+function draw(){
+ let t=+$('#dt').value,{q,ops}=run(t,order),[x,y,a]=q[phase],[X,Y]=q[4],P=([x,y])=>[120+294*x/t,order>0?265-294*y/t:54-294*y/t],o=P(q[0]),p=P(q[4])
+ $('#time').textContent=(+t.toFixed(7))+' s'
+ $('#seq').textContent=ops.map(i=>names[i]).join(' → ')
+ $('#line').textContent=(phase===0?'起点':phase+' · '+names[ops[phase-1]])+'　位置 ('+unit(x*1000)+', '+unit(y*1000)+') mm，航向 '+a.toFixed(3)+' rad'
+ $('#rot').setAttribute('aria-pressed',order>0);$('#go').setAttribute('aria-pressed',order<0)
+ steps.forEach((el,i)=>el.setAttribute('aria-pressed',i===phase))
+ $('#half').disabled=t<.05;$('#half').style.opacity=t<.05?'.45':'1'
+ let line=(p,q,c,w=1,d='')=>'<line x1="'+p[0]+'" y1="'+p[1]+'" x2="'+q[0]+'" y2="'+q[1]+'" stroke="'+c+'" stroke-width="'+w+'" stroke-dasharray="'+d+'"/>'
+ let label=(x,y,s,anchor='middle')=>'<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'">'+s+'</text>'
+ let circ=(p,c)=>'<circle cx="'+p[0]+'" cy="'+p[1]+'" r="5" fill="'+c+'" stroke="white"/>'
+ let html=line([13,o[1]],[438,o[1]],'#8caaa3')+line([120,15],[120,295],'#8caaa3')+label(133,18,'+y','start')+label(442,o[1]-12,'+x')+line(o,p,'#495475',2,'5 5')
+ for(let i=0;i<4;i++)if(ops[i]%2===0){
+ let b=P(q[i]),c=P(q[i+1]),color=i<phase?(ops[i]===0?'#087b65':'#b25b27'):'#bfcaca',alpha=Math.atan2(c[1]-b[1],c[0]-b[0])
+ html+=line(b,c,color,3)+'<path d="M9 0 L-8 -6 V6 Z" fill="'+color+'" transform="translate('+[(b[0]+c[0])/2,(b[1]+c[1])/2]+') rotate('+(alpha*180/Math.PI)+')"/>'+circ(c,color)}
+ const b=P(q[phase])
+ html+=circ(o,'#153d57')+circ(p,'#a94818')+label(103,o[1]+(order>0?27:-17),'起点','end')+label(p[0],p[1]+(order>0?-20:29),'终点')+'<path d="M-7 -7 H17 V-14 L39 0 L17 14 V7 H-7Z" fill="#2763ab" stroke="white" stroke-width="2" transform="translate('+b+') rotate('+(-a*180/Math.PI)+')"/>'
+ html+=line([300,304],[373.5,304],'#274754',3)+label(290,310,unit(250*t)+' mm','end')
+ $('svg').innerHTML=html
+ $('tbody').innerHTML=[['Δx (mm)',1000*X,0],['Δy (mm)',1000*Y,order*1000*t*t]].map(([s,b,c])=>'<tr><td>'+s+'</td><td>'+unit(b)+'</td><td>'+unit(c)+'</td></tr>').join('')
+ $('#ratio').textContent='用时减半后，净侧移量为原来的 '+(100*Math.sin(t/2)/(2*Math.sin(t))).toFixed(2)+'%。'
+}
+$('#dt').oninput=draw
+$('#rot').onclick=()=>{order=1;draw()};$('#go').onclick=()=>{order=-1;draw()}
+$('#half').onclick=()=>{$('#dt').value=Math.max(.025,+$('#dt').value/2);draw()}
+$('#reset').onclick=()=>{$('#dt').value=.4;order=1;phase=4;draw()}
+steps.forEach((b,i)=>b.onclick=()=>{phase=i;draw()})
+draw()
+</script></html>

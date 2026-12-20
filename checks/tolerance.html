@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>两指捏住三角板 · 接触容差</title>
+<style>
+*{box-sizing:border-box}body{background:#f7f6f0;color:#162e38;margin:0 auto;padding:30px 18px 46px;max-width:950px;font:16px/1.67 system-ui,sans-serif}header{font-weight:700;color:#11695f;font-size:14px;letter-spacing:.04em}h1{font-size:clamp(23px,4vw,34px);line-height:1.3;margin:12px 0}p{margin:10px 0 16px}main{background:white;border:1px solid #cddbd6;border-radius:18px;overflow:hidden}section{display:grid;grid-template-columns:1fr 1fr;padding:14px;gap:14px}figure{margin:0;text-align:center}svg{width:100%;display:block}figcaption{font-size:14px;line-height:1.55}strong{color:#086c61}.controls{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;padding:18px 20px 4px}label{font-size:15px;display:block;font-weight:600}output{color:#075d55;float:right;font-variant-numeric:tabular-nums}input{width:100%;margin:10px 0;accent-color:#107568}nav{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}button{border:1px solid #9caeab;background:white;padding:7px 13px;border-radius:24px;color:#17363a;font-size:15px;cursor:pointer}button:hover{background:#e5f6f4}aside{padding:14px 20px;background:#e2f3ea}aside.no{background:#feeddc}#why{font-size:15px}details{margin:18px 0}summary{font-weight:bold;cursor:pointer}small{color:#506771}svg text{font-family:system-ui,sans-serif;fill:#213f4b;font-size:14px} @media(max-width:680px){body{padding-top:18px}section,.controls{grid-template-columns:1fr;gap:5px}section{gap:16px}input{margin:5px 0}figure{max-width:410px;margin:auto;width:100%}}@media print{nav{display:none}*{print-color-adjust:exact}}
+.book-links{display:flex;justify-content:space-between;gap:4px 12px;flex-wrap:wrap;font-size:14px}.book-links a{font-weight:600;color:#066957;text-decoration:none;padding:4px 0}.book-links a:hover{text-decoration:underline}.book-ref{color:#53676d;font-size:13px;margin:3px 0 14px}@media print{.book-links{display:none}}</style>
+<header>原书核查　/　§5.4.2　·　图 5.13 的几何条件</header>
+<h1>捏住三角板，手指能偏多少？</h1>
+<p>两指分别压住等边三角板的底边和左斜边。沿两条边从共同顶点 O 量出距离 s、t。只有两指连线在两侧摩擦锥的<strong>严格内部</strong>，才有余量抵抗所有方向的微小扰动。</p>
+<nav><button id="ok">对称夹持</button><button id="fail">第二指偏移</button><button id="lim">刚好压边</button><button id="low">摩擦不足</button></nav>
+<main><div class="book-links"><a href="./#robotic-manipulation">← 交互复算</a><a href="../books/robotic-manipulation/#chapter-5">机器人操作的数学导论 · 第 5 章 →</a></div><div class="book-ref">图 5.13 · 书 233–234 / PDF 251–252</div>
+<div class="controls"><label>底边 s <output></output><input id="s" type="range" min="1" max="99" value="65"></label><label>斜边 t <output></output><input id="t" type="range" min="1" max="99" value="65"></label><label>摩擦系数 μ <output></output><input id="m" type="range" min="0" max="1.5" step="any" value=".8"></label></div>
+<aside aria-live="polite"><b id="verdict"></b><div id="why"></div></aside>
+<section><figure><svg id="shape" role="img" aria-label="两个接触点及指向物体内部的摩擦锥" viewBox="0 0 360 302"></svg><figcaption>浅青扇区为摩擦锥，细虚线为内法线。<br>粗线连接两点，圆点标出指位。</figcaption></figure>
+<figure><svg id="map" role="img" aria-label="接触点组合与力闭合区域" viewBox="0 0 360 302"></svg><figcaption>浅青区域内可力闭合，圆点是当前组合。<br>虚线框表示两指各自有 ±5 mm 的误差。</figcaption></figure></section></main>
+<p id="tol"></p>
+<details><summary>怎样手算图上的边界？</summary>
+<p>边长 100 mm，令 h = √3 / 2。两个接触点是 (s, 0) 和 (t/2, ht)。各自朝另一点的向量投影到内法线上，分别长 ht 和 hs。垂直于内法线的投影长度分别为 |s − t/2| 和 |t − s/2|。把切向投影除以法向投影，取两者较大值得到所需摩擦系数的下界 μ*。</p>
+<p>令 B = 1/2 + hμ。由于 s、t 都正，必须同时有 s &lt; Bt 和 t &lt; Bs。若 B ≤ 1，无论怎样选都不能严格满足。若 B &gt; 1，允许区域在两条射线之间。独立位置误差要把整个方框都放进去，还得避开三角板的顶点。</p>
+</details>
+<small>自编算例 · 理想平面点接触，静摩擦相同，压力无上限。图中 μ* 为临界值，判别采用未舍入数值。顶点处法向不唯一，未纳入模型。</small>
+<script>
+const get=id=>document.getElementById(id),h=Math.sqrt(3)/2,abs=Math.abs
+function solve(s,t,m){
+ let B=.5+h*m, a=abs(s-t/2)/(h*t),b=abs(t-s/2)/(h*s),crit=Math.max(a,b)
+ let rho=Math.min(s,t,100-s,100-t,(B*t-s)/(B+1),(B*s-t)/(B+1))
+ return {a,b,B,crit,rho,state:abs(m-crit)<1e-10?0:m>crit?1:-1}
+}
+const path=(points,rest)=>'<polyline points="'+points.join(' ')+'" '+rest+'/>',line=(p,q,c,w=1,d='')=>path([p,q],'fill="none" stroke="'+c+'" stroke-width="'+w+'" stroke-dasharray="'+d+'"'),dot=(p,c)=>'<circle cx="'+p[0]+'" cy="'+p[1]+'" r="5" fill="'+c+'" stroke="white"/>',text=(x,y,s,a='middle')=>'<text x="'+x+'" y="'+y+'" text-anchor="'+a+'">'+s+'</text>'
+function cone(p,theta,m){
+ const point=(t,r=132)=>[p[0]+Math.cos(t)*r,p[1]-Math.sin(t)*r]
+ let l=Math.atan(m),points=Array.from({length:31},(_,i)=>point(theta-l+2*l*i/30))
+ return path([p,...points,p],'fill="#68c9b3" fill-opacity=".27" stroke="#398c82"')+line(p,point(theta),'#358678',1.3,'5 4')
+}
+function draw(){
+ let [s,t,m]=[+get('s').value,+get('t').value,+get('m').value],{B,crit,rho,state,a,b}=solve(s,t,m),ok=state>0,c=ok?'#095f5b':'#bc4316'
+ document.querySelectorAll('output').forEach((o,i)=>o.value=[s+' mm',t+' mm',m.toFixed(4)][i])
+ get('verdict').innerText=ok?'可以力闭合':state===0?'连线压在锥边界上，缺少余量':'无法力闭合'
+ get('why').innerText='底边需要 μ > '+a.toFixed(4)+'，斜边需要 μ > '+b.toFixed(4)+'。'+(B<=1+1e-10?'这两条边没有严格可行的指位组合。':ok?'两侧均有余量。':(a>b?'底边':'斜边')+'一侧先受限。')
+ document.querySelector('aside').className=ok?'':'no'
+ const P=(x,y)=>[48+2.58*x,259-2.58*y],u=P(s,0),v=P(t/2,h*t),o=P(0,0),r=P(100,0),z=P(50,h*100)
+ get('shape').innerHTML=path([o,r,z,o],'fill="#f3f2eb" stroke="#324956" stroke-width="2"')+cone(u,Math.PI/2,m)+cone(v,-Math.PI/6,m)+line(u,v,c,3)+dot(u,c)+dot(v,c)+text(26,279,'O')+text(Math.max(88,u[0]),282,'s = '+s)+text(Math.max(50,v[0]-9),v[1]-7,'t = '+t,'end')+text(238,23,'边长 100 mm','start')
+ const Q=(x,y)=>[54+2.4*x,258-2.4*y]
+ let g='',g2=''
+ for(let i=0;i<=100;i+=25){
+ g+=line(Q(i,0),Q(i,100),'#c8d7d7')+line(Q(0,i),Q(100,i),'#c8d7d7')+text(Q(i,0)[0],277,i)+text(44,Q(0,i)[1]+5,i,'end')
+ }
+ if(B>1)g2=path([Q(0,0),Q(100,100/B),Q(100,100),Q(100/B,100),Q(0,0)],'fill="#83d8c4" opacity=".6" stroke="#097c6c" stroke-width="2"')
+ g2+=path([Q(s-5,t-5),Q(s+5,t-5),Q(s+5,t+5),Q(s-5,t+5),Q(s-5,t-5)],'fill="none" stroke="#425463" stroke-width="1.8" stroke-dasharray="4 2"')
+ get('map').innerHTML=g+g2+dot(Q(s,t),c)+text(60,14,'t (mm)','start')+text(276,297,'s (mm)')
+ get('tol').innerText=ok?'每指独立偏移量都要小于 '+rho.toFixed(3)+' mm（临界值约数）。'+(rho>5+1e-10?'给两指各留 ±5 mm 仍可力闭合。':'±5 mm 的范围可能碰到锥边界、不可行区或板的顶点。'):'试着让 s 与 t 相等，再把 μ 提高到 0.6 以上。观察可行区如何变宽。'
+}
+document.querySelectorAll('input').forEach(el=>el.oninput=draw)
+for(let [id,s,t,m]of [['ok',65,65,.8],['fail',65,38,.8],['lim',60,60,1/Math.sqrt(3)],['low',65,65,.35]])get(id).onclick=()=>{get('s').value=s;get('t').value=t;get('m').value=m;draw()}
+draw()
+</script></html>

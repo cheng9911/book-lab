@@ -1,0 +1,71 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>移动的是点，还是坐标尺？ · Craig §2.3–2.5</title>
+<style>
+*{box-sizing:border-box}body{background:#f6f6f0;margin:0;color:#183642;font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif}main{max-width:1040px;margin:auto;padding:24px}header{padding-bottom:14px;border-bottom:1px solid #bccdc9}small{font-weight:650;color:#0a7164;letter-spacing:.05em}h1,h2,p{margin:0}h1{font-size:clamp(24px,4vw,35px);margin:3px 0 7px}h2{font-size:20px}section,article,aside{border:1px solid #d4dfdb;padding:16px;border-radius:15px;background:white}section,aside,.pair{margin-top:16px}.pair,.ranges{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}.ranges{grid-template-columns:repeat(3,1fr);margin-top:15px}article,section,.ranges>*{min-width:0}.row{display:flex;flex-wrap:wrap;gap:8px}button{font:inherit;font-size:15px;padding:7px 12px;cursor:pointer;border:1px solid #669d96;background:white;color:#085952;border-radius:9px}button:hover,button[aria-pressed=true]{background:#086d63;color:white}input{width:100%;accent-color:#087366;margin:6px 0;display:block}output{font-weight:700;color:#076e60;float:right}svg{display:block;width:100%;background:#f8faf9;border-radius:10px;margin:.6em 0}article p{font-size:15px}@media(min-width:721px) and (max-width:960px){article h2+p{min-height:3.4em}}strong{color:#aa4224}b{color:#006b63}code{display:block;font:600 16px/1.6 ui-monospace,Consolas,monospace;overflow-wrap:anywhere;padding:8px 10px;background:#eff5f1;border-radius:7px;margin:6px 0}aside{background:#173d44;color:white}aside details{margin-top:.5em;color:#e3f7e9}summary{cursor:pointer;font-weight:bold}footer{font-size:14px;margin-top:14px;color:#496168}
+@media(max-width:720px){main{padding:14px}.pair,.ranges{grid-template-columns:1fr}.ranges{gap:6px}article,section{padding:12px}}@media print{body{background:white}section .row,input{display:none}.pair{grid-template-columns:1fr 1fr}aside,aside details{color:#183642;background:white}article,aside{break-inside:avoid}main{padding:0}}
+.book-links{display:flex;justify-content:space-between;gap:4px 12px;flex-wrap:wrap;font-size:14px}.book-links a{font-weight:600;color:#066957;text-decoration:none;padding:4px 0}.book-links a:hover{text-decoration:underline}.book-ref{color:#53676d;font-size:13px;margin:3px 0 14px}@media print{.book-links{display:none}}</style><main><div class="book-links"><a href="./#craig-robotics">← 交互复算</a><a href="../books/craig-robotics/#chapter-2">机器人学导论 · 第 2 章 →</a></div><div class="book-ref">§2.3–2.5 · 书 26–34 / PDF 34–42</div><header><small>CRAIG　/　02　　空间描述与变换</small>
+<h1>移动的是点，还是坐标尺？</h1>
+<p>同一个旋转和平移，左边用来读出位置，右边用来移动物体。先看两幅图的橙点，再转动蓝绿色的坐标轴。</p></header>
+<section><div class="row"><button id="pair">例 2.2 与 2.4</button><button id="pure">例 2.1 与 2.3</button><button id="arm">擦板工件</button><button id="lock" aria-pressed="false">固定左图的点</button></div>
+<div class="ranges"><label>转角 θ <output id="oa"></output><input type="range" id="a" min="-180" max="180" step="1" value="30"></label><label>沿 A 的 x 平移 <output id="ox"></output><input id="x" type="range" min="-12" max="12" step=".5" value="10"></label><label>沿 A 的 y 平移 <output id="oy"></output><input id="y" type="range" min="-12" max="12" step=".5" value="5"></label></div>
+<p id="mode"></p></section>
+<div class="pair"><article><h2>① 一个点，两种坐标</h2><p>黑灰色为基准系 A，蓝绿色为局部系 B。</p><svg id="map" viewBox="0 0 400 316" role="img" aria-label="同一物理点在两个坐标系中的位置"></svg>
+<code id="left"></code><p id="back"></p></article>
+<article><h2>② 一套坐标，两个位置</h2><p>始终用 A 描述，先绕原点转，再沿 A 的轴移动。</p><svg id="move" viewBox="0 0 400 316" role="img" aria-label="点在同一坐标系中先旋转后平移"></svg><code id="right"></code><p id="order"></p></article></div>
+<aside><p id="quiz"></p><details><summary>核对判断</summary><p id="answer"></p></details></aside>
+<footer>原书定位　Craig 第 3 版，书 26–34 / PDF 34–42。二维剖面，z 分量为零。书中例题用统一长度单位，擦板例用 mm。每幅共用相同的比例，随范围缩放。小数保留三位，几何按完整角度计算。本地自编核查图。</footer>
+</main><script>
+const $=id=>document.getElementById(id),{cos,sin,PI,hypot,abs,max}=Math
+const plus=([x,y],[a,b])=>[x+a,y+b],minus=([x,y],[a,b])=>[x-a,y-b],rot=([x,y],t)=>[cos(t)*x-sin(t)*y,sin(t)*x+cos(t)*y]
+const f=z=>(abs(z)<.0005?0:z).toFixed(3),pair=v=>'('+v.map(f).join(', ')+')'
+let input=[3,7],scale=1,hold=null,latest,example='pair'
+function compute(point,angle,p,keep){
+ let rad=angle*PI/180,b=keep?rot(minus(keep,p),-rad):point
+ let spin=rot(point,rad),out=plus(spin,p),rev=rot(plus(point,p),rad)
+ let left=plus(rot(b,rad),p),back=rot(minus(left,p),-rad)
+ return {b,left,spin,out,rev,back,rad}
+}
+function render(){
+ let a=+$('a').value,p=[+$('x').value*scale,+$('y').value*scale],u=scale===1?'':' mm'
+ let {b,left,spin,out,rev,back,rad}=compute(input,a,p,hold);latest=left
+ $('oa').textContent=a+'°';$('ox').textContent=p[0]+u;$('oy').textContent=p[1]+u
+ for(let k of ['pair','pure','arm'])$(k).setAttribute('aria-pressed',k===example)
+ $('lock').setAttribute('aria-pressed',!!hold);$('lock').textContent=hold?'解除固定':'固定左图的点'
+ $('mode').innerHTML=hold?'已固定左图的<strong>物理点</strong>。拖动滑块，观察 B 中的读数怎样变。右图仍用原始输入。':'两图使用同一组输入数字 <b>'+pair(input)+u+'</b>。拖动滑块会重新设题。要看同一点换尺，请点“固定左图的点”。'
+ const turns=Array.from({length:61},(_,i)=>rot(input,rad*i/60))
+ let pts=[[0,0],input,p,left,out,spin,...turns],xs=pts.map(r=>r[0]),ys=pts.map(r=>r[1]),lo=Math.min(...xs),hi=max(...xs),bottom=Math.min(...ys),top=max(...ys)
+ let s=Math.min(248/max(hi-lo,scale),166/max(top-bottom,scale))
+ let ox=Math.min(303,200-s*(lo+hi)/2),oy=max(84,158+s*(bottom+top)/2)
+ const S=([a,b])=>[ox+a*s,oy-b*s],origin=[0,0]
+ const path=(a,b,k,dashed='',w=2)=>'<path d="M'+S(a).join(' ')+' L'+S(b).join(' ')+'" fill="none" stroke="'+k+'" stroke-width="'+w+'" stroke-dasharray="'+dashed+'"/>'
+ const dot=(p,k,r)=>'<circle cx="'+S(p)[0]+'" cy="'+S(p)[1]+'" r="'+r+'" fill="'+k+'" stroke="white" stroke-width="1.4"/>'
+ const ink='#405866',sea='#007867',fire='#c34b25',grey='#91a1a6'
+ const txt=(pt,v,k,dx,dy)=>'<text x="'+(S(pt)[0]+dx)+'" y="'+(S(pt)[1]+dy)+'" dominant-baseline="middle" text-anchor="middle" font-size="17" font-weight="bold" stroke="white" stroke-width="3" paint-order="stroke" fill="'+k+'">'+v+'</text>'
+ function axis(o,t,k,n,len){
+  let h=''
+  for(let i=0;i<2;i++){
+   let r=t+i*PI/2,at=(x,y)=>plus(o,rot([x/s,y/s],r)),e=at(len,0)
+   h+=path(o,e,k,'',2.3)+path(e,at(len-6,3),k)+path(e,at(len-6,-3),k)+txt(at(len+13,0),(i?'y':'x')+n,k,0,0)
+  }
+  return h+dot(o,k,4)
+ }
+ let lines=''
+ for(let i=-10;i<=10;i++){let u=i*40;lines+='<path d="M'+(ox+u)+' 5v306 M6 '+(oy+u)+'h388" stroke="#e4ebe9"/>'}
+ let base=lines+axis(origin,0,ink,'A',54)
+ $('map').innerHTML=base+path(origin,p,grey,'4 3')+axis(p,rad,sea,'B',36)+path(p,left,sea,'6 3')+path(origin,left,fire,'',1.8)+dot(left,fire,6)+txt(left,'P',fire,13,-12)
+ let arc=turns.map(q=>S(q).join(' ')).join(' L')
+ $('move').innerHTML=base+'<path d="M'+arc+'" fill="none" stroke="'+sea+'" stroke-width="2.8" stroke-dasharray="4 3"/>'+path(spin,out,fire,'',2.6)+dot(input,ink,7)+dot(spin,sea,5)+dot(out,fire,5)+txt(input,'起',ink,16,14)+txt(out,'终',fire,14,-13)
+ $('left').textContent='B 读数 '+pair(b)+u+' → A 读数 '+pair(left)+u
+ $('right').textContent='旋转后 '+pair(spin)+u+' → 平移后 '+pair(out)+u
+ $('back').textContent='反算时先减去 B 原点，再转 −θ，得到 '+pair(back)+u+'。'
+ $('order').textContent='若先平移再转，终点为 '+pair(rev)+u+'，相差 '+f(hypot(...minus(rev,out)))+u+'。'
+ $('quiz').textContent=hold?'为什么左图位置不动，B 读数却可能变化？':'右图中的“先平移再转”能得到同一个终点吗？'
+ $('answer').textContent=hold?'A 中的位置不变。坐标尺移了 p 并旋转 θ 后，要先扣除原点偏移，再把剩余向量投影到新轴上。即 B = Rᵀ(A − p)。':'两种次序的差为 Rp − p，和起点无关。当前'+(hypot(...minus(rev,out))<1e-9?'重合。':'不重合。')+'平面上 θ 为零或平移为零时重合。三维里平移平行于旋转轴也会重合。'
+}
+function preset(k){
+ let [v,t,x,y,m]={pair:[[3,7],30,10,5,1],pure:[[0,2],30,0,0,1],arm:[[20,0],90,10,6,30]}[k]
+ input=v;scale=m;example=k;hold=null;$('a').value=t;$('x').value=x;$('y').value=y;document.querySelector('details').open=false;render()
+}
+for(let k of ['a','x','y'])$(k).oninput=()=>{example='';render()}
+for(let k of ['pair','pure','arm'])$(k).onclick=()=>preset(k)
+$('lock').onclick=()=>{hold=hold?null:latest.slice();document.querySelector('details').open=false;render()};render()
+</script></html>

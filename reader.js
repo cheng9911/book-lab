@@ -12,12 +12,24 @@ const card=v=>`<article><small>${esc(ch[v.k].t)}　/　${esc(v.t)}</small><h2>${
 const nav=[['chapters','章节'],['map','知识图谱'],['guides','实操手册'],['quiz','闪卡自测'],['downloads','下载']]
 const idx=chapters.map(a=>Object.entries(a.toc).map(([id,[t,b,p]])=>({id,t,b,p,k:a.id}))).flat()
 $('#hero').innerHTML=`<small>${esc(m.field)}　/　${chapters.length} 个章节与附录　·　${cards.length} 张卡片</small><h1>${esc(m.title)}</h1><div>${esc(m.original)}</div><div class="sub">${esc(m.authors)}　·　${esc(m.pub)}　·　PDF ${m.pages} 页</div>`
+const reviewed=typeof bookChecks==='undefined'?null:bookChecks[m.slug]
+if(reviewed) $('#hero').insertAdjacentHTML('beforeend',`<div class="bar"><a class="pill" href="../../checks/#${m.slug}">交互复算 · ${reviewed.items.length} 个专题 →</a><small>导读版　·　原书核查 ${reviewed.checked} / ${reviewed.total} 项</small></div>`)
+const extras=Object.fromEntries(chapters.flatMap(a=>Object.entries(a.supplements||{})))
+function supplement(id){
+ const [q,body]=extras[id], k=id.split('.')[0], [title,b,p]=ch[k].toc[id]
+ return `<article><small>本站补讲 · §${id}　${esc(title)} · 起页 ${b} / ${page(p)}</small><h2>${esc(q)}</h2><p>${esc(body)}</p><a href="#chapter-${k}">回到本章 →</a></article>`
+}
+function additions(a){
+ const refs=(reviewed?.items||[]).filter(r=>r[1]===a.id)
+ const more=refs.map(([id,k,q,ref,tip])=>`<article><small>交互复算 · ${esc(ref)}</small><h2><a href="../../checks/${id}.html">${esc(q)} →</a></h2><p>${esc(tip)}</p></article>`).join('')
+ return more+Object.keys(a.supplements||{}).map(supplement).join('')
+}
 function menu(k){
  return '<aside>'+chapters.map(a=>`<a class="${a.id===k?'active':''}" href="#chapter-${a.id}">${a.id}　${esc(a.t)} <small> / ${a.c.length}</small></a>`).join('')+'</aside>'
 }
-const row=x=>`<div class="row"><span>书页 ${x.b} · ${page(x.p)}</span><a href="#${c[x.id]?x.id:'chapter-'+x.k}">${x.id}　${esc(x.t)}</a></div>`
+const row=x=>`<div class="row"><span>书页 ${x.b} · ${page(x.p)}</span><a href="#${c[x.id]||extras[x.id]?x.id:'chapter-'+x.k}">${x.id}　${esc(x.t)}${extras[x.id]?'<br>'+esc(extras[x.id][0]):''}</a></div>`
 function chapter(a){
- return `<div class="cols">${menu(a.id)}<div><article><small>${a.id} / ${esc(a.t)}　·　${page(a.toc[a.id][2])}</small><h2>${esc(a.q)}</h2><p>${esc(a.a)}</p>${tags(a.c)}<div class="tip">自查　${esc(a.x)}</div></article><details><summary>本章小节与页码</summary>${idx.filter(x=>x.k===a.id).map(row).join('')}</details>${a.c.map(i=>`<details><summary>${esc(c[i].t)}　·　${esc(c[i].q)}</summary>${answer(c[i])}${tags(c[i].l)}<a href="#map-${i}">探索关联 →</a></details>`).join('')}</div></div>`
+ return `<div class="cols">${menu(a.id)}<div><article><small>${a.id} / ${esc(a.t)}　·　${page(a.toc[a.id][2])}</small><h2>${esc(a.q)}</h2><p>${esc(a.a)}</p>${tags(a.c)}<div class="tip">自查　${esc(a.x)}</div></article><details><summary>本章小节与页码</summary>${idx.filter(x=>x.k===a.id).map(row).join('')}</details>${additions(a)}${a.c.map(i=>`<details><summary>${esc(c[i].t)}　·　${esc(c[i].q)}</summary>${answer(c[i])}${tags(c[i].l)}<a href="#map-${i}">探索关联 →</a></details>`).join('')}</div></div>`
 }
 function graph(v){
  const nodes=v.l.map((id,i)=>({id,x:200+122*Math.sin(i*2*Math.PI/v.l.length),y:152-112*Math.cos(i*2*Math.PI/v.l.length)}))
@@ -46,9 +58,11 @@ function draw(){
  const q=norm(Q.value).replace(/^§/,'')
  if(q){
   let hits=cards.filter(x=>[x.t,x.en,x.i,x.a,x.w,x.q].some(y=>norm(y).includes(q)))
-  const sections=idx.filter(x=>norm(x.id+x.t).includes(q))
-  V.innerHTML=`<div class="box">${hits.length} 张概念卡 · ${sections.length} 个目录匹配${tags(hits.map(x=>x.i))}${sections.map(row).join('')}</div>`+g.map((a,i)=>norm(JSON.stringify(a)).includes(q)?guide(a,i):'').join('')
- }else if(Object.hasOwn(c,hash))V.innerHTML=card(v)
+  const sections=idx.filter(x=>norm(x.id+x.t+(extras[x.id]||[]).join('')).includes(q))
+  const tools=(reviewed?.items||[]).filter(r=>norm(r.slice(2).join('')).includes(q))
+  V.innerHTML=`<div class="box">${tools.map(([id,k,t])=>`<p><a href="../../checks/${id}.html">交互复算 · ${esc(t)} →</a></p>`).join('')}${hits.length} 张概念卡 · ${sections.length} 个目录匹配${tags(hits.map(x=>x.i))}${sections.map(row).join('')}</div>`+g.map((a,i)=>norm(JSON.stringify(a)).includes(q)?guide(a,i):'').join('')
+ }else if(Object.hasOwn(extras,hash))V.innerHTML=supplement(hash)
+ else if(Object.hasOwn(c,hash))V.innerHTML=card(v)
  else if(mode==='map')V.innerHTML=graph(Object.hasOwn(c,id)?c[id]:cards[0])
  else if(mode==='guides')V.innerHTML=g.map(guide).join('')
  else if(mode==='quiz')quiz()

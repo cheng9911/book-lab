@@ -1,0 +1,138 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>拖车增长向量与 Hall 基</title>
+<style>*{box-sizing:border-box}body{max-width:800px;margin:28px auto;padding:0 16px;color:#153744;background:#f6f6f0;font:16px/1.68 system-ui,sans-serif}header,summary{font-weight:bold;color:#116959}h1{font-size:clamp(24px,4vw,33px);margin:4px 0 0}h2{font-size:21px}p{margin:10px 0}section{background:white;border:1px solid #ccd9d5;padding:18px;border-radius:16px;margin-top:16px}select,button,a{padding:7px 10px;border:1px solid #8baba9;background:white;border-radius:8px;font-size:15px;color:#123d45;cursor:pointer}a{display:inline-block;text-decoration:none}label{display:inline-flex;align-items:center;gap:10px;margin:5px 8px 6px 0}button{background:#10695c;color:white}#plot{height:187px;display:flex;align-items:flex-end;gap:7px;padding:5px 0 0;border-bottom:1px solid #809194}#plot div{background:#107765;color:white;text-align:center;flex:1;font-size:18px;border-radius:7px 7px 0 0}#plot div.flat{background:#965116}#order{display:flex;gap:7px;text-align:center}#order span{flex:1}#out{padding:12px;background:#e9f6f0;border-radius:10px}#list{font-family:monospace;overflow-wrap:anywhere}#list p{padding-top:8px;border-top:1px solid #d6dbd9}small{color:#425d6a}pre{overflow:auto;font-size:14px;background:white;padding:10px}summary{cursor:pointer}details{margin:16px 0} @media(max-width:520px){section{padding:12px}label{display:flex;justify-content:space-between;margin-right:0}#plot,#order{gap:3px}}.book-links{display:flex;justify-content:space-between;gap:4px 12px;flex-wrap:wrap;font-size:14px}.book-links a{font-weight:600;color:#066957;text-decoration:none;padding:4px 0}.book-links a:hover{text-decoration:underline}.book-ref{color:#53676d;font-size:13px;margin:3px 0 14px}@media print{.book-links{display:none}}</style>
+<div class="book-links"><a href="./#robotic-manipulation">← 交互复算</a><a href="../books/robotic-manipulation/#chapter-7">机器人操作的数学导论 · 第 7 章 →</a></div><div class="book-ref">练习 7.14–15 · 书 352–353 / PDF 370–371</div><header>原书核查　/　练习 7.14 和 7.15</header><h1>打方向算不算一个状态？</h1>
+<p>把牵引车与拖车摆成一排，换一次输入模型。观察状态维数和第一次满秩的层数分别改变了多少。再试两节拖车、首节垂直，看看秩能否停一层以后再增长。</p>
+<section><label>牵引车<select id="type"><option>保留前轮转角</option><option>直接控制航向角速度</option></select></label>
+<label>拖车数<select id="count"><option>0</option><option>1</option><option selected>2</option><option>3</option></select></label>
+<label>首个夹角<select id="turn"><option>0°</option><option>30°</option><option>90°</option></select></label>
+<button id="sample">查看停滞后增长</button>
+<p id="caption"></p><div id="plot" role="img"></div><div id="order"></div>
+<small>横轴为括号长度，柱高为累计秩。棕色表示本层没有新增独立方向。</small>
+<p id="out" aria-live="polite"></p><p id="desc"></p>
+<small>各杆及轴距取单位长度，初始前轮转角为零，其余拖车同向。示意模型允许铰接至直角，未检查机械碰撞。展开至第 8 层，按 10⁻⁸ 阈值计算点态秩。</small>
+</section>
+<section><h2>生成 Philip Hall 形式基</h2>
+<label>生成元数<select id="m"><option>2</option><option>3</option></select></label>
+<label>最大长度<select id="k"><option>1</option><option>2</option><option>3</option><option>4</option><option selected>5</option></select></label>
+<p id="totals"></p><div id="list"></div><small>仅按反对称性与 Jacobi 恒等式去重。代入具体向量场后还要重新算秩。上图使用实际拖车场求导，未用这里的基元数填柱高。</small></section>
+<details><summary>计算方法与可下载的 JavaScript 源码</summary>
+<p>以牵引车后轴中点、各车航向角和可选的曲率为坐标。曲率取 tan(转角) / 轴距，相应输入为曲率变化率，在转角余弦非零时只改变基的尺度。直接控制航向角速度时移除曲率状态。计算用复指数的有限和表示三角函数，频率乘以虚数单位就得到角度导数。曲率按多项式求导。先算完整括号，再代入位形，以保留在当前点取零的场的导数。</p>
+<a id="save" download="hall-growth.js">下载计算函数</a><pre id="code"></pre></details>
+<script id="lib">
+// 生成 Hall 基。节点的 left 是左子节点的序号，-1 代表生成元。
+function hall(m,order){
+ const A=Array.from({length:m},(_,j)=>({s:'g'+(1+j),len:1,left:-1}))
+ for(let k=2;k<=order;k++){
+  const stop=A.length
+  for(let i=0;i<stop;i++)for(let j=i+1;j<stop;j++){
+   if(A[i].len+A[j].len===k && A[j].left<=i)
+    A.push({s:'['+A[i].s+','+A[j].s+']',len:k,left:i})
+  }
+ }
+ return A
+}
+// 计算拖车场的迭代括号。仅用单位牵引杆，角度均为 rad。
+// 单项式编码 [曲率次数, θ0频率,..., θN频率]，系数为实部、虚部。
+function growth(angles,steer=true,limit=angles.length+3,curv=0){
+ const n=angles.length,N=n-1,size=n+2+(steer?1:0),zero=Array(n+1).fill(0)
+ function put(p,a,r,i){
+  const key=a.join(','),w=p.get(key)
+  if(w){r+=w.r;i+=w.i}
+  if(r===0&&i===0)p.delete(key)
+  else p.set(key,{a,r,i})
+  return p
+ }
+ const term=(a,r,i=0)=>put(new Map(),a,r,i),one=term(zero,1)
+ function trig(j,isSin){
+  const a=zero.slice();a[j+1]=j?-1:1;if(j)a[j]=1
+  let p=term(a,isSin?0:.5,isSin?-.5:0)
+  return put(p,a.map(v=>-v),isSin?0:.5,isSin?.5:0)
+ }
+ function prod(p,q){
+  let w=new Map()
+  for(let a of p.values())for(let b of q.values())
+   put(w,a.a.map((x,i)=>x+b.a[i]),a.r*b.r-a.i*b.i,a.r*b.i+a.i*b.r)
+  return w
+ }
+ function diff(p,j){
+  let z=new Map()
+  for(let {a,r,i} of p.values()){
+   if(!a[j])continue
+   if(j)put(z,a,-i*a[j],r*a[j])
+   else {let b=a.slice();b[0]--;put(z,b,r*a[0],i*a[0])}
+  }
+  return z
+ }
+ function bracket(f,g){
+  return f.map((v,i)=>{
+   let z=new Map()
+   for(let k=2;k<size;k++){
+    const j=k===n+2?0:k-1
+    for(let {a,r,i:im}of prod(f[k],diff(g[i],j)).values())put(z,a,r,im)
+    for(let {a,r,i:im}of prod(g[k],diff(v,j)).values())put(z,a,-r,-im)
+   }
+   return z
+  })
+ }
+ function value(p){
+  let s=0
+  for(let {a,r,i} of p.values()){
+   let t=angles.reduce((sum,v,k)=>sum+v*a[k+1],0)
+   s+=(r*Math.cos(t)-i*Math.sin(t))*curv**a[0]
+  }
+  return s
+ }
+ let f=[trig(0,false),trig(0,true),steer?term([1,...zero.slice(1)],1):new Map()]
+ let h=one
+ for(let j=1;j<=N;j++){
+  f.push(prod(h,trig(j,true)));h=prod(h,trig(j,false))
+ }
+ if(steer)f.push(new Map())
+ let g=f.map(()=>new Map());g[steer?size-1:2]=one
+ const basis=[],ranks=[]
+ let layer=[f,g]
+ for(let k=1;k<=limit;k++){
+  for(let field of layer){
+   let v=field.map(value)
+   for(const b of basis){
+    const t=b.reduce((s,x,j)=>s+x*v[j],0)
+    v=v.map((x,j)=>x-t*b[j])
+   }
+   const d=Math.hypot(...v)
+   if(d>1e-8)basis.push(v.map(x=>x/d))
+  }
+  ranks.push(basis.length)
+  if(basis.length===size||k===limit)break
+  // 即使某场在观察点为零，其导数仍可能非零，只删除恒零场。
+  layer=(k===1?[bracket(f,g)]:layer.flatMap(a=>[bracket(f,a),bracket(g,a)])).filter(a=>a.some(p=>p.size))
+ }
+ return ranks
+}
+</script>
+<script>
+const el=s=>document.getElementById(s)
+function calc(){
+ const n=+el('count').value,car=el('type').selectedIndex===0,turn=el('turn')
+ turn.disabled=n===0
+ const q=Array(n+1).fill(0);q[0]=n?[0,Math.PI/6,Math.PI/2][turn.selectedIndex]:0
+ const l=n+(car?4:3),r=growth(q,car,8),delta=r.map((v,i)=>v-(r[i-1]||0))
+ el('caption').textContent='状态维数 '+l+'　·　两个输入　·　'+(r.at(-1)===l?'第 '+r.length+' 层首次满秩':'检查范围内尚未满秩')
+ el('plot').innerHTML=r.map((v,i)=>'<div class="'+(!delta[i]?'flat':'')+'" style="height:'+v*100/l+'%">'+v+'</div>').join('')
+ el('plot').setAttribute('aria-label','逐层累计秩 '+r.join('、'))
+ el('order').innerHTML=r.map((v,i)=>'<span>'+(i+1)+'</span>').join('')
+ el('out').textContent='累计秩 ('+r.join(', ')+')　各层新增 ('+delta.join(', ')+')'
+ el('desc').textContent=delta.includes(0)?'这一位形的逐层秩在邻域中会变化。某一层没有增长时仍要继续取括号。':car?'后轴位置 2 维，车身航向和前轮转角各 1 维，每节拖车再加 1 维。':'直接控制航向角速度，省去前轮转角状态。它改变了基本动作，也改变了系统维数。'
+}
+function show(){
+ const k=+el('k').value,groups=Array.from({length:k},()=>[])
+ for(const x of hall(+el('m').value,k))groups[x.len-1].push(x.s)
+ el('totals').textContent='各层基元数 '+groups.map(a=>a.length).join('、')+'　共 '+groups.flat().length+' 个'
+ el('list').innerHTML=groups.map((a,i)=>'<p>长度 '+(i+1)+'<br>'+a.join('　')+'</p>').join('')
+}
+for(let k of ['count','type','turn'])el(k).onchange=calc
+for(let k of ['m','k'])el(k).onchange=show
+el('sample').onclick=()=>{el('type').selectedIndex=0;el('count').value='2';el('turn').selectedIndex=2;calc()}
+el('code').textContent=el('lib').textContent
+el('save').href=URL.createObjectURL(new Blob([el('code').textContent],{type:'text/javascript'}))
+calc();show()
+</script></html>
