@@ -1,5 +1,15 @@
 # 机器人学：建模、规划与控制
 
+<!-- study:start -->
+## 精读入口
+
+只读与当前问题相关的条目。先核对适用条件，再检查边界与反例。
+
+- [§5.1 减速比与惯量折算](readings/5.1.md)
+
+## 版本与导读
+<!-- study:end -->
+
 Robotics: Modelling, Planning and Control · Bruno Siciliano · Lorenzo Sciavicco · Luigi Villani · Giuseppe Oriolo · 2010
 
 Springer London · DOI 10.1007/978-1-84628-642-1 · PDF 644 页

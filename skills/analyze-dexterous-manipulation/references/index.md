@@ -1,5 +1,15 @@
 # 机器人操作的数学导论
 
+<!-- study:start -->
+## 精读入口
+
+只读与当前问题相关的条目。先核对适用条件，再检查边界与反例。
+
+- [§2.4.2 空间速度、本体速度与功率](readings/2.4.2.md)
+
+## 版本与导读
+<!-- study:end -->
+
 A Mathematical Introduction to Robotic Manipulation · Richard M. Murray · Zexiang Li · S. Shankar Sastry · 1994
 
 CRC Press · 1994 电子版 · PDF 474 页

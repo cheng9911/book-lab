@@ -1,5 +1,15 @@
 # 应用非线性控制
 
+<!-- study:start -->
+## 精读入口
+
+只读与当前问题相关的条目。先核对适用条件，再检查边界与反例。
+
+- [§3.3 临界线性化与局部稳定](readings/3.3.md)
+
+## 版本与导读
+<!-- study:end -->
+
 Applied Nonlinear Control · Jean-Jacques E. Slotine · Weiping Li · 1991
 
 Prentice Hall · 1991 · ISBN 0-13-040890-5 · 部分扫描标题已校正 · PDF 478 页

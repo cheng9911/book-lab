@@ -1,5 +1,15 @@
 # 机器人学导论
 
+<!-- study:start -->
+## 精读入口
+
+只读与当前问题相关的条目。先核对适用条件，再检查边界与反例。
+
+- [§9.3 二阶响应与初值复核](readings/9.3.md)
+
+## 版本与导读
+<!-- study:end -->
+
 Introduction to Robotics: Mechanics and Control · John J. Craig · 2005
 
 Pearson Prentice Hall · 第三版 · 国际版 · PDF 408 页

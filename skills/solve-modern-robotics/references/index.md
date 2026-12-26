@@ -1,5 +1,28 @@
 # 现代机器人学
 
+<!-- study:start -->
+## 精读入口
+
+只读与当前问题相关的条目。先核对适用条件，再检查边界与反例。
+
+- [§1 从一次插装任务看机器人的各个环节](readings/1.md)
+- [§2 构型空间](readings/2.md)
+- [§2.1 刚体的自由度](readings/2.1.md)
+- [§2.2 机器人的自由度](readings/2.2.md)
+- [§2.2.1 关节允许的相对运动](readings/2.2.1.md)
+- [§2.2.2 Grübler 公式与冗余约束](readings/2.2.2.md)
+- [§2.3 构型空间的拓扑与表示](readings/2.3.md)
+- [§2.3.1 区间、圆柱面与环面](readings/2.3.1.md)
+- [§2.3.2 坐标表示和奇异点](readings/2.3.2.md)
+- [§2.4 构型约束与速度约束](readings/2.4.md)
+- [§2.5 任务空间与工作空间](readings/2.5.md)
+- [§2.6 把自由度、约束和任务放回同一台机器](readings/2.6.md)
+- [§2.7 带着问题读后续章节](readings/2.7.md)
+- [§2.8 从习题到工程判断](readings/2.8.md)
+
+## 版本与导读
+<!-- study:end -->
+
 Modern Robotics: Mechanics, Planning, and Control · Kevin M. Lynch · Frank C. Park · 2019
 
 Cambridge University Press · 第一版更新预印本 2019-12-30 · ISBN 9781107156302 · PDF 644 页

@@ -1,5 +1,15 @@
 # 系统与控制理论中的线性矩阵不等式
 
+<!-- study:start -->
+## 精读入口
+
+只读与当前问题相关的条目。先核对适用条件，再检查边界与反例。
+
+- [§2.6 舒尔补与严格可行性](readings/2.6.md)
+
+## 版本与导读
+<!-- study:end -->
+
 Linear Matrix Inequalities in System and Control Theory · Stephen Boyd · Laurent El Ghaoui · Eric Feron · Venkataramanan Balakrishnan · 1994
 
 SIAM · 1994 · ISBN 0-89871-334-X · PDF 205 页

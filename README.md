@@ -4,6 +4,22 @@
 
 每本书有独立的学习台、笔记和配套资源。所有交互在浏览器本地运行，复习记录按书分开保存。
 
+## 按问题精读
+
+[《现代机器人学》第 1、2 章](https://books.jcsun.cc/books/modern-robotics/#route)的 14 个编号条目，从[销尖碰到孔心却插不进去](https://books.jcsun.cc/books/modern-robotics/#1)，讲到[自由度计数何时失效](https://books.jcsun.cc/books/modern-robotics/#2.2.2)、[轮子不能横滑却能走到侧方](https://books.jcsun.cc/books/modern-robotics/#2.4)与[工作空间边界](https://books.jcsun.cc/books/modern-robotics/#2.5)。含 8 道自编迁移题、原书 32 题分组指引和 6 道章末选择题。尚未逐题解答原书习题。
+
+其余七本各精读一个专题。全书仍按导读版标识。Siciliano 一书现有提取文本，原页图待复核。各书精读正文、来源和答案同步到本书的 notes.zip 与 skill.zip。三语言示例未执行。
+
+| 书名 | 专题 | 学完能回答的问题 |
+|---|---|---|
+| 机器人操作的数学导论 | [§2.4.2 空间速度、本体速度与功率](https://books.jcsun.cc/books/robotic-manipulation/#2.4.2) | 转台边缘的夹具在动，为什么空间速度的线性分量却是零？ |
+| 机器人学导论 | [§9.3 二阶响应与初值复核](https://books.jcsun.cc/books/craig-robotics/#9.3) | 两条曲线最后都回到零，怎么知道哪条才是从静止释放的？ |
+| 机器人学：建模、规划与控制 | [§5.1 减速比与惯量折算](https://books.jcsun.cc/books/robotics-modelling/#5.1) | 同一台电机换上更大的减速器，负载为什么可能反而加速更慢？ |
+| 鲁棒控制精要 | [§3.2 隐藏模态与内部稳定](https://books.jcsun.cc/books/robust-control/#3.2) | 阶跃响应平稳，机箱里的某个状态还能越长越大吗？ |
+| 系统与控制理论中的线性矩阵不等式 | [§2.6 舒尔补与严格可行性](https://books.jcsun.cc/books/lmi-control/#2.6) | 两个对角块都为正，整个矩阵为什么还会有负方向？ |
+| 应用非线性控制 | [§3.3 临界线性化与局部稳定](https://books.jcsun.cc/books/applied-nonlinear-control/#3.3) | 线性化结果为零，原点到底会吸引还是排斥附近的状态？ |
+| 时滞系统导论 | [§1.2 历史函数与分步法](https://books.jcsun.cc/books/time-delay-systems/#1.2) | 两台设备现在都显示 1，为什么下一秒一台到 0，另一台却到 0.5？ |
+
 ## [交互复算](https://books.jcsun.cc/checks/)
 
 四本书共 20 个交互专题。打开后可以改参数、对照公式和检查边界。各书的原页核查计数按原书编号统计，包含章、节与附录。它与教材验收分开记录。

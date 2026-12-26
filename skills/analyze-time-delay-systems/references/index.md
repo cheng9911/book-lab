@@ -1,5 +1,15 @@
 # 时滞系统导论
 
+<!-- study:start -->
+## 精读入口
+
+只读与当前问题相关的条目。先核对适用条件，再检查边界与反例。
+
+- [§1.2 历史函数与分步法](readings/1.2.md)
+
+## 版本与导读
+<!-- study:end -->
+
 Introduction to Time-Delay Systems: Analysis and Control · Emilia Fridman · 2014
 
 Springer · 2014 · DOI 10.1007/978-3-319-09393-2 · PDF 378 页

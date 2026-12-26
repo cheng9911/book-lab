@@ -1,10 +1,22 @@
 <!doctype html>
 <html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>应用非线性控制 · 工程书架</title><link rel="stylesheet" href="../../reader.css"></head>
-<body><header><a href="../../">← 工程书架</a><span>JCSUN　/　BOOK LAB</span><a href="../../sources/">来源目录 ↗</a></header>
-<main><section id="hero"></section><nav></nav>
-<div id="lookup"><input type="search" id="q" placeholder="查概念、公式、英文小节或节号" aria-label="检索本书"><label>选择本机 PDF<input id="file" type="file" accept="application/pdf" hidden></label></div>
-<div id="hint" role="status">检索范围为整理笔记与目录。选择本机 PDF 后可以按页打开，文件仅在当前页面使用。</div>
-<div id="view"></div></main><footer>JCSUN　/　章节页码按所列版本定位　·　算例与复核建议由书架整理</footer>
-<script src="data.js"></script><script src="../../reader.js"></script></body></html>
+<title>应用非线性控制 · 工程书架</title>
+<link rel="stylesheet" href="../trajectory-planning/math/katex.min.css">
+<link rel="stylesheet" href="../../reader.css"><link rel="stylesheet" href="../../study.css">
+</head>
+<body>
+<header><a class="brand" href="../../"><svg width="34" viewBox="0 0 44 36" aria-hidden="true"><path d="M2 30C23 30 15 6 41 6" stroke="#a5e7d9" stroke-width="3" fill="none"/><circle cx="4" cy="30" r="4" fill="#ffbd79"/><circle cx="40" cy="6" r="4" fill="white"/></svg>工程书架</a>
+<button id="drawer" aria-controls="catalog" aria-expanded="false">目录</button><nav aria-label="本书"></nav>
+<button id="find">检索</button><button id="focus" aria-pressed="false">专注阅读</button></header>
+<div id="layout"><aside id="catalog" aria-label="全书目录"></aside>
+<main id="view" tabindex="-1"></main><aside id="outline" aria-label="本页目录"></aside></div>
+<button id="shade" aria-label="关闭目录" hidden></button>
+<footer><a href="../../sources/">来源目录 ↗</a><span id="edition"></span><span id="storage" role="status"></span></footer>
+<input type="file" id="file" accept="application/pdf" hidden>
+<dialog id="search"><form method="dialog"><button>关闭 ×</button></form>
+<h2>检索本书</h2>
+<div id="lookup"><input type="search" id="q" placeholder="输入术语、公式、节号或问题" aria-label="检索本书"></div>
+<div id="results"></div></dialog>
+<script src="../../checks/data.js"></script><script src="data.js"></script><script src="readings.js"></script>
+<script src="../../reading-figures.js"></script><script src="../../reader.js"></script></body></html>

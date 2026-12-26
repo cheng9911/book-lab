@@ -1,0 +1,130 @@
+// Run from the repository root. Select a deployed site with CHECKS_URL.
+const {chromium}=require('playwright')
+const assert=require('node:assert/strict')
+const {pathToFileURL}=require('node:url')
+const base=process.env.CHECKS_URL||pathToFileURL(process.cwd()+'/').href
+const file=base.startsWith('file:')
+const url=slug=>new URL('books/'+slug+'/'+(file?'index.html':''),base).href
+;(async()=>{
+ const options={channel:'chrome'}
+ if(process.env.CHECKS_PROXY)options.proxy={server:process.env.CHECKS_PROXY}
+ const browser=await chromium.launch(options)
+ try{
+ for(const width of [390,768,1280]){
+   const p=await browser.newPage({viewport:{width,height:850},offline:file})
+   p.setDefaultTimeout(12000)
+   const errors=[]
+   p.on('pageerror',e=>errors.push(e.message))
+   const fit=async()=>{
+     assert.deepEqual(errors,[],p.url()+' '+errors.join(','))
+     assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),p.url())
+   }
+   await p.goto(new URL(file?'index.html':'',base).href)
+   const books=await p.evaluate(()=>catalog.filter(b=>b.featured).map(b=>[b.slug,b.featured[1]]))
+   assert.equal(books.length,8)
+   assert.equal(await p.locator('#shelf a.checks').filter({hasText:'精读'}).count(),books.length)
+   await fit()
+   let count=0,figures=0,controls=0,questions=0
+   for(const [slug,startId] of books){
+     const root=url(slug)
+     await p.goto(root)
+     await fit()
+     const ids=await p.evaluate(()=>sequence)
+     assert.equal(ids[0],startId)
+     for(const id of ids){
+       await p.goto(root+'#'+id)
+       await p.waitForFunction(i=>activeUnit===i,id)
+       const result=await p.evaluate(i=>{
+         const u=units[i]
+         const fail=m=>{throw Error(i+' '+m)}
+         if(!V.querySelector('.lead')||V.querySelector('.lead').getBoundingClientRect().top>=innerHeight)fail('lead')
+         if(!V.querySelector('h1').textContent.includes(u.question))fail('title')
+         for(const part of u.parts)if(!V.querySelector('#'+part.anchor))fail('missing '+part.anchor)
+         if(!V.querySelector('#source').textContent.includes('PDF'))fail('source')
+         if(V.querySelector('.check details').open||V.querySelector('.basics').open)fail('spoiler')
+         const range=V.querySelector('#demo input')
+         if(range){
+           const readings=[]
+           for(const x of [range.min,range.max]){
+             range.value=x;range.dispatchEvent(new Event('input',{bubbles:true}))
+             readings.push(V.querySelector('.result').textContent)
+             if(/NaN|Infinity|undefined/.test(V.querySelector('#demo').innerHTML))fail('invalid value')
+           }
+           if(readings[0]===readings[1])fail('constant')
+         }
+         V.querySelector('#unfold').click()
+         if(V.querySelector('#proof:not([open]),.check details[open],.katex-error')||V.textContent.includes('ZFORMULA'))fail('expansion')
+         V.querySelector('.check details').open=true
+         if(V.querySelector('.check details').textContent.length<20)fail('answer')
+         return [!!V.querySelector('#demo svg'),!!range]
+       },id)
+       figures+=Number(result[0]);controls+=Number(result[1]);count++
+       await fit()
+       await p.goto(root+'#map-'+id)
+       await p.waitForSelector('#view svg a[href="#'+id+'"]')
+       assert(await p.locator('#view .route-row').count()>=1)
+       await fit()
+     }
+     await p.goto(root+'#test')
+     await p.waitForSelector('#assessment')
+     const n=await p.evaluate(()=>{
+       for(const good of [false,true]){
+         tests.forEach(([,choices,right],i)=>{
+           const j=good?right:(right+1)%choices.length
+           $('#assessment').elements['q'+i].value=String(j)
+         })
+         $('#assessment').requestSubmit()
+         if(V.querySelectorAll(good?'.feedback.yes':'.feedback.no').length!==tests.length)throw Error('score')
+       }
+       return tests.length
+     })
+     questions+=n
+     await fit()
+     await p.goto(root+'#quiz')
+     await p.click('#flip');await p.click('#ok')
+     await fit()
+     await p.goto(root+'#'+startId)
+     await p.click('#done')
+     await p.reload()
+     assert.match(await p.innerText('#done'),/撤销/)
+     assert(await p.evaluate(()=>Object.values(marked).includes(true)))
+     await p.goto(root+'#route')
+     await p.waitForSelector('.route-row')
+     await fit()
+     await p.goto(root+'#downloads')
+     await p.waitForSelector('a[download][href="notes.zip"]')
+     await fit()
+   }
+   const root=url('modern-robotics')
+   await p.goto(root+'#chapter-2')
+   assert.equal(await p.evaluate(()=>activeUnit),'2')
+   if(width<900){await p.click('#drawer');await p.click('#catalog .steps a[href="#2.2.2"]')}
+   else{await p.click('#focus');assert(!await p.isVisible('#catalog'));await p.click('#focus');await p.click('#catalog .steps a[href="#2.2.2"]')}
+   await p.waitForSelector('#proof')
+   await p.click('#proof summary')
+   await p.click('.related a[href="#2.4"]')
+   await p.waitForFunction(()=>activeUnit==='2.4')
+   await p.goBack()
+   await p.waitForSelector('#proof[open]')
+   await p.click('#find')
+   await p.fill('#q','四处铰链')
+   await p.click('#results a[href="#2.2.2/proof"]')
+   await p.waitForSelector('#proof[open]')
+   await p.reload()
+   await p.waitForSelector('#proof[open]')
+   await p.goto(root+'#2.5/code')
+   await p.waitForSelector('#code[open]')
+   assert.equal(await p.locator('[data-copy]').count(),3)
+   await p.evaluate(()=>window.dispatchEvent(new Event('beforeprint')))
+   assert.equal(await p.locator('#view details:not([open])').count(),0)
+   await p.evaluate(()=>window.dispatchEvent(new Event('afterprint')))
+   await fit()
+   await p.goto(root+'#2.8')
+   await p.waitForFunction(()=>activeUnit==='2.8')
+   assert.equal(await p.locator('.lesson section:not(.check) details').count(),8)
+   await fit()
+   console.log(width,books.length,'books',count,'lessons',figures,'figures',controls,'sliders',questions,'questions')
+   await p.close()
+ }
+ }finally{await browser.close()}
+})()

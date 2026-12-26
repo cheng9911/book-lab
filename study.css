@@ -1,0 +1,89 @@
+/* Shared reading page. reader.css also styles the original source catalog. */
+:root{--ink:#172f33;--muted:#546b69;--edge:#dce6e2;--dark:#123e3b;--green:#00695e;--mint:#e5f3ed;--top:62px;scroll-padding-top:80px}
+body{margin:0;padding:0;max-width:none;background:white;color:var(--ink);font:16px/1.85 -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif}
+a{color:var(--green)}button,input{font:inherit}button,.pill{padding:.37em .8em;font-size:14px}button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #db883e;outline-offset:2px}
+header{position:sticky;top:0;z-index:8;background:var(--dark);color:white;display:flex;gap:clamp(16px,2.5vw,42px);padding:0 3vw;flex-wrap:nowrap;height:var(--top);white-space:nowrap;border:none}
+.brand{color:white;display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px}.brand svg{width:34px}
+nav{height:100%;overflow-x:auto;flex-wrap:nowrap;gap:clamp(14px,2.1vw,32px);border:0;scrollbar-width:none;margin-right:auto}
+nav a,header button{color:#daeee9;background:transparent;border:0;padding:0;line-height:var(--top);font-size:14px;border-radius:0}
+nav a.on,nav a:hover,header button:hover,header button[aria-pressed=true]{background:transparent;color:white;text-decoration:none;box-shadow:inset 0 -3px #ffbe77;border-radius:0}
+#layout{display:grid;grid-template-columns:clamp(232px,20vw,296px) minmax(0,1fr) clamp(190px,16vw,258px);max-width:1600px;margin:auto;align-items:start}
+aside{position:sticky;top:var(--top);font-size:14px;max-height:calc(100dvh - var(--top));overflow:auto;padding:24px 18px;scrollbar-width:thin}
+#catalog{background:#f6f9f7;border-right:1px solid var(--edge);min-height:calc(100dvh - var(--top))}
+#catalog h3{font-size:19px;line-height:1.45;margin:.45rem 0 1rem}
+#catalog small,.eyebrow{color:var(--green);font-size:13px;font-weight:650;letter-spacing:.05em}
+#catalog a,#outline a{display:block;border:0;padding:.36rem .54rem;color:#315653;line-height:1.55;border-radius:5px}
+#catalog a:hover,#outline a:hover,.route-row:hover{background:var(--mint);text-decoration:none}
+#catalog .route-link{display:flex;justify-content:space-between;padding:0;color:var(--green);font-weight:bold}
+progress{height:6px;display:block;margin:10px 0 16px;border:none;border-radius:10px}
+#catalog details{border:0;padding:0;margin:0;background:none}
+#catalog summary{padding:.52rem .25rem;color:#334f4f;font-weight:500}
+#catalog details a{padding-left:19px;font-size:13px}
+#catalog .selected{background:#ddefe6;color:#005448;font-weight:650}
+#catalog .toc-item{display:flex;font-size:13.5px;gap:6px;margin:2px 0}
+.toc-item span{flex:none;font-size:13px;font-variant-numeric:tabular-nums}
+#catalog .steps{padding-bottom:15px;border-bottom:1px solid var(--edge)}
+.subhead{font-size:12px;letter-spacing:.1em;color:var(--muted);margin:18px 0 4px}
+#outline{border-left:1px solid var(--edge);padding:28px 16px}
+#outline h3{font-size:14px;margin:0 0 6px 8px}
+#outline a{font-size:13px;color:var(--muted);padding:.37rem .5rem}
+#outline a+h3{margin-top:22px}
+#outline button{font-size:13px;margin:.6rem 0 0 .45rem}
+#view{max-width:864px;width:100%;padding:32px clamp(20px,3.3vw,52px) 76px;min-width:0;margin:auto;align-self:start;margin-top:0;outline:none}
+#view article{padding:1.2em;font-size:16px}
+.crumb{font-size:14px;color:var(--muted);margin:0 0 13px}
+.eyebrow span{margin-left:8px;color:var(--muted);font-size:12px;font-weight:400}
+h1{font-size:clamp(26px,2.55vw,37px);line-height:1.42;letter-spacing:-.018em;margin:.6rem 0 .9rem}
+h2{font-size:clamp(20px,1.65vw,24px);line-height:1.5;margin:2rem 0 .85rem}
+article h2{margin-top:.45rem}
+.lead p{font-size:18px;line-height:1.94;color:#203f40;margin:0}
+.lesson p,.lesson li{line-height:1.98}
+.lesson p{margin:.5rem 0 1rem}
+.lesson ul,.lesson ol{padding-left:1.5rem}
+.lesson li+li{margin-top:8px}
+.lesson strong{color:var(--green)}
+.local-nav,.done,.nextpair{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin:1.2rem 0;font-size:14px}
+.done,.nextpair{justify-content:space-between}
+figure{margin:1rem 0 1.8rem;background:#f6faf8;border:1px solid #d6e6de;border-radius:14px;padding:18px 22px}
+figcaption{font-size:15px;font-weight:650;color:#214f47}
+figure svg{max-width:570px;margin:6px auto;display:block}
+figure label{border:0;color:var(--ink);padding:0;background:none;display:block;font-size:14px}
+figure label:hover{background:transparent}figure output{float:right;font-weight:700;color:var(--green)}
+figure input{border:0;display:block;margin:0;width:100%;padding:0;min-height:32px;cursor:pointer;accent-color:var(--green)}
+.result{color:#315754;font-size:14px;border-top:1px solid #d5e4dd;padding-top:11px;margin-top:9px;line-height:1.75}
+.also{display:block;margin:-14px 0 1rem;font-size:14px}
+.lesson details{margin:1.3rem 0;padding:14px 18px;border-radius:10px;border-color:#d5e5dd}
+.lesson summary{color:var(--green)}
+.lesson details[open] summary{margin-bottom:.85rem}
+.proof{background:#f8faf8}
+.lesson .check{background:#fff8ed;border-left:3px solid #df964a;padding:1rem 1.25rem;margin:2rem 0}
+.check h2,.source h2,.related h2{font-size:17px;margin:0 0 .6rem}
+.lesson .check details{margin:.9rem 0 0}
+.source,.related{font-size:14px;color:#46625f;border-top:1px solid var(--edge);padding-top:1rem;margin:1.5rem 0}
+.related a{display:block;padding:3px 0}
+.katex{font-size:1.07em;white-space:normal}
+.katex-display,.table-scroll,pre{max-width:100%;overflow-x:auto;overflow-y:hidden;padding:.35em 0}
+.katex-display>.katex{min-width:max-content}.table-scroll{margin:14px 0}table{width:100%;font-size:15px;border-collapse:collapse;line-height:1.7}
+td,th{border-bottom:1px solid var(--edge);padding:.55rem .7rem;min-width:6rem;text-align:left}
+th{color:#23584f;background:#f0f6f3}
+pre{background:#142f33;color:#f5fcf9;font-size:14px;padding:1rem;border-radius:8px}
+.route-row,.jump{display:block;padding:13px;border-bottom:1px solid var(--edge);font-size:15px}
+.route-row b{display:block;font-size:16px}
+.jump{background:#ebf6ef;border:0;border-radius:8px;margin:12px 0}
+fieldset{border:1px solid var(--edge);border-radius:10px;margin:1.6rem 0;padding:1rem;min-width:0}
+legend{font-weight:bold}fieldset label{display:block;margin:.45rem 0;font-size:15px}
+fieldset input{min-width:0;accent-color:var(--green)}.feedback{font-size:15px}
+.feedback.yes{color:#006757}.feedback.no{color:#9b4b18}
+dialog{border:1px solid #d1e0db;border-radius:14px;color:var(--ink);max-height:82dvh;width:min(92%,710px);padding:24px}
+dialog form{float:right}dialog h2{margin:0}dialog::backdrop,#shade{background:#102e32a1}
+footer{margin:0;padding:16px 3vw;font-size:13px;gap:15px}
+.mobile-list,#drawer,.focus #catalog,.focus #outline{display:none}
+.focus #layout{display:block}
+#shade{position:fixed;inset:var(--top) 0 0;width:100%;z-index:5;border:0;border-radius:0}
+@media(max-width:1120px){#layout{grid-template-columns:244px minmax(0,1fr)}#outline{display:none}.mobile-list{display:block}.lesson .mobile-list details{background:#f7faf8;border:0;margin:.55em 0;padding:9px 12px;font-size:14px}.mobile-list a{display:block;padding:.3em}}
+@media(max-width:900px){#layout{display:block}#catalog,#focus{display:none}.drawer #catalog{display:block;position:fixed;left:0;z-index:6;width:min(85vw,310px)}#drawer{display:block}header{gap:16px}#view{padding:24px 5vw 60px}.brand svg{width:27px}.brand{font-size:16px;gap:7px}nav a{font-size:14px}}
+@media(max-width:600px){:root{--top:54px}header{gap:14px;padding:0 4vw}.brand svg{display:none}.brand{font-size:15px}nav{gap:15px}.crumb{font-size:13px;margin-bottom:8px}.lead p,.lesson p{font-size:16px;line-height:1.85}h1{font-size:25px}.local-nav{gap:8px 13px;margin:.65rem 0;font-size:13px}figure{padding:14px 10px}figcaption{font-size:14px}.lesson details{padding:.8em}.lesson .check{padding:12px}.katex{font-size:1em}.result{font-size:13px}#view{padding-top:17px}}
+@media print{header,#catalog,#outline,#shade,footer,button,.local-nav,.mobile-list,.nextpair,.done,figure input{display:none!important}#layout{display:block}#view{max-width:none;padding:0}figure{break-inside:avoid}.katex-display,pre,.table-scroll{overflow:visible}pre{white-space:pre-wrap;color:black}details:not([open])>*{display:block}h2{break-after:avoid}}
+.lesson details.basics{font-size:15px;background:#f7faf8;border:1px solid var(--edge);margin:1em 0;padding:.57em .9em}
+.basics summary{font-size:15px}.basics p,#results .route-row span{font-size:15px}
+#results{overflow-wrap:anywhere}#results .route-row span{color:var(--muted)}

@@ -44,12 +44,12 @@ def update(path, chapter, items):
         path.write_text(result, encoding="utf8", newline="\n")
 
 
-def pack(folder, output):
+def pack(folder, output, allowed=(".md", ".yaml")):
     files = {}
     for path in sorted(folder.rglob("*")):
         if not path.is_file():
             continue
-        assert path.suffix in {".md", ".yaml"}, path
+        assert path.suffix in allowed, path
         text = read(path)
         assert not re.search(r"(?i)file://|[a-z]:[/\\]users|feishu\.cn|github_pat_", text)
         files[path.relative_to(folder.parent).as_posix()] = text.encode("utf8")
@@ -60,19 +60,82 @@ def pack(folder, output):
         assert {k: archive.read(k) for k in archive.namelist()} == files
 
 
+def save(path, text):
+    if not path.exists() or read(path) != text:
+        path.parent.mkdir(exist_ok=True, parents=True)
+        path.write_text(text, encoding="utf8", newline="\n")
+
+
+def inject(path, body):
+    """Keep human-edited matter outside the owned block."""
+    text = read(path)
+    begin, finish = "<!-- study:start -->", "<!-- study:end -->"
+    if begin in text:
+        assert text.count(begin) == text.count(finish) == 1, path
+        text = text.split(begin)[0] + text.split(finish)[1].lstrip("\n")
+    title, rest = text.split("\n\n", 1)
+    assert title.startswith("# "), path
+    save(path, f"{title}\n\n{begin}\n{body.strip()}\n{finish}\n\n{rest}")
+
+
+def readings(book, data, notes, skill):
+    folder = book / "readings"
+    plan = json.loads(read(folder / "route.json"))
+    refs = skill / "references"
+    per_chapter, sources = {}, set()
+    for unit in plan["steps"]:
+        sid = unit["id"]
+        assert re.fullmatch(r"\d+(\.\d+)*", sid)
+        k = sid.split(".")[0]
+        title, body = read(folder / (sid + ".md")).strip().split("\n\n", 1)
+        body = re.sub(r"<(?:/?details|/?summary|/?p)>", "", body)
+        title = "§" + sid + " " + title.removeprefix("# ")
+        name, page, pdf = data["ch"][k]["toc"][sid]
+        href = f"https://books.jcsun.cc/books/{book.name}/#{sid}"
+        source = f"[打开交互阅读]({href}) · {name} · 起页 {page} / PDF {pdf}"
+        if unit.get("files"):
+            sources.update(unit["files"].values())
+            source += f" · [代码示例，未运行]({href}/code)"
+        text = f"{body}\n\n{source}"
+        save(refs / "readings" / (sid + ".md"), f"# {title}\n\n{text}\n")
+        rec = f"## {title}\n\n" + re.sub(r"(?m)^(##+ )", r"#\1", text)
+        per_chapter.setdefault(k, []).append((sid, title, rec))
+        if sid in data["c"]:
+            card, = (notes / "02 核心概念卡片").glob(f"§{sid} *.md")
+            inject(card, rec + "\n\n## 复习卡")
+    maps, index = [], []
+    for k, group in per_chapter.items():
+        note, = (notes / "01 章节精粹").glob(f"第{k}节 *.md")
+        inject(note, "\n\n".join(v[2] for v in group) + "\n\n## 导读与复习")
+        names = "、".join(v[1] for v in group)
+        maps.append(f"- [[{note.stem}]]　{names}")
+        links = "\n".join(f"- [{t}](readings/{i}.md)" for i, t, _ in group)
+        inject(refs / f"chapter-{k}.md", "## 按问题精读\n\n" + links)
+        index.append(links)
+    inject(notes / "全书总览地图.md", "## 本版精读\n\n" + "\n".join(maps) + "\n\n## 版本与导读")
+    inject(refs / "index.md", "## 精读入口\n\n只读与当前问题相关的条目。先核对适用条件，再检查边界与反例。\n\n"
+           + "\n".join(index) + "\n\n## 版本与导读")
+    if sources:
+        assert sources == {p.name for p in (book / "codes").iterdir()}
+        pack(book / "codes", book / "codes.zip", {".py", ".cpp", ".m"})
+
+
 seen = set()
 for slug, info in books.items():
     for key, *_ in info["items"]:
         assert key not in seen and re.fullmatch("[a-z-]+", key)
         assert (checks / (key + ".html")).is_file()
         seen.add(key)
-    if slug == "trajectory-planning":
-        continue  # Uses pack-course.py and the lesson source.
+
+pilots = {p.parents[1].name for p in (root / "books").glob("*/readings/route.json")}
+for slug in sorted((set(books) | pilots) - {"trajectory-planning"}):
+    info = books.get(slug, {"items": []})
     book = root / "books" / slug
     data = json.loads(read(book / "data.js").split("=", 1)[1].strip().rstrip(";"))
     notes = root / "notes" / slug
     skill = root / "skills" / data["meta"]["skill"]
-    assert sum(len(c["toc"]) for c in data["ch"].values()) == info["total"]
+    if slug in books:
+        assert sum(len(c["toc"]) for c in data["ch"].values()) == info["total"]
     assert all(item[1] in data["ch"] for item in info["items"])
     for k, chapter in data["ch"].items():
         items = [item for item in info["items"] if item[1] == k]
@@ -81,6 +144,8 @@ for slug, info in books.items():
         note, = (notes / "01 章节精粹").glob(f"第{k}节 *.md")
         update(note, chapter, items)
         update(skill / "references" / f"chapter-{k}.md", chapter, items)
+    if slug in pilots:
+        readings(book, data, notes, skill)
     pack(notes, book / "notes.zip")
     pack(skill, book / "skill.zip")
     print(slug, len(info["items"]), "checks, notes and skill verified")
