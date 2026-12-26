@@ -691,6 +691,203 @@ const readingFigures=(()=>{
      '点力 ('+fmt(fx)+', '+fmt(fy)+', '+fmt(.25*k)+') N。肩、肘力矩分别为 '+fmt(t)+'、'+fmt(u)+' N·m。障碍点低于平面 0.25 m，竖向分量不做虚功。功率按两轴瞬时角速度 1、2 rad/s 计算。']
   }}
  }
+// Chapter 11. Compare exact responses with the same initial conditions.
+ {
+  const lamp=(x,y,t,col=ink)=>label(x,y,t,col,15)
+  const chart=(f,p,col)=>path(Array.from({length:261},(_,i)=>p(i/260,f(i/260))),col,3)
+  const frame=(p,unit,max)=>line(p(0,0),p(1,0),pale,2)+line([32,33],[32,190],pale,2)+
+   lamp(110,21,unit)+lamp(172,220,'时间 0 至 '+max+' s')
+  const side=(y,t,c=sea)=>panel(313,y,189,39,t,c)
+  data.penContact={title:'固定笔尖位置，板材换硬以后会怎样？',param:['笔尖相对板面位置',-1,3,2,.1,' mm'],second:['接触刚度',1,5,2,1,' N/mm'],
+    presets:[['悬空',-1,2],['刚接触',0,2],['压入 2 mm',2,2],['换硬板',2,4],['恢复 4 N',1,4]],display:(x,k=2)=>{
+      const z=141+26*x,force=k*Math.max(x,0),c=force===4?sea:gold
+      return [rect(Math.max(z,141),45,285-Math.max(z,141),118,'#d8e9e2')+line([141,34],[141,176],muted,2,'5 5')+
+       rect(z-95,92,71,23,ink)+path([[z-24,92],[z,103.5],[z-24,115]],c,3)+dot([z,103.5],c,3)+
+       lamp(141,22,'未受压的板面')+lamp(155,205,'向右压入 · 每格 1 mm')+
+       [-1,0,1,2,3].map(i=>line([141+26*i,168],[141+26*i,180],muted,1.5)).join('')+
+       side(32,'目标 4 N')+side(87,'实际 '+fmt(force)+' N',c)+side(142,'需要压入 '+fmt(4/k)+' mm'),
+       '单向弹性接触，忽略摩擦和动态力。'+(x<0?'笔尖仍离板面 '+fmt(-x)+' mm，接触力为零。':'刚度乘压入量得到 '+fmt(force)+' N。')+
+       (force===4?'恰好符合目标。':'与目标的差为 '+fmt(4-force)+' N。')+(k<4/3?'所需深度超出本图调节范围。':'')]
+    }}
+  data.decayBand={title:'一个时间常数后还剩多少误差？',param:['观察时刻',0,.6,.1,.001,' s'],
+    presets:[['一个时间常数',.1],['仍在带外',.391],['已进带',.392],['常用估计',.4]],display:t=>{
+      const p=(s,y)=>[32+s*257,178-y*137],f=s=>exp(-6*s),y=f(t/.6)
+      return [frame(p,'误差比例 · 初始为 1',.6)+line(p(0,.02),p(1,.02),gold,1.7,'5 3')+
+       chart(f,p,sea)+dot(p(t/.6,y),ink,5)+lamp(230,159,'2% 界线',gold)+
+       side(29,'剩余 '+fmt(100*y)+'%')+side(83,fmt(100*y)+' mrad')+side(137,y<=.02?'持续在带内':'仍在带外',y<=.02?sea:gold),
+       '初始误差 100 mrad，时间常数 0.1 s。指数曲线单调下降，约在 0.3912 s 进入 ±2 mrad 的误差带。数值按未舍入的结果判定。']
+    }}
+  data.dampingThree={title:'从静止释放 · 同一弹簧的三条回正曲线',param:['经过时间',0,1,.4,.001,' s'],
+    presets:[['初态',0],['欠阻尼第一谷',.363],['0.4 s',.4],['临界曲线进带',.584]],display:t=>{
+      const p=(s,y)=>[32+257*s,157-115*y],h=sqrt(75)
+      const fast=s=>exp(-5*s)*(cos(h*s)+5*sin(h*s)/h),crit=s=>(1+10*s)*exp(-10*s),slow=s=>(4*exp(-5*s)-exp(-20*s))/3
+      let svg=frame(p,'归一误差 · 初始为 1',1)+line(p(t,1),p(t,-.2),pale,1,'3 5')
+      for(const [f,c] of [[slow,ink],[crit,sea],[fast,gold]])svg+=chart(f,p,c)+dot(p(t,f(t)),c,4)
+      for(const [i,f,c,s] of [[0,fast,gold,'欠阻尼'],[1,crit,sea,'临界'],[2,slow,ink,'过阻尼']])svg+=label(403,58+i*49,s+' '+fmt(100*f(t))+'%',c,17)
+      return [svg+lamp(405,203,'按初始偏差的百分比'),
+       '质量 1 kg，刚度 100 N/m。橙、绿、深蓝曲线的阻尼分别为 10、20、25 N·s/m。负值表示已经越过目标。临界曲线在 '+t+' s 还剩 '+fmt(100*crit(t))+'%。']
+    }}
+  data.rampError={title:'目标匀速转动 · 三种控制器留下多少位置误差？',param:['经过时间',0,1,.1,.005,' s'],
+    presets:[['起步',0],['PI 最大偏差',.1],['0.5 s',.5],['1 s',1]],display:t=>{
+      const p=(s,y)=>[32+257*s,179-2.55*y],P=s=>50*(1-exp(-20*s)),PI=s=>1000*s*exp(-10*s)
+      return [frame(p,'落后角度 / mrad',1)+line(p(t,0),p(t,52),pale,1,'3 5')+
+       chart(P,p,gold)+chart(PI,p,sea)+line(p(0,0),p(1,0),ink,2,'6 4')+
+       dot(p(t,P(t)),gold,4)+dot(p(t,PI(t)),sea,4)+dot(p(t,0),ink,3)+
+       side(32,'P　'+fmt(P(t))+' mrad',gold)+side(87,'PI　'+fmt(PI(t))+' mrad')+lamp(407,166,'前馈加反馈　0 mrad'),
+       '目标速度 1 rad/s，初始误差与积分均为零。P 靠 50 mrad 的稳态落后维持速度。PI 峰值约 36.79 mrad，随后衰减。准确的速度前馈在理想模型里从起点就能跟上。']
+    }}
+  data.speedParts={title:'速度请求如何相加，什么时候会超过驱动上限？',param:['当前位置误差',-40,40,20,1,' mrad'],second:['积分状态',-4,4,1,1,' mrad·s'],
+    presets:[['同步',0,0],['落后',20,1],['反向修正',-20,-1],['饱和',40,4]],display:(e,z=1)=>{
+      const a=.02*e,b=.1*z,req=1+a+b,out=Math.min(1.6,req),pos=v=>99+124*v
+      let svg=line([pos(0),20],[pos(0),185],pale,1.5)+line([pos(1.6),20],[pos(1.6),185],gold,1.5,'5 3')
+      for(const [i,x,y,title,c] of [[0,0,1,'前馈',ink],[1,1,1+a,'比例',sea],[2,1+a,req,'积分',gold],[3,0,out,'实际',ink]]){
+        const r=36+i*43
+        svg+=lamp(38,r+5,title,c)+line([pos(x),r],[pos(y),r],c,6)+dot([pos(y),r],c,4)+lamp(443,r+5,fmt(y-x)+' rad/s',c)
+      }
+      return [svg+lamp(223,209,'橙色虚线 · 示例上限 1.6 rad/s',gold),
+       '前馈 1，比例 '+fmt(a)+'，积分 '+fmt(b)+'，合计 '+fmt(req)+' rad/s。'+(req>1.6+1e-10?'执行器饱和。':'没有超过上限。')+'当前误差变化率为 '+fmt(1-out)+' rad/s。上下限均按 1.6 rad/s 的幅值计。']
+    }}
+  data.poseArc={title:'相同姿态误差下，笔尖经过哪里？',param:['剩余角度比例',0,100,50,1,'%'],
+    presets:[['出发',100],['剩一半',50],['接近终点',10],['极限位置',0]],display:i=>{
+      const r=i/100,a=PI*r/2,p=(x,y)=>[47+x*167,194-y*167],arc=u=>p(sin(PI*u/2),1-cos(PI*u/2))
+      const A=arc(r),B=p(r,r)
+      return [line(p(0,0),p(0,1),pale,1.5)+line(p(0,0),p(1,0),pale,1.5)+line(p(0,1),A,pale,1.5,'3 3')+
+        path(Array.from({length:91},(_,j)=>arc(j/90)),sea,3)+line(p(0,0),p(1,1),gold,3)+dot(A,sea,6)+dot(B,gold,5)+
+        lamp(38,217,'目标')+lamp(243,23,'起点')+lamp(160,217,'正方形边长 1 m')+
+        lamp(385,38,'姿态角 '+fmt(90*r)+'°')+side(52,'圆弧 '+vector(sin(a),1-cos(a)))+side(105,'直线 '+vector(r,r),gold)+
+        lamp(404,181,'点距 '+fmt(hypot(sin(a)-r,1-cos(a)-r))+' m'),
+        '平面横轴向右，纵轴向上，坐标单位 m。比例增益 1 s⁻¹。'+(r?'经过 '+fmt(-Math.log(r))+' s，工具绕 z 轴仍有 '+fmt(90*r)+'° 偏差。':'精确终点是时间趋向无穷时的极限。')+'绿色按螺旋误差缩小，橙色把平移与旋转分开。']
+    }}
+ }
+ // Chapter 11. Forces use the action on the environment through §11.6, external load in §11.7.
+ {
+  const rust='#a03b27', blue='#325d94'
+  const note=(y,t,c=ink,s=16)=>label(405,y,t,c,s)
+  const box=(y,t,c=sea)=>panel(308,y,194,38,t,c)
+  const rounded=(n,d=4)=>Number(n.toFixed(d))
+  const chart=({xmax,lo,hi,xt,yt,title,xname,series,now,active=-1})=>{
+    const x=t=>43+235*t/xmax,y=v=>177-137*(v-lo)/(hi-lo)
+    let svg=label(160,20,title,ink,16)+line([43,35],[43,177],pale,1.6)
+    for(const v of yt)svg+=line([43,y(v)],[278,y(v)],pale,v===0?1.8:1,v===0?'':'3 4')+label(35,y(v)+5,v,muted,14,'end')
+    for(const t of xt)svg+=line([x(t),177],[x(t),181],muted,1)+label(x(t),198,t,muted,14)
+    svg+=label(160,221,xname,ink,15)+line([x(now),33],[x(now),177],muted,1.4,'4 4')
+    series.forEach(([f,col],i)=>{
+      const primary=active<0||active===i
+      svg+=path(Array.from({length:121},(_,j)=>{const t=j*xmax/120;return [x(t),y(f(t))]}),primary?col:pale,primary?3.2:1.8)
+    })
+    series.forEach(([f,col],i)=>{
+      if(active<0||active===i)svg+=dot([x(now),y(f(now))],col,4,'white')
+    })
+    return svg
+  }
+  const shade=(x,y,w,h,c)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+c+'"/>'
+  const arrow=(a,b,c,w=3)=>{
+    const t=atan2(b[1]-a[1],b[0]-a[0]),wing=u=>[b[0]-8*cos(t+u),b[1]-8*sin(t+u)]
+    return line(a,b,c,w)+path([wing(.55),b,wing(-.55)],c,w)
+  }
+  data.pidWindow={title:'积分增益 · 三个根何时越过虚轴',param:['积分增益 Kᵢ',0,12,1,.001,' N·m/(rad·s)'],presets:[['仅 PD',0],['双根相遇',.686],['图中增益',1],['到达虚轴',9.261],['超过上界',10]],display:k=>{
+    // s(s+2.1)^2 + 2K_i = 0. Bracket the leftmost real root -p, then deflate.
+    let a=2.1,b=5
+    for(let j=0;j<54;j++){
+      const p=(a+b)/2
+      if(p*(p-2.1)**2<2*k)a=p
+      else b=p
+    }
+    const p=(a+b)/2,mid=(p-4.2)/2,disc=mid**2-(p-2.1)**2
+    const pair=abs(disc)<1e-11?0:sqrt(abs(disc)),real=disc>=0
+    const roots=k===0?[[-2.1,0],[-2.1,0]]:[[-p,0],real?[mid+pair,0]:[mid,pair],real?[mid-pair,0]:[mid,-pair]]
+    const plane=([r,i])=>[222+34*r,112-34*i]
+    const edge=abs(k-9.261)<1e-10,stable=k<9.261&&!edge
+    const state=!k?'二阶 PD':edge?'临界 · 等幅振荡':stable?'三阶稳定':'不稳定'
+    let svg=shade(40,26,182,172,'#edf7f3')+shade(222,26,59,172,'#fff1e6')+
+      line([40,112],[281,112],muted,1.3)+line([222,26],[222,198],muted,1.3)+label(222,19,'虚部',muted,14)+label(259,133,'实部',muted,14)
+    for(const j of [-4,-2,0])svg+=label(222+34*j,133,j,muted,14)
+    for(const j of [-2,2])svg+=label(238,117-34*j,j,muted,14)
+    roots.forEach(([r,i],j)=>{
+      const [x,y]=plane([r,i]),col=edge&&abs(i)>0?gold:r>1e-10?rust:sea
+      if(j&&abs(roots[j-1][0]-r)<1e-8&&abs(roots[j-1][1]-i)<1e-8)svg+=dot([x,y],col,9,'none')
+      else svg+=line([x-4,y-4],[x+4,y+4],col,2.8)+line([x-4,y+4],[x+4,y-4],col,2.8)
+    })
+    const rootText=([r,i])=>rounded(r,5)+(abs(i)<1e-9?'':(i>0?' + ':' − ')+fmt(abs(i))+'i')
+    return [svg+label(160,220,'特征根 / s⁻¹ · 圆圈为重根',ink,15)+box(11,state,stable?sea:gold)+note(76,'根值 / s⁻¹',muted)+
+      roots.map((u,j)=>note(101+25*j,rootText(u))).join('')+note(189,'积分上界 9.261',gold)+note(211,'N·m/(rad·s)',muted,14),
+      '定点、恒负载近似。'+(!k?'去掉积分后只有两个 −2.1 s⁻¹ 的根。恢复姿态相关的重力后，水平目标的 PD 静差约 0.40832 rad。':
+       edge?'两根恰在 ±2.1i，另一根为 −4.2 s⁻¹，误差不保证衰减。':
+       stable?'三个根都在左半平面。增益继续增大时，要看最靠右的根是否越过虚轴。':'一对共轭根已越过虚轴，振荡会增长。')+
+       '这里没有计入采样、迟滞与饱和。']
+  }}
+  data.computedTorque={title:'计算转矩 · 模型误差和限幅各损失多少',param:['转矩上限',.801,1.901,1.801,.01,' N·m'],second:['估计质心半径',5,15,10,1,' cm'],presets:[['准确',1.801,10],['少估 2 cm',1.801,8],['刚好送达',1.301,10],['限幅',1.201,10],['两种偏差',1.001,8]],display:(limit,r=10)=>{
+    const grav=.0981*r,ask=.32+grav,out=Math.min(limit,ask),acc=2*(out-1.001),clip=ask>limit+1e-10
+    const x=v=>27+135*v,bar=(y,v,c)=>shade(27,y,135*v,17,c)
+    const legend=(y,t,v,c)=>label(27,y,t,c,15,'start')+label(290,y,rounded(v)+' N·m',ink,15,'end')
+    return [legend(25,'准确需求',1.301,blue)+bar(34,1.301,blue)+legend(80,'模型请求',ask,sea)+bar(89,ask,sea)+
+      legend(135,'轴端实际',out,clip?gold:sea)+bar(144,out,clip?gold:sea)+
+      line([x(limit),85],[x(limit),112],rust,2,'4 3')+line([x(limit),140],[x(limit),169],rust,2,'4 3')+
+      label(157,192,'竖虚线 · 转矩上限',rust,15)+label(157,216,'三条横柱共用零点与比例',muted,14)+
+      box(10,clip?'请求被限幅':'请求可送达',clip?gold:sea)+
+      note(78,'计划 1 rad/s²',muted)+note(102,'指令 0.6 rad/s²',blue)+
+      box(118,'实际 '+rounded(acc)+' rad/s²',abs(acc-.6)<1e-10?sea:gold)+note(184,'指令减实际',muted)+note(209,rounded(.6-acc)+' rad/s²'),
+      '角加速度单位均为 rad/s²。质量 1 kg，真实半径 10 cm，当前位置水平。模型请求 '+rounded(ask)+' N·m，轴端送达 '+rounded(out)+
+      ' N·m。实际角加速度 '+rounded(acc)+' rad/s²。按指令减实际，模型贡献 '+rounded(2*(1.301-ask))+'，限幅贡献 '+rounded(2*(ask-out))+' rad/s²。']
+  }}
+  data.massCross={title:'肩轴独自出力 · 肘轴为什么反向加速',param:['肘角',0,180,90,1,'°'],second:['肩轴净转矩',-4,4,4,1,' N·m'],presets:[['伸直',0,4],['直角',90,4],['折回',180,4],['反向',90,-4],['卸力',90,0]],display:(q,t=4)=>{
+    const a=u=>t/(4-cos(u*rad)**2),b=u=>-(1+cos(u*rad))*a(u),c=cos(q*rad)
+    return [chart({xmax:180,lo:-3,hi:3,xt:[0,45,90,135,180],yt:[-3,0,3],title:'初始角加速度 / (rad/s²)',xname:'肘角 / °',series:[[a,sea],[b,gold]],now:q})+
+      note(32,'肘轴净转矩 0 N·m')+box(52,'肩 '+fmt(a(q))+' rad/s²')+box(101,'肘 '+fmt(b(q))+' rad/s²',gold)+
+      note(171,'交叉惯量',muted)+note(199,fmt(1+c)+' kg·m²'),
+      '两轴从静止起动，重力已补偿。肩加速度 '+fmt(a(q))+' rad/s²，肘相对加速度 '+fmt(b(q))+' rad/s²。'+
+      (t===0?'两轴的净转矩都为零，两条曲线重合。':q===180?'该姿态交叉惯量恰好为零。':q===90?'第二杆绝对角加速度为零，肘点仍会移动。':'两角加速度相加才是第二杆的绝对角加速度，本点为 '+fmt(a(q)+b(q))+' rad/s²。')]
+  }}
+  data.forceLoop={title:'力误差 · 积分如何接手恒定偏差',param:['接触时间',0,1,.25,.01,' s'],second:['力积分增益',0,24,12,1,' s⁻¹'],presets:[['初始',0,12],['一个时间常数',.25,12],['一秒后',1,12],['关积分',1,0]],display:(t,k=12)=>{
+    const e=x=>exp(-k*x/3),z=k?3*(1-e(t))/k:t
+    return [chart({xmax:1,lo:0,hi:3,xt:[0,.25,.5,.75,1],yt:[0,1,2,3],title:'偏差的两部分 / N',xname:'时间 / s',series:[[x=>3*e(x),sea],[x=>3*(1-e(x)),gold]],now:t})+
+      note(30,'误差 '+rounded(e(t))+' N')+box(45,'3e = '+rounded(3*e(t))+' N')+box(93,'Kᵢ z = '+rounded(k*z)+' N',gold)+
+      note(162,'积分 '+rounded(z)+' N·s')+note(196,'两项和为 3 N',muted),
+      '准静态、持续接触。按式 11.49 与 11.51 重推，比例增益为 2，移项后系数为 1 + 2。'+
+      (k?'误差衰减率 '+rounded(k/3)+' s⁻¹。':'关闭积分后误差保持 1 N，所示积分仅作记录。')+
+      '当前误差 '+rounded(e(t))+' N，积分 '+rounded(z)+' N·s。两条曲线画的是 3e 和积分修正量，单位都是 N。']
+  }}
+  data.forceSplit={title:'斜导轨 · 运动用力为何不沿导轨',param:['水平等效质量',.5,5,2,.1,' kg'],second:['水平驱动力',1,4,3,1,' N'],presets:[['等质量',1,3],['水平较重',2,3],['水平较轻',.5,3],['增力',2,4]],display:(m,f=3)=>{
+    const u=f/(m+1),p=m*u,pt=(x,y)=>[36+56*x,181-56*y],o=pt(0,0),a=pt(p,u),b=pt(f,0)
+    return [line(o,pt(0,2.9),pale,1.5)+line(o,pt(4.4,0),pale,1.5)+
+      line(o,pt(2.75,2.75),muted,1.5,'4 4')+
+      arrow(o,b,blue,3)+arrow(o,a,sea,3)+arrow(a,b,gold,3)+dot(o,ink,3)+dot(a,sea,3)+
+      label(56,21,'y / N',muted,14)+label(278,201,'x / N',muted,14)+
+      label(146,220,'虚线表示导轨方向',muted,15)+
+      note(24,'驱动 ('+f+', 0) N',blue)+box(40,'运动 ('+fmt(p)+', '+fmt(u)+')')+
+      box(87,'约束 ('+fmt(u)+', −'+fmt(u)+')',gold)+note(154,'两向加速度相同',muted)+note(180,fmt(u)+' m/s²')+
+      note(213,abs(m-1)<1e-10?'此时可平分':'不能直接平分',abs(m-1)<1e-10?sea:gold),
+      '直轨 x − y = 1 m，竖向质量 1 kg，偏置已补偿。蓝色驱动力分成绿色运动作用 ('+fmt(p)+', '+fmt(u)+') N 和橙色对轨作用 ('+
+      fmt(u)+', '+fmt(-u)+') N。两者首尾相接。'+(abs(m-1)<1e-10?'此时运动用力正好平行于导轨。':'运动用力先除以各向质量，得到的加速度才平行于导轨。')]
+  }}
+  data.handSpring={title:'手柄受推 · 四牛顿会把弹簧压多远',param:['施力时间',0,3,.746,.002,' s'],second:['临界阻尼模式',0,1,0,1,''],presets:[['起步',0,0],['接近首峰',.746,0],['临界对照',.746,1],['三秒后',3,0]],display:(t,crit=0)=>{
+    const w=sqrt(17.75),n=sqrt(20),b=crit?4*n:6
+    const under=x=>100*(1-exp(-1.5*x)*(cos(w*x)+1.5*sin(w*x)/w)),critical=x=>100*(1-(1+n*x)*exp(-n*x))
+    const mm=crit?critical(t):under(t),v=crit?2*t*exp(-n*t):2*exp(-1.5*t)*sin(w*t)/w
+    const acc=(4-b*v-.04*mm)/2,peak=PI/w
+    return [chart({xmax:3,lo:0,hi:150,xt:[0,1,2,3],yt:[0,50,100,150],title:'手柄位移 / mm',xname:'时间 / s',series:[[under,sea],[critical,gold]],now:t,active:crit})+
+      note(24,crit?'临界阻尼':'欠阻尼',crit?gold:sea)+note(49,'b = '+rounded(b,2)+' N·s/m',muted)+
+      box(65,fmt(mm)+' mm',crit?gold:sea)+note(131,'速度 '+rounded(v)+' m/s')+note(159,'加速度 '+fmt(acc)+' m/s²')+
+      note(200,'稳态位移 100 mm',blue),
+      '从静止零位持续施加 4 N，质量 2 kg，刚度 40 N/m。浅色线是另一种阻尼，彩色线为当前选择。'+
+      (crit?'临界阻尼下单调趋近终值。':'第一峰出现在 '+fmt(peak)+' s，峰值 '+fmt(under(peak))+' mm。')+
+      '当前位移 '+fmt(mm)+' mm，弹簧项 '+rounded(.04*mm)+' N，阻尼项 '+rounded(b*v)+' N，惯性项 '+rounded(2*acc)+' N，三项相加为 4 N。']
+  }}
+  data.jointCurrent={title:'电流与轴端转矩 · 减速器损失了多少',param:['电机电流',1,2.5,2,.01,' A'],second:['正向稳态转矩损失',0,2,1,.25,' N·m'],presets:[['理想无损',2,0],['存在摩擦',2,1],['补足损失',2.2,1],['损失变大',2.2,2]],display:(i,loss=1)=>{
+    const motor=.1*i,ideal=5*i,load=ideal-loss,delta=10-load,hit=abs(delta)<1e-10
+    const x=t=>35+t*19
+    return [label(151,21,'输出侧 / N·m',ink,16)+label(35,51,'理想输出 '+fmt(ideal),blue,15,'start')+
+      shade(35,62,19*ideal,23,blue)+label(35,114,'负载 '+fmt(load),sea,15,'start')+label(278,114,'损失 '+fmt(loss),gold,15,'end')+
+      shade(35,125,19*load,23,sea)+shade(x(load),125,19*loss,23,gold)+
+      [62,125].map(y=>line([x(10),y-6],[x(10),y+31],rust,2,'3 3')).join('')+line([35,166],[x(12.5),166],pale,1.6)+
+      [0,5,10,12.5].map(t=>label(x(t),186,t,muted,14)).join('')+label(158,216,'虚线 · 请求 10 N·m',rust,15)+
+      note(31,'电机端 '+fmt(motor)+' N·m')+note(62,'减速比 50',muted)+
+      box(83,hit?'恰好送达':(delta>0?'不足 ':'超出 ')+fmt(abs(delta))+' N·m',hit?sea:gold)+
+      note(156,'达到请求所需电流',muted)+note(189,fmt((10+loss)/5)+' A',blue,18),
+      '转矩常数 0.1 N·m/A。理想输出 '+fmt(ideal)+' N·m，减去损失后负载得到 '+fmt(load)+' N·m。'+
+      '正向匀速时达到目标需 '+fmt((10+loss)/5)+' A。橙色只代表输出侧的转矩损失，此换算未计加速、反转或静摩擦。']
+  }}
+ }
  function draw(node,name,old){
   const item=data[name],params=[item.param,item.second].filter(Boolean)
   const values=Array.isArray(old)?old:[old]

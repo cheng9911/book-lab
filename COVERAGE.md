@@ -10,14 +10,14 @@
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | [自动机械与机器人轨迹规划](https://books.jcsun.cc/books/trajectory-planning/) | 69 | 79 | 0 | 0 | 0 | 0 | 0 | 69 | 148 |
 | [机器人操作的数学导论](https://books.jcsun.cc/books/robotic-manipulation/) | 0 | 0 | 1 | 0 | 26 | 10 | 147 | 27 | 184 |
-| [现代机器人学](https://books.jcsun.cc/books/modern-robotics/) | 0 | 0 | 176 | 26 | 10 | 5 | 61 | 186 | 278 |
+| [现代机器人学](https://books.jcsun.cc/books/modern-robotics/) | 0 | 0 | 212 | 16 | 8 | 4 | 38 | 220 | 278 |
 | [机器人学导论](https://books.jcsun.cc/books/craig-robotics/) | 0 | 0 | 1 | 18 | 24 | 13 | 71 | 25 | 127 |
 | [机器人学：建模、规划与控制](https://books.jcsun.cc/books/robotics-modelling/) | 0 | 0 | 1 | 0 | 28 | 17 | 209 | 29 | 255 |
 | [鲁棒控制精要](https://books.jcsun.cc/books/robust-control/) | 0 | 0 | 1 | 0 | 22 | 17 | 90 | 23 | 130 |
 | [系统与控制理论中的线性矩阵不等式](https://books.jcsun.cc/books/lmi-control/) | 0 | 0 | 1 | 0 | 17 | 10 | 28 | 18 | 56 |
 | [应用非线性控制](https://books.jcsun.cc/books/applied-nonlinear-control/) | 0 | 0 | 1 | 0 | 18 | 9 | 0 | 19 | 28 |
 | [时滞系统导论](https://books.jcsun.cc/books/time-delay-systems/) | 0 | 0 | 1 | 0 | 17 | 7 | 156 | 18 | 181 |
-| 合计 | 69 | 79 | 183 | 44 | 162 | 88 | 762 | 414 | 1387 |
+| 合计 | 69 | 79 | 219 | 34 | 160 | 87 | 739 | 448 | 1387 |
 
 ## 自动机械与机器人轨迹规划
 
@@ -541,42 +541,42 @@
 | [10.9](https://books.jcsun.cc/books/modern-robotics/#10.9) | Summary | 精读 | 396 | 416 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-10.9) |
 | [10.10](https://books.jcsun.cc/books/modern-robotics/#10.10) | Notes and References | 精读 | 399 | 419 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-10.10) |
 | [10.11](https://books.jcsun.cc/books/modern-robotics/#10.11) | Exercises | 精读 | 400 | 420 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-10.11) |
-| [11](https://books.jcsun.cc/books/modern-robotics/#11) | Robot Control | 章导读 | 405 | 425 | — |
-| [11.1](https://books.jcsun.cc/books/modern-robotics/#11.1) | Control System Overview | 仅定位 | 406 | 426 | — |
-| [11.2](https://books.jcsun.cc/books/modern-robotics/#11.2) | Error Dynamics | 仅定位 | 407 | 427 | — |
-| [11.2.1](https://books.jcsun.cc/books/modern-robotics/#11.2.1) | Error Response | 仅定位 | 408 | 428 | — |
-| [11.2.2](https://books.jcsun.cc/books/modern-robotics/#11.2.2) | Linear Error Dynamics | 仅定位 | 408 | 428 | — |
-| [11.2.2.1](https://books.jcsun.cc/books/modern-robotics/#11.2.2.1) | First-Order Error Dynamics | 补讲 | 411 | 431 | — |
-| [11.2.2.2](https://books.jcsun.cc/books/modern-robotics/#11.2.2.2) | Second-Order Error Dynamics | 补讲 | 412 | 432 | — |
-| [11.3](https://books.jcsun.cc/books/modern-robotics/#11.3) | Motion Control with Velocity Inputs | 仅定位 | 415 | 435 | — |
-| [11.3.1](https://books.jcsun.cc/books/modern-robotics/#11.3.1) | Motion Control of a Single Joint | 仅定位 | 416 | 436 | — |
-| [11.3.1.1](https://books.jcsun.cc/books/modern-robotics/#11.3.1.1) | Feedforward Control | 补讲 | 416 | 436 | — |
-| [11.3.1.2](https://books.jcsun.cc/books/modern-robotics/#11.3.1.2) | Feedback Control | 补讲 | 416 | 436 | — |
-| [11.3.1.3](https://books.jcsun.cc/books/modern-robotics/#11.3.1.3) | Feedforward Plus Feedback Control | 补讲 | 420 | 440 | — |
-| [11.3.2](https://books.jcsun.cc/books/modern-robotics/#11.3.2) | Motion Control of a Multi-joint Robot | 仅定位 | 420 | 440 | — |
-| [11.3.3](https://books.jcsun.cc/books/modern-robotics/#11.3.3) | Task-Space Motion Control | 仅定位 | 421 | 441 | — |
-| [11.4](https://books.jcsun.cc/books/modern-robotics/#11.4) | Motion Control with Torque or Force Inputs | 摘要卡 | 422 | 442 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-11.4) |
-| [11.4.1](https://books.jcsun.cc/books/modern-robotics/#11.4.1) | Motion Control of a Single Joint | 仅定位 | 423 | 443 | — |
-| [11.4.1.1](https://books.jcsun.cc/books/modern-robotics/#11.4.1.1) | Feedback Control: PID Control | 补讲 | 424 | 444 | — |
-| [11.4.1.2](https://books.jcsun.cc/books/modern-robotics/#11.4.1.2) | Feedforward Control | 补讲 | 428 | 448 | — |
-| [11.4.1.3](https://books.jcsun.cc/books/modern-robotics/#11.4.1.3) | Feedforward Plus Feedback Linearization | 补讲 | 430 | 450 | — |
-| [11.4.2](https://books.jcsun.cc/books/modern-robotics/#11.4.2) | Motion Control of a Multi-joint Robot | 仅定位 | 431 | 451 | — |
-| [11.4.2.1](https://books.jcsun.cc/books/modern-robotics/#11.4.2.1) | Decentralized Multi-joint Control | 补讲 | 433 | 453 | — |
-| [11.4.2.2](https://books.jcsun.cc/books/modern-robotics/#11.4.2.2) | Centralized Multi-joint Control | 补讲 | 434 | 454 | — |
-| [11.4.3](https://books.jcsun.cc/books/modern-robotics/#11.4.3) | Task-Space Motion Control | 仅定位 | 435 | 455 | — |
-| [11.5](https://books.jcsun.cc/books/modern-robotics/#11.5) | Force Control | 仅定位 | 436 | 456 | — |
-| [11.6](https://books.jcsun.cc/books/modern-robotics/#11.6) | Hybrid Motion–Force Control | 摘要卡 | 439 | 459 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-11.6) |
-| [11.6.1](https://books.jcsun.cc/books/modern-robotics/#11.6.1) | Natural and Artificial Constraints | 仅定位 | 439 | 459 | — |
-| [11.6.2](https://books.jcsun.cc/books/modern-robotics/#11.6.2) | A Hybrid Motion–Force Controller | 仅定位 | 441 | 461 | — |
-| [11.7](https://books.jcsun.cc/books/modern-robotics/#11.7) | Impedance Control | 仅定位 | 443 | 463 | — |
-| [11.7.1](https://books.jcsun.cc/books/modern-robotics/#11.7.1) | Impedance-Control Algorithm | 仅定位 | 445 | 465 | — |
-| [11.7.2](https://books.jcsun.cc/books/modern-robotics/#11.7.2) | Admittance-Control Algorithm | 仅定位 | 446 | 466 | — |
-| [11.8](https://books.jcsun.cc/books/modern-robotics/#11.8) | Low-Level Joint Force/Torque Control | 仅定位 | 447 | 467 | — |
-| [11.9](https://books.jcsun.cc/books/modern-robotics/#11.9) | Other Topics | 仅定位 | 450 | 470 | — |
-| [11.10](https://books.jcsun.cc/books/modern-robotics/#11.10) | Summary | 仅定位 | 451 | 471 | — |
-| [11.11](https://books.jcsun.cc/books/modern-robotics/#11.11) | Software | 仅定位 | 453 | 473 | — |
-| [11.12](https://books.jcsun.cc/books/modern-robotics/#11.12) | Notes and References | 仅定位 | 454 | 474 | — |
-| [11.13](https://books.jcsun.cc/books/modern-robotics/#11.13) | Exercises | 仅定位 | 455 | 475 | — |
+| [11](https://books.jcsun.cc/books/modern-robotics/#11) | Robot Control | 精读 | 405 | 425 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-11) |
+| [11.1](https://books.jcsun.cc/books/modern-robotics/#11.1) | Control System Overview | 精读 | 406 | 426 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-11.1) |
+| [11.2](https://books.jcsun.cc/books/modern-robotics/#11.2) | Error Dynamics | 精读 | 407 | 427 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-11.2) |
+| [11.2.1](https://books.jcsun.cc/books/modern-robotics/#11.2.1) | Error Response | 精读 | 408 | 428 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-11.2.1) |
+| [11.2.2](https://books.jcsun.cc/books/modern-robotics/#11.2.2) | Linear Error Dynamics | 精读 | 408 | 428 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-11.2.2) |
+| [11.2.2.1](https://books.jcsun.cc/books/modern-robotics/#11.2.2.1) | First-Order Error Dynamics | 精读 | 411 | 431 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-11.2.2.1) |
+| [11.2.2.2](https://books.jcsun.cc/books/modern-robotics/#11.2.2.2) | Second-Order Error Dynamics | 精读 | 412 | 432 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-11.2.2.2) |
+| [11.3](https://books.jcsun.cc/books/modern-robotics/#11.3) | Motion Control with Velocity Inputs | 精读 | 415 | 435 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-11.3) |
+| [11.3.1](https://books.jcsun.cc/books/modern-robotics/#11.3.1) | Motion Control of a Single Joint | 精读 | 416 | 436 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-11.3.1) |
+| [11.3.1.1](https://books.jcsun.cc/books/modern-robotics/#11.3.1.1) | Feedforward Control | 精读 | 416 | 436 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-11.3.1.1) |
+| [11.3.1.2](https://books.jcsun.cc/books/modern-robotics/#11.3.1.2) | Feedback Control | 精读 | 416 | 436 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-11.3.1.2) |
+| [11.3.1.3](https://books.jcsun.cc/books/modern-robotics/#11.3.1.3) | Feedforward Plus Feedback Control | 精读 | 420 | 440 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-11.3.1.3) |
+| [11.3.2](https://books.jcsun.cc/books/modern-robotics/#11.3.2) | Motion Control of a Multi-joint Robot | 精读 | 420 | 440 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-11.3.2) |
+| [11.3.3](https://books.jcsun.cc/books/modern-robotics/#11.3.3) | Task-Space Motion Control | 精读 | 421 | 441 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-11.3.3) |
+| [11.4](https://books.jcsun.cc/books/modern-robotics/#11.4) | Motion Control with Torque or Force Inputs | 精读 | 422 | 442 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-11.4) |
+| [11.4.1](https://books.jcsun.cc/books/modern-robotics/#11.4.1) | Motion Control of a Single Joint | 精读 | 423 | 443 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-11.4.1) |
+| [11.4.1.1](https://books.jcsun.cc/books/modern-robotics/#11.4.1.1) | Feedback Control: PID Control | 精读 | 424 | 444 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-11.4.1.1) |
+| [11.4.1.2](https://books.jcsun.cc/books/modern-robotics/#11.4.1.2) | Feedforward Control | 精读 | 428 | 448 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-11.4.1.2) |
+| [11.4.1.3](https://books.jcsun.cc/books/modern-robotics/#11.4.1.3) | Feedforward Plus Feedback Linearization | 精读 | 430 | 450 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-11.4.1.3) |
+| [11.4.2](https://books.jcsun.cc/books/modern-robotics/#11.4.2) | Motion Control of a Multi-joint Robot | 精读 | 431 | 451 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-11.4.2) |
+| [11.4.2.1](https://books.jcsun.cc/books/modern-robotics/#11.4.2.1) | Decentralized Multi-joint Control | 精读 | 433 | 453 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-11.4.2.1) |
+| [11.4.2.2](https://books.jcsun.cc/books/modern-robotics/#11.4.2.2) | Centralized Multi-joint Control | 精读 | 434 | 454 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-11.4.2.2) |
+| [11.4.3](https://books.jcsun.cc/books/modern-robotics/#11.4.3) | Task-Space Motion Control | 精读 | 435 | 455 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-11.4.3) |
+| [11.5](https://books.jcsun.cc/books/modern-robotics/#11.5) | Force Control | 精读 | 436 | 456 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-11.5) |
+| [11.6](https://books.jcsun.cc/books/modern-robotics/#11.6) | Hybrid Motion–Force Control | 精读 | 439 | 459 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-11.6) |
+| [11.6.1](https://books.jcsun.cc/books/modern-robotics/#11.6.1) | Natural and Artificial Constraints | 精读 | 439 | 459 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-11.6.1) |
+| [11.6.2](https://books.jcsun.cc/books/modern-robotics/#11.6.2) | A Hybrid Motion–Force Controller | 精读 | 441 | 461 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-11.6.2) |
+| [11.7](https://books.jcsun.cc/books/modern-robotics/#11.7) | Impedance Control | 精读 | 443 | 463 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-11.7) |
+| [11.7.1](https://books.jcsun.cc/books/modern-robotics/#11.7.1) | Impedance-Control Algorithm | 精读 | 445 | 465 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-11.7.1) |
+| [11.7.2](https://books.jcsun.cc/books/modern-robotics/#11.7.2) | Admittance-Control Algorithm | 精读 | 446 | 466 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-11.7.2) |
+| [11.8](https://books.jcsun.cc/books/modern-robotics/#11.8) | Low-Level Joint Force/Torque Control | 精读 | 447 | 467 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-11.8) |
+| [11.9](https://books.jcsun.cc/books/modern-robotics/#11.9) | Other Topics | 精读 | 450 | 470 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-11.9) |
+| [11.10](https://books.jcsun.cc/books/modern-robotics/#11.10) | Summary | 精读 | 451 | 471 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-11.10) |
+| [11.11](https://books.jcsun.cc/books/modern-robotics/#11.11) | Software | 精读 | 453 | 473 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-11.11) |
+| [11.12](https://books.jcsun.cc/books/modern-robotics/#11.12) | Notes and References | 精读 | 454 | 474 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-11.12) |
+| [11.13](https://books.jcsun.cc/books/modern-robotics/#11.13) | Exercises | 精读 | 455 | 475 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-11.13) |
 | [12](https://books.jcsun.cc/books/modern-robotics/#12) | Grasping and Manipulation | 章导读 | 463 | 483 | — |
 | [12.1](https://books.jcsun.cc/books/modern-robotics/#12.1) | Contact Kinematics | 仅定位 | 465 | 485 | — |
 | [12.1.1](https://books.jcsun.cc/books/modern-robotics/#12.1.1) | First-Order Analysis of a Single Contact | 仅定位 | 465 | 485 | — |

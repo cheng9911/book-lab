@@ -20,7 +20,7 @@
 
 第 8 章 28 个编号已补精读。先在[水平杆实验](https://books.jcsun.cc/books/modern-robotics/#8.3)观察托物和加速的区别，再由[虚功率推导回传式](https://books.jcsun.cc/books/modern-robotics/#8.3.1)，[逐行核对力、力矩和代码](https://books.jcsun.cc/books/modern-robotics/#8.3.2)。[正动力学](https://books.jcsun.cc/books/modern-robotics/#8.5)用同一组参数反算。全章含 6 张交互图、[15 道原题指引](https://books.jcsun.cc/books/modern-robotics/#8.13)、[10 道章测题](https://books.jcsun.cc/books/modern-robotics/#test-8)及 28 张[网页闪卡](https://books.jcsun.cc/books/modern-robotics/#quiz-8)（[Anki](books/modern-robotics/dynamics-cards.apkg) 或 [TSV](books/modern-robotics/dynamics-cards.tsv)）。§8.7 和 §8.11 的维度疑点属本站复核意见。
 
-目前第 1–10 章有 176 条连续精读。第 11 章起和附录仍为导读。下表中第 5–7、9 章的四条路线合计 58 节、23 个交互图、40 道章测、58 张新卡，另含 76 道原题指引。涉及一般空间机构的部分题保留向量形式、推算和检查点，尚未穷举所有子问。
+目前第 1–11 章有 212 条连续精读。第 12 章起和附录仍为导读。下表中第 5–7、9 章的四条路线合计 58 节、23 个交互图、40 道章测、58 张新卡，另含 76 道原题指引。涉及一般空间机构的部分题保留向量形式、推算和检查点，尚未穷举所有子问。
 
 | 路线 | 主要实验 | 章测与复习 |
 |---|---|---|
@@ -31,6 +31,8 @@
 | [运动规划](https://books.jcsun.cc/books/modern-robotics/#10) | [验一整段路](https://books.jcsun.cc/books/modern-robotics/#10.2.2/demo) · [A* 重开](https://books.jcsun.cc/books/modern-robotics/#10.2.4.1/demo) · [换车后重建路图](https://books.jcsun.cc/books/modern-robotics/#10.5.2/demo) | [章测](https://books.jcsun.cc/books/modern-robotics/#test-10) · [40 张卡](https://books.jcsun.cc/books/modern-robotics/#quiz-10) |
 
 第 10 章有 40 篇精读、12 张交互图和 15 道章测。沿[九步绕柱路线](https://books.jcsun.cc/books/modern-robotics/#10)，先看车身为什么在两端之间碰撞，再检查加宽车身以后哪些边失效。最后比较[同一控制点的折线和光滑曲线](https://books.jcsun.cc/books/modern-robotics/#10.8/demo)。可核对[固定路网的三语言示例](https://books.jcsun.cc/books/modern-robotics/#10.5.2/code)，下载 [Anki](books/modern-robotics/planning-cards.apkg) 或 [TSV](books/modern-robotics/planning-cards.tsv)。[18 道原题指引](https://books.jcsun.cc/books/modern-robotics/#10.11)包括推算、画图步骤和编程检查点，没有逐题独立程序或计时结果。算法 10.1 永久关闭节点的适用条件和书页 393 的雅可比转置维度为本站独立复核，未经出版方确认。
+
+第 11 章 [机器人控制](https://books.jcsun.cc/books/modern-robotics/#11) 共 36 篇精读和 13 张交互图。从沿板画线出发，比较[跟踪误差](https://books.jcsun.cc/books/modern-robotics/#11.3.1.2/demo)、[双杆计算转矩](https://books.jcsun.cc/books/modern-robotics/#11.4.2.2/code)与[混合运动力控制](https://books.jcsun.cc/books/modern-robotics/#11.6.2/demo)。配有 [18 道原题指引](https://books.jcsun.cc/books/modern-robotics/#11.13)、[15 道章测](https://books.jcsun.cc/books/modern-robotics/#test-11)、[36 张复习卡](https://books.jcsun.cc/books/modern-robotics/#quiz-11)、[Anki](books/modern-robotics/control-cards.apkg) 与 [TSV](books/modern-robotics/control-cards.tsv)。式 11.58 的导数点在速度上，与式 11.57 一致。式 11.52–53 的单位阵及书 452 页的阻尼符号为本站独立复核意见，未经出版方确认。
 
 书页 194 的叉积符号、式 7.25 后的不等式和 §7.5 的书目编号均标为本站复核，未经出版方确认。练习 6.9 的初值为 (0°,30°)，目标对应 (90°,120°)。练习 9.25 使用水平面和零重力项。本站含重力的转矩图只作扩展比较。
 

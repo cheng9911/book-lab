@@ -266,7 +266,7 @@ const url=slug=>new URL('books/'+slug+'/'+(file?'index.html':''),base).href
    await p.reload()
    assert.match(await p.innerText('.quiz'),/已掌握 28 张/)
    await fit()
-   for(const [k,expected] of Object.entries({5:10,6:10,7:10,9:10,10:15})){
+   for(const [k,expected] of Object.entries({5:10,6:10,7:10,9:10,10:15,11:15})){
      await p.goto(root+'#chapter-'+k)
      await p.waitForFunction(k=>activeUnit===k,k)
      const chapter=await p.evaluate(k=>sequence.filter(i=>units[i].k===k),k)
@@ -292,7 +292,7 @@ const url=slug=>new URL('books/'+slug+'/'+(file?'index.html':''),base).href
      assert((await p.innerText('.quiz')).includes('已掌握 '+chapter.length+' 张'))
      await fit()
    }
-   for(const id of ['5.6','6.2.1','7.2','9.4.1','10.5.2']){
+   for(const id of ['5.6','6.2.1','7.2','9.4.1','10.5.2','11.4.2.2']){
      await p.goto(root+'#'+id+'/code')
      await p.waitForSelector('#code[open]')
      assert.equal(await p.locator('[data-copy]').count(),3)
@@ -315,7 +315,18 @@ const url=slug=>new URL('books/'+slug+'/'+(file?'index.html':''),base).href
      await p.click('#demo button:has-text("'+name+'")')
      assert((await p.innerText('#demo .result')).includes(height))
    }
-   await p.goto(root+'#11.4')
+   await p.goto(root+'#11.13')
+   await p.waitForFunction(()=>activeUnit==='11.13')
+   assert.equal(await p.locator('.lesson section:not(.check) details').count(),18)
+   await p.click('#unfold')
+   await fit()
+   await p.goto(root+'#11/demo')
+   await p.waitForSelector('#demo button')
+   for(const [name,force] of [['压入 2 mm',4],['换硬板',8],['恢复 4 N',4]]){
+     await p.click('#demo button:has-text("'+name+'")')
+     assert((await p.innerText('#demo')).includes('实际 '+force+' N'))
+   }
+   await p.goto(root+'#12.2')
    await p.waitForSelector('.summary-card')
    assert.match(await p.innerText('.summary-card'),/摘要卡/)
    await fit()

@@ -107,7 +107,72 @@ for(const [id,fig] of Object.entries(figures)){
   }
 }
 
+// Chapter 11. Closed-loop poles, torque limits, inertia coupling, force balance, and SI units.
+{
+  const at=(id,...args)=>figures[id].display(...args).join(' ')
+  const has=(id,args,expected)=>{
+    const out=at(id,...args)
+    for(const s of expected)assert.ok(out.includes(s),id+' '+args+' missing '+s)
+  }
+  const near=(a,b,tol=5.1e-4)=>assert.ok(Math.abs(a-b)<tol,a+' ≠ '+b)
+  has('pidWindow',[0],['二阶 PD','0.40832 rad'])
+  has('pidWindow',[.686],['三阶稳定','-2.8','-0.7'])
+  has('pidWindow',[9.26],['三阶稳定'])
+  has('pidWindow',[9.261],['等幅振荡','−4.2','±2.1i'])
+  has('pidWindow',[9.262],['不稳定'])
+  // Recover the real pole from the label, then independently check its polynomial.
+  for(const k of [.001,.1,.686,1,5,9.261,12]){
+    const s=+at('pidWindow',k).match(/根值 \/ s⁻¹<\/text><text[^>]*>(-?[\d.]+)/)[1]
+    near(.5*s**3+2.1*s*s+2.205*s+k,0,.0001)
+  }
+  has('computedTorque',[1.301,10],['请求可送达','实际角加速度 0.6 rad/s²'])
+  has('computedTorque',[1.201,10],['请求被限幅','限幅贡献 0.2 rad/s²','实际角加速度 0.4 rad/s²'])
+  has('computedTorque',[1.801,8],['模型请求 1.1048 N·m','实际角加速度 0.2076 rad/s²'])
+  has('computedTorque',[1.001,8],['实际角加速度 0 rad/s²','模型贡献 0.3924','限幅贡献 0.2076'])
+  has('massCross',[90,4],['肩加速度 1 rad/s²','肘相对加速度 -1 rad/s²'])
+  has('massCross',[0,4],['肘相对加速度 -2.667 rad/s²'])
+  has('massCross',[180,4],['交叉惯量恰好为零'])
+  for(const t of [-4,0,4])for(let deg=0;deg<=180;deg+=5){
+    const [,a,b]=at('massCross',deg,t).match(/肩加速度 ([-\d.]+) rad\/s²，肘相对加速度 ([-\d.]+)/).map(Number)
+    const c=Math.cos(deg*Math.PI/180)
+    near((5+2*c)*a+(1+c)*b,t,.00451)
+    near((1+c)*a+b,0,.00151)
+  }
+  has('forceLoop',[.25,12],['衰减率 4 s⁻¹','误差 0.3679 N','积分 0.158 N·s'])
+  has('forceLoop',[1,0],['误差保持 1 N','积分 1 N·s'])
+  for(const k of [0,1,12,24])for(const t of [0,.1,.25,.52,1]){
+    const [,e,z]=at('forceLoop',t,k).match(/当前误差 ([\d.]+) N，积分 ([\d.]+)/).map(Number)
+    near(3*e+k*z,3,.00136)
+    near(e,Math.exp(-k*t/3),.000051)
+  }
+  has('forceSplit',[2,3],['运动作用 (2, 1) N','对轨作用 (1, -1) N','1 m/s²'])
+  has('forceSplit',[1,3],['运动作用 (1.5, 1.5) N','此时可平分'])
+  for(const m of [.5,.7,1,1.8,2,5])for(const F of [1,3,4]){
+    const [,px,py,qx,qy]=at('forceSplit',m,F).match(/运动作用 \(([\d.]+), ([\d.]+)\) N 和橙色对轨作用 \(([\d.]+), ([-\d.]+)\)/).map(Number)
+    near(px+qx,F,.00101);near(py+qy,0);near(px/m,py,.00151);near(qx+qy,0)
+  }
+  has('handSpring',[0,0],['加速度 2 m/s²','惯性项 4 N'])
+  has('handSpring',[.746,0],['峰值 132.676 mm'])
+  has('handSpring',[.746,1],['临界阻尼下单调'])
+  for(const crit of [0,1]){
+    let last=0
+    for(let j=0;j<=30;j++){
+      const [,mm,kx,bv,ma]=at('handSpring',j/10,crit).match(/当前位移 ([\d.]+) mm，弹簧项 ([-\d.]+) N，阻尼项 ([-\d.]+) N，惯性项 ([-\d.]+) N/).map(Number)
+      near(kx+bv+ma,4,.00016);near(kx,.04*mm,.00008)
+      if(crit)assert(mm>=last&&mm<=100)
+      last=mm
+    }
+  }
+  has('jointCurrent',[2,0],['恰好送达','负载得到 10 N·m'])
+  has('jointCurrent',[2,1],['负载得到 9 N·m','达到目标需 2.2 A'])
+  has('jointCurrent',[2.2,1],['恰好送达'])
+  has('jointCurrent',[2.2,2],['不足 1 N·m'])
+}
+
 const checks = [
+  ['decayBand',.1,'36.788'],['decayBand',.391,'仍在带外'],['decayBand',.392,'持续在带内'],
+  ['dampingThree',.4,'9.158%'],['dampingThree',.363,'-16.303%'],['rampError',.1,'36.788 mrad'],
+  ['poseArc',50,'0.707, 0.293'],['poseArc',0,'无穷'],['speedParts',20,'1.5 rad/s'],['penContact',2,'实际 4 N'],
   ['passColumn',0,'1.222 m'],['passColumn',31,'分离'],['passColumn',32,'重叠'],
   ['passColumn',50,'-0.5 m'],['passColumn',100,'1.222 m'],['cornerCut',1,'-150 mm'],
   ['cornerCut',1.3,'刚好接触'],['cornerCut',1.4,'50 mm'],['cornerCut',1.5,'100 mm'],
