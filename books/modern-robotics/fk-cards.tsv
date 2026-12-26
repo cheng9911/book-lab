@@ -1,0 +1,13 @@
+#separator:tab
+#html:true
+#tags column:3
+两根杆各长 0.1 m，零位沿正 x。肩角 30°，肘部相对角 60°，正转均逆时针。工具点在哪里，朝向多大？	第二杆的绝对角为 30° + 60° = 90°。第一杆贡献 (0.086603,0.05) m，第二杆贡献 (0,0.1) m。工具点约为 (0.086603,0.15) m，朝向 90°。<br><br><a href="https://books.jcsun.cc/books/modern-robotics/#4">回到 §4 精读</a>	modern-robotics::fk::4
+两关节空间指数积写为 T = exp([S₁]q₁) exp([S₂]q₂) M。若 q₂ 为零，第一关节为什么仍会带动第二根杆？	第二个指数退化为单位阵，剩下 T = exp([S₁]q₁) M。M 记录零位的整个工具位姿，第一轴的旋转作用在整个下游链上。肘角不变只说明两杆的相对角未变。<br><br><a href="https://books.jcsun.cc/books/modern-robotics/#4.1">回到 §4.1 精读</a>	modern-robotics::fk::4.1
+肘轴朝正 z，经过 (0.1,0,0) m。用角分量在前的空间螺旋轴表示，后三项是什么？如何查符号？	单位角速率下 v = −ω × p = (0,−0.1,0)。把轴上的点 p 代入刚体速度场，ω × p + v 应为零。若把 v 置零，就会误绕基座原点转。<br><br><a href="https://books.jcsun.cc/books/modern-robotics/#4.1.1">回到 §4.1.1 精读</a>	modern-robotics::fk::4.1.1
+两条转轴都经过 (0.1,0,0) m，一条沿正 x，一条沿正 z。哪条轴在基座系中的螺旋轴线分量为零？	正 x 轴。它的延长线穿过原点，轴向与过轴点向量平行，叉乘为零。正 z 轴的垂直力臂为 0.1 m，单位角速率下线分量为 (0,−0.1,0)。<br><br><a href="https://books.jcsun.cc/books/modern-robotics/#4.1.2">回到 §4.1.2 精读</a>	modern-robotics::fk::4.1.2
+零位工具与基座轴向一致，工具原点在 (0.2,0,0) m。肘轴沿正 z，过基座中的 (0.1,0,0) m。它在零位工具系中的线分量是多少？	肘轴过轴点在工具系中为 (−0.1,0,0) m，取负叉乘得 (0,0.1,0)。空间轴改成本体轴时要用 M 的逆做伴随变换，不能只旋转两个三维分量。<br><br><a href="https://books.jcsun.cc/books/modern-robotics/#4.1.3">回到 §4.1.3 精读</a>	modern-robotics::fk::4.1.3
+URDF 里第二杆的坐标原点在肘。两杆各长 0.1 m，伸直时计算结果只有 0.1 m，为什么加长显示盒子也没有用？	显示几何只影响外形。求到第二杆原点就停在肘部，还须从该杆沿本地正 x 固定偏移 0.1 m 到工具系。查询工具节点，零位总长应为 0.2 m。<br><br><a href="https://books.jcsun.cc/books/modern-robotics/#4.2">回到 §4.2 精读</a>	modern-robotics::fk::4.2
+同一 UR5 姿态，两套尺寸算出高度 988 mm 与 988.709 mm。三段竖向贡献分别增加了 0.159、0.25、0.30 mm，能否据此判定正解程序出错？	三项合计 0.709 mm，足以解释这次差异。先统一尺寸精度、零位、角度和工具定义，再比较两种算法。此结果只核对模型，不能代表实机标定精度。<br><br><a href="https://books.jcsun.cc/books/modern-robotics/#4.3">回到 §4.3 精读</a>	modern-robotics::fk::4.3
+两根 0.1 m 杆在零位沿正 x 伸直。怎样用一次非零关节输入发现 FKinSpace 的第二轴被误放在基座原点？	肩角取 0，肘角取 π/2 rad。正确肘点固定在 (0.1,0) m，笔尖为 (0.1,0.1) m。误绕基座时笔尖到 (0,0.2) m。两种结果方向都转了 90°，须同时比较位置。<br><br><a href="https://books.jcsun.cc/books/modern-robotics/#4.4">回到 §4.4 精读</a>	modern-robotics::fk::4.4
+两份 D–H 表给同一台 2R 的第一行杆长分别为 0 与 0.1 m。判断是否矛盾，先查哪三个约定？	先查每行连接哪两套轴、旋转与平移的乘法次序、最后是否另有固定工具变换。若第一行只到肩，长度可为零。若第一行到肘，长度可为 0.1 m。最后比较相同关节角下的完整位姿。<br><br><a href="https://books.jcsun.cc/books/modern-robotics/#4.5">回到 §4.5 精读</a>	modern-robotics::fk::4.5
+两杆各 0.1 m，原零位沿正 x。把原来肩 0°、肘 90° 的构型设为新零位。若只把编码器清零而沿用旧零位矩阵，正解会错在哪里？	新零位工具点应为 (0.1,0.1) m、朝向 90°，旧矩阵却给 (0.2,0) m、朝向 0°。应重建零位矩阵，并按新零位核对关节轴，再做单轴和组合动作检查。<br><br><a href="https://books.jcsun.cc/books/modern-robotics/#4.6">回到 §4.6 精读</a>	modern-robotics::fk::4.6

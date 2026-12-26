@@ -185,17 +185,75 @@ const readingFigures=(()=>{
     readout('θ = '+fmt(t)+' rad','cos(θ/2) = '+fmt(cos(t/2)),a===180?'半角正切无定义':'tan(θ/2) = '+fmt(Math.tan(t/2))),
     '绿箭头为转角，橙箭头为半角。四元数标量部分使用半角余弦。'+(a===180?'半圈时半角余弦为零，不能再做除法。':'参数数值不同仍可描述同一姿态。')]}
  }
+ // Forward kinematics in millimetres. The returned angles are relative joint angles.
+ const posePanel=(q1,q2,L=100)=>{
+   const a=q1*rad,b=(q1+q2)*rad
+   const elbow=[100*cos(a),100*sin(a)]
+   const p=[elbow[0]+L*cos(b),elbow[1]+L*sin(b)]
+   const o=[120,115],screen=v=>[o[0]+v[0]*.47,o[1]-v[1]*.47],e=screen(elbow),end=screen(p)
+   const svg=line([14,115],[226,115],pale,1)+line([120,10],[120,220],pale,1)+
+     dot(o,pale,94,'none')+line(o,e,sea,8)+line(e,end,gold,8)+
+     dot(o,ink,7)+dot(e,ink,6)+dot(end,gold,5)+ray(end,[15*cos(b),-15*sin(b)],ink)
+   return {svg,elbow,p,e,end,a,b}
+ }
+ data.pencil={title:'两杆各长 100 mm · 转动肩和肘，观察工具方向',param:['肩角',-150,150,30,1,'°'],second:['相对肘角',-150,150,60,1,'°'],
+ presets:[['零位',0,0],['肘在右',0,90],['肘在上',90,-90],['30° 与 60°',30,60]],
+ display:(q1,q2=60)=>{
+   const {svg,p,elbow}=posePanel(q1,q2)
+   return [svg+readout('x = '+fmt(p[0])+' mm','y = '+fmt(p[1])+' mm','工具角 '+(q1+q2)+'°'),
+   '肘点 '+vector(...elbow)+' mm，工具点 '+vector(...p)+' mm。小箭头沿工具 x 轴。切换“肘在右”和“肘在上”，比较相同落点下的不同方向。']}}
+ data.axesPoint={title:'只动肘 · 转轴是否放对了位置？',param:['肘关节角度',-150,150,90,1,'°'],display:q=>{
+   const {svg,p,e,end}=posePanel(0,q),wrong=polar(120,115,94,q*rad)
+   return [dot(e,pale,47,'none')+svg+line(end,wrong,muted,2,'4 4')+dot(wrong,ink,5)+
+   readout('正确 '+vector(...p),'漏项 '+vector(200*cos(q*rad),200*sin(q*rad)),'位置 / mm'),
+   '橙点绕肘转，空心深色点错误地绕肩转。偏差为 '+fmt(200*abs(sin(q*rad/2)))+' mm。关节角为零时，错误轴也能通过位置检查。']}}
+ data.fkOrder={title:'同一终点 · 比较左乘和右乘的中间位姿',param:['计算步骤',0,2,1,1,''],display:i=>{
+   const a=posePanel(i===2?30:0,i?60:0),b=posePanel(i?30:0,i===2?60:0)
+   return ['<g transform="translate(22,-5) scale(.88)">'+a.svg+'</g><g transform="translate(277,-5) scale(.88)">'+b.svg+'</g>'+
+    label(126,217,'空间轴 · '+['零位','先转肘','再转肩'][i])+label(381,217,'本体轴 · '+['零位','先转肩','再转肘'][i]),
+    '左图工具点 '+vector(...a.p)+' mm，右图 '+vector(...b.p)+' mm。'+(i===1?'两边在循环的第一步处理不同关节。中间图表示部分乘积，并非指定的运动轨迹。':i===0?'两种形式从同一个 M 开始。':'最终位置和朝向必须同时吻合。')]}}
+ data.toolOffset={title:'固定工具偏移 · 为什么不能停在肘关节？',param:['肘到工具的距离',0,100,100,5,' mm'],display:L=>{
+   const {svg,p,e}=posePanel(30,60,L)
+   return [svg+dot([e[0],e[1]-47],sea,5,'none')+readout('工具 '+vector(...p),'距目标 '+(100-L)+' mm','本例 q = (30°, 60°)'),
+    '长度单位为 mm。'+(L===0?'工具停在肘点，等于省略固定连接。':L===50?'工具错误地停在前臂中点，恰好是均匀前臂质心。':L===100?'固定偏移等于前臂全长，工具原点在杆端。':'只改变末端变换，两个关节角保持不变。')]}}
+ data.height={title:'UR5 两组几何 · 按顺序替换三个尺寸',param:['已替换尺寸数',0,3,3,1,''],display:i=>{
+   const pieces=[.159,.25,.3],cols=[sea,gold,ink]
+   let x=61,sum=0,s=''
+   pieces.forEach((v,j)=>{
+    const w=v*540
+    s+=rect(x,62,w-2,48,j<i?cols[j]:pale)+label(x+w/2,48,['H₁','L₂','W₂'][j])+label(x+w/2,140,'+'+v,cols[j])
+    if(j<i)sum+=v
+    x+=w
+   })
+   return [s+label(254,195,'高度  '+fmt(988+sum)+' mm',ink,22),
+    '在例 4.5 的构型上，当前高度差为 '+fmt(sum)+' mm。'+(i===3?'三项合计得到 988.709 mm。':'灰色项仍用整毫米模型。只替换图中尺寸，不改角度和求解顺序。')]}}
+ data.fkError={title:'一个错序程序为什么能通过单轴测试？',param:['第二关节角度',-120,120,90,5,'°'],display:q=>{
+   const {svg,p,end}=posePanel(90,q),t=q*rad
+   const w=[100-100*cos(t)-200*sin(t),-100*sin(t)+200*cos(t)]
+   const wrong=[120+.47*w[0],115-.47*w[1]]
+   const radius=0.68
+   return ['<g transform="translate(120,115) scale('+radius+') translate(-120,-115)">'+svg+line(end,wrong,ink,2,'5 4')+dot(wrong,ink,6)+'</g>'+
+    readout('正确 '+vector(...p),'反序 '+vector(...w),'结果 / mm'),
+    '肩角固定为 90°。深色空心点先绕肩，再绕零位肘轴，位置误差 '+fmt(hypot(p[0]-w[0],p[1]-w[1]))+' mm。'+(q===0?'此时只有一个非零角，看不出次序错误。':'两种程序的姿态方向相同。')]}}
  function draw(node,name,old){
-  const item=data[name],p=item.param
-  node.innerHTML='<figcaption>'+item.title+'</figcaption><svg viewBox="0 0 510 232" role="img" aria-label="'+item.title+'"></svg>'+(p?'<label>'+p[0]+'<output></output><input type="range" min="'+p[1]+'" max="'+p[2]+'" step="'+p[4]+'" value="'+(old??p[3])+'"></label>':'')+'<div class="result" aria-live="polite"></div>'
-  const input=node.querySelector('input')
+  const item=data[name],params=[item.param,item.second].filter(Boolean)
+  const values=Array.isArray(old)?old:[old]
+  node.innerHTML='<figcaption>'+item.title+'</figcaption><svg viewBox="0 0 510 232" role="img" aria-label="'+item.title+'"></svg>'+
+   params.map((p,i)=>'<label>'+p[0]+'<output></output><input type="range" min="'+p[1]+'" max="'+p[2]+'" step="'+p[4]+'" value="'+(values[i]??p[3])+'"></label>').join('')+
+   (item.presets?'<div class="bar">'+item.presets.map(a=>'<button>'+a[0]+'</button>').join('')+'</div>':'')+
+   '<div class="result" aria-live="polite"></div>'
+  const inputs=[...node.querySelectorAll('input')]
   function refresh(){
-   const [svg,caption]=item.display(Number(input?.value))
+   const [svg,caption]=item.display(...inputs.map(el=>Number(el.value)))
    node.querySelector('svg').innerHTML=svg
-   if(input)node.querySelector('output').textContent=input.value+p[5]
+   inputs.forEach((el,i)=>el.previousElementSibling.textContent=el.value+params[i][5])
    node.querySelector('.result').textContent=caption
   }
-  if(input)input.addEventListener('input',refresh)
+  node.querySelectorAll('button').forEach((button,j)=>button.onclick=()=>{
+    inputs.forEach((el,i)=>el.value=item.presets[j][i+1])
+    inputs[0].dispatchEvent(new Event('input',{bubbles:true}))
+  })
+  inputs.forEach(el=>el.addEventListener('input',refresh))
   refresh()
  }
  return {draw,data}

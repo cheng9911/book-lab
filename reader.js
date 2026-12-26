@@ -12,6 +12,9 @@ const card=v=>`<article><small>${esc(ch[v.k].t)}　/　${esc(v.t)}</small><h2>${
 
 const nav=[['chapters','教材阅读'],['route','学习路线'],['map','知识图谱'],['guides','实操手册'],['quiz','闪卡自测'],['downloads','下载']]
 const {units,start,covered,tests,order:sequence,routeTitle,routeIntro,track,deck}=readingBook
+const tracks=[track,...(readingBook.moreTracks||[])].filter(Boolean)
+const decks=[deck,...(readingBook.moreDecks||[])].filter(Boolean)
+const deckAnchor=d=>d===deck?'quiz-extra':'quiz-'+d.chapter
 const full=covered.at(-1),scope='第 '+covered.join('、')+' 章'
 const progressKey='booklab-reading-'+m.slug
 const deep=id=>Object.hasOwn(units,id)
@@ -53,13 +56,15 @@ function graph(v){
  return `<div class="map-old"><div><div class="box"><small>点击外围概念切换中心。连线表示同章、同一实操或连续阅读。</small><div class="graph"><svg viewBox="0 0 400 305" aria-label="概念关系">${nodes.map(u=>`<line x1="200" y1="152" x2="${u.x}" y2="${u.y}" stroke="#88b6a7"/>`).join('')}${nodes.map(u=>node(u)).join('')}${node({id:v.i,x:200,y:152},true)}</svg></div></div>${deep(v.i)?jump(v.i):""}${card(v)}</div></div>`
 }
 const guide=(a,i)=>`<article><small>实操　/　0${i+1}</small><h2>${esc(a.t)}</h2>${a.a.map((t,j)=>`<p>${j+1}.　${esc(t)}</p>`).join('')}${tags(a.l)}</article>`
-const positions={base:0,extra:0}
-function quiz(extra=false){
- const pool=extra?deck.rows:cards, name=extra?'extra':'base'
- const idx=positions[name],v=pool[idx],keyOf=item=>(extra?deck.prefix+':':'')+item.i
+const positions={base:0}
+function quiz(chosen){
+ const extra=!!chosen
+ const pool=extra?chosen.rows:cards, name=extra?chosen.prefix:'base'
+ positions[name]??=0
+ const idx=positions[name],v=pool[idx],keyOf=item=>(extra?chosen.prefix+':':'')+item.i
  const n=pool.filter(x=>marked[keyOf(x)]).length
- const actions=deck?'<div class="bar">'+link('quiz','原书导读 · '+cards.length+' 张')+'　'+link('quiz-extra',deck.name+' · '+deck.count+' 张')+'</div>':''
- V.innerHTML=actions+`<article class="quiz"><small>${extra?esc(deck.name):'全书导读'}　·　第 ${idx+1} / ${pool.length} 张　·　已掌握 ${n} 张</small><progress value="${n}" max="${pool.length}"></progress><h2>${esc(v.q)}</h2><button id="flip" class="primary">显示答案</button><div hidden id="back">${extra?'<p>'+esc(v.a)+'</p>':answer(v)}${deep(v.i)?jump(v.i,"复习正文"):""}<div class="bar"><button id="again">再练一次</button><button id="ok" class="primary">已掌握</button></div></div><div class="bar"><button id="next">下一张 →</button><button id="weak">跳到未掌握</button></div></article>`
+ const actions=deck?'<div class="bar">'+link('quiz','原书导读 · '+cards.length+' 张')+'　'+decks.map(d=>link(deckAnchor(d),d.name+' · '+d.count+' 张')).join('　')+'</div>':''
+ V.innerHTML=actions+`<article class="quiz"><small>${extra?esc(chosen.name):'全书导读'}　·　第 ${idx+1} / ${pool.length} 张　·　已掌握 ${n} 张</small><progress value="${n}" max="${pool.length}"></progress><h2>${esc(v.q)}</h2><button id="flip" class="primary">显示答案</button><div hidden id="back">${extra?'<p>'+esc(v.a)+'</p>':answer(v)}${deep(v.i)?jump(v.i,"复习正文"):""}<div class="bar"><button id="again">再练一次</button><button id="ok" class="primary">已掌握</button></div></div><div class="bar"><button id="next">下一张 →</button><button id="weak">跳到未掌握</button></div></article>`
  $('#flip').onclick=()=>{$('#back').hidden=false;$('#flip').hidden=true}
  const advance=(grade,weak=false)=>{
   if(grade!==null)marked[keyOf(v)]=grade
@@ -68,7 +73,7 @@ function quiz(extra=false){
     positions[name]=(idx+i)%pool.length
     if(!weak||!marked[keyOf(pool[positions[name]])])break
   }
-  quiz(extra)
+  quiz(chosen)
  }
  $('#next').onclick=()=>advance(null);$('#weak').onclick=()=>advance(null,true)
  $('#ok').onclick=()=>advance(true);$('#again').onclick=()=>advance(false)
@@ -103,7 +108,10 @@ function lesson(id){
  const section=p=>{
    const key='id="'+p.anchor+'"'
    const title=esc(p.label)
-   const html=p.html.replace(/<table>/g,'<div class="table-scroll"><table>').replaceAll('</table>','</table></div>')
+   let html=p.html.replace(/<table>/g,'<div class="table-scroll"><table>').replaceAll('</table>','</table></div>')
+   if(u.model)html=html.replace(/<pre><code class="language-xml">[\s\S]*?<\/code><\/pre>/,source=>
+      '<details id="model"><summary>展开两杆 URDF 模型</summary><button data-copy>复制 XML</button>'+source+'</details>'+
+      '<a class="also" download href="'+esc(u.model)+'">下载 '+esc(u.model)+' ↓</a>')
    if(p.kind==='basic')return `<details ${key} class="basics"><summary>先补一下　${title.replace(/^预备 · /,'')}</summary>${html}</details>`
    if(p.kind==='proof')return `<details ${key} class="proof"><summary>看推导　${title.replace(/^推导 · /,'')}</summary>${html}</details>`
    if(p.kind==='quiz')return `<section ${key} class="check"><h2>${title}</h2>${html}<details><summary>展开答案与复算</summary>${p.answer}</details></section>`
@@ -137,17 +145,18 @@ function codeBlock(u){
 }
 function outlineLinks(id){
  const u=units[id]
- return link(id+'/basic',u.parts[0].label)+(u.fig?link(id+'/demo','图解与复算'):'')+u.parts.slice(1).map(p=>link(id+'/'+p.anchor,p.label)).join('')+(u.code?link(id+'/code','三语言代码'):'')
+ return link(id+'/basic',u.parts[0].label)+(u.fig?link(id+'/demo','图解与复算'):'')+u.parts.slice(1).map(p=>link(id+'/'+p.anchor,p.label)).join('')+(u.model?link(id+'/model','URDF 模型'):'')+(u.code?link(id+'/code','三语言代码'):'')
 }
 function outline(id){
  const u=units[id]
  $('#outline').innerHTML=(u?'<h3>本节阅读</h3>'+outlineLinks(id):'')+
  '<h3>学习工具</h3>'+link('route','精读路线')+link(testLink(u?.k),u&&full?'章末测试':'随堂测试')+
  (reviewed?`<a href="../../checks/#${m.slug}">交互复算 · ${reviewed.items.length} 个专题 ↗</a>`:'')+
- (deck&&u?.k===deck.chapter?link('quiz-extra','本章闪卡自测'):'')+
+ decks.filter(d=>d.chapter===u?.k).map(d=>link(deckAnchor(d),'本章闪卡自测')).join('')+
  '<a href="#downloads">笔记与 Skill ↓</a><button data-pdf>关联本机 PDF</button>'
 }
 function pathLink(id){
+ const track=tracks.find(t=>t.ids.includes(id))
  if(!track)return ''
  const i=track.ids.indexOf(id)
  if(i<0)return ''
@@ -155,7 +164,7 @@ function pathLink(id){
  return '<div class="path-next"><small>短路线　'+(i+1)+' / '+track.ids.length+'　·　'+esc(track.name)+'</small>'+
  (next?link(next,'路线下一步　§'+next+' '+track.goals[i+1]+' →'):link('test-'+units[id].k,'完成短路线，进入章末测试 →'))+'</div>'
 }
-function pathMenu(){
+function pathMenu(track){
  if(!track)return ''
  return '<section class="path-card"><small>按问题读 · '+track.ids.length+' 步</small><h2>'+esc(track.name)+'</h2>'+
  track.ids.map((id,i)=>'<a href="#'+id+'"><span>'+(checked(id)||String(i+1))+'</span><b>'+esc(track.goals[i])+'</b><small>§'+id+'</small></a>').join('')+'</section>'
@@ -173,8 +182,8 @@ function routeList(){
  return `<div class="crumb">学习路线　/　${esc(m.title)}</div><h1>${full?esc(routeTitle):units[start].title}</h1>
  <p>${full?esc(routeIntro):'本书先展开一个核心专题。其余章节仍保留原书导读、知识图谱与练习。'}</p>
  <p>已学 ${nDone()} / ${sequence.length}　·　${state.score==null?'还未提交综合测试':'上次综合测试 '+state.score+(state.total?' / '+state.total:'（旧版题组）')}</p>
- ${pathMenu()}
- ${deck?link('quiz-extra',deck.name+' · '+deck.count+' 张闪卡自测 →'):''}
+ ${tracks.map(t=>pathMenu(t)).join('')}
+ <div class="bar">${decks.map(d=>link(deckAnchor(d),d.name+' · '+d.count+' 张闪卡自测 →')).join('')}</div>
  ${overview}
  <a class="jump" href="#test">开始综合测试 →</a><h2>全书目录</h2>${chapters.map(a=>`<a class="route-row" href="#chapter-${a.id}">${a.id}　${esc(a.t)} · ${covered.includes(a.id)?'精读':'导读'}</a>`).join('')}`
 }
@@ -239,7 +248,7 @@ function downloads(){
  <button data-pdf>关联本机 PDF</button><p>本版共 ${m.pages} 页。选择自己的文件后，正文的 PDF 页码可以直接打开。文件留在当前页面。</p>
  <h2>带走本书笔记</h2><p>全书为导读版，已补入${full?scope+'精读路线':'专题精读《'+units[start].title+'》'}。Anki 与 TSV 二选一。</p>
  <div class="bar">${[['notes.zip','Obsidian 笔记'],['skill.zip','AI Skill'],['cards.apkg','Anki 牌组'],['cards.tsv','TSV 闪卡'],...(sequence.some(k=>units[k].code)?[['codes.zip','三语言算例']]:[])].map(([f,t])=>`<a class="pill" download href="${f}">${t} ↓</a>`).join('')}</div>
- ${deck?'<h2>'+esc(deck.name)+' · '+deck.count+' 张增补卡</h2><a href="#quiz-extra">在网页上逐张练习 →</a><p>与原牌组分开。每个编号对应一张卡，可从卡背回到正文。</p><div class="bar"><a download class="pill" href="'+deck.prefix+'.apkg">Anki 增补包 ↓</a><a download class="pill" href="'+deck.prefix+'.tsv">TSV 增补卡 ↓</a></div>':''}
+ ${decks.map(deck=>'<h2>'+esc(deck.name)+' · '+deck.count+' 张增补卡</h2><a href="#'+deckAnchor(deck)+'">在网页上逐张练习 →</a><p>与原牌组分开。每个编号对应一张卡，可从卡背回到正文。</p><div class="bar"><a download class="pill" href="'+deck.prefix+'.apkg">Anki 增补包 ↓</a><a download class="pill" href="'+deck.prefix+'.tsv">TSV 增补卡 ↓</a></div>').join('')}
  <p>Skill 解压后按需调用 <code>$${m.skill}</code>。</p><p><a href="../../sources/">返回来源目录 →</a></p>`
 }
 function draw(){
@@ -275,7 +284,7 @@ function draw(){
  else if(mode==='map')V.innerHTML=deep(mapKey)?topicGraph(mapKey):graph(Object.hasOwn(c,mapKey)?c[mapKey]:cards[0])
  else if(mode==='route')V.innerHTML=routeList()
  else if(mode==='guides')V.innerHTML='<h1>实操手册</h1>'+g.map(guide).join('')
- else if(mode==='quiz')quiz(!!deck&&id==='extra')
+ else if(mode==='quiz')quiz(decks.find(d=>deckAnchor(d)===hash))
  else if(mode==='downloads')V.innerHTML=downloads()
  else if(type==='test')testPage(covered.includes(id)?id:null)
  else if(type==='chapter'&&Object.hasOwn(ch,id))V.innerHTML=chapter(ch[id])
@@ -330,7 +339,7 @@ $('#shade').onclick=()=>drawer(false)
 $('#find').onclick=()=>{$('#search').showModal();searchNow();Q.focus()}
 $('#search').onclose=()=>{Q.value=''}
 Q.addEventListener('input',searchNow)
-V.addEventListener('input',e=>{if(e.target.type==='range')cache[activeUnit]=e.target.value})
+V.addEventListener('input',e=>{if(e.target.type==='range')cache[activeUnit]=[...V.querySelectorAll("#demo input")].map(el=>el.value)})
 document.addEventListener('keydown',e=>{if(e.key==='Escape')drawer(false)})
 document.addEventListener('click',async event=>{
  const a=event.target.closest('a[href^="#"]')

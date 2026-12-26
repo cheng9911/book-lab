@@ -6,11 +6,15 @@
 
 ## 按问题精读
 
-[《现代机器人学》第 1–3 章](https://books.jcsun.cc/books/modern-robotics/#route)的 40 个编号条目，从[销尖碰到孔心却插不进去](https://books.jcsun.cc/books/modern-robotics/#1)，讲到[自由度计数何时失效](https://books.jcsun.cc/books/modern-robotics/#2.2.2)、[轮子不能横滑却能走到侧方](https://books.jcsun.cc/books/modern-robotics/#2.4)与[工作空间边界](https://books.jcsun.cc/books/modern-robotics/#2.5)。前两章含 8 道自编迁移题、原书 32 题分组指引和 6 道选择题。
+[《现代机器人学》第 1–4 章](https://books.jcsun.cc/books/modern-robotics/#route)的 50 个编号条目，从[销尖碰到孔心却插不进去](https://books.jcsun.cc/books/modern-robotics/#1)，讲到[自由度计数何时失效](https://books.jcsun.cc/books/modern-robotics/#2.2.2)、[轮子不能横滑却能走到侧方](https://books.jcsun.cc/books/modern-robotics/#2.4)与[工作空间边界](https://books.jcsun.cc/books/modern-robotics/#2.5)。前两章含 8 道自编迁移题、原书 32 题分组指引和 6 道选择题。
 
 第 3 章用偏心夹具串起[旋转](https://books.jcsun.cc/books/modern-robotics/#3.2)、[运动旋量](https://books.jcsun.cc/books/modern-robotics/#3.3.2)和[力旋量](https://books.jcsun.cc/books/modern-robotics/#3.4)。在[八步路线](https://books.jcsun.cc/books/modern-robotics/#route)里拖动取矩点，解释为什么同一份 6 W 功率可以分成不同的平动与转动贡献。第 3 章另有 [10 道自编题与原书 49 题逐题指引](https://books.jcsun.cc/books/modern-robotics/#3.8)、[10 道章末选择题](https://books.jcsun.cc/books/modern-robotics/#test-3)和 [26 张增补卡](https://books.jcsun.cc/books/modern-robotics/#quiz-extra)。指引包含关键步骤与部分求值，未逐一解答全部子问。
 
 [Anki 增补牌组](books/modern-robotics/rigid-cards.apkg)与 [TSV](books/modern-robotics/rigid-cards.tsv) 任选一种。旧牌组的标识与复习记录保留。附录 B.17–B.18 与 B.21 的旋转方向、练习 3.41 的式 3.102 符号见 §3.7、§3.8 的本站独立复核，未经出版方确认。
+
+第 4 章沿着[两杆画笔正解](https://books.jcsun.cc/books/modern-robotics/#4)串起几何投影、两种指数积和[URDF 建模](https://books.jcsun.cc/books/modern-robotics/#4.2/model)。[拖动肩角和肘角](https://books.jcsun.cc/books/modern-robotics/#4/demo)，可以直接对比两种肘形的终点与朝向。用[第二组几何尺寸](https://books.jcsun.cc/books/modern-robotics/#4.3)解释 0.709 mm 高度差，再查[三语言局部算法](https://books.jcsun.cc/books/modern-robotics/#4.4/code)。[8 道自编题及原书 21 题指引](https://books.jcsun.cc/books/modern-robotics/#4.6)和 [8 道章末选择题](https://books.jcsun.cc/books/modern-robotics/#test-4)可单独练习。复杂机构保留关键轴与核验方法，部分子问未完整求解。
+
+第 4 章可下载[两杆 URDF](books/modern-robotics/table_2r.urdf)、[10 张增补卡](books/modern-robotics/fk-cards.apkg)和 [TSV](books/modern-robotics/fk-cards.tsv)。URDF 已检查 XML 结构与连接关系，尚未导入机器人软件。
 
 其余七本各精读一个专题。全书仍按导读版标识。Siciliano 一书现有提取文本，原页图待复核。各书精读正文、来源和答案同步到本书的 notes.zip 与 skill.zip。三语言示例未执行。
 

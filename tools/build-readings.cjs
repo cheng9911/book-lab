@@ -25,6 +25,14 @@ for(const slug of fs.readdirSync(path.join(root,'books'))){
      return [lang,read(path.join(base,'codes',name))]
    }))
    const raw=read(path.join(folder,id+'.md')).trim()
+   if(step.model){
+     assert(/^[a-z0-9_]+\.urdf$/.test(step.model))
+     const files=raw.split('```xml\n')
+     assert.equal(files.length,2)
+     const xml=files[1].split('\n```')[0]
+     assert(xml.startsWith('<?xml')&&xml.endsWith('</robot>')&&!/<!ENTITY|<!DOCTYPE/i.test(xml))
+     write(path.join(base,step.model),xml)
+   }
    const [start,...blocks]=raw.split('\n## ')
    const [title,q,...intro]=start.split('\n\n')
    assert(title.startsWith('# ')&&q.startsWith('**')&&q.endsWith('**')&&intro.join('').length>=45,id)
@@ -49,13 +57,11 @@ for(const slug of fs.readdirSync(path.join(root,'books'))){
    for(const [id,reason]of row.links||[])assert(units[id]&&reason&&row.id!==id)
  }
  if(plan.chapters)assert.deepEqual(plan.chapters.flatMap(k=>Object.keys(ch[k].toc)),plan.steps.map(x=>x.id))
- if(plan.track){
-   const {ids,goals}=plan.track
+ for(const {ids,goals} of [plan.track,...(plan.moreTracks||[])].filter(Boolean)){
    assert.equal(ids.length,goals.length)
    assert(ids.length&&new Set(ids).size===ids.length&&ids.every((id,i)=>units[id]&&goals[i]))
  }
- if(plan.deck){
-   const deck=plan.deck
+ for(const deck of [plan.deck,...(plan.moreDecks||[])].filter(Boolean)){
    assert(/^[a-z-]+$/.test(deck.prefix)&&deck.count>0)
    const rows=read(path.join(base,deck.prefix+'.tsv')).trim().split('\n').filter(s=>!s.startsWith('#'))
    deck.rows=rows.map(line=>{
@@ -73,6 +79,6 @@ for(const slug of fs.readdirSync(path.join(root,'books'))){
    assert(units[test[4]]&&test[1][test[2]]&&test[3])
  }
  assert.deepEqual(fs.readdirSync(folder).filter(f=>f.endsWith('.md')).sort(),plan.steps.map(x=>x.id+'.md').sort())
- write(path.join(base,'readings.js'),'const readingBook = '+JSON.stringify({start:plan.steps[0].id,order:plan.steps.map(x=>x.id),covered:plan.chapters||[],routeTitle:plan.routeTitle,routeIntro:plan.routeIntro,track:plan.track,deck:plan.deck,units,tests:plan.tests},null,1)+';')
+ write(path.join(base,'readings.js'),'const readingBook = '+JSON.stringify({start:plan.steps[0].id,order:plan.steps.map(x=>x.id),covered:plan.chapters||[],routeTitle:plan.routeTitle,routeIntro:plan.routeIntro,track:plan.track,deck:plan.deck,moreTracks:plan.moreTracks,moreDecks:plan.moreDecks,units,tests:plan.tests},null,1)+';')
  console.log(slug,Object.keys(units).length,'lessons',plan.tests.length,'checks')
 }

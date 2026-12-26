@@ -17,9 +17,15 @@ let n=0
 for(const [id,fig] of Object.entries(figures)){
   const [,lo,hi,value,step] = fig.param || ['',0,0,0,1]
   assert(lo<=value&&value<=hi&&step>0,id)
-  for(let i=0;i<=Math.round((hi-lo)/step);i++){
-    const [svg,caption] = fig.display(Number((lo+i*step).toFixed(8)))
+  const [,lo2,hi2,,step2]=fig.second||['',0,0,0,1]
+  for(let j=lo2;j<=hi2;j+=step2)for(let i=0;i<=Math.round((hi-lo)/step);i++){
+    const [svg,caption] = fig.display(Number((lo+i*step).toFixed(8)),j)
     assert(svg&&caption&&!/NaN|Infinity|undefined/.test(svg+caption),id+' step '+i)
+    if(id==='pencil'){
+      const match=caption.match(/工具点 \(([-\d.]+), ([-\d.]+)\)/)
+      const r=200*Math.cos(j*Math.PI/360),t=(lo+i*step+j/2)*Math.PI/180
+      assert(match&&Math.hypot(+match[1]-r*Math.cos(t),+match[2]-r*Math.sin(t))<.001)
+    }
     n++
   }
 }
@@ -32,7 +38,9 @@ const checks = [
   ['rotLog',180,'−1'],['rotLog',270,'主转角 90°'],['shift',90,'(0, 10)'],
   ['tangent',3,'0.6 m/s'],['lift',9,'3 mm/rad'],['screw',90,'15.708 mm'],
   ['screw',360,'62.832 mm'],['wrench',300,'-3 W'],['orbit',90,'(0, 0.2)'],
-  ['halfAngle',90,'0.707'],['halfAngle',180,'无定义']
+  ['halfAngle',90,'0.707'],['halfAngle',180,'无定义'],
+  ['pencil',30,'(86.603, 150)'],['axesPoint',90,'141.421'],['fkOrder',2,'(86.603, 150)'],
+  ['toolOffset',50,'质心'],['height',3,'988.709'],['fkError',90,'200 mm']
 ]
 for(const [id,value,needle] of checks){
   const result=figures[id].display(value).join(' ')

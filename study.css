@@ -104,3 +104,8 @@ footer{margin:0;padding:16px 3vw;font-size:13px;gap:15px}
 .recap div{margin-top:18px}.recap div p{font-size:16px}
 @media(max-width:600px){.path-card,.path-next{padding:12px 13px}.path-card a{gap:9px;font-size:15px}.path-card h2{font-size:20px}}
 @media print{.path-next{display:none}}
+
+/* Keep the visually hidden, accessible MathML copy within the page on mobile. */
+#view .katex .katex-mathml,#results .katex .katex-mathml{left:0;clip-path:inset(50%);overflow:hidden;width:1px}
+#demo .bar{gap:6px;margin:8px 0}
+#demo .bar button{font-size:13px;padding:5px 9px}

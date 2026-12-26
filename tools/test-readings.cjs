@@ -173,6 +173,48 @@ const url=slug=>new URL('books/'+slug+'/'+(file?'index.html':''),base).href
    await p.reload()
    assert.match(await p.innerText('.quiz'),/已掌握 26 张/)
    await fit()
+   await p.goto(root+'#quiz-4')
+   await p.waitForSelector('#flip')
+   assert.equal(await p.evaluate(()=>{
+     const d=decks.find(d=>d.chapter==='4')
+     for(const item of d.rows){
+       if(!V.textContent.includes(item.q))throw Error('missing '+item.i)
+       $('#flip').click()
+       if(!$('#back').textContent.includes(item.a))throw Error('answer '+item.i)
+       $('#ok').click()
+     }
+     return d.rows.length
+   }),10)
+   await p.goto(root+'#4.2/model')
+   await p.waitForSelector('#model[open]')
+   assert(await p.evaluate(()=>{
+     const doc=new DOMParser().parseFromString($('#model pre').textContent.trim(),'application/xml')
+     return !doc.querySelector('parsererror')&&doc.querySelectorAll('link').length===4&&doc.querySelectorAll('joint').length===3
+   }))
+   await p.waitForSelector('a[download][href="table_2r.urdf"]')
+   await fit()
+   await p.goto(root+'#4.4/code')
+   await p.waitForSelector('#code[open]')
+   assert.equal(await p.locator('[data-copy]').count(),3)
+   await p.goto(root+'#4.6')
+   await p.waitForFunction(()=>activeUnit==='4.6')
+   assert.equal(await p.locator('.lesson section:not(.check) details').count(),8)
+   await p.goto(root+'#4')
+   await p.waitForSelector('#demo button')
+   await p.click('#demo button:has-text("肘在右")')
+   assert.match(await p.innerText('#demo'),/工具角 90°/)
+   await p.click('#demo button:has-text("肘在上")')
+   assert.match(await p.innerText('#demo'),/工具角 0°/)
+   await p.click('.local-nav a[href="#4/quiz"]')
+   await p.waitForFunction(()=>location.hash==='#4/quiz')
+   assert.deepEqual(await p.locator('#demo input').evaluateAll(inputs=>inputs.map(x=>+x.value)),[90,-90])
+   for(const id of ['4','4.1','4.1.1','4.1.3','4.2','4.4']){
+     await p.waitForFunction(i=>activeUnit===i,id)
+     await p.click('.path-next a')
+   }
+   await p.waitForSelector('#assessment')
+   assert.equal(await p.locator('fieldset').count(),8)
+   await fit()
    console.log(width,books.length,'books',count,'lessons',figures,'figures',controls,'sliders',questions,'questions')
    await p.close()
  }
