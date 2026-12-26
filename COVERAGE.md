@@ -10,14 +10,14 @@
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | [自动机械与机器人轨迹规划](https://books.jcsun.cc/books/trajectory-planning/) | 69 | 79 | 0 | 0 | 0 | 0 | 0 | 69 | 148 |
 | [机器人操作的数学导论](https://books.jcsun.cc/books/robotic-manipulation/) | 0 | 0 | 1 | 0 | 26 | 10 | 147 | 27 | 184 |
-| [现代机器人学](https://books.jcsun.cc/books/modern-robotics/) | 0 | 0 | 136 | 38 | 11 | 6 | 87 | 147 | 278 |
+| [现代机器人学](https://books.jcsun.cc/books/modern-robotics/) | 0 | 0 | 176 | 26 | 10 | 5 | 61 | 186 | 278 |
 | [机器人学导论](https://books.jcsun.cc/books/craig-robotics/) | 0 | 0 | 1 | 18 | 24 | 13 | 71 | 25 | 127 |
 | [机器人学：建模、规划与控制](https://books.jcsun.cc/books/robotics-modelling/) | 0 | 0 | 1 | 0 | 28 | 17 | 209 | 29 | 255 |
 | [鲁棒控制精要](https://books.jcsun.cc/books/robust-control/) | 0 | 0 | 1 | 0 | 22 | 17 | 90 | 23 | 130 |
 | [系统与控制理论中的线性矩阵不等式](https://books.jcsun.cc/books/lmi-control/) | 0 | 0 | 1 | 0 | 17 | 10 | 28 | 18 | 56 |
 | [应用非线性控制](https://books.jcsun.cc/books/applied-nonlinear-control/) | 0 | 0 | 1 | 0 | 18 | 9 | 0 | 19 | 28 |
 | [时滞系统导论](https://books.jcsun.cc/books/time-delay-systems/) | 0 | 0 | 1 | 0 | 17 | 7 | 156 | 18 | 181 |
-| 合计 | 69 | 79 | 143 | 56 | 163 | 89 | 788 | 375 | 1387 |
+| 合计 | 69 | 79 | 183 | 44 | 162 | 88 | 762 | 414 | 1387 |
 
 ## 自动机械与机器人轨迹规划
 
@@ -501,46 +501,46 @@
 | [9.6](https://books.jcsun.cc/books/modern-robotics/#9.6) | Software | 精读 | 348 | 368 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-9.6) |
 | [9.7](https://books.jcsun.cc/books/modern-robotics/#9.7) | Notes and References | 精读 | 349 | 369 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-9.7) |
 | [9.8](https://books.jcsun.cc/books/modern-robotics/#9.8) | Exercises | 精读 | 350 | 370 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-9.8) |
-| [10](https://books.jcsun.cc/books/modern-robotics/#10) | Motion Planning | 章导读 | 355 | 375 | — |
-| [10.1](https://books.jcsun.cc/books/modern-robotics/#10.1) | Overview of Motion Planning | 仅定位 | 355 | 375 | — |
-| [10.1.1](https://books.jcsun.cc/books/modern-robotics/#10.1.1) | Types of Motion Planning Problems | 仅定位 | 356 | 376 | — |
-| [10.1.2](https://books.jcsun.cc/books/modern-robotics/#10.1.2) | Properties of Motion Planners | 仅定位 | 357 | 377 | — |
-| [10.1.3](https://books.jcsun.cc/books/modern-robotics/#10.1.3) | Motion Planning Methods | 仅定位 | 358 | 378 | — |
-| [10.2](https://books.jcsun.cc/books/modern-robotics/#10.2) | Foundations | 仅定位 | 360 | 380 | — |
-| [10.2.1](https://books.jcsun.cc/books/modern-robotics/#10.2.1) | Configuration Space Obstacles | 仅定位 | 360 | 380 | — |
-| [10.2.1.1](https://books.jcsun.cc/books/modern-robotics/#10.2.1.1) | A 2R Planar Arm | 补讲 | 360 | 380 | — |
-| [10.2.1.2](https://books.jcsun.cc/books/modern-robotics/#10.2.1.2) | A Circular Planar Mobile Robot | 补讲 | 361 | 381 | — |
-| [10.2.1.3](https://books.jcsun.cc/books/modern-robotics/#10.2.1.3) | A Polygonal Planar Mobile Robot That Translates | 补讲 | 361 | 381 | — |
-| [10.2.1.4](https://books.jcsun.cc/books/modern-robotics/#10.2.1.4) | A Polygonal Planar Mobile Robot That Translates and Rotates | 补讲 | 362 | 382 | — |
-| [10.2.2](https://books.jcsun.cc/books/modern-robotics/#10.2.2) | Distance to Obstacles and Collision Detection | 仅定位 | 364 | 384 | — |
-| [10.2.3](https://books.jcsun.cc/books/modern-robotics/#10.2.3) | Graphs and Trees | 仅定位 | 366 | 386 | — |
-| [10.2.4](https://books.jcsun.cc/books/modern-robotics/#10.2.4) | Graph Search | 仅定位 | 367 | 387 | — |
-| [10.2.4.1](https://books.jcsun.cc/books/modern-robotics/#10.2.4.1) | A* Search | 补讲 | 367 | 387 | — |
-| [10.2.4.2](https://books.jcsun.cc/books/modern-robotics/#10.2.4.2) | Other Search Methods | 补讲 | 369 | 389 | — |
-| [10.3](https://books.jcsun.cc/books/modern-robotics/#10.3) | Complete Path Planners | 仅定位 | 370 | 390 | — |
-| [10.4](https://books.jcsun.cc/books/modern-robotics/#10.4) | Grid Methods | 仅定位 | 371 | 391 | — |
-| [10.4.1](https://books.jcsun.cc/books/modern-robotics/#10.4.1) | Multi-Resolution Grid Representation | 仅定位 | 374 | 394 | — |
-| [10.4.2](https://books.jcsun.cc/books/modern-robotics/#10.4.2) | Grid Methods with Motion Constraints | 仅定位 | 375 | 395 | — |
-| [10.4.2.1](https://books.jcsun.cc/books/modern-robotics/#10.4.2.1) | Grid-Based Path Planning for a Wheeled Mobile Robot | 补讲 | 376 | 396 | — |
-| [10.4.2.2](https://books.jcsun.cc/books/modern-robotics/#10.4.2.2) | Grid-Based Motion Planning for a Robot Arm | 补讲 | 377 | 397 | — |
-| [10.5](https://books.jcsun.cc/books/modern-robotics/#10.5) | Sampling Methods | 摘要卡 | 380 | 400 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-10.5) |
-| [10.5.1](https://books.jcsun.cc/books/modern-robotics/#10.5.1) | The RRT Algorithm | 仅定位 | 381 | 401 | — |
-| [10.5.1.1](https://books.jcsun.cc/books/modern-robotics/#10.5.1.1) | Line 3: The Sampler | 补讲 | 382 | 402 | — |
-| [10.5.1.2](https://books.jcsun.cc/books/modern-robotics/#10.5.1.2) | Line 4: Defining the Nearest Node | 补讲 | 383 | 403 | — |
-| [10.5.1.3](https://books.jcsun.cc/books/modern-robotics/#10.5.1.3) | Line 5: The Local Planner | 补讲 | 384 | 404 | — |
-| [10.5.1.4](https://books.jcsun.cc/books/modern-robotics/#10.5.1.4) | Other RRT Variants | 补讲 | 384 | 404 | — |
-| [10.5.2](https://books.jcsun.cc/books/modern-robotics/#10.5.2) | The PRM Algorithm | 仅定位 | 386 | 406 | — |
-| [10.6](https://books.jcsun.cc/books/modern-robotics/#10.6) | Virtual Potential Fields | 仅定位 | 388 | 408 | — |
-| [10.6.1](https://books.jcsun.cc/books/modern-robotics/#10.6.1) | A Point in C-space | 仅定位 | 388 | 408 | — |
-| [10.6.2](https://books.jcsun.cc/books/modern-robotics/#10.6.2) | Navigation Functions | 仅定位 | 391 | 411 | — |
-| [10.6.3](https://books.jcsun.cc/books/modern-robotics/#10.6.3) | Workspace Potential | 仅定位 | 392 | 412 | — |
-| [10.6.4](https://books.jcsun.cc/books/modern-robotics/#10.6.4) | Wheeled Mobile Robots | 仅定位 | 393 | 413 | — |
-| [10.6.5](https://books.jcsun.cc/books/modern-robotics/#10.6.5) | Use of Potential Fields in Planners | 仅定位 | 394 | 414 | — |
-| [10.7](https://books.jcsun.cc/books/modern-robotics/#10.7) | Nonlinear Optimization | 仅定位 | 394 | 414 | — |
-| [10.8](https://books.jcsun.cc/books/modern-robotics/#10.8) | Smoothing | 仅定位 | 396 | 416 | — |
-| [10.9](https://books.jcsun.cc/books/modern-robotics/#10.9) | Summary | 仅定位 | 396 | 416 | — |
-| [10.10](https://books.jcsun.cc/books/modern-robotics/#10.10) | Notes and References | 仅定位 | 399 | 419 | — |
-| [10.11](https://books.jcsun.cc/books/modern-robotics/#10.11) | Exercises | 仅定位 | 400 | 420 | — |
+| [10](https://books.jcsun.cc/books/modern-robotics/#10) | Motion Planning | 精读 | 355 | 375 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-10) |
+| [10.1](https://books.jcsun.cc/books/modern-robotics/#10.1) | Overview of Motion Planning | 精读 | 355 | 375 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-10.1) |
+| [10.1.1](https://books.jcsun.cc/books/modern-robotics/#10.1.1) | Types of Motion Planning Problems | 精读 | 356 | 376 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-10.1.1) |
+| [10.1.2](https://books.jcsun.cc/books/modern-robotics/#10.1.2) | Properties of Motion Planners | 精读 | 357 | 377 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-10.1.2) |
+| [10.1.3](https://books.jcsun.cc/books/modern-robotics/#10.1.3) | Motion Planning Methods | 精读 | 358 | 378 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-10.1.3) |
+| [10.2](https://books.jcsun.cc/books/modern-robotics/#10.2) | Foundations | 精读 | 360 | 380 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-10.2) |
+| [10.2.1](https://books.jcsun.cc/books/modern-robotics/#10.2.1) | Configuration Space Obstacles | 精读 | 360 | 380 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-10.2.1) |
+| [10.2.1.1](https://books.jcsun.cc/books/modern-robotics/#10.2.1.1) | A 2R Planar Arm | 精读 | 360 | 380 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-10.2.1.1) |
+| [10.2.1.2](https://books.jcsun.cc/books/modern-robotics/#10.2.1.2) | A Circular Planar Mobile Robot | 精读 | 361 | 381 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-10.2.1.2) |
+| [10.2.1.3](https://books.jcsun.cc/books/modern-robotics/#10.2.1.3) | A Polygonal Planar Mobile Robot That Translates | 精读 | 361 | 381 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-10.2.1.3) |
+| [10.2.1.4](https://books.jcsun.cc/books/modern-robotics/#10.2.1.4) | A Polygonal Planar Mobile Robot That Translates and Rotates | 精读 | 362 | 382 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-10.2.1.4) |
+| [10.2.2](https://books.jcsun.cc/books/modern-robotics/#10.2.2) | Distance to Obstacles and Collision Detection | 精读 | 364 | 384 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-10.2.2) |
+| [10.2.3](https://books.jcsun.cc/books/modern-robotics/#10.2.3) | Graphs and Trees | 精读 | 366 | 386 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-10.2.3) |
+| [10.2.4](https://books.jcsun.cc/books/modern-robotics/#10.2.4) | Graph Search | 精读 | 367 | 387 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-10.2.4) |
+| [10.2.4.1](https://books.jcsun.cc/books/modern-robotics/#10.2.4.1) | A* Search | 精读 | 367 | 387 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-10.2.4.1) |
+| [10.2.4.2](https://books.jcsun.cc/books/modern-robotics/#10.2.4.2) | Other Search Methods | 精读 | 369 | 389 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-10.2.4.2) |
+| [10.3](https://books.jcsun.cc/books/modern-robotics/#10.3) | Complete Path Planners | 精读 | 370 | 390 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-10.3) |
+| [10.4](https://books.jcsun.cc/books/modern-robotics/#10.4) | Grid Methods | 精读 | 371 | 391 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-10.4) |
+| [10.4.1](https://books.jcsun.cc/books/modern-robotics/#10.4.1) | Multi-Resolution Grid Representation | 精读 | 374 | 394 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-10.4.1) |
+| [10.4.2](https://books.jcsun.cc/books/modern-robotics/#10.4.2) | Grid Methods with Motion Constraints | 精读 | 375 | 395 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-10.4.2) |
+| [10.4.2.1](https://books.jcsun.cc/books/modern-robotics/#10.4.2.1) | Grid-Based Path Planning for a Wheeled Mobile Robot | 精读 | 376 | 396 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-10.4.2.1) |
+| [10.4.2.2](https://books.jcsun.cc/books/modern-robotics/#10.4.2.2) | Grid-Based Motion Planning for a Robot Arm | 精读 | 377 | 397 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-10.4.2.2) |
+| [10.5](https://books.jcsun.cc/books/modern-robotics/#10.5) | Sampling Methods | 精读 | 380 | 400 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-10.5) |
+| [10.5.1](https://books.jcsun.cc/books/modern-robotics/#10.5.1) | The RRT Algorithm | 精读 | 381 | 401 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-10.5.1) |
+| [10.5.1.1](https://books.jcsun.cc/books/modern-robotics/#10.5.1.1) | Line 3: The Sampler | 精读 | 382 | 402 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-10.5.1.1) |
+| [10.5.1.2](https://books.jcsun.cc/books/modern-robotics/#10.5.1.2) | Line 4: Defining the Nearest Node | 精读 | 383 | 403 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-10.5.1.2) |
+| [10.5.1.3](https://books.jcsun.cc/books/modern-robotics/#10.5.1.3) | Line 5: The Local Planner | 精读 | 384 | 404 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-10.5.1.3) |
+| [10.5.1.4](https://books.jcsun.cc/books/modern-robotics/#10.5.1.4) | Other RRT Variants | 精读 | 384 | 404 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-10.5.1.4) |
+| [10.5.2](https://books.jcsun.cc/books/modern-robotics/#10.5.2) | The PRM Algorithm | 精读 | 386 | 406 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-10.5.2) |
+| [10.6](https://books.jcsun.cc/books/modern-robotics/#10.6) | Virtual Potential Fields | 精读 | 388 | 408 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-10.6) |
+| [10.6.1](https://books.jcsun.cc/books/modern-robotics/#10.6.1) | A Point in C-space | 精读 | 388 | 408 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-10.6.1) |
+| [10.6.2](https://books.jcsun.cc/books/modern-robotics/#10.6.2) | Navigation Functions | 精读 | 391 | 411 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-10.6.2) |
+| [10.6.3](https://books.jcsun.cc/books/modern-robotics/#10.6.3) | Workspace Potential | 精读 | 392 | 412 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-10.6.3) |
+| [10.6.4](https://books.jcsun.cc/books/modern-robotics/#10.6.4) | Wheeled Mobile Robots | 精读 | 393 | 413 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-10.6.4) |
+| [10.6.5](https://books.jcsun.cc/books/modern-robotics/#10.6.5) | Use of Potential Fields in Planners | 精读 | 394 | 414 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-10.6.5) |
+| [10.7](https://books.jcsun.cc/books/modern-robotics/#10.7) | Nonlinear Optimization | 精读 | 394 | 414 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-10.7) |
+| [10.8](https://books.jcsun.cc/books/modern-robotics/#10.8) | Smoothing | 精读 | 396 | 416 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-10.8) |
+| [10.9](https://books.jcsun.cc/books/modern-robotics/#10.9) | Summary | 精读 | 396 | 416 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-10.9) |
+| [10.10](https://books.jcsun.cc/books/modern-robotics/#10.10) | Notes and References | 精读 | 399 | 419 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-10.10) |
+| [10.11](https://books.jcsun.cc/books/modern-robotics/#10.11) | Exercises | 精读 | 400 | 420 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-10.11) |
 | [11](https://books.jcsun.cc/books/modern-robotics/#11) | Robot Control | 章导读 | 405 | 425 | — |
 | [11.1](https://books.jcsun.cc/books/modern-robotics/#11.1) | Control System Overview | 仅定位 | 406 | 426 | — |
 | [11.2](https://books.jcsun.cc/books/modern-robotics/#11.2) | Error Dynamics | 仅定位 | 407 | 427 | — |

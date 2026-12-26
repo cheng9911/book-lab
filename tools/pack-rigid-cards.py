@@ -1,4 +1,4 @@
-"""Build independent chapters 3–9 Anki decks with Python 3.10+ and genanki==0.13.1.
+"""Build independent chapters 3–10 Anki decks with Python 3.10+ and genanki==0.13.1.
 
 Edit chapter-specific *-cards.tsv files in books/modern-robotics by hand. For an
 updated chapter, advance its revision without changing the GUID namespace.
@@ -50,6 +50,8 @@ SPECS = (
          "工程书架::现代机器人学 · 闭链运动学精读", datetime(2026, 12, 26, 13, 20, tzinfo=timezone.utc)),
     Spec("9", "timing", 1926103439, 1926103440, "Book Lab Timing v1",
          "工程书架::现代机器人学 · 轨迹生成精读", datetime(2026, 12, 26, 13, 30, tzinfo=timezone.utc)),
+    Spec("10", "planning", 1926103441, 1926103442, "Book Lab Motion Planning v1",
+         "工程书架::现代机器人学 · 运动规划精读", datetime(2026, 12, 26, 15, 0, tzinfo=timezone.utc)),
     Spec("8", "dynamics", 1926103431, 1926103432, "Book Lab Open Chain Dynamics v1",
          "工程书架::现代机器人学 · 开链动力学精读", datetime(2026, 12, 26, 12, 0, tzinfo=timezone.utc)),
 )

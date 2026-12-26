@@ -53,7 +53,64 @@ for(const [id,fig] of Object.entries(figures)){
     n++
   }
 }
+// Chapter 10. Check both sides of contact boundaries and the graph state before termination.
+{
+  const at=(id,...x)=>figures[id].display(...x).join(' ')
+  const has=(id,x,expected)=>{const out=at(id,...x);for(const t of expected)assert.ok(out.includes(t),id+' '+x+' missing '+t)}
+  const half=Math.asin(1/30)*180/Math.PI
+  for(const s of [-1,1]){
+    has('turnSweep',[5+s*half],['不能通过'])
+    has('turnSweep',[5+s*(half+.001)],['此刻分离'])
+    has('turnSweep',[5+s*5],['此刻分离'])
+  }
+  has('turnSweep',[5],['-30 mm'])
+  has('diskGate',[.81,0],['只看路标会误放行','接触或穿柱'])
+  has('diskGate',[1,15],['0.144 m','净空不足'])
+  has('diskGate',[1,14],['满足净空'])
+  const cm=100*(2/Math.hypot(2,.7)-.8)
+  has('diskGate',[1,cm],['净空不足'])
+  has('astarRetry',[2,1],['暂计 6 s','B 5  ·  G 6'])
+  has('astarRetry',[3,1],['A 以 2 s 重新入队','暂计 6 s'])
+  has('astarRetry',[4,1],['暂计 5 s'])
+  has('astarRetry',[5,1],['返回 5 s','S → B → A → G'])
+  has('astarRetry',[4,0],['返回 6 s','S → A → G'])
+  has('waveGrid',[0],['已标记 1 / 71 格'])
+  has('waveGrid',[9],['左上角尚未到达'])
+  has('waveGrid',[10],['左上角 10 步'])
+  has('waveGrid',[14],['已标记 71 / 71 格','第 3 行第 3 列 14 步'])
+  has('stopReach',[.5,200],['停车角 0.0625 rad','角度余量 0.1375 rad'])
+  has('stopReach',[.8,160],['恰在限位停住'])
+  has('stopReach',[1,200],['仍有 0.447 rad/s'])
+  has('treeGrow',[2],['已插入 1 条边','-0.5 m','拒绝新边'])
+  has('treeGrow',[7],['已插入 6 条边','回溯路径总长 5.507 m'])
+  has('arcCheck',[45],['当前间隙 -0.1 m','弦最小 0.193 m'])
+  const delta=2*Math.asin(.05)*180/Math.PI
+  for(const s of [-1,1]){
+    has('arcCheck',[45+s*delta],['当前碰撞'])
+    has('arcCheck',[45+s*(delta+.01)],['当前分离'])
+  }
+  has('roadmap',[.843],['剩 6 条边','路长 4.408 m'])
+  for(const r of [1.1/Math.sqrt(1.7),.844,.95])has('roadmap',[r],['剩 4 条边','路长 5.651 m'])
+  has('potentialWell',[1,0],['总势 4，合力 8'])
+  has('potentialWell',[2,0],['总势 1.5，合力 0','平衡'])
+  has('potentialWell',[2,1],['合力 -1'])
+  has('potentialWell',[1,1],['总势 0，合力 0'])
+  has('pointPush',[90],['1.58、-1.58 N·m','总功率 -1.58 W'])
+  has('pointPush',[0],['0、0 N·m'])
+  // Virtual work test independent of the force and torque expressions.
+  const U=(x,y)=>1/((Math.cos(x)+.5*Math.cos(x+y)-.5)**2+(Math.sin(x)+.5*Math.sin(x+y))**2+.25**2)
+  for(const deg of [-140,-90,-35,0,20,90,140]){
+    const q=deg*Math.PI/180,h=1e-6
+    const power=(U(-h,q-2*h)-U(h,q+2*h))/(2*h)
+    const got=Number(at('pointPush',deg).match(/总功率 (-?[\d.]+) W/)[1])
+    assert.ok(Math.abs(power-got)<.00051,'pointPush virtual work '+deg)
+  }
+}
+
 const checks = [
+  ['passColumn',0,'1.222 m'],['passColumn',31,'分离'],['passColumn',32,'重叠'],
+  ['passColumn',50,'-0.5 m'],['passColumn',100,'1.222 m'],['cornerCut',1,'-150 mm'],
+  ['cornerCut',1.3,'刚好接触'],['cornerCut',1.4,'50 mm'],['cornerCut',1.5,'100 mm'],
   ['tool',20,'1.98'],['chain',3,'1 个自由度'],['four',45,'120 mm'],['seam',179,'−358'],
   ['reach',200,'一支解'],['reach',210,'没有实解'],['reach',0,'肩角任意'],['power',200,'6 W'],
   ['gear',20,'250 rad'],['roll',90,'56.569'],['schur',2,'半正定'],['delay',2,'-0.333'],

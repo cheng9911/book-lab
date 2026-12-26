@@ -63,6 +63,13 @@ const url=slug=>new URL('books/'+slug+'/'+(file?'index.html':''),base).href
        await p.goto(root+'#map-'+id)
        await p.waitForSelector('#view svg a[href="#'+id+'"]')
        assert(await p.locator('#view .route-row').count()>=1)
+       assert(await p.locator('#view svg a').evaluateAll(nodes=>nodes.every(a=>{
+         const box=a.querySelector('rect').getBBox()
+         return [...a.querySelectorAll('text')].every(t=>{
+           const b=t.getBBox()
+           return b.x>=box.x&&b.x+b.width<=box.x+box.width&&b.y>=box.y&&b.y+b.height<=box.y+box.height
+         })
+       })),id+' graph label outside its box')
        await fit()
      }
      await p.goto(root+'#test')
@@ -259,7 +266,7 @@ const url=slug=>new URL('books/'+slug+'/'+(file?'index.html':''),base).href
    await p.reload()
    assert.match(await p.innerText('.quiz'),/已掌握 28 张/)
    await fit()
-   for(const k of ['5','6','7','9']){
+   for(const [k,expected] of Object.entries({5:10,6:10,7:10,9:10,10:15})){
      await p.goto(root+'#chapter-'+k)
      await p.waitForFunction(k=>activeUnit===k,k)
      const chapter=await p.evaluate(k=>sequence.filter(i=>units[i].k===k),k)
@@ -269,7 +276,7 @@ const url=slug=>new URL('books/'+slug+'/'+(file?'index.html':''),base).href
        await p.click('.path-next a')
      }
      await p.waitForSelector('#assessment')
-     assert.equal(await p.locator('fieldset').count(),10)
+     assert.equal(await p.locator('fieldset').count(),expected)
      await p.goto(root+'#quiz-'+k)
      await p.waitForSelector('#flip')
      await p.evaluate(ids=>{
@@ -285,7 +292,7 @@ const url=slug=>new URL('books/'+slug+'/'+(file?'index.html':''),base).href
      assert((await p.innerText('.quiz')).includes('已掌握 '+chapter.length+' 张'))
      await fit()
    }
-   for(const id of ['5.6','6.2.1','7.2','9.4.1']){
+   for(const id of ['5.6','6.2.1','7.2','9.4.1','10.5.2']){
      await p.goto(root+'#'+id+'/code')
      await p.waitForSelector('#code[open]')
      assert.equal(await p.locator('[data-copy]').count(),3)
@@ -296,6 +303,17 @@ const url=slug=>new URL('books/'+slug+'/'+(file?'index.html':''),base).href
    for(const [mm,t] of [[100,0],[120,0.1],[150,0.25]]){
      await p.click('#demo button:has-text("'+mm+' mm")')
      assert((await p.innerText('#demo .result')).includes('匀速 '+t+' s'))
+   }
+   await p.goto(root+'#10.11')
+   await p.waitForFunction(()=>activeUnit==='10.11')
+   assert.equal(await p.locator('.lesson section:not(.check) details').count(),18)
+   await p.click('#unfold')
+   await fit()
+   await p.goto(root+'#10.8/demo')
+   await p.waitForSelector('#demo button')
+   for(const [name,height] of [['原折线','0.65 m'],['曲线相切','0.8 m'],['留 50 mm','0.85 m']]){
+     await p.click('#demo button:has-text("'+name+'")')
+     assert((await p.innerText('#demo .result')).includes(height))
    }
    await p.goto(root+'#11.4')
    await p.waitForSelector('.summary-card')

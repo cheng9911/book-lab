@@ -207,7 +207,21 @@ function topicGraph(id){
  const u=units[id],links=u.links.length?u.links:c[id].l.map(x=>[x,c[x].t])
  const nodes=links.map(([key,reason],j)=>({key,reason,y:40+62*j}))
  const h=nodes.length*62+18
- const node=(key,x,y,main)=>`<a href="#${main?'':'map-'}${key}"><rect x="${x-93}" y="${y-22}" width="186" height="44" rx="9" fill="${main?'#00695b':'#e2efe9'}"/><text x="${x}" y="${y+5}" text-anchor="middle" fill="${main?'#fff':'#163e3a'}" font-size="${Math.min(16,159/(deep(key)?units[key].title.length+2:9))}">${key} ${esc(deep(key)?units[key].title:c[key].t)}</text></a>`
+ const node=(key,x,y,main)=>{
+   const title=deep(key)?units[key].title:c[key].t
+   const words=key+' '+title
+   const width=t=>Array.from(t).reduce((n,c)=>n+(/[ -~]/.test(c)?.68:1),0)
+   const wide=width(words)>12
+   let lines=[words]
+   if(wide){
+     const split=[...words].map((_,i)=>i).filter(i=>i>key.length&&!/[A-Za-z0-9]$/.test(words[i-1])&&!/^[，、。？·]/.test(words[i]))
+       .sort((i,j)=>Math.abs(width(words.slice(0,i))-width(words)/2)-Math.abs(width(words.slice(0,j))-width(words)/2))[0]
+     if(split)lines=[words.slice(0,split),words.slice(split)]
+   }
+   const size=Math.min(16,171/Math.max(...lines.map(width)))
+   const rows=lines.map((s,i)=>`<text x="${x}" y="${y+5+(2*i+1-lines.length)*9}" text-anchor="middle" fill="${main?'#fff':'#163e3a'}" font-size="${size}">${esc(s)}</text>`).join('')
+   return `<a href="#${main?'':'map-'}${key}" aria-label="${esc(words)}"><rect x="${x-93}" y="${y-22}" width="186" height="44" rx="9" fill="${main?'#00695b':'#e2efe9'}"/>${rows}</a>`
+ }
  return `<div class="crumb">知识图谱 · ${esc(ch[u.k].t)}</div><h1>§${id}　${u.title}</h1>
  <svg viewBox="0 0 460 ${h}" aria-label="关联知识点">${nodes.map(n=>`<line x1="100" y1="${h/2}" x2="360" y2="${n.y}" stroke="#9dbcb0" stroke-width="2"/>`).join('')}${node(id,100,h/2,true)}${nodes.map(n=>node(n.key,360,n.y,false)).join('')}</svg>
  <p>${u.question}</p>${u.intro}${jump(id,'阅读全文')}<h2>沿关联问题继续</h2>${links.map(([k,r])=>`<a class="route-row" href="#${k}"><b>§${k}　${esc(r)} · ${kind(k)}</b>${esc(deep(k)?units[k].question:c[k].q)}</a>`).join('')}${c[id]?'<h2>原概念卡关联</h2>'+tags(c[id].l):''}`

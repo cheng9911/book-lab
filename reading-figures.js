@@ -474,6 +474,223 @@ const readingFigures=(()=>{
     return [frame9('进度速度 / s⁻¹','进度 0 至 1',true)+curve9(x=>sqrt(cap9(x)),94,gold)+curve9(optimal,94,sea)+dot([37+450*s,185-94*optimal(s)],ink,5)+label(469,19,'橙 · 约束上界',gold,15,'end'),
      '绿色轨迹速率 '+fmt(optimal(s))+' s⁻¹，局部上界 '+fmt(sqrt(cap9(s)))+' s⁻¹。'+(s===.5?'此处相切，允许加速度只有零。':s<.218834||s>.5&&s<.781166?'沿上界加速。':'沿下界减速。')]}
  }
+ // The same vehicle appears first in physical space, then as its centre in the expanded obstacle map.
+ data.passColumn={title:'慢慢走这条直线，车身还会碰到立柱吗？',param:['直线进度',0,100,50,1,'%'],
+   presets:[['停在起点',0],['接近立柱',31],['经过正中',50],['停在终点',100]],display:i=>{
+    const x=4*i/100-2,clear=hypot(x,.3)-.8,limit=sqrt(.55)
+    const p=x=>[255+88*x,105],O=[255,131.4],C=p(x),col=clear<=0?gold:sea
+    const svg=dot(O,ink,.45*88,'#cadad4')+line(p(-2),p(2),sea,3)+
+     line(p(-limit),p(limit),gold,6)+line(O,C,ink,2,'3 4')+
+     '<circle cx="'+C[0]+'" cy="105" r="30.8" stroke="'+col+'" stroke-width="3" fill="'+col+'" fill-opacity=".21"/>'+
+     dot(C,col,4)+label(79,56,'S · −2 m')+label(431,56,'G · 2 m')+
+     label(255,21,'车心横坐标 '+fmt(x)+' m',col,17)+
+     panel(33,182,212,38,clear<=0?'车身与立柱重叠':'车身与立柱分离',col)+panel(256,182,222,38,'净间隙 '+fmt(clear)+' m',col)
+    return [svg,'俯视图等比例。灰色为立柱，活动圆为小车。车心走到橙色线段上时无法通过。当前两心相距 '+fmt(clear+.8)+' m，车身与柱子半径合计 0.8 m。']
+   }}
+ data.cornerCut={title:'折线能通，换成二次曲线还能通过吗？',param:['控制点高度 h',.3,1.5,1,.01,' m'],
+   presets:[['原折线',1],['曲线相切',1.3],['留 50 mm',1.4],['留 100 mm',1.5]],display:h=>{
+    const q=(x,y)=>[249+81*x,150-81*y],S=q(-2,.3),G=q(2,.3),W=q(0,h)
+    const poly=2*h/hypot(2,h-.3)-.8,curve=(h+.3)/2-.8
+    const offset=d=>fmt(1000*d)+' mm'
+    const result=d=>d < -1e-9?'侵入禁区':d<=1e-9?'刚好接触，不通过':d<.05-1e-9?'分离，余量不足':'满足 50 mm 余量'
+    const trace=Array.from({length:101},(_,i)=>q(.04*i-2,.3+2*(h-.3)*i*(100-i)/10000))
+    return [dot(q(0,0),pale,81*.8,'#eef4f1')+path([S,W,G],sea,3)+path(trace,gold,4)+dot(S,ink,4)+dot(G,ink,4)+dot(W,sea,5)+dot(trace[50],gold,4)+
+     label(31,130,'S')+label(466,130,'G')+label(249,181,'车心禁区',muted)+
+     label(81,25,'折线净间隙',sea)+label(81,48,offset(poly),sea,18)+label(426,25,'曲线净间隙',gold)+label(426,48,offset(curve),gold,18)+
+     label(34,211,'单位 m',muted,15,'start')+label(483,211,'等比例俯视图',muted,15,'end'),
+     '绿色折线经过控制点，'+result(poly)+'。橙色曲线的中点高度为 '+fmt(curve+.8)+' m，'+result(curve)+'。灰圆已包括车身半径，图中线条表示车心。']
+   }}
+ // Chapter 10. Geometry is computed in metres before the equal-axis map transform.
+ {
+  const rust='#a13b2a',wash='#fff0e1',mist='#e2f1ea'
+  const circle10=([x,y],r,fill,col='none',w=1,dash='')=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+fill+'" stroke="'+col+'" stroke-width="'+w+'" stroke-dasharray="'+dash+'"/>'
+  const arrow10=(a,b,c=sea,w=3,r=8)=>{
+    const t=atan2(b[1]-a[1],b[0]-a[0])
+    const flank=u=>[b[0]-r*cos(t+u),b[1]-r*sin(t+u)]
+    return line(a,b,c,w)+path([flank(.52),b,flank(-.52)],c,w)
+  }
+  const note10=(y,t,c=ink)=>label(406,y,t,c,16)
+  const box10=(y,t,c=sea)=>panel(311,y,190,38,t,c)
+  const map10=([x,y])=>[155+64*x,134-64*y]
+  const pin10=(p,t,c=ink,off=-13)=>dot(map10(p),c,5)+label(map10(p)[0],map10(p)[1]+off,t,c,15)
+  const wall10=(r=.8)=>circle10(map10([0,0]),r*64,wash,gold,1.5,'4 3')+circle10(map10([0,0]),.45*64,'#e5c4a1')+dot(map10([0,0]),gold,2)
+  const sep10=(a,b)=>hypot(b[0]-a[0],b[1]-a[1])
+  const foot10=(a,b)=>{
+    const x=b[0]-a[0],y=b[1]-a[1],t=Math.max(0,Math.min(1,-(a[0]*x+a[1]*y)/(x*x+y*y||1)))
+    return [a[0]+x*t,a[1]+y*t]
+  }
+  const S10=[-2,.3],G10=[2,.3],W10=[0,1]
+  data.turnSweep={title:'转板扫碰 · 两端分离，中间会怎样',param:['板的朝向',0,10,5,.01,'°'],presets:[['起始',0],['刚接近',3.08],['已碰撞',3.1],['正中',5],['终点',10]],display:a=>{
+    const p=([x,y])=>[255+196*x,66-196*y],o=p([0,0]),post=p([.9*cos(5*rad),.9*sin(5*rad)])
+    const end=(r,angle)=>p([r*cos(angle*rad),r*sin(angle*rad)])
+    const edge=Math.asin(1/30)/rad,gap=900*abs(sin((5-a)*rad))-30,hit=gap<=1e-10,c=hit?rust:sea
+    const x=t=>55+40*t
+    return [line(end(-1,0),end(1,0),pale,1.5,'4 3')+line(end(-1,10),end(1,10),pale,1.5,'4 3')+
+     '<rect x="59" y="62.08" width="392" height="7.84" transform="rotate('+(-a)+' 255 66)" fill="'+c+'"/>'+dot(o,ink,4)+
+     circle10(post,1.96,gold,'white',.7)+circle10(post,8,'none',gold,1.4)+line([post[0],post[1]-8],[post[0],23],gold,1.2)+label(421,17,'细柱',gold,15)+
+     label(255,124,(hit?'接触或重叠':'分离')+' · 横向余量 '+fmt(gap)+' mm',c,17)+
+     line([55,157],[455,157],pale,10)+
+     '<rect x="'+x(5-edge)+'" y="151" width="'+80*edge+'" height="12" fill="'+rust+'"/>'+
+     dot([x(a),157],ink,5,ink)+[0,5-edge,5+edge,10].map(t=>label(x(t),186,+t.toFixed(2)+'°',muted,15)).join('')+
+     label(255,218,'深色带 · 接触或重叠的角度范围',rust,15),
+     '板长 2 m、宽 40 mm，柱半径 10 mm。空心圈标出细柱位置，虚线为两端板中线。碰撞区间约 3.09° 至 6.91°。当前横向余量 '+fmt(gap)+' mm，'+(hit?'不能通过。':'此刻分离，整段转动仍会碰柱。')]
+  }}
+  data.diskGate={title:'圆盘绕柱 · 最近点在路标之前',param:['路标 W 高度',.3,1.5,1,.01,' m'],second:['要求净空',0,20,15,1,' cm'],presets:[['直行',.3,0],['只查路标',.81,0],['原路线',1,15],['抬高',1.1,15]],display:(y,b=15)=>{
+    const w=[0,y],f=foot10(S10,w),gap=hypot(...f)-.8,ok=gap>b/100+1e-12,c=ok?sea:rust
+    return [circle10(map10([0,0]),64*(.8+b/100),'none',muted,1.2,'3 4')+wall10()+
+     path([S10,w,G10].map(map10),c,3)+line(map10([0,0]),map10(f),ink,1.7,'3 3')+
+     circle10(map10(f),.35*64,'none',c,1.8)+pin10(S10,'S')+pin10(G10,'G')+pin10(w,'W',ink,-15)+dot(map10(f),c,3)+
+     label(156,221,'圆柱 0.45 m · 小车 0.35 m',muted,15)+note10(32,'W 点间隙 '+fmt(y-.8)+' m')+
+     box10(49,'全段 '+fmt(gap)+' m',ok?sea:gold)+note10(118,'须大于 '+fmt(b/100)+' m',muted)+
+     box10(136,ok?'满足净空':gap<=0?'接触或穿柱':'净空不足',ok?sea:gold)+note10(205,'路长 '+fmt(2*sep10(S10,w))+' m'),
+     '最小间隙 '+fmt(gap)+' m。图中空心圆是第一段最近处的车身，另一侧对称。'+(ok?'全线满足严格净空要求。':y-.8>b/100+1e-12?'只看路标会误放行。':'路标本身也未通过检查。')]
+  }}
+  data.astarRetry={title:'A* 回放 · 重开节点能省多少',param:['出队次数',0,5,4,1,' 次'],second:['允许重开',0,1,1,1,''],presets:[['发现 G',2,1],['关闭 A',4,0],['重开 A',3,1],['更新 G',4,1],['终点出队',5,1]],display:(k,reopen=1)=>{
+    const nodes={S:[36,114],A:[145,43],B:[145,185],G:[258,43]},edges=[['S','A',3],['S','B',1],['B','A',1],['A','G',3]]
+    const g={S:0},h={S:0,A:0,B:4,G:0},pred={},paths={S:['S']},open=['S'],closed=new Set(),order=[]
+    const sort=()=>open.sort((a,b)=>g[a]+h[a]-g[b]-h[b])
+    let done=false
+    for(let i=0;i<k&&open.length;i++){
+      const u=open.shift()
+      order.push(u);closed.add(u)
+      if(u==='G'){done=true;break}
+      for(const [a,b,w] of edges)if(a===u&&g[u]+w<(g[b]??Infinity)&&(!closed.has(b)||reopen)){
+        g[b]=g[u]+w;pred[b]=u;paths[b]=[...paths[u],b];closed.delete(b)
+        if(!open.includes(b))open.push(b)
+      }
+      sort()
+    }
+    const route=paths.G||[]
+    let svg=''
+    for(const [a,b,w] of edges){
+      const [x,y]=nodes[a],[u,v]=nodes[b],l=hypot(x-u,y-v),at=d=>[x+d*(u-x)/l,y+d*(v-y)/l]
+      const on=route.some((p,i)=>p===a&&route[i+1]===b)
+      svg+=arrow10(at(18),at(l-20),on?sea:pred[b]===a?muted:pale,on?4:2,9)
+    }
+    svg+=label(78,66,'3')+label(78,176,'1')+label(164,119,'1')+label(202,31,'3')
+    for(const [a,p] of Object.entries(nodes)){
+      const c=a===order.at(-1)?gold:closed.has(a)?muted:open.includes(a)?sea:pale
+      svg+=circle10(p,17,closed.has(a)?'#f4f5f3':'white',c,2.5)+label(p[0],p[1]+6,a,ink,17)
+    }
+    const key=open.map(a=>a+' '+(g[a]+h[a])).join('  ·  ')||'空'
+    return [svg+label(143,222,'边权 / s · 有向图',muted,15)+box10(10,reopen?'允许重开':'永久关闭',reopen?sea:gold)+
+     note10(75,'已取出',muted)+note10(99,order.join(' → ')||'尚未开始')+note10(133,'待选节点与 f',muted)+note10(155,key)+
+     box10(175,g.G==null?'尚未发现目标':(done?'返回 ':'暂计 ')+g.G+' s',done&&g.G===5?sea:gold),
+     '仅 B 的启发值是 4 s，其余均为零。'+(done?'返回 '+g.G+' s，'+route.join(' → ')+'。'+(reopen?'更低代价已传到 G。':'B 到 A 的改进被跳过，第四次出队即结束。'):order.length===3?(reopen?'A 以 2 s 重新入队，下一轮才能改善 G。':'A 已关闭，代价 2 s 的前缀无法继续。'):g.G!=null?'已发现 G，暂计 '+g.G+' s。等 G 以最小有效键出队再停止。':'橙圈是刚取出的节点。按累计代价与启发值之和 f 排序。')]
+  }}
+  data.waveGrid={title:'反向波前 · 哪些格已经能回到目标',param:['扩张层数',0,14,10,1,' 层'],presets:[['目标',0],['第一圈',1],['左上角',10],['全覆盖',14]],display:n=>{
+    const rows=['...............','.####....###...','...##....###...','...##..........','...##....#####.','..###....#####.','.........#####.']
+    const d=rows.map(r=>[...r].map(c=>c==='#'?-1:null)),q=[[3,7]]
+    d[3][7]=0
+    for(let i=0;i<q.length;i++){
+      const [r,c]=q[i]
+      if(d[r][c]>=n)continue
+      for(const [a,b] of [[r,c-1],[r,c+1],[r-1,c],[r+1,c]]){
+        if(d[a]?.[b]!==null)continue
+        d[a][b]=d[r][c]+1;q.push([a,b])
+      }
+    }
+    let s=''
+    d.forEach((r,i)=>r.forEach((v,j)=>{
+      const col=v===-1?muted:v===null?'#f1f4f3':v===0?gold:v===n?sea:mist
+      const x=52+27*j,y=7+27*i
+      s+='<rect x="'+x+'" y="'+y+'" width="26" height="26" fill="'+col+'"/>'
+      if(v!=null&&v>=0)s+=label(x+13,y+18,v,col===mist?ink:'white',15)
+    }))
+    return [s+label(255,220,'橙色 0 为目标 · 已标记 '+q.length+' / 71 格',ink,16),
+     '四邻域每步费用为 1。深灰为障碍，浅灰尚未标记。'+(d[0][0]===null?'左上角尚未到达。':'左上角 '+d[0][0]+' 步。')+(d[2][2]===null?'继续扩张到第 14 层，查看第 3 行第 3 列。':'第 3 行第 3 列 '+d[2][2]+' 步。沿分值每步减 1 的邻格回到目标。')]
+  }}
+  data.stopReach={title:'相平面 · 来得及在限位前停住吗',param:['初速度',0,1.2,1,.01,' rad/s'],second:['角度限位',100,300,200,10,' mrad'],presets:[['初速减半',.5,200],['刚好停住',.8,160],['越过限位',1,200]],display:(v,m=200)=>{
+    const limit=m/1000,end=v*v/4,hit=end>limit+1e-12,edge=abs(end-limit)<1e-12
+    const pt=w=>[42+690*(end-w*w/4),177-117*w],l=42+690*limit,c=hit?rust:sea
+    return [line([42,177],[301,177],pale,2)+line([42,177],[42,27],pale,2)+line([l,34],[l,177],gold,2,'5 4')+
+     path(Array.from({length:61},(_,i)=>pt(v*(1-i/60))),c,3)+dot(pt(v),ink,4)+dot(pt(0),c,5)+
+     (hit?dot(pt(sqrt(v*v-4*limit)),gold,4):'')+label(34,21,'角速度 / (rad/s)',ink,15,'start')+
+     label(28,183,'0',muted,15)+label(l,199,limit+'',gold,14)+label(171,220,'关节角 / rad',ink,15)+
+     box10(22,'停下时 '+Number(end.toFixed(5))+' rad',hit?gold:sea)+note10(90,'用时 '+fmt(v/2)+' s')+
+     note10(120,'限位 '+limit+' rad',gold)+box10(144,edge?'恰在限位停住':hit?'无法及时停住':'有制动余量',edge||hit?gold:sea),
+     '从零角以 2 rad/s² 的最大减速度制动，停车角 '+Number(end.toFixed(5))+' rad。'+(hit?'到限位时仍有 '+fmt(sqrt(v*v-4*limit))+' rad/s，后半段只是假设没有挡块的延长线。':edge?'理论上刚好停住，余量为零。':'角度余量 '+Number((limit-end).toFixed(5))+' rad。')]
+  }}
+  data.treeGrow={title:'RRT · 逐次尝试绕过立柱',param:['取样轮次',0,7,2,1,''],presets:[['第一次',1],['拒绝',2],['绕行',4],['抵达',7]],display:n=>{
+    const samples=[G10,G10,[-1,1.2],W10,[1,1.2],G10,G10],names=['G','G','A','W','B','G','G']
+    const tree=[{p:S10,id:'S',cost:0}],ids=['X','', 'A','W','B','P','G']
+    let svg=wall10(),msg='起点已放入树。',detail='等待取样',fail=false
+    for(let i=0;i<n;i++){
+      const sample=samples[i],src=tree.reduce((a,b)=>sep10(a.p,sample)<=sep10(b.p,sample)?a:b)
+      const r=sep10(src.p,sample),f=Math.min(1,1.2/r),p=src.p.map((x,j)=>x+f*(sample[j]-x))
+      const gap=hypot(...foot10(src.p,p))-.8
+      fail=gap<=0
+      if(i===n-1)svg+=circle10(map10(sample),11,'none',gold,1.8,'3 2')+line(map10(src.p),map10(sample),muted,1,'4 4')
+      svg+=line(map10(src.p),map10(p),fail?rust:sea,fail?3:3.4,fail?'5 4':'')
+      if(!fail)tree.push({p,id:ids[i],cost:src.cost+sep10(src.p,p)})
+      else svg+=dot(map10(p),rust,4)
+      detail='样本 '+names[i]+' · 最近 '+src.id
+      msg=detail+'。本段最小间隙 '+fmt(gap)+' m，'+(fail?'穿柱，拒绝本次扩展。':'加入 '+ids[i]+'。')
+    }
+    if(n<7)svg+=pin10(G10,'G',gold,25)
+    for(const node of tree)svg+=pin10(node.p,node.id,ink,node.id==='G'?25:node.id==='X'?23:-13)
+    return [svg+label(155,221,'橙色虚圈为本轮样本',muted,15)+note10(32,detail)+
+     box10(50,n?(fail?'拒绝新边':n===7?'目标已接通':'接受新边'):'初始化',fail?gold:sea)+
+     note10(121,'已插入 '+(tree.length-1)+' 条边')+note10(150,'树有 '+tree.length+' 个节点')+
+     box10(171,'累计 '+fmt(tree.at(-1).cost)+' m'),
+     msg+(n===7?'回溯路径总长 '+fmt(tree.at(-1).cost)+' m。':'单步至多 1.2 m，累计值为根到最新成功节点的距离。')]
+  }}
+  data.arcCheck={title:'局部运动 · 左转圆弧与弦',param:['左转进度',0,90,45,1,'°'],presets:[['起点',0],['半程',45],['终点',90]],display:a=>{
+    const pt=(x,y)=>[56+159*x,190-159*y],turn=t=>pt(sin(t),1-cos(t)),u=a*rad
+    const foot=pt(.5,.5),post=turn(PI/4),p=turn(u),gap=2*abs(sin((u-PI/4)/2))-.1,hit=gap<=1e-12
+    return [path([pt(0,0),pt(1,0),pt(1,1)],pale,1.2)+line(pt(0,0),pt(1,1),muted,2,'5 4')+
+     line(foot,post,muted,1.5,'3 3')+circle10(post,15.9,wash,gold,1.5)+
+     path(Array.from({length:91},(_,i)=>turn(i*rad)),pale,3)+path(Array.from({length:a+1},(_,i)=>turn(i*rad)),sea,4)+
+     dot(foot,muted,3)+dot(p,hit?rust:sea,5)+arrow10(p,[p[0]+22*cos(u),p[1]-22*sin(u)],ink,2,7)+
+     label(40,208,'起点',ink,15)+label(251,37,'终点',ink,15)+label(137,220,'半径 1 m · 逆时针',muted,15)+
+     box10(20,'当前 '+fmt(gap)+' m',hit?gold:sea)+note10(89,'圆弧最小 −0.1 m',rust)+note10(123,'弦最小 0.193 m',muted)+
+     box10(149,hit?'当前碰撞':'当前分离',hit?gold:sea),
+     '实际轨迹当前间隙 '+fmt(gap)+' m。圆障碍半径 0.1 m，圆心位于转弯半程。虚线弦没有碰障，真实圆弧却经过圆心。箭头表示车头方向。']
+  }}
+  data.roadmap={title:'PRM · 车身变宽后哪些边失效',param:['构型禁区半径',.8,.95,.85,.001,' m'],presets:[['原车',.8],['刚好还能走',.843],['两边失效',.844],['加宽后',.85]],display:r=>{
+    const p={S:S10,X:[-1.1,.3],A:[-1,1.2],W:W10,B:[1,1.2],Y:[1.1,.3],G:G10}
+    const clear=hypot(...foot10(p.X,p.W)),short=clear>r+1e-12
+    const route=short?'SXWYG':'SXAWBYG'
+    let svg=wall10(r),len=0
+    for(const edge of ['SX','XA','AW','WB','BY','YG','XW','WY']){
+      const a=p[edge[0]],b=p[edge[1]],live=hypot(...foot10(a,b))>r+1e-12,on=route.includes(edge)
+      svg+=line(map10(a),map10(b),!live?rust:on?sea:pale,on?4:2,live?'':'4 4')
+      if(on)len+=sep10(a,b)
+    }
+    for(const [id,q] of Object.entries(p))svg+=pin10(q,id,ink,'XY'.includes(id)?24:-13)
+    return [svg+label(152,222,'实线通行 · 虚线失效',muted,15)+box10(17,short?'六条边有效':'两条边失效',short?sea:gold)+
+     note10(83,'W 的度数 '+(short?4:2))+note10(115,'车半径 '+fmt(r-.45)+' m')+
+     box10(138,'路长 '+fmt(len)+' m')+note10(208,route.split('').join(' · ')),
+     'XW 与 WY 的最小中心距约 '+clear.toFixed(5)+' m。'+(short?'从 X 可直接到 W。':'五个路标仍自由，但须经 A 和 B 绕行。')+'不含两条接入边，路网剩 '+(short?6:4)+' 条边。']
+  }}
+  data.potentialWell={title:'势场 · 为什么会停在目标以外',param:['当前位置 q',.7,3.3,2,.01,''],second:['截断远处斥力',0,1,0,1,''],presets:[['目标处',1,0],['原平衡点',2,0],['截断后',2,1],['新平衡点',1,1]],display:(q,cut=0)=>{
+    const g=x=>cut?Math.max(0,1/x-1/.8):1/x
+    const P=x=>.5*(x-1)**2+4*g(x)**2
+    const F=1-q+8*g(q)/q**2,x=a=>30+(a-.7)*102,y=a=>180-18*a
+    const eq=cut?1:2
+    return [line([30,180],[300,180],pale,1.6)+line([30,180],[30,22],pale,1.6)+
+     line([x(1),180],[x(1),25],gold,1.6,'4 4')+line([x(eq),180],[x(eq),y(P(eq))],muted,1.5,'3 3')+
+     path(Array.from({length:261},(_,i)=>{const a=.7+i/100;return [x(a),y(P(a))]}),sea,3)+
+     circle10([x(eq),y(P(eq))],7,'white',sea,2)+dot([x(q),y(P(q))],ink,3,ink)+
+     label(168,22,'总势 P · 无量纲',ink,15)+label(x(1),202,'1',gold)+label(x(2),202,'2',muted)+label(x(3),202,'3',muted)+
+     label(164,222,'位置 q · 虚线为目标',muted,14)+box10(14,cut?'斥力范围 0.8':'斥力无截断',cut?sea:gold)+
+     note10(81,'总势 '+fmt(P(q)))+note10(113,'合力 '+fmt(F))+box10(132,abs(F)<1e-10?'平衡':F>0?'向右 →':'← 向左')+note10(202,'稳定位置 '+eq),
+     '当前总势 '+fmt(P(q))+'，合力 '+fmt(F)+'。'+(cut?'距离达到 0.8 后斥力消失，最低点回到目标 1。':'目标 1 处仍有排斥，最低点在 2。')+'黑点表示当前位置，空心圈表示稳定位置。']
+  }}
+  data.pointPush={title:'控制点排斥 · 同一股力传到两个关节',param:['肘角',-140,140,90,1,'°'],presets:[['反向',-90],['伸直',0],['原姿态',90]],display:q=>{
+    const a=q*rad,x=1+.5*cos(a),y=.5*sin(a),d=hypot(x-.5,y,.25),k=2/d**4
+    const fx=k*(x-.5),fy=k*y,t=x*fy-y*fx,u=(x-1)*fy-y*fx
+    const p=(x,y)=>[36+x*141,115-y*141],o=p(0,0),e=p(1,0),w=p(x,y),b=p(.5,0)
+    const n=hypot(fx,fy),tip=[w[0]+32*fx/n,w[1]-32*fy/n]
+    return [path(Array.from({length:141},(_,i)=>p(1+.5*cos((2*i-140)*rad),.5*sin((2*i-140)*rad))),pale,1.5)+
+     line(o,e,sea,8)+line(e,w,sea,8)+line(b,w,gold,1.5,'4 4')+dot(o,ink,6)+dot(e,ink,6)+
+     circle10(b,5,wash,gold,2)+arrow10(w,tip,gold,3)+dot(w,ink,5)+label(36,143,'肩')+
+     label(179,q<0?96:144,'肘')+label(108,q<0?96:144,'障碍投影',gold,14)+label(151,220,'平面投影 · 橙箭头只示力的方向',muted,14)+
+     note10(35,'点距 '+fmt(d)+' m')+box10(53,'肩 '+fmt(t)+' N·m')+box10(103,'肘 '+fmt(u)+' N·m',gold)+
+     note10(170,'竖向力 '+fmt(.25*k)+' N')+note10(201,'总功率 '+fmt(t+2*u)+' W'),
+     '点力 ('+fmt(fx)+', '+fmt(fy)+', '+fmt(.25*k)+') N。肩、肘力矩分别为 '+fmt(t)+'、'+fmt(u)+' N·m。障碍点低于平面 0.25 m，竖向分量不做虚功。功率按两轴瞬时角速度 1、2 rad/s 计算。']
+  }}
+ }
  function draw(node,name,old){
   const item=data[name],params=[item.param,item.second].filter(Boolean)
   const values=Array.isArray(old)?old:[old]
