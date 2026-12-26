@@ -6,7 +6,11 @@
 
 ## 按问题精读
 
-[《现代机器人学》第 1、2 章](https://books.jcsun.cc/books/modern-robotics/#route)的 14 个编号条目，从[销尖碰到孔心却插不进去](https://books.jcsun.cc/books/modern-robotics/#1)，讲到[自由度计数何时失效](https://books.jcsun.cc/books/modern-robotics/#2.2.2)、[轮子不能横滑却能走到侧方](https://books.jcsun.cc/books/modern-robotics/#2.4)与[工作空间边界](https://books.jcsun.cc/books/modern-robotics/#2.5)。含 8 道自编迁移题、原书 32 题分组指引和 6 道章末选择题。尚未逐题解答原书习题。
+[《现代机器人学》第 1–3 章](https://books.jcsun.cc/books/modern-robotics/#route)的 40 个编号条目，从[销尖碰到孔心却插不进去](https://books.jcsun.cc/books/modern-robotics/#1)，讲到[自由度计数何时失效](https://books.jcsun.cc/books/modern-robotics/#2.2.2)、[轮子不能横滑却能走到侧方](https://books.jcsun.cc/books/modern-robotics/#2.4)与[工作空间边界](https://books.jcsun.cc/books/modern-robotics/#2.5)。前两章含 8 道自编迁移题、原书 32 题分组指引和 6 道选择题。
+
+第 3 章用偏心夹具串起[旋转](https://books.jcsun.cc/books/modern-robotics/#3.2)、[运动旋量](https://books.jcsun.cc/books/modern-robotics/#3.3.2)和[力旋量](https://books.jcsun.cc/books/modern-robotics/#3.4)。在[八步路线](https://books.jcsun.cc/books/modern-robotics/#route)里拖动取矩点，解释为什么同一份 6 W 功率可以分成不同的平动与转动贡献。第 3 章另有 [10 道自编题与原书 49 题逐题指引](https://books.jcsun.cc/books/modern-robotics/#3.8)、[10 道章末选择题](https://books.jcsun.cc/books/modern-robotics/#test-3)和 [26 张增补卡](https://books.jcsun.cc/books/modern-robotics/#quiz-extra)。指引包含关键步骤与部分求值，未逐一解答全部子问。
+
+[Anki 增补牌组](books/modern-robotics/rigid-cards.apkg)与 [TSV](books/modern-robotics/rigid-cards.tsv) 任选一种。旧牌组的标识与复习记录保留。附录 B.17–B.18 与 B.21 的旋转方向、练习 3.41 的式 3.102 符号见 §3.7、§3.8 的本站独立复核，未经出版方确认。
 
 其余七本各精读一个专题。全书仍按导读版标识。Siciliano 一书现有提取文本，原页图待复核。各书精读正文、来源和答案同步到本书的 notes.zip 与 skill.zip。三语言示例未执行。
 

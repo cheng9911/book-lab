@@ -112,6 +112,18 @@ def readings(book, data, notes, skill):
         links = "\n".join(f"- [{t}](readings/{i}.md)" for i, t, _ in group)
         inject(refs / f"chapter-{k}.md", "## 按问题精读\n\n" + links)
         index.append(links)
+    if plan.get("track"):
+        track = plan["track"]
+        lookup = {sid: (note, title) for note, group in per_chapter.items() for sid, title, _ in group}
+        plan_md, plan_skill = [], []
+        for idx, (sid, goal) in enumerate(zip(track["ids"], track["goals"], strict=True), 1):
+            k, title = lookup[sid]
+            target, = (notes / "01 章节精粹").glob(f"第{k}节 *.md")
+            plan_md.append(f"{idx}. [[{target.stem}#{title}|{goal}]]")
+            plan_skill.append(f"{idx}. [{goal}](readings/{sid}.md)")
+        header = "### " + track["name"] + "\n\n"
+        maps.insert(0, header + "\n".join(plan_md) + "\n\n### 按章查阅\n")
+        index.insert(0, header + "\n".join(plan_skill) + "\n\n### 按节查阅\n")
     inject(notes / "全书总览地图.md", "## 本版精读\n\n" + "\n".join(maps) + "\n\n## 版本与导读")
     inject(refs / "index.md", "## 精读入口\n\n只读与当前问题相关的条目。先核对适用条件，再检查边界与反例。\n\n"
            + "\n".join(index) + "\n\n## 版本与导读")

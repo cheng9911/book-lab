@@ -87,3 +87,20 @@ footer{margin:0;padding:16px 3vw;font-size:13px;gap:15px}
 .lesson details.basics{font-size:15px;background:#f7faf8;border:1px solid var(--edge);margin:1em 0;padding:.57em .9em}
 .basics summary{font-size:15px}.basics p,#results .route-row span{font-size:15px}
 #results{overflow-wrap:anywhere}#results .route-row span{color:var(--muted)}
+
+#catalog .chapter-menu summary{font-size:14px;font-weight:650}
+#catalog .chapter-menu summary small{font-size:12px;float:right}
+#catalog .chapter-menu .toc-item{padding-left:8px}
+#catalog .route-link{font-size:13px;gap:5px}
+.path-card,.path-next{padding:18px 22px;margin:20px 0;border-radius:12px;background:#f1f7f4;border:1px solid #cde2d7}
+.path-card h2{font-size:22px;margin:.15em 0 .7em}
+.path-card a{display:flex;align-items:center;gap:14px;padding:9px 0;border-top:1px solid #d8e8df;line-height:1.6;font-size:16px}
+.path-card span{background:#09665d;color:white;display:grid;place-items:center;width:25px;height:25px;flex:none;font-size:13px;border-radius:50%}
+.path-card small,.path-next small{color:#46635d;font-size:14px}
+.path-card a small{margin-left:auto;white-space:nowrap;font-size:13px}
+.path-next a{display:block;font-size:17px;margin-top:6px;font-weight:650}
+.chapter-list{margin:32px 0}.chapter-list h2{margin-bottom:0}
+.chapter-list p{font-size:14px;color:var(--muted);margin:5px 0 0}
+.recap div{margin-top:18px}.recap div p{font-size:16px}
+@media(max-width:600px){.path-card,.path-next{padding:12px 13px}.path-card a{gap:9px;font-size:15px}.path-card h2{font-size:20px}}
+@media print{.path-next{display:none}}

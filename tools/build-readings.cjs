@@ -49,11 +49,30 @@ for(const slug of fs.readdirSync(path.join(root,'books'))){
    for(const [id,reason]of row.links||[])assert(units[id]&&reason&&row.id!==id)
  }
  if(plan.chapters)assert.deepEqual(plan.chapters.flatMap(k=>Object.keys(ch[k].toc)),plan.steps.map(x=>x.id))
+ if(plan.track){
+   const {ids,goals}=plan.track
+   assert.equal(ids.length,goals.length)
+   assert(ids.length&&new Set(ids).size===ids.length&&ids.every((id,i)=>units[id]&&goals[i]))
+ }
+ if(plan.deck){
+   const deck=plan.deck
+   assert(/^[a-z-]+$/.test(deck.prefix)&&deck.count>0)
+   const rows=read(path.join(base,deck.prefix+'.tsv')).trim().split('\n').filter(s=>!s.startsWith('#'))
+   deck.rows=rows.map(line=>{
+     const [q,body,tag]=line.split('\t'),i=tag.split('::').at(-1)
+     const a=body.split('<br><br>')[0]
+     assert(q&&a&&units[i]&&body.includes('/'+slug+'/#'+i+'"'),i)
+     return {i,q,a}
+   })
+   assert.equal(deck.rows.length,deck.count)
+   assert.equal(new Set(deck.rows.map(x=>x.i)).size,deck.count)
+   assert.deepEqual(deck.rows.map(v=>v.i),plan.steps.map(x=>x.id).filter(i=>i.split('.')[0]===deck.chapter))
+ }
  assert(plan.tests.length>0)
  for(const test of plan.tests){
    assert(units[test[4]]&&test[1][test[2]]&&test[3])
  }
  assert.deepEqual(fs.readdirSync(folder).filter(f=>f.endsWith('.md')).sort(),plan.steps.map(x=>x.id+'.md').sort())
- write(path.join(base,'readings.js'),'const readingBook = '+JSON.stringify({start:plan.steps[0].id,order:plan.steps.map(x=>x.id),covered:plan.chapters||[],routeTitle:plan.routeTitle,routeIntro:plan.routeIntro,units,tests:plan.tests},null,1)+';')
+ write(path.join(base,'readings.js'),'const readingBook = '+JSON.stringify({start:plan.steps[0].id,order:plan.steps.map(x=>x.id),covered:plan.chapters||[],routeTitle:plan.routeTitle,routeIntro:plan.routeIntro,track:plan.track,deck:plan.deck,units,tests:plan.tests},null,1)+';')
  console.log(slug,Object.keys(units).length,'lessons',plan.tests.length,'checks')
 }

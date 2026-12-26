@@ -88,6 +88,103 @@ const readingFigures=(()=>{
  data.delay={title:'过去一秒如何改变未来两秒',param:['时刻',-1,2,1,.05,' s'],display:t=>{
    const a=x=>x<0?1:x<=1?1-x:1-x+(x-1)**2/2,b=x=>x<0?1+x:x<=1?1-x*x/2:1.5-x+(x-1)**3/6
    return [plot(-1,2,-.6,1.4,[[a,sea],[b,gold]],['时间 / s','状态 x'],t),'绿色 A = '+fmt(a(t))+'，橙色 B = '+fmt(b(t))+'。'+(t<0?'这里读的是初始历史。':t<=1?'第一段解读取的是过去一秒的给定历史。':'第二段解以第一段的曲线作为延迟输入。')]}}
+ // Chapter 3. Draw in the plane with +y up. All calculations use radians.
+ const ray=(o,v,col=sea)=>{
+   const [x,y]=o,[dx,dy]=v,r=hypot(dx,dy)
+   if(r<.5)return dot(o,col,3)
+   const a=x+dx,b=y+dy,f=Math.min(.48,10/r),u=f*dx,w=f*dy
+   return line(o,[a,b],col,4)+path([[a-u+w*.45,b-w-u*.45],[a,b],[a-u-w*.45,b-w+u*.45]],col,3)
+ }
+ const plane=(x=124,y=112)=>line([x-98,y],[x+98,y],pale,1.5)+line([x,y-90],[x,y+90],pale,1.5)+label(x+107,y+6,'x',muted)+label(x,y-96,'y',muted)
+ const polar=(x,y,r,t)=>[x+r*cos(t),y-r*sin(t)]
+ const vector=(x,y)=>'('+fmt(x)+', '+fmt(y)+')'
+ const readout=(a,b,c)=>panel(252,40,246,45,a)+panel(252,95,246,45,b,gold)+label(375,177,c,ink,16)
+ data.tableSpeed={title:'俯视转台 · 读出不同半径处的速度',param:['取样点的 x 坐标',-100,250,200,5,' mm'],display:r=>{
+   const x=170+1.13*r, v=.003*r
+   return [line([36,132],[473,132],pale,3)+line([170,132],[396,132],sea,8)+dot([170,132],ink,7)+dot([396,132],sea,6)+
+    ray([x,132],[0,-v*135],gold)+dot([x,132],gold,5)+label(170,159,'轴心')+label(396,159,'夹具')+
+    label(255,218,'沿 y 的分量  '+fmt(v)+' m/s',gold,20),'标记处速度 = 3 rad/s × '+fmt(r/1000)+' m。'+(r===0?'这里是转轴，线速度为零。':r<0?'轴另一侧的切向速度指向负 y。':'橙色箭头沿正 y，长度与速度成正比。')]}
+ }
+ data.offset={title:'工具原点在 (200, 100) mm · 旋转本地偏移',param:['转台角度',-180,180,90,5,'°'],display:a=>{
+   const t=a*rad,p=polar(124,112,76,t),x=200+40*cos(t),y=100+40*sin(t)
+   return [plane()+dot([124,112],pale,76,'none')+line([124,112],[200,112],gold,3,'4 6')+
+     line([124,112],p,sea,5)+dot([124,112],ink)+dot([200,112],gold)+dot(p,sea)+
+     readout('针尖 '+vector(x,y),'漏转 (240, 100)','两点相距 '+fmt(80*abs(sin(t/2)))+' mm'),
+     '绿色点跟随工具旋转，橙色点只加平移。转角为零时两者重合，这一姿态查不出漏乘旋转矩阵的错误。']}
+ }
+ data.exposure={title:'照片相同，下一帧可能不同',param:['角速度',-3,3,1,.1,' rad/s'],display:w=>{
+   const t=PI/2+w*.25,p=polar(124,112,78,t)
+   return [plane()+ray([124,112],[0,-78])+ray([124,112],[p[0]-124,p[1]-112],gold)+dot([124,112],ink,4)+
+     readout('此刻 90°','0.25 s 后 '+fmt(t/rad)+'°','匀速转动'),
+     '以相同的朝向开始。经过 0.25 秒，角度改变 '+fmt(.25*w)+' rad。'+(w<0?'顺时针转。':w===0?'朝向保持不变。':'逆时针转。')]}
+ }
+ data.spinAxes={title:'同时比较转箭头和转坐标轴',param:['绕 z 的正转角',-180,180,90,5,'°'],display:a=>{
+   const c=cos(a*rad),s=sin(a*rad)
+   const pair=(x,d,t,color)=>plane(x,108)+ray([x,108],[76*c,-d*76*s],color)+label(x,222,t,color)
+   return [pair(124,1,'箭头转 · 轴不动',sea)+pair(382,-1,'箭头不动 · 换基',gold),
+    '初始箭头沿正 x。主动旋转给出 '+vector(c,s)+'。将同一支固定箭头写入转过的坐标系得到 '+vector(c,-s)+'。两图分别按各自的坐标读数绘制。']}
+ }
+ data.gyro={title:'同一角速度，换成工具轴读数',param:['工具安装角',-180,180,90,5,'°'],display:a=>{
+   const c=cos(a*rad),s=sin(a*rad)
+   return [plane()+ray([124,112],[80,0])+ray([124,112],[60*c,-60*s],gold)+ray([124,112],[-60*s,-60*c],ink)+
+    label(124+78*c,118-78*s,'Xb',gold)+label(124-78*s,118-78*c,'Yb',ink)+readout('世界 (1, 0, 0)','本地 x = '+fmt(c),'本地 y = '+fmt(-s)+' rad/s'),
+    '绿色箭头是世界正 x 方向的角速度，大小 1 rad/s。把它投影到两根工具轴，得到 ('+fmt(c)+', '+fmt(-s)+', 0) rad/s，模长不变。']}
+ }
+ data.rotLog={title:'绕正 z 转动 · 从矩阵恢复主转角',param:['实际转角',0,360,180,1,'°'],display:a=>{
+   const t=a*rad,c=cos(t),s=sin(t)
+   return [plane()+dot([124,112],pale,76,'none')+ray([124,112],[76*c,-76*s])+dot([124,112],ink,4)+
+    readout('迹 = '+fmt(1+2*c),'主转角 '+Math.min(a,360-a)+'°','2 sin θ = '+fmt(2*s)),
+    a===180?'半圈时迹为 −1，R − Rᵀ 全零。用 R + I 的非零列恢复轴，正负两向等价。':a===360||a===0?'单位旋转。主值取零，端点无法区分没转和整圈。':a>180?'主值用负 z 轴配合较小正角。若要恢复累计圈数，还需转动记录。':'主值取正 z 轴，角度位于零和半圈之间。']}
+ }
+ data.shift={title:'同一个 10 mm 位移，分别左乘和右乘',param:['工具绕 z 的朝向',-180,180,90,5,'°'],display:a=>{
+   const c=cos(a*rad),s=sin(a*rad)
+   return [plane()+ray([124,112],[80,0])+ray([124,112],[80*c,-80*s],gold)+dot([124,112],ink,4)+
+    readout('左乘 (10, 0)','右乘 '+vector(10*c,10*s),'世界位移 / mm'),
+    '起点相同。左乘沿世界 x 轴，右乘沿工具 x 轴。两种做法的终点相距 '+fmt(20*abs(sin(a*rad/2)))+' mm。']}
+ }
+ data.tangent={title:'同一转台 · 速度如何随取点改变',param:['转轴角速度',-5,5,3,.1,' rad/s'],display:w=>{
+   const o=[67,110],c=[214,110]
+   return [line(o,c,sea,7)+ray(c,[0,-w*16],gold)+dot(o,ink)+dot(c,sea)+label(69,140,'轴心')+
+     label(140,92,'0.2 m')+readout('轴心 0 m/s','夹具 '+fmt(.2*w)+' m/s','沿世界 y 的速度'),
+     '取工具与世界轴平行的瞬间。空间线速度为零，工具原点沿 y 的速度为 '+fmt(.2*w)+' m/s。把角速度改为负值，观察切向速度反向。']}
+ }
+ data.lift={title:'转台加上升降轴 · 观察螺距',param:['沿 z 的速度',-12,12,9,1,' mm/s'],display:v=>{
+   const h=v/3
+   const pts=Array.from({length:145},(_,i)=>{const t=i*PI/36;return [123+89*cos(t),113+19*sin(t)-(t-2*PI)*h*2.7]})
+   return [line([123,18],[123,208],pale,2,'5 4')+path(pts)+dot(pts[0],ink)+dot(pts.at(-1),gold)+
+     readout('螺距 '+fmt(h)+' mm/rad','每圈 '+fmt(2*PI*h)+' mm','固定角速度 3 rad/s'),
+     '示意两个整圈，轴向已放大。竖直方向累计位移 '+fmt(4*PI*h)+' mm。横向速度不改变螺距。'+(v===0?'此时是纯转动。':'')]}
+ }
+ data.screw={title:'绕平行于 z 的偏心轴 · 观察原点的路径',param:['转角',0,360,90,5,'°'],display:a=>{
+   const t=a*rad,x=.2*(1-cos(t)),y=-.2*sin(t),p=[124-80*cos(t),112+80*sin(t)]
+   return [dot([124,112],pale,80,'none')+path(Array.from({length:91},(_,i)=>[124-80*cos(t*i/90),112+80*sin(t*i/90)]))+
+     line([124,112],p,gold,3)+dot([44,112],ink)+dot([124,112],gold)+dot(p)+label(124,217,'俯视 · 橙点为轴')+
+     readout('x = '+fmt(x)+' m','y = '+fmt(y)+' m','z = '+fmt(.01*t*1000)+' mm'),
+     '轴线经过 (0.2, 0, 0) m，螺距 0.01 m/rad。前两项是偏心转动带来的平移，z 是沿轴进给。转满一圈后只有轴向位移保留。']}
+ }
+ data.wrench={title:'换取矩点 · 总功率为什么没变？',param:['取矩点距转轴',0,300,100,5,' mm'],display:a=>{
+   const v=.003*a,m=2-.01*a,tr=10*v,rot=3*m
+   const bars=(y,title,z,col)=>label(7,y+5,title,ink,16,'start')+
+    rect(Math.min(217,217+25*z),y-11,abs(25*z),22,col)+label(502,y+5,fmt(z)+' W',col,17,'end')
+   return [line([132,19],[442,19],pale,2)+line([217,28],[217,155],ink,1)+
+    bars(49,'平动  f · v',tr,sea)+bars(93,'转动  m · ω',rot,gold)+bars(137,'总功率',tr+rot,ink)+
+    line([55,184],[455,184],pale,4)+dot([55,184],ink,5)+dot([55+400*2/3,184],sea,5)+dot([55+400*a/300,184],gold,7)+
+    label(55,213,'转轴')+label(324,213,'施力点'),
+    '橙圈处，沿 y 的速度为 '+fmt(v)+' m/s，z 向力矩为 '+fmt(m)+' N·m。'+(a>200?'取点越过作用线，转动贡献为负。':'两项相加始终为 6 W。')]}
+ }
+ data.orbit={title:'世界系增量放在哪一侧？',param:['绕世界 z 轴的转角',0,360,90,5,'°'],display:a=>{
+   const t=a*rad,c=cos(t),s=sin(t),p=polar(124,112,68,t)
+   return [plane()+dot([124,112],pale,68,'none')+line([124,112],p,sea,3)+
+    ray([192,112],[22*c,-22*s],gold)+dot([192,112],gold)+ray(p,[22*c,-22*s])+dot(p)+
+    readout('左乘 '+vector(.2*c,.2*s),'右乘 (0.2, 0)','两中心坐标 / m'),
+    '初始夹具中心在世界 x 轴上。施加同样的纯转动，绿色中心绕世界原点运动，橙色中心固定。以 3 rad/s 转过该角度需 '+fmt(t/3)+' s。']}
+ }
+ data.halfAngle={title:'同一个旋转，三种参数读数',param:['绕 z 的转角',0,180,90,1,'°'],display:a=>{
+   const t=a*rad
+   return [plane()+ray([124,112],[72*cos(t),-72*sin(t)])+ray([124,112],[55*cos(t/2),-55*sin(t/2)],gold)+
+    readout('θ = '+fmt(t)+' rad','cos(θ/2) = '+fmt(cos(t/2)),a===180?'半角正切无定义':'tan(θ/2) = '+fmt(Math.tan(t/2))),
+    '绿箭头为转角，橙箭头为半角。四元数标量部分使用半角余弦。'+(a===180?'半圈时半角余弦为零，不能再做除法。':'参数数值不同仍可描述同一姿态。')]}
+ }
  function draw(node,name,old){
   const item=data[name],p=item.param
   node.innerHTML='<figcaption>'+item.title+'</figcaption><svg viewBox="0 0 510 232" role="img" aria-label="'+item.title+'"></svg>'+(p?'<label>'+p[0]+'<output></output><input type="range" min="'+p[1]+'" max="'+p[2]+'" step="'+p[4]+'" value="'+(old??p[3])+'"></label>':'')+'<div class="result" aria-live="polite"></div>'

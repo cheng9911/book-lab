@@ -45,12 +45,12 @@ const url=slug=>new URL('books/'+slug+'/'+(file?'index.html':''),base).href
          const range=V.querySelector('#demo input')
          if(range){
            const readings=[]
-           for(const x of [range.min,range.max]){
+           for(const x of [range.min,(+range.min + +range.max)/2,range.max]){
              range.value=x;range.dispatchEvent(new Event('input',{bubbles:true}))
-             readings.push(V.querySelector('.result').textContent)
+             readings.push(V.querySelector('#demo svg').innerHTML+V.querySelector('.result').textContent)
              if(/NaN|Infinity|undefined/.test(V.querySelector('#demo').innerHTML))fail('invalid value')
            }
-           if(readings[0]===readings[1])fail('constant')
+           if(new Set(readings).size<2)fail('constant')
          }
          V.querySelector('#unfold').click()
          if(V.querySelector('#proof:not([open]),.check details[open],.katex-error')||V.textContent.includes('ZFORMULA'))fail('expansion')
@@ -122,6 +122,56 @@ const url=slug=>new URL('books/'+slug+'/'+(file?'index.html':''),base).href
    await p.goto(root+'#2.8')
    await p.waitForFunction(()=>activeUnit==='2.8')
    assert.equal(await p.locator('.lesson section:not(.check) details').count(),8)
+   await fit()
+   await p.goto(root+'#route')
+   await p.waitForSelector('.path-card')
+   const steps=await p.evaluate(()=>track.ids)
+   assert.equal(steps.length,8)
+   await p.click('.path-card a:first-of-type')
+   for(const id of steps){
+     await p.waitForFunction(i=>activeUnit===i,id)
+     if(id==='3.4'){
+       const readings=await p.evaluate(()=>[0,100,200,300].map(x=>{
+         const r=$('#demo input')
+         r.value=x;r.dispatchEvent(new Event('input',{bubbles:true}))
+         return [...document.querySelectorAll('#demo text')].filter(t=>t.textContent.endsWith(' W')).map(t=>t.textContent)
+       }))
+       assert.deepEqual(readings,[['0 W','6 W','6 W'],['3 W','3 W','6 W'],['6 W','0 W','6 W'],['9 W','-3 W','6 W']])
+     }
+     await p.click('.path-next a')
+   }
+   await p.waitForSelector('#assessment')
+   assert.equal(await p.locator('fieldset').count(),10)
+   await p.evaluate(()=>{document.querySelectorAll('fieldset').forEach(f=>f.querySelector('input').checked=true);$('#assessment').requestSubmit()})
+   assert.equal(await p.locator('.feedback a').count(),10)
+   await p.goto(root+'#3.6/code')
+   await p.waitForSelector('#code[open]')
+   assert.equal(await p.locator('[data-copy]').count(),3)
+   assert.match(await p.innerText('#code'),/配对变换/)
+   await p.goto(root+'#3.8')
+   await p.waitForFunction(()=>activeUnit==='3.8')
+   assert.equal(await p.locator('.lesson section:not(.check) details').count(),10)
+   assert.match(await p.textContent('.lesson'),/3\.49/)
+   await fit()
+   await p.goto(root+'#downloads')
+   await p.waitForSelector('[href="rigid-cards.apkg"]')
+   await p.click('#view a[href="#quiz-extra"]')
+   await p.waitForSelector('#flip')
+   const seen=await p.evaluate(()=>{
+     const before=cards.filter(x=>marked[x.i]).length, visited=new Set()
+     for(const entry of deck.rows){
+       if(!$('#back').hidden||!V.textContent.includes(entry.q))throw Error('front '+entry.i)
+       $('#flip').click()
+       if($('#back').hidden||!$('#back').textContent.includes(entry.a)||!$('#back a[href="#'+entry.i+'"]'))throw Error('back '+entry.i)
+       visited.add(entry.i)
+       $('#ok').click()
+     }
+     if(before!==cards.filter(x=>marked[x.i]).length)throw Error('lost original progress')
+     return visited.size
+   })
+   assert.equal(seen,26)
+   await p.reload()
+   assert.match(await p.innerText('.quiz'),/已掌握 26 张/)
    await fit()
    console.log(width,books.length,'books',count,'lessons',figures,'figures',controls,'sliders',questions,'questions')
    await p.close()
