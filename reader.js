@@ -4,11 +4,11 @@ const esc=t=>String(t).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll
 const cards=Object.values(c), chapters=Object.values(ch), key='jcsun-review-'+m.slug
 let pdf='', marked={}
 try { marked=JSON.parse(localStorage.getItem(key)||'{}')||{} } catch {}
-const tags=ids=>'<div class="bar">'+ids.map(x=>`<a class="pill" href="#${x}">${x}　${esc(c[x].t)}</a>`).join('')+'</div>'
+const tags=ids=>'<div class="bar">'+ids.map(x=>`<a class="pill" href="#${x}">${x}　${esc(c[x].t)} · ${kind(x)}</a>`).join('')+'</div>'
 const page=n=>pdf?`<a href="${pdf}#page=${n}" target="_blank" rel="noopener">PDF ${n} ↗</a>`:'PDF '+n
 const src=v=>`<small>§${v.i}　${esc(v.en)}　·　书页 ${v.b}　·　${page(v.p)}</small>`
 const answer=v=>`<p>${esc(v.a)}</p><div class="tip"><b>复核　</b>${esc(v.w)}</div>${src(v)}`
-const card=v=>`<article><small>${esc(ch[v.k].t)}　/　${esc(v.t)}</small><h2>${esc(v.q)}</h2>${answer(v)}<h3>关联阅读</h3>${tags(v.l)}<div class="bar"><a href="#map-${v.i}">查看关系图 →</a>　<a href="#chapter-${v.k}">回到本章</a></div></article>`
+const card=v=>`<article class="summary-card"><small>${deep(v.i)?"复习卡":"摘要卡 · 暂无独立精读"}　/　${esc(ch[v.k].t)}　/　${esc(v.t)}</small><h2>${esc(v.q)}</h2>${answer(v)}<h3>关联阅读</h3>${tags(v.l)}<div class="bar"><a href="#map-${v.i}">查看关系图 →</a>　<a href="#chapter-${v.k}">回到本章</a>　<a href="#route">查看精读范围</a></div></article>`
 
 const nav=[['chapters','教材阅读'],['route','学习路线'],['map','知识图谱'],['guides','实操手册'],['quiz','闪卡自测'],['downloads','下载']]
 const {units,start,covered,tests,order:sequence,routeTitle,routeIntro,track,deck}=readingBook
@@ -32,28 +32,38 @@ function quickReview(id){
 }
 function supplement(id){
  const [q,body]=extras[id], k=id.split('.')[0], [title,b,p]=ch[k].toc[id]
- return `<article><small>本站补讲 · §${id}　${esc(title)} · 起页 ${b} / ${page(p)}</small><h2>${esc(q)}</h2><p>${esc(body)}</p><a href="#chapter-${k}">回到本章 →</a></article>`
+ return `<article><small>单题补讲 · §${id}　${esc(title)} · 起页 ${b} / ${page(p)}</small><h2>${esc(q)}</h2><p>${esc(body)}</p><a href="#chapter-${k}">回到本章 →</a></article>`
 }
 function additions(a){
  const refs=(reviewed?.items||[]).filter(r=>r[1]===a.id)
  const more=refs.map(([id,k,q,ref,tip])=>`<article><small>交互复算 · ${esc(ref)}</small><h2><a href="../../checks/${id}.html">${esc(q)} →</a></h2><p>${esc(tip)}</p></article>`).join('')
  return more+Object.keys(a.supplements||{}).map(supplement).join('')
 }
-const row=x=>{
- const linked=c[x.id]||extras[x.id]||deep(x.id)
- const title=esc(x.id+'　'+x.t)
- return `<div class="row"><span>书页 ${x.b} · ${page(x.p)}</span>${linked?`<a href="#${x.id}">${title}${extras[x.id]?'<br>'+esc(extras[x.id][0]):''}</a>`:title+' · 原书定位'}</div>`
+const byId=new Map(idx.map(x=>[x.id,x]))
+const kind=id=>deep(id)?'精读':extras[id]?'补讲':c[id]?'摘要卡':ch[id]?'章导读':'仅定位'
+function coverage(){
+ const tally=new Map()
+ idx.forEach(({id})=>tally.set(kind(id),(tally.get(kind(id))||0)+1))
+ return '<details class="coverage"><summary>本书内容范围 · '+idx.length+' 个目录项</summary><p>'+
+ ['精读','补讲','摘要卡','章导读','仅定位'].filter(s=>tally.has(s)).map(s=>s+' '+tally.get(s)).join('　')+
+ '</p><p>按节号现有的最详细内容计一次。精读含分步讲解与自检，补讲回答一个问题，摘要卡用于复习。章导读概括全章，仅定位提供原书起页。目录项有不同层级，不能折算为全书完成率。</p></details>'
+}
+const status=id=>'<small class="level'+(deep(id)?' written':'')+'">'+kind(id)+'</small>'
+const row=x=>`<div class="row"><span>书页 ${x.b} · ${page(x.p)}</span><a href="#${x.id}">${status(x.id)} ${esc(x.id+'　'+x.t)}${extras[x.id]?'<br>'+esc(extras[x.id][0]):''}</a></div>`
+function reference(x){
+ const a=ch[x.k]
+ return '<article class="locator"><small>§'+x.id+' · 仅原书定位 · 书页 '+x.b+' / '+page(x.p)+'</small><h1>'+esc(x.t)+'</h1><p>这一小节暂未撰写独立正文。'+(pdf?'可通过上方页码翻到对应原文。':'关联本机 PDF 后可按页打开原文。')+'</p><button data-pdf>关联本机 PDF</button><h2>'+esc(a.t)+' · 章导读</h2><p>'+esc(a.a)+'</p>'+tags(a.c)+'<div class="bar">'+link('chapter-'+a.id,'查看本章目录')+link('route','查看精读范围')+'</div></article>'
 }
 function chapter(a){
  return `<div class="crumb">${esc(m.title)}　/　导读 · ${a.id}</div><h1>${esc(a.t)}</h1><article><h2>${esc(a.q)}</h2><p>${esc(a.a)}</p>${tags(a.c)}<div class="tip">自查　${esc(a.x)}</div></article>
  ${sequence.filter(id=>units[id].k===a.id).map(id=>`<a class="jump" href="#${id}">精读 §${id}　${units[id].question} →</a>`).join('')}
- <details><summary>本章小节与页码</summary>${idx.filter(x=>x.k===a.id).map(row).join('')}</details>${additions(a)}
+ <details open><summary>本章小节与页码</summary>${idx.filter(x=>x.k===a.id).map(row).join('')}</details>${additions(a)}
  ${a.c.map(i=>`<details><summary>${esc(c[i].t)}　·　${esc(c[i].q)}</summary>${answer(c[i])}${tags(c[i].l)}<a href="#map-${i}">探索关联 →</a></details>`).join('')}`
 }
 function graph(v){
  const nodes=v.l.map((id,i)=>({id,x:200+122*Math.sin(i*2*Math.PI/v.l.length),y:152-112*Math.cos(i*2*Math.PI/v.l.length)}))
- const node=({id,x,y},center=false)=>`<a href="#${center?'':'map-'}${id}"><rect x="${x-65}" y="${y-18}" width="130" height="36" rx="10" fill="${center?'#00695b':'#e2efe9'}"/><text x="${x}" y="${y+4}" font-size="${Math.min(13,117/c[id].t.length)}" fill="${center?'white':'#114b42'}" text-anchor="middle">${esc(c[id].t)}</text></a>`
- return `<div class="map-old"><div><div class="box"><small>点击外围概念切换中心。连线表示同章、同一实操或连续阅读。</small><div class="graph"><svg viewBox="0 0 400 305" aria-label="概念关系">${nodes.map(u=>`<line x1="200" y1="152" x2="${u.x}" y2="${u.y}" stroke="#88b6a7"/>`).join('')}${nodes.map(u=>node(u)).join('')}${node({id:v.i,x:200,y:152},true)}</svg></div></div>${deep(v.i)?jump(v.i):""}${card(v)}</div></div>`
+ const node=({id,x,y},center=false)=>`<a aria-label="${esc(c[id].t)} · ${kind(id)}" href="#${center?'':'map-'}${id}"><rect x="${x-65}" y="${y-18}" width="130" height="36" rx="10" fill="${center?'#00695b':'#e2efe9'}"/><text x="${x}" y="${y+4}" font-size="${Math.min(13,117/c[id].t.length)}" fill="${center?'white':'#114b42'}" text-anchor="middle">${esc(c[id].t)}</text></a>`
+ return `<div class="map-old"><div><div class="box"><small>点击外围切换中心，点中心阅读。下方标有各条目的内容类型。</small><div class="graph"><svg viewBox="0 0 400 305" aria-label="概念关系">${nodes.map(u=>`<line x1="200" y1="152" x2="${u.x}" y2="${u.y}" stroke="#88b6a7"/>`).join('')}${nodes.map(u=>node(u)).join('')}${node({id:v.i,x:200,y:152},true)}</svg></div></div>${deep(v.i)?jump(v.i):""}${card(v)}</div></div>`
 }
 const guide=(a,i)=>`<article><small>实操　/　0${i+1}</small><h2>${esc(a.t)}</h2>${a.a.map((t,j)=>`<p>${j+1}.　${esc(t)}</p>`).join('')}${tags(a.l)}</article>`
 const positions={base:0}
@@ -95,14 +105,18 @@ const lessonMenu=(k,current,mode)=>{
  <div class="steps">${lessons}</div>
  <div class="subhead">按原书顺序阅读</div>
  ${chapters.map(a=>`<details ${a.id===k?'open':''}><summary>${a.id}　${esc(a.t)}</summary><a href="#${mode==='map'?'map-'+a.c[0]:'chapter-'+a.id}">${covered.includes(a.id)?'本章精读':'章节导读'} →</a>
- ${a.c.map(id=>`<a class="${current===id?'selected':''}" href="#${mode==='map'?'map-':''}${id}">${id}　${esc(c[id].t)}</a>`).join('')}</details>`).join('')}`
+ ${a.c.map(id=>`<a class="${current===id?'selected':''}" href="#${mode==='map'?'map-':''}${id}">${id}　${esc(c[id].t)} · ${kind(id)}</a>`).join('')}</details>`).join('')}`
  col.scrollTop=old
  const selected=col.querySelector('.selected')
  if(selected&&(selected.offsetTop<old||selected.offsetTop+selected.offsetHeight>old+col.clientHeight))col.scrollTop=Math.max(0,selected.offsetTop-140)
 }
 function lesson(id){
  const u=units[id],step=sequence.indexOf(id),chapter=ch[u.k],loc=chapter.toc[id]
- const related=u.links.length?u.links: (c[id]?.l||[]).map(x=>[x,c[x].t])
+ const last=sequence[step-1],after=sequence[step+1]
+ const gap=(a,b)=>a&&b&&+units[b].k-Number(units[a].k)>1
+ const prev=gap(last,id)?link('chapter-'+(+u.k-1),'上一章导读 →')+jump(last,'上篇精读'):last?jump(last,'上一节'):''
+ const next=gap(id,after)?link('chapter-'+(+u.k+1),'下一章导读 →')+jump(after,'下篇精读'):after?jump(after,'下一节'):link('chapter-'+(full?String(+full+1):u.k),full?'下一章导读 →':'返回本章导读 →')
+ const related=u.links.length?u.links: (c[id]?.l||[]).map(x=>[x,c[x].t+' · '+kind(x)])
  const refs=({power:'power',sampling:'sampling',four:'four-bar',roll:'bracket'})[u.fig]
  const figures=refs?`<a class="also" href="../../checks/${refs}.html">${refs==='four-bar'?'延伸 · 用两圆交点核对装配分支':refs==='bracket'?'延伸 · 四步换向如何产生侧移':'进入完整交互复算'} →</a>`:''
  const section=p=>{
@@ -125,6 +139,7 @@ function lesson(id){
  <div class="lead">${u.intro}</div>
  <div class="local-nav"><button id="unfold">展开全文</button><a href="#${id}/quiz">自检 ↓</a><a href="#map-${id}">知识图谱</a>${u.parts.some(p=>p.kind==='proof')?link(id+'/proof','看推导'):''}</div>
  <div class="mobile-list"><details><summary>本页目录</summary>${outlineLinks(id)}</details></div>
+ ${u.shortcuts?'<div class="nearby">'+u.shortcuts.map(([id,t])=>link(id,t)).join('')+'</div>':''}
  ${section(u.parts[0])}
  ${u.fig?'<figure id="demo"></figure>'+figures:''}
  ${u.parts.slice(1).filter(p=>p.kind!=='source').map(section).join('')}
@@ -135,7 +150,7 @@ function lesson(id){
  <div class="done"><button class="primary" id="done">${checked(id)?'✓ 已学完 · 撤销':'标记已学完'}</button>
  <a href="#${testLink(u.k)}">${full?'章末测试':'随堂测试'} →</a></div>
  ${pathLink(id)}
- <div class="nextpair">${step?jump(sequence[step-1],'上一节'):''}${step+1<sequence.length?jump(sequence[step+1],'下一节'):link('chapter-'+(full?String(+full+1):u.k),full?'下一章导读 →':'返回本章导读 →')}</div></div>`
+ <div class="nextpair">${prev}${next}</div></div>`
 }
 function codeBlock(u){
  const title=u.codeTitle||'两杆逆解的三种实现'
@@ -182,6 +197,7 @@ function routeList(){
  return `<div class="crumb">学习路线　/　${esc(m.title)}</div><h1>${full?esc(routeTitle):units[start].title}</h1>
  <p>${full?esc(routeIntro):'本书先展开一个核心专题。其余章节仍保留原书导读、知识图谱与练习。'}</p>
  <p>已学 ${nDone()} / ${sequence.length}　·　${state.score==null?'还未提交综合测试':'上次综合测试 '+state.score+(state.total?' / '+state.total:'（旧版题组）')}</p>
+ ${coverage()}
  ${tracks.map(t=>pathMenu(t)).join('')}
  <div class="bar">${decks.map(d=>link(deckAnchor(d),d.name+' · '+d.count+' 张闪卡自测 →')).join('')}</div>
  ${overview}
@@ -194,7 +210,7 @@ function topicGraph(id){
  const node=(key,x,y,main)=>`<a href="#${main?'':'map-'}${key}"><rect x="${x-93}" y="${y-22}" width="186" height="44" rx="9" fill="${main?'#00695b':'#e2efe9'}"/><text x="${x}" y="${y+5}" text-anchor="middle" fill="${main?'#fff':'#163e3a'}" font-size="${Math.min(16,159/(deep(key)?units[key].title.length+2:9))}">${key} ${esc(deep(key)?units[key].title:c[key].t)}</text></a>`
  return `<div class="crumb">知识图谱 · ${esc(ch[u.k].t)}</div><h1>§${id}　${u.title}</h1>
  <svg viewBox="0 0 460 ${h}" aria-label="关联知识点">${nodes.map(n=>`<line x1="100" y1="${h/2}" x2="360" y2="${n.y}" stroke="#9dbcb0" stroke-width="2"/>`).join('')}${node(id,100,h/2,true)}${nodes.map(n=>node(n.key,360,n.y,false)).join('')}</svg>
- <p>${u.question}</p>${u.intro}${jump(id,'阅读全文')}<h2>沿关联问题继续</h2>${links.map(([k,r])=>`<a class="route-row" href="#${k}"><b>§${k}　${esc(r)}</b>${esc(deep(k)?units[k].question:c[k].q)}</a>`).join('')}${c[id]?'<h2>原概念卡关联</h2>'+tags(c[id].l):''}`
+ <p>${u.question}</p>${u.intro}${jump(id,'阅读全文')}<h2>沿关联问题继续</h2>${links.map(([k,r])=>`<a class="route-row" href="#${k}"><b>§${k}　${esc(r)} · ${kind(k)}</b>${esc(deep(k)?units[k].question:c[k].q)}</a>`).join('')}${c[id]?'<h2>原概念卡关联</h2>'+tags(c[id].l):''}`
 }
 function testPage(k){
  const items=k?tests.filter(t=>units[t[4]].k===k):tests
@@ -228,10 +244,16 @@ function excerpt(html,q){
  return (at?'…':'')+line.slice(at,at+85)+(at+85<line.length?'…':'')
 }
 function search(q){
+ const exact=byId.get(q.toUpperCase())
+ if(exact){
+   const id=exact.id
+   return '<small>节号精确匹配</small>'+row(exact)+(deep(id)?stepRow(id):'')+
+   idx.filter(x=>x.id.startsWith(id+'.')).map(row).join('')
+ }
  const rows=[]
  for(const u of Object.values(units)){
    const part=u.parts.find(p=>norm(p.label+p.text).includes(q))
-   const hit=norm(u.id+u.title+u.question+u.plain).includes(q)
+   const hit=norm(u.id+u.title+u.question+u.plain+byId.get(u.id).t).includes(q)
    if(extras[u.id]&&norm(extras[u.id].join('')).includes(q))rows.push('<a class="route-row" href="#'+u.id+'"><small>补讲 §'+u.id+'</small><b>'+esc(extras[u.id][0])+'</b></a>')
    if(!hit&&!part)continue
    const to=hit?u.id:u.id+'/'+part.anchor
@@ -256,9 +278,9 @@ function draw(){
  const mode=nav.some(([h])=>h===type)?type:'chapters'
  const current=!hash||hash==='chapters'?start:type==='chapter'&&covered.includes(id)?id:hash
  const u=deep(current)?units[current]:null
- const parent=(u?.k||c[hash]?.k||extras[hash]&&hash.split('.')[0]||ch[id]?.id||units[id]?.k||c[id]?.k||units[start].k)
+ const parent=(u?.k||byId.get(hash)?.k||c[hash]?.k||extras[hash]&&hash.split('.')[0]||ch[id]?.id||units[id]?.k||c[id]?.k||units[start].k)
  const mapKey=id||lastSection
- $('nav').innerHTML=nav.map(([h,t])=>`<a class="${h===mode?'on':''}" href="#${h==='chapters'?lastSection:h==='map'?'map-'+(u?.id||lastSection):h}">${t}</a>`).join('')
+ $('nav').innerHTML=nav.map(([h,t])=>`<a class="${h===mode?'on':''}" href="#${h==='chapters'?lastSection:h==='map'?'map-'+(u?.id||c[hash]?.i||lastSection):h}">${t}</a>`).join('')
  const q=norm(Q.value)
  if(q){($('#search').open?$('#results'):V).innerHTML=search(q);return}
  activeUnit=u?.id||null
@@ -288,7 +310,7 @@ function draw(){
  else if(mode==='downloads')V.innerHTML=downloads()
  else if(type==='test')testPage(covered.includes(id)?id:null)
  else if(type==='chapter'&&Object.hasOwn(ch,id))V.innerHTML=chapter(ch[id])
- else if(idx.some(x=>x.id===hash))V.innerHTML=chapter(ch[hash.split('.')[0]])
+ else if(byId.has(hash))V.innerHTML=Object.hasOwn(ch,hash)?chapter(ch[hash]):reference(byId.get(hash))
  else V.innerHTML=routeList()
  lessonMenu(parent,mode==='map'?mapKey:current,mode)
  outline(activeUnit)

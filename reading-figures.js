@@ -235,6 +235,59 @@ const readingFigures=(()=>{
    return ['<g transform="translate(120,115) scale('+radius+') translate(-120,-115)">'+svg+line(end,wrong,ink,2,'5 4')+dot(wrong,ink,6)+'</g>'+
     readout('正确 '+vector(...p),'反序 '+vector(...w),'结果 / mm'),
     '肩角固定为 90°。深色空心点先绕肩，再绕零位肘轴，位置误差 '+fmt(hypot(p[0]-w[0],p[1]-w[1]))+' mm。'+(q===0?'此时只有一个非零角，看不出次序错误。':'两种程序的姿态方向相同。')]}}
+ const torqueDiagram=(P,a)=>{
+   const t=9.81+P+2*a/3
+   const arrow=(x,y,h,c)=>h?line([x,y],[x,y+h],c,3)+path([[x-5,y+h-Math.sign(h)*7],[x,y+h],[x+5,y+h-Math.sign(h)*7]],c,3):dot([x,y],c,3)
+   return [line([30,103],[252,103],ink,9)+dot([30,103],sea,11)+dot([141,103],sea,6)+dot([252,103],gold,6)+
+     arrow(141,111,58,sea)+arrow(252,P<0?94:111,Math.sign(P)*Math.min(60,23+3*abs(P)),gold)+
+     label(28,78,'O')+label(141,78,'质心')+label(141,191,'19.62 N',sea)+label(252,P<0?21:191,fmt(abs(P))+' N',gold)+
+     label(140,219,'杆长 1 m · 质量 2 kg',muted,15)+
+     label(401,26,'关节需求 / N·m',ink,17)+panel(308,40,186,36,'自重　9.81')+
+     panel(308,84,186,36,'外载　'+fmt(P),gold)+panel(308,128,186,36,'惯性　'+fmt(a*2/3))+
+     label(401,202,'合计　'+fmt(t),ink,21),
+    '水平瞬间，驱动力矩 '+fmt(t)+' N·m，'+(abs(t)<1e-7?'无需电机出力。':t>0?'方向逆时针。':'方向顺时针。')+
+    (P<0?'环境在向上托。':'环境对杆的竖直力按向下为正。')+'加速度为零时，仍要平衡自重和外载。']
+ }
+ data.torque={title:'水平单杆 · 哪一项让电机多出力？',param:['杆端下压力',-12,12,3,.5,' N'],second:['角加速度',-6,6,3,.5,' rad/s²'],display:torqueDiagram,
+    presets:[['空手静止',0,0],['托住负载',3,0],['向上加速',3,3],['向上托 12 N',-12,0]]}
+ data.torqueArm={title:'同一载荷 · 转到竖直时还需要托举吗？',param:['与水平线的夹角',0,180,60,1,'°'],display:q=>{
+   const r=q*rad,x=143+112*cos(r),y=158-112*sin(r),t=12.81*cos(r)
+   return [line([25,158],[261,158],pale,1)+line([143,158],[x,158],sea,4,'3 5')+line([x,y],[x,158],pale,1)+
+    line([143,158],[x,y],ink,8)+dot([143,158],sea)+line([x,y],[x,y+36],gold,3)+path([[x-5,y+29],[x,y+36],[x+5,y+29]],gold)+dot([x,y],gold,5)+
+    label(143,220,'橙色箭头为杆端下压力',muted,15)+
+    panel(299,36,200,45,'力臂投影 '+fmt(cos(r))+' m')+panel(299,97,200,45,fmt(t)+' N·m',gold)+label(399,179,'静止 · 下压 3 N'),
+    '杆重和杆端力都竖直向下，重力臂是杆端力臂的一半。'+(q===90?'两条作用线都通过关节，保持转矩为零。':q>90?'杆端移至关节左侧，保持转矩反号。':'到竖直位置之前，保持转矩为正。')]}
+ }
+ data.transmit={title:'把肘端的力与力矩移回肩 · 功率怎么分配？',param:['肩到肘的有向距离',-1,1,1,.05,' m'],display:d=>{
+   const x=139+105*d, t=3+3*d
+   return [line([139,112],[x,112],ink,8)+dot([139,112],sea,8)+dot([x,112],gold,5)+
+     line([x,100],[x,55],gold,3)+path([[x-6,62],[x,55],[x+6,62]],gold)+label(x,38,'3 N',gold)+
+     label(139,141,'肩')+label(139,185,'肘端力矩 3 N·m')+panel(287,26,211,44,'肩力矩 '+fmt(t)+' N·m')+
+     panel(287,86,211,44,'肘线速度 '+fmt(2*d)+' m/s',gold)+panel(287,146,211,44,'两侧 '+fmt(2*t)+' W'),
+     '肩角速度 2 rad/s。肩侧 '+fmt(t)+' × 2，肘侧 3 × 2 + 3 × ('+fmt(2*d)+')，两者都为 '+fmt(2*t)+' W。']}
+ }
+ data.recursion={title:'回传到肩和肘 · 两根杆都水平且静止',param:['末端下压力',0,10,3,.5,' N'],second:['重力比例',0,100,100,5,'%'],display:(p,w=100)=>{
+   const f=19.62*w/100,elbow=.5*f+p,shoulder=elbow+f+p+.5*f
+   return [line([36,92],[255,92],sea,8)+line([255,92],[474,92],gold,8)+dot([36,92])+dot([255,92])+dot([474,92],gold)+
+     label(36,68,'肩')+label(255,68,'肘')+label(468,68,'末端')+label(145,114,'1 m')+label(364,114,'1 m')+
+     panel(15,137,221,45,'肩 '+fmt(shoulder)+' N·m')+panel(266,137,221,45,'肘 '+fmt(elbow)+' N·m',gold)+
+     label(255,213,'每杆重 '+fmt(f)+' N · 末端下压 '+fmt(p)+' N',muted),
+     '肘回传 '+fmt(elbow)+' N·m 和 '+fmt(f+p)+' N。肩还要加上回传力乘 1 m 和第一杆重力矩 '+fmt(.5*f)+' N·m，合计 '+fmt(shoulder)+' N·m。']}
+ }
+ data.forwardTorque={title:'把力矩变回加速度 · 水平杆此刻向哪边起动？',param:['电机给出的力矩',.81,18.81,12.81,.5,' N·m'],second:['末端下压力',0,6,3,.5,' N'],presets:[['静平衡',12.81,3],['突然卸载',12.81,0],['反查 14.81',14.81,3]],display:(t,p=3)=>{
+   const a=1.5*(t-9.81-p)
+   return [panel(22,30,210,47,'给定 '+fmt(t)+' N·m')+panel(278,30,210,47,'平衡需 '+fmt(9.81+p)+' N·m',gold)+
+     line([42,134],[468,134],pale,2)+line([255,113],[255,155],ink,2)+line([255,134],[255+9*a,134],a<0?gold:sea,10)+
+     label(42,171,'顺时针',gold,16,'start')+label(468,171,'逆时针',sea,16,'end')+label(255,202,fmt(a)+' rad/s²',ink,20),
+     '净转矩 '+fmt(t-9.81-p)+' N·m 除以 2/3 kg·m²，得到角加速度 '+fmt(a)+' rad/s²。只描述水平位置这一瞬间。']}
+ }
+ data.gearInertia={title:'提速与减速 · 转子折算到关节有多重？',param:['减速比 N',1,150,50,1,''],display:n=>{
+   const J=.0002*n*n
+   return [line([45,192],[470,192],ink,2)+path(Array.from({length:151},(_,i)=>[45+2.8*i,192-.0002*i*i*36]),sea)+
+     line([45,156],[470,156],gold,2,'6 5')+dot([45+n*2.8,192-J*36])+label(70,145,'负载 1',gold,15,'start')+
+     label(46,35,'折算惯量 / (kg·m²)',ink,16,'start')+label(46,64,fmt(J),sea,21,'start')+label(255,218,'减速比 0 至 150',muted,15),
+     '转子惯量 0.0002 kg·m²，理想固定轴传动，折到关节为 '+fmt(J)+' kg·m²。'+(J<1?'尚小于':'已超过')+'图中 1 kg·m² 的负载惯量。']}
+ }
  function draw(node,name,old){
   const item=data[name],params=[item.param,item.second].filter(Boolean)
   const values=Array.isArray(old)?old:[old]

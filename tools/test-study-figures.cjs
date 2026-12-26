@@ -26,6 +26,14 @@ for(const [id,fig] of Object.entries(figures)){
       const r=200*Math.cos(j*Math.PI/360),t=(lo+i*step+j/2)*Math.PI/180
       assert(match&&Math.hypot(+match[1]-r*Math.cos(t),+match[2]-r*Math.sin(t))<.001)
     }
+    if(id==='torque'||id==='forwardTorque'||id==='recursion'){
+      const x=lo+i*step
+      // Independent checks about the base, with gravity separated.
+      const expected=id==='torque'?9.81+x+2*j/3:id==='forwardTorque'?(x-j-9.81)*1.5:2*(19.62*j/100+x)
+      const regex=id==='torque'?/驱动力矩 ([-\d.]+) N/:id==='forwardTorque'?/角加速度 ([-\d.]+) rad/:/合计 ([-\d.]+) N/
+      const actual=caption.match(regex)
+      assert(actual&&Math.abs(+actual[1]-expected)<0.000501,id+' '+x+' '+j)
+    }
     n++
   }
 }
@@ -40,7 +48,10 @@ const checks = [
   ['screw',360,'62.832 mm'],['wrench',300,'-3 W'],['orbit',90,'(0, 0.2)'],
   ['halfAngle',90,'0.707'],['halfAngle',180,'无定义'],
   ['pencil',30,'(86.603, 150)'],['axesPoint',90,'141.421'],['fkOrder',2,'(86.603, 150)'],
-  ['toolOffset',50,'质心'],['height',3,'988.709'],['fkError',90,'200 mm']
+  ['toolOffset',50,'质心'],['height',3,'988.709'],['fkError',90,'200 mm'],
+  ['torqueArm',90,'0 N·m'],['torqueArm',180,'-12.81 N·m'],
+  ['transmit',1,'12 W'],['transmit',-.5,'3 W'],['recursion',3,'45.24 N·m'],
+  ['forwardTorque',14.81,'3 rad/s²'],['gearInertia',50,'0.5 kg·m²']
 ]
 for(const [id,value,needle] of checks){
   const result=figures[id].display(value).join(' ')

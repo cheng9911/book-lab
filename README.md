@@ -4,6 +4,8 @@
 
 每本书有独立的学习台、笔记和配套资源。所有交互在浏览器本地运行，复习记录按书分开保存。
 
+[逐节查看全站内容覆盖表](COVERAGE.md) · 目录、图谱和节号搜索按发布内容逐项核对。仅定位、章导读和摘要卡都不计入精读篇数。
+
 ## 按问题精读
 
 [《现代机器人学》第 1–4 章](https://books.jcsun.cc/books/modern-robotics/#route)的 50 个编号条目，从[销尖碰到孔心却插不进去](https://books.jcsun.cc/books/modern-robotics/#1)，讲到[自由度计数何时失效](https://books.jcsun.cc/books/modern-robotics/#2.2.2)、[轮子不能横滑却能走到侧方](https://books.jcsun.cc/books/modern-robotics/#2.4)与[工作空间边界](https://books.jcsun.cc/books/modern-robotics/#2.5)。前两章含 8 道自编迁移题、原书 32 题分组指引和 6 道选择题。
@@ -15,6 +17,8 @@
 第 4 章沿着[两杆画笔正解](https://books.jcsun.cc/books/modern-robotics/#4)串起几何投影、两种指数积和[URDF 建模](https://books.jcsun.cc/books/modern-robotics/#4.2/model)。[拖动肩角和肘角](https://books.jcsun.cc/books/modern-robotics/#4/demo)，可以直接对比两种肘形的终点与朝向。用[第二组几何尺寸](https://books.jcsun.cc/books/modern-robotics/#4.3)解释 0.709 mm 高度差，再查[三语言局部算法](https://books.jcsun.cc/books/modern-robotics/#4.4/code)。[8 道自编题及原书 21 题指引](https://books.jcsun.cc/books/modern-robotics/#4.6)和 [8 道章末选择题](https://books.jcsun.cc/books/modern-robotics/#test-4)可单独练习。复杂机构保留关键轴与核验方法，部分子问未完整求解。
 
 第 4 章可下载[两杆 URDF](books/modern-robotics/table_2r.urdf)、[10 张增补卡](books/modern-robotics/fk-cards.apkg)和 [TSV](books/modern-robotics/fk-cards.tsv)。URDF 已检查 XML 结构与连接关系，尚未导入机器人软件。
+
+第 8 章 28 个编号已补精读。先在[水平杆实验](https://books.jcsun.cc/books/modern-robotics/#8.3)观察托物和加速的区别，再由[虚功率推导回传式](https://books.jcsun.cc/books/modern-robotics/#8.3.1)，[逐行核对力、力矩和代码](https://books.jcsun.cc/books/modern-robotics/#8.3.2)。[正动力学](https://books.jcsun.cc/books/modern-robotics/#8.5)用同一组参数反算。全章含 6 张交互图、[15 道原题指引](https://books.jcsun.cc/books/modern-robotics/#8.13)、[10 道章测题](https://books.jcsun.cc/books/modern-robotics/#test-8)及 28 张[网页闪卡](https://books.jcsun.cc/books/modern-robotics/#quiz-8)（[Anki](books/modern-robotics/dynamics-cards.apkg) 或 [TSV](books/modern-robotics/dynamics-cards.tsv)）。§8.7 和 §8.11 的维度疑点属本站复核意见。
 
 其余七本各精读一个专题。全书仍按导读版标识。Siciliano 一书现有提取文本，原页图待复核。各书精读正文、来源和答案同步到本书的 notes.zip 与 skill.zip。三语言示例未执行。
 

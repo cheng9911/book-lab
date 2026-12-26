@@ -54,6 +54,10 @@ for(const slug of fs.readdirSync(path.join(root,'books'))){
    units[id]={...step,k,title:title.slice(2),question:q.slice(2,-2),intro:render(intro.join('\n\n')),plain:intro.join(' '),parts}
  }
  for(const row of plan.steps){
+   for(const [to,t]of row.shortcuts||[]){
+     const [id,anchor]=to.split('/')
+     assert(units[id]&&t&&(!anchor||anchor==='code'&&units[id].code))
+   }
    for(const [id,reason]of row.links||[])assert(units[id]&&reason&&row.id!==id)
  }
  if(plan.chapters)assert.deepEqual(plan.chapters.flatMap(k=>Object.keys(ch[k].toc)),plan.steps.map(x=>x.id))

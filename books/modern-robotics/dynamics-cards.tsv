@@ -1,0 +1,31 @@
+#separator:tab
+#html:true
+#tags column:3
+机械臂静止时为什么还可能需要关节转矩？	静止时惯性项消失，重力和末端载荷仍可能产生力矩。2 kg、1 m 的水平匀杆，绕一端支承，仅抵消自重需 9.81 N·m。<br><br><a href="https://books.jcsun.cc/books/modern-robotics/#8">回到 §8 精读</a>	modern-robotics::dynamics::8
+用拉格朗日法写关节方程时，对动能和势能怎样取符号？	先写 L＝动能减势能，再做速度偏导的时间导数减去位置偏导。已用势能计入的重力不能再作为外力重复添加。<br><br><a href="https://books.jcsun.cc/books/modern-robotics/#8.1">回到 §8.1 精读</a>	modern-robotics::dynamics::8.1
+两个关节的角速度都不变，驱动力矩必然只剩重力吗？	不一定。各杆的质心路径可能弯曲，构型改变也会改变动能中的耦合项。即使关节加速度为零，速度二次项仍可能存在。<br><br><a href="https://books.jcsun.cc/books/modern-robotics/#8.1.1">回到 §8.1.1 精读</a>	modern-robotics::dynamics::8.1.1
+质量矩阵为什么应当对称？	在独立坐标下动能是关于关节速度的二次型。取它对速度的二阶偏导便得到对称矩阵，任何非零速度都有正动能时矩阵还正定。<br><br><a href="https://books.jcsun.cc/books/modern-robotics/#8.1.2">回到 §8.1.2 精读</a>	modern-robotics::dynamics::8.1.2
+末端静止起动，外力和加速度为什么可能不平行？	在没有其他偏置时，加速度由操作空间惯量的逆作用于力。不同主方向的响应不同，沿主轴施力时才自然平行。<br><br><a href="https://books.jcsun.cc/books/modern-robotics/#8.1.3">回到 §8.1.3 精读</a>	modern-robotics::dynamics::8.1.3
+拉格朗日和牛顿–欧拉分别从哪里开始？	前者从系统动能和势能出发，后者对每个刚体平衡力与力矩。同一模型和同一外载约定下，广义力应相同。<br><br><a href="https://books.jcsun.cc/books/modern-robotics/#8.1.4">回到 §8.1.4 精读</a>	modern-robotics::dynamics::8.1.4
+只知道一个刚体的质量能算旋转响应吗？	还需要质量相对转轴的分布。同样的质量放到两倍距离时，对该轴的惯量贡献变成四倍。<br><br><a href="https://books.jcsun.cc/books/modern-robotics/#8.2">回到 §8.2 精读</a>	modern-robotics::dynamics::8.2
+角加速度为零时，绕质心的合力矩一定为零吗？	三维转动还要看角速度与角动量的叉积。沿主轴匀速转动时这项为零，斜着转通常不能省。<br><br><a href="https://books.jcsun.cc/books/modern-robotics/#8.2.1">回到 §8.2.1 精读</a>	modern-robotics::dynamics::8.2.1
+为什么质心坐标系下的空间惯量可以写成分块对角？	关于质心的质量一阶矩为零，转动与平动的交叉块消失。左上为转动惯量，右下为质量乘单位阵。<br><br><a href="https://books.jcsun.cc/books/modern-robotics/#8.2.2">回到 §8.2.2 精读</a>	modern-robotics::dynamics::8.2.2
+把速度从 a 系换到 b 系写成 Vb＝X Va，惯量怎么换？	由动能不变得 Ga＝Xᵀ Gb X，因此 Gb＝X⁻ᵀ Ga X⁻¹。变换包含取点的平移，不能只旋转左上角。<br><br><a href="https://books.jcsun.cc/books/modern-robotics/#8.2.3">回到 §8.2.3 精读</a>	modern-robotics::dynamics::8.2.3
+长 1 m、质量 2 kg 的水平匀杆被向下压 3 N，逆时针加速 3 rad/s² 需要多少转矩？	绕端点惯量为 2/3 kg·m²，惯性需 2，自重需 9.81，杆端下压力需 3，合计 14.81 N·m。<br><br><a href="https://books.jcsun.cc/books/modern-robotics/#8.3">回到 §8.3 精读</a>	modern-robotics::dynamics::8.3
+子端锁住，运动映射为 V子＝X V父，为什么把需求力旋量折回父端要用 Xᵀ？	虚功率必须相等。把速度映射代入 F子ᵀ V子，父端速度的系数恰好是 Xᵀ F子。子端对父端的反作用还要再反号。<br><br><a href="https://books.jcsun.cc/books/modern-robotics/#8.3.1">回到 §8.3.1 精读</a>	modern-robotics::dynamics::8.3.1
+逆动力学算法的基座加速度和末端力分别怎样初始化？	固定基座速度为零，线加速度项取重力向量的反向。末端输入为工具对环境的力旋量，用工具坐标系表达，取矩点在工具原点。<br><br><a href="https://books.jcsun.cc/books/modern-robotics/#8.3.2">回到 §8.3.2 精读</a>	modern-robotics::dynamics::8.3.2
+怎样通过逆动力学调用获得质量矩阵第 j 列？	固定构型，令速度、重力和外载为零，输入第 j 个单位加速度。若固定偏置未去掉，减去相同条件下零加速度的结果。<br><br><a href="https://books.jcsun.cc/books/modern-robotics/#8.4">回到 §8.4 精读</a>	modern-robotics::dynamics::8.4
+力矩给定后怎样反算关节加速度？	先扣除同一构型和速度的偏置以及按定义计入的末端载荷，再以质量矩阵为系数解线性方程。把结果代回逆动力学检查。<br><br><a href="https://books.jcsun.cc/books/modern-robotics/#8.5">回到 §8.5 精读</a>	modern-robotics::dynamics::8.5
+把关节加速度变成末端加速度时最容易漏掉什么？	雅可比本身随构型变化，需要保留雅可比的时间导数乘关节速度。临近奇异位形还要重新检查秩。<br><br><a href="https://books.jcsun.cc/books/modern-robotics/#8.6">回到 §8.6 精读</a>	modern-robotics::dynamics::8.6
+为什么约束反力可以存在而不对实际运动做功？	对理想齐次速度约束，允许速度位于约束矩阵的零空间，约束反力位于其转置的值域，二者内积为零。<br><br><a href="https://books.jcsun.cc/books/modern-robotics/#8.7">回到 §8.7 精读</a>	modern-robotics::dynamics::8.7
+URDF 里惯性坐标原点和关节原点可以随意互换吗？	不能。惯性原点标出质心及惯性轴方向。若已有质心惯量，移到另一点需处理轴方向和平行轴项。<br><br><a href="https://books.jcsun.cc/books/modern-robotics/#8.8">回到 §8.8 精读</a>	modern-robotics::dynamics::8.8
+关节所需转矩等于电机输出转矩吗？	一般不等。先明确减速比定义，再考虑传动效率、转子惯量、摩擦与速度范围，用功率方向检查换算。<br><br><a href="https://books.jcsun.cc/books/modern-robotics/#8.9">回到 §8.9 精读</a>	modern-robotics::dynamics::8.9
+理想减速比 N＝电机转速除以关节转速，关节转矩是什么？	忽略惯性和损耗时，同一功率下关节转矩是电机转矩的 N 倍。电机要以关节的 N 倍速度转动。<br><br><a href="https://books.jcsun.cc/books/modern-robotics/#8.9.1">回到 §8.9.1 精读</a>	modern-robotics::dynamics::8.9.1
+转子惯量 0.0002 kg·m² 经 50 倍理想减速折到关节是多少？	由转子动能相等，折算惯量乘转速比的平方，得到 0.5 kg·m²。这个结论针对固定轴传动。<br><br><a href="https://books.jcsun.cc/books/modern-robotics/#8.9.2">回到 §8.9.2 精读</a>	modern-robotics::dynamics::8.9.2
+为什么转子装在运动的上游连杆上时，单加对角惯量可能不够？	转子有上游携带运动和自身高速自转，两者可能产生耦合。先计算实际转子运动及反力，再向上游传递。<br><br><a href="https://books.jcsun.cc/books/modern-robotics/#8.9.3">回到 §8.9.3 精读</a>	modern-robotics::dynamics::8.9.3
+关节速度为零时能把摩擦力矩一律设为零吗？	不能。静摩擦可在极限内抵消驱动力。运动时再按模型处理库仑摩擦和黏性摩擦。<br><br><a href="https://books.jcsun.cc/books/modern-robotics/#8.9.4">回到 §8.9.4 精读</a>	modern-robotics::dynamics::8.9.4
+怎样从同一电机读数看出传动可能有弹性？	固定电机端并改变负载，若关节端出现可恢复的角差，可能储存了弹性势能。需区分回差和传感器误差。<br><br><a href="https://books.jcsun.cc/books/modern-robotics/#8.9.5">回到 §8.9.5 精读</a>	modern-robotics::dynamics::8.9.5
+怎样快速区分逆动力学、正动力学和静力学？	给定运动求驱动力是逆动力学，给定驱动力求加速度是正动力学。静力平衡还要求速度和加速度都为零。<br><br><a href="https://books.jcsun.cc/books/modern-robotics/#8.10">回到 §8.10 精读</a>	modern-robotics::dynamics::8.10
+逆动力学和正动力学互相回代通过，为什么仍需独立手算？	两个函数可能共享同一处重力反号、错误惯量或外力重复计算。再用水平杆力矩或能量关系单独检查。<br><br><a href="https://books.jcsun.cc/books/modern-robotics/#8.11">回到 §8.11 精读</a>	modern-robotics::dynamics::8.11
+怎样判断文献中的动力学公式能否直接用于当前机器人？	先对齐坐标系、取点、力的施加方向和速度排列，再核查是否包含电机、摩擦、约束及柔性。用可退化的同一算例比较。<br><br><a href="https://books.jcsun.cc/books/modern-robotics/#8.12">回到 §8.12 精读</a>	modern-robotics::dynamics::8.12
+两个水平同向的 1 m 杆，忽略自重，杆端多受向下 3 N。肩、肘各要增加多少转矩？	以逆时针为正，肩到杆端 2 m，肘到杆端 1 m，所以分别增加 6、3 N·m。只回传肘力矩会少算肩端的力臂。<br><br><a href="https://books.jcsun.cc/books/modern-robotics/#8.13">回到 §8.13 精读</a>	modern-robotics::dynamics::8.13

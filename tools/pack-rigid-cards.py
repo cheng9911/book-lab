@@ -1,6 +1,6 @@
-"""Build independent chapter 3 and 4 Anki decks with Python 3.10+ and genanki==0.13.1.
+"""Build independent chapters 3, 4 and 8 Anki decks with Python 3.10+ and genanki==0.13.1.
 
-Edit rigid-cards.tsv or fk-cards.tsv in books/modern-robotics by hand. For an
+Edit rigid-cards.tsv, fk-cards.tsv or dynamics-cards.tsv in books/modern-robotics by hand. For an
 updated chapter, advance its revision without changing the GUID namespace.
 Run python tools/pack-rigid-cards.py from the repository root.
 """
@@ -42,6 +42,8 @@ SPECS = (
          "工程书架::现代机器人学 · 刚体运动精读", datetime(2026, 12, 26, 10, 0, tzinfo=timezone.utc)),
     Spec("4", "fk", 1926103429, 1926103430, "Book Lab Forward Kinematics v1",
          "工程书架::现代机器人学 · 正运动学精读", datetime(2026, 12, 26, 11, 30, tzinfo=timezone.utc)),
+    Spec("8", "dynamics", 1926103431, 1926103432, "Book Lab Open Chain Dynamics v1",
+         "工程书架::现代机器人学 · 开链动力学精读", datetime(2026, 12, 26, 12, 0, tzinfo=timezone.utc)),
 )
 
 
@@ -57,7 +59,7 @@ def rows(spec, data, route):
     assert len(sections) == len(lines) - 3 == entry["count"]
     for sid, line in zip(sections, lines[3:]):
         front, back, tag = line.split("\t")
-        assert re.fullmatch(spec.chapter + r"(?:\.[1-9]){0,3}", sid)
+        assert re.fullmatch(spec.chapter + r"(?:\.[1-9][0-9]?){0,3}", sid)
         assert tag == f"modern-robotics::{spec.key}::{sid}", sid
         assert (BOOK / "readings" / (sid + ".md")).is_file(), sid
         link = f'<br><br><a href="{URL}{sid}">回到 §{sid} 精读</a>'
@@ -69,6 +71,9 @@ def rows(spec, data, route):
         # across wording edits and reorderings. Each section owns two integers.
         guid = genanki.guid_for(f"book-lab-mr-{spec.key}-v1", sid)
         slot = int(sid.replace(".", "").ljust(4, "0"))
+        if spec.chapter == "8":
+            # Use two digits per component to distinguish 8.1 from 8.10.
+            slot = int("".join(f"{int(v):02}" for v in sid.split(".")).ljust(8, "0"))
         nid = 1798250000000 + slot * 2
         yield front, back, tag, guid, nid, nid + 1
 
@@ -153,7 +158,7 @@ def main():
                 used_ids.update((nid, cid))
             outputs.append((BOOK / (spec.prefix + ".apkg"), raw, len(records)))
 
-    # Only replace a package after both decks pass validation.
+    # Only replace a package after all decks pass validation.
     for path, raw, size in outputs:
         if not path.exists() or path.read_bytes() != raw:
             path.write_bytes(raw)
