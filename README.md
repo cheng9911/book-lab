@@ -20,6 +20,17 @@
 
 第 8 章 28 个编号已补精读。先在[水平杆实验](https://books.jcsun.cc/books/modern-robotics/#8.3)观察托物和加速的区别，再由[虚功率推导回传式](https://books.jcsun.cc/books/modern-robotics/#8.3.1)，[逐行核对力、力矩和代码](https://books.jcsun.cc/books/modern-robotics/#8.3.2)。[正动力学](https://books.jcsun.cc/books/modern-robotics/#8.5)用同一组参数反算。全章含 6 张交互图、[15 道原题指引](https://books.jcsun.cc/books/modern-robotics/#8.13)、[10 道章测题](https://books.jcsun.cc/books/modern-robotics/#test-8)及 28 张[网页闪卡](https://books.jcsun.cc/books/modern-robotics/#quiz-8)（[Anki](books/modern-robotics/dynamics-cards.apkg) 或 [TSV](books/modern-robotics/dynamics-cards.tsv)）。§8.7 和 §8.11 的维度疑点属本站复核意见。
 
+第 5–7 章和第 9 章补齐后，全书从第 1 章到第 9 章有 136 条连续精读。第 10 章起和附录仍为导读。下面四条路线合计 58 节、23 个交互图、40 道章测、58 张新卡，另含 76 道原题指引。涉及一般空间机构的部分题保留向量形式、推算和检查点，尚未穷举所有子问。
+
+| 路线 | 主要实验 | 章测与复习 |
+|---|---|---|
+| [速度与静力](https://books.jcsun.cc/books/modern-robotics/#5) | [方向与力矩](https://books.jcsun.cc/books/modern-robotics/#5.2/demo) · [速度和力椭圆](https://books.jcsun.cc/books/modern-robotics/#5.4/demo) | [章测](https://books.jcsun.cc/books/modern-robotics/#test-5) · [15 张卡](https://books.jcsun.cc/books/modern-robotics/#quiz-5) |
+| [逆运动学](https://books.jcsun.cc/books/modern-robotics/#6) | [伸直时迭代为什么停滞](https://books.jcsun.cc/books/modern-robotics/#6.2.1/demo) | [章测](https://books.jcsun.cc/books/modern-robotics/#test-6) · [13 张卡](https://books.jcsun.cc/books/modern-robotics/#quiz-6) |
+| [闭链运动学](https://books.jcsun.cc/books/modern-robotics/#7) | [装配分支与腿伸速](https://books.jcsun.cc/books/modern-robotics/#7.2/demo) · [两圆相交](https://books.jcsun.cc/books/modern-robotics/#7.3/demo) | [章测](https://books.jcsun.cc/books/modern-robotics/#test-7) · [12 张卡](https://books.jcsun.cc/books/modern-robotics/#quiz-7) |
+| [轨迹生成](https://books.jcsun.cc/books/modern-robotics/#9) | [梯形](https://books.jcsun.cc/books/modern-robotics/#9.2.2.2/demo) · [双 S](https://books.jcsun.cc/books/modern-robotics/#9.2.2.3/demo) · [何时刹车](https://books.jcsun.cc/books/modern-robotics/#9.4.2/demo) | [章测](https://books.jcsun.cc/books/modern-robotics/#test-9) · [18 张卡](https://books.jcsun.cc/books/modern-robotics/#quiz-9) |
+
+书页 194 的叉积符号、式 7.25 后的不等式和 §7.5 的书目编号均标为本站复核，未经出版方确认。练习 6.9 的初值为 (0°,30°)，目标对应 (90°,120°)。练习 9.25 使用水平面和零重力项。本站含重力的转矩图只作扩展比较。
+
 其余七本各精读一个专题。全书仍按导读版标识。Siciliano 一书现有提取文本，原页图待复核。各书精读正文、来源和答案同步到本书的 notes.zip 与 skill.zip。三语言示例未执行。
 
 | 书名 | 专题 | 学完能回答的问题 |

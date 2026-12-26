@@ -70,9 +70,9 @@ const catalog = [
  "authors": "Kevin M. Lynch · Frank C. Park",
  "year": "2019",
  "slug": "modern-robotics",
- "extraCards": 64,
- "readings": 78,
- "featured": ["第 1–4、8 章 · 从工具定位到关节力矩", "1"],
+ "extraCards": 122,
+ "readings": 136,
+ "featured": ["第 1–9 章 · 从工具定位到轨迹生成", "1"],
  "summary": "用同一套螺旋坐标推导运动、力和控制。沿着定位误差、关节限位、移动底盘三条线排查失败。依据 2019 年 12 月第一版更新预印本。",
  "skill": "solve-modern-robotics",
  "pub": "Cambridge University Press · 第一版更新预印本 2019-12-30 · ISBN 9781107156302",
@@ -83,7 +83,11 @@ const catalog = [
  "cards": 27,
  "methods": 3,
  "shortcuts": [
+  ["速度与静力","5"],
+  ["逆解停滞","6.2.1"],
+  ["闭链装配","7"],
   ["逆动力学","8.3"],
+  ["双 S","9.2.2.3"],
   ["两杆正解","4/demo"],
   ["转台功率","3.4/demo"],
   ["刚体运动闪卡","quiz-extra"],
@@ -92,7 +96,7 @@ const catalog = [
    "4.1"
   ],
   [
-   "螺旋插值 · 摘要",
+   "螺旋插值",
    "9.2"
   ],
   [

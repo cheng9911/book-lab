@@ -288,6 +288,192 @@ const readingFigures=(()=>{
      label(46,35,'折算惯量 / (kg·m²)',ink,16,'start')+label(46,64,fmt(J),sea,21,'start')+label(255,218,'减速比 0 至 150',muted,15),
      '转子惯量 0.0002 kg·m²，理想固定轴传动，折到关节为 '+fmt(J)+' kg·m²。'+(J<1?'尚小于':'已超过')+'图中 1 kg·m² 的负载惯量。']}
  }
+ const dart=(o,p,c=gold,w=3)=>{
+   const a=atan2(p[1]-o[1],p[0]-o[0]),l=Math.min(9,hypot(p[0]-o[0],p[1]-o[1])*.42)
+   const wing=s=>[p[0]-l*cos(a+s),p[1]-l*sin(a+s)]
+   return l<.3?dot(p,c,3):line(o,p,c,w)+path([wing(.51),p,wing(-.51)],c,w)
+ }
+ function velocities(b){
+    const t=b*rad,x=cos(t),y=sin(t)
+    const a=[-y,1+x],c=[-y,x],tr=3+2*x,d=abs(y),hi=sqrt((tr+sqrt(Math.max(0,tr*tr-4*d*d)))/2)
+    return {a,c,hi,lo:d/hi,d}
+ }
+ const graphDisk=(xy,scale,o=[123,113],c=sea)=>path(Array.from({length:121},(_,i)=>{
+   const t=2*PI*i/120,[x,y]=xy(cos(t),sin(t))
+   return [o[0]+scale*x,o[1]-scale*y]
+ }),c,3)
+ const axes=(x,y,w,h)=>line([x-w,y],[x+w,y],pale,1.4)+line([x,y-h],[x,y+h],pale,1.4)
+ data.speedSum={title:'肩肘速度相加 · 两杆各 1 m，肩角 0°，肘角 90°',param:['肩角速度',-1,1,1,.1,' rad/s'],second:['肘角速度',-1,1,0,.1,' rad/s'],presets:[['只动肩',1,0],['只动肘',0,1],['水平抵消',1,-1]],display:(a,b=0)=>{
+    const p=[127,112],e=[127-47*a,112-47*a],f=[e[0]-47*b,e[1]]
+    return [axes(127,112,106,92)+dart(p,e,sea)+dart(e,f,gold)+dot(f,ink,4)+label(127,221,'笔尖速度 · x 向右，y 向上',muted,15)+
+     readout('肩 '+vector(-a,a),'肘 '+vector(-b,0),'合计 '+vector(-a-b,a)+' m/s'),
+     '速度相加得到 '+vector(-a-b,a)+' m/s。圆点是合速度的终点。'+(a===-b?'两根杆的相对转速抵消，工具不自转。':'工具角速度为 '+fmt(a+b)+' rad/s。')]}
+ }
+ data.velocityPoint={title:'同一根杆 · 速度场取在哪个点？',param:['取点离肩的距离',0,2,1,.05,' m'],display:r=>{
+    const p=[25+100*r,157]
+    return [line([25,157],[225,157],ink,8)+dart(p,[p[0],157-60*r])+dot([25,157],sea,7)+dot(p,gold,4)+label(27,191,'肩')+
+     label(226,191,'端')+readout('空间线分量 0','取点速度 '+fmt(r)+' m/s','绕肩 1 rad/s'),
+     '两杆伸直，肩关节以 1 rad/s 逆时针匀转。取点向上的瞬时速度为 '+fmt(r)+' m/s。空间旋量对固定原点取值，不能直接把它的线分量当作杆端速度。']}
+ }
+ data.wall={title:'给墙的力变方向 · 墙的反作用也换方向',param:['推力方向（从正 x 起）',-180,180,0,5,'°'],display:q=>{
+    const x=2*cos(q*rad),y=2*sin(q*rad),o=[45,177],p=[144,78]
+    return [line(o,[144,177],sea,9)+line([144,177],p,sea,9)+dot(o)+dot([144,177])+dart(p,[144+29*x,78-29*y])+dot(p,gold,5)+label(46,205,'肩')+
+      label(145,205,'肘')+readout('肩 '+fmt(y-x)+' N·m','肘 '+fmt(-x)+' N·m','输出力 '+vector(x,y)+' N'),
+     '橙色箭头为给环境的 2 N 点力。两个关节都要承担水平力的力矩，竖直力的作用线通过肘，只对肩增加 '+fmt(y)+' N·m。忽略重力与单向接触限制。']}
+ }
+ data.elbowRank={title:'从弯肘走到伸直 · 单位关节速度圆映成什么？',param:['相对肘角',0,180,90,1,'°'],presets:[['伸直',0],['直角',90],['折回',180]],display:b=>{
+    const {a,c,d}=velocities(b)
+    return [axes(123,111,108,100)+graphDisk((u,v)=>[a[0]*u+c[0]*v,a[1]*u+c[1]*v],42,[123,111])+label(123,226,'速度平面 · m/s',muted,15)+readout('肩列 '+vector(...a),'肘列 '+vector(...c),'位置任务秩 '+(d<1e-9?1:2)),
+     '肩角固定为零。两列张出的平行四边形面积为 '+fmt(d)+'。'+(d<1e-9?'两列只提供一个方向，椭圆塌为线段。':'位置任务可在一阶近似下沿任意方向微动，速度幅值仍受限。')]}
+ }
+ data.manip={title:'速度与力的主轴 · 肘角改变形状，肩角只旋转图形',param:['肩角',-180,200,135,5,'°'],second:['肘角',0,180,90,1,'°'],presets:[['①',-10,20],['②',60,60],['③',135,90],['④',190,160]],display:(x,b=90)=>{
+    const {a,c,hi,lo,d}=velocities(b),s=sin(x*rad),h=cos(x*rad)
+    const rot=(u,v)=>[h*u-s*v,s*u+h*v]
+    const vel=graphDisk((u,v)=>rot(a[0]*u+c[0]*v,a[1]*u+c[1]*v),42,[123,104])
+    const force=d<.14?'':graphDisk((u,v)=>rot((c[1]*u-a[1]*v)/d,(-c[0]*u+a[0]*v)/d),6,[383,104],gold)
+    return [axes(123,104,110,97)+vel+axes(383,104,110,97)+(force||label(383,108,d<1e-9?'无界条带':'长轴超出画幅',gold))+
+      label(123,224,'速度 / m·s⁻¹',sea)+label(383,224,'力 / N',gold),
+      '两图各用固定比例，分别限制关节速度、力矩的二范数为 1。速度半轴 '+fmt(hi)+' 与 '+fmt(lo)+' m/s。'+(d<1e-9?'失秩时没有有限力椭圆。':'比值 '+fmt(hi/lo)+'，面积除以 π 为 '+fmt(d)+'，力半轴 '+fmt(1/hi)+' 与 '+fmt(1/lo)+' N。')]}
+ }
+ data.rollWheel={title:'轮心、接触点与固定原点 · 同一瞬间三种速度',param:['滚动时刻',0,3,1,.05,' s'],display:t=>{
+    const x=49+52*t, y=112
+    return [line([18,y+52],[276,y+52],ink,2)+'<circle cx="'+x+'" cy="'+y+'" r="52" fill="none" stroke="'+sea+'" stroke-width="3"/>'+
+     line([x,y],[x-52*sin(t),y+52*cos(t)],pale,3)+dot([x,y])+dart([x,y],[x+51,y])+dot([x,y+52],ink,4)+
+     dart([49,164],[49,164-44*t],ink)+label(49,190,'O')+label(145,219,'半径 1 m · 无滑动',muted,15)+panel(283,42,212,43,'原点 '+vector(0,t))+panel(283,98,212,43,'轮心 (1, 0)',gold)+label(390,173,'接触点 (0, 0)'),
+     '各速度单位 m/s。固定原点处的速度场为 '+vector(0,t)+'。地面本身没有运动，黑箭头是轮子速度场向原点的延拓。']}
+ }
+ data.branches={title:'两根 1 m 杆 · 一个夹爪位置可以有几种肘形？',param:['目标 x',0,2.2,1,.05,' m'],second:['目标 y',0,2,1,.05,' m'],presets:[['两支',1,1],['相切',2,0],['折回',0,0],['超出',2.2,0]],display:(x,y=1)=>{
+   const r=hypot(x,y),o=[100,154],p=[100+x*62,154-y*62],at=(x,y)=>[o[0]+x*62,o[1]-y*62]
+   let svg=axes(...o,80,64)+dot(o,ink)+label(100,229,'目标 '+vector(x,y)+' m'),h='',n=''
+   if(r<1e-9){
+     svg+=graphDisk((x,y)=>[x,y],62,o)
+     h='肩角自由';n='两杆反向折回。所有肩角都能让末端回到原点。'
+   }else if(r>2+1e-10){h='不可达';n='目标超过两杆总长。把余弦裁到 1 会给出错误的伸直解。'}
+   else{
+     const a=atan2(y,x),b=Math.acos(Math.min(1,r/2))
+     for(const sign of (b<1e-7?[1]:[-1,1])){
+       const e=at(cos(a+sign*b),sin(a+sign*b)),c=sign>0?gold:sea
+       svg+=line(o,e,c,5)+line(e,p,c,5)+dot(e,c)
+     }
+     h=b<1e-7?'一支 · 伸直':'两支 · 肘在两侧'
+     n='关节角（度） '+vector((a-b)/rad,2*b/rad)+(b<1e-7?'。':' 与 '+vector((a+b)/rad,-2*b/rad)+'。位置相同，末杆朝向不同。')
+   }
+   return [svg+dot(p,ink,5)+readout('距肩 '+fmt(r)+' m',h,'未筛关节限位'),n]}
+ }
+ data.wristTarget={title:'夹爪中心固定 · 腕心如何随工具朝向移动？',param:['工具方向',-180,180,0,5,'°'],display:q=>{
+   const t=q*rad,p=[125,110],w=[125-69*cos(t),110+69*sin(t)]
+   return [graphDisk((x,y)=>[x,y],69,p,pale)+dart(w,p,sea,5)+dot(w,gold,7)+dot(p,ink,5)+label(125,213,'橙点为腕心')+readout('夹爪 (1, 1) m','腕 '+vector(1-.2*cos(t),1-.2*sin(t)),'工具长 0.2 m'),
+     '夹爪位置不动，补偿方向随姿态旋转。腕心为 '+vector(1-.2*cos(t),1-.2*sin(t))+' m。反转 180° 时，两种腕心位置相距 0.4 m。']}
+ }
+ data.calibrate={title:'杆长标定 · 首次修正消掉了多少误差？',param:['第二杆长度偏差',-20,20,10,1,' mm'],display:mm=>{
+    const l=1+mm/1000,a=mm/1000,dx=1000*(cos(a)-1),dy=1000*(a-sin(a)),rem=hypot(dx,dy)
+    return [label(123,47,'位置误差 / mm')+rect(19,78,Math.max(.2,10*abs(mm)),27,gold)+label(22,125,'修正前 '+abs(mm),ink,16,'start')+rect(19,141,Math.max(.2,10*rem),25,sea)+label(22,193,'修正后 '+fmt(rem),ink,16,'start')+readout('杆长 '+fmt(l)+' m','肩修正 '+fmt(-a)+' rad','肘修正 '+fmt(a)+' rad'),
+     '保持第一杆 1 m，目标 (1, 1) m。更新后重新计算正解，位置残差约 '+fmt(rem)+' mm。两角反向修正，第二杆仍竖直。']}
+ }
+ data.blindSpot={title:'一阶模型的盲点 · 伸直后向内收 1 m',param:['肩角 a，肘角 −2a',0,90,0,1,'°'],presets:[['伸直',0],['试走一步',10],['到达',60]],display:q=>{
+    const a=q*rad,x=2*cos(a),o=[24,151],e=[24+98*cos(a),151-98*sin(a)],p=[24+98*x,151]
+    return [line([17,151],[229,151],pale,2)+line(o,e,sea,6)+line(e,p,gold,5)+dot(e)+dot(p,gold)+dot([122,151],ink,9,'none')+
+    label(122,181,'目标 x = 1 m')+readout('末端 x = '+fmt(x)+' m','斜率 '+fmt(-2*sin(a)),'残差 '+fmt(abs(1-x))+' m'),
+    q===0?'残差 1 m，斜率为零。不能除以零，伪逆给出零步也不能判成功。':abs(x-1)<1e-8?'两个投影各为 0.5 m，残差为零。':'若只走一步局部牛顿更新，肩角增量为 '+fmt((x-1)/(2*sin(a))/rad)+'°。靠近伸直时应检查步长与更新后残差。']}
+ }
+ data.sharing={title:'只指定向右 0.1 m/s · 谁来承担转速？',param:['肩部权重',1,10,1,1,''],display:w=>{
+    const a=-.1/(w+1),b=-.1-a
+    return [rect(17,91,-a*2100,41,sea)+rect(17-a*2100,91,-b*2100,41,gold)+label(122,62,'横向速度贡献')+label(122,164,'肩 + 肘 = 0.1 m/s')+readout('肩 '+fmt(a)+' rad/s','肘 '+fmt(b)+' rad/s','竖向 '+fmt(a)+' m/s'),
+    '直角姿态下让肩速度平方乘 '+w+'，肘保持单位权重。水平速度等于 0.1 m/s，竖直速度 '+fmt(a)+' m/s。若要求严格水平，肩速须为零。']}
+ }
+ function triangleScene(angle,offset=0,mirror=false){
+    const t=angle*rad,at=(r,i,a=0,dx=0)=>[122+49*(r*cos(a+i*2*PI/3)+dx),114-49*r*sin(a+i*2*PI/3)]
+    const base=[0,1,2,0].map(i=>at(2,i)),top=[0,1,2,0].map(i=>at(1,i,t,offset))
+    let s=path(base,pale,2)+path(top,sea,4)
+    if(mirror)s+=path([0,1,2,0].map(i=>at(1,i,-t)),gold,2)
+    const ls=top.slice(0,3).map(([x,y],i)=>{
+       s+=line(base[i],top[i],ink,2)+dot(base[i],ink,4)+dot(top[i],sea,4)
+       if(mirror)s+=line(base[i],at(1,i,-t),gold,2,'4 5')
+       return hypot(x-base[i][0],y-base[i][1])/49
+    })
+    return {s,ls}
+ }
+ data.assembly={title:'三腿读数相同 · 改变装配分支',param:['转角大小',0,90,60,1,'°'],display:q=>{
+    const {s,ls}=triangleScene(q,0,true)
+    return [s+readout('绿色 +'+q+'°','橙色 −'+q+'°','每条腿 '+fmt(ls[0])+' m'),
+     '机架与平台的外接圆半径为 2 m 和 1 m。三根腿对应的平方长度都是 '+fmt(ls[0]**2)+' m²。'+(q?'两种朝向给出同一组读数。':'两个镜像分支在这里重合。')]}
+ }
+ data.tripod={title:'右移台面 · 三个读数怎样分开？',param:['中心 x',-.5,.5,.5,.025,' m'],display:x=>{
+    const {s,ls}=triangleScene(60,x)
+    return [s+readout('① '+fmt(ls[0])+' m','② '+fmt(ls[1])+' m','③ '+fmt(ls[2])+' m'),
+     '台面保持 +60°，中心 y = 0。由最右机架铰点逆时针编号。三腿长度平方为 '+ls.map(l=>fmt(l*l)).join('、')+' m²。']}
+ }
+ data.platformLift={title:'六腿同长 · 固定偏航 60° 后改变高度',param:['高度',0,2,1,.05,' m'],display:h=>{
+   const len=sqrt(3+h*h),v=h/len
+   return [line([32,190],[209,190],pale,3)+line([209,190],[209,190-h*79],ink,3)+line([32,190],[209,190-h*79],sea,6)+dot([32,190])+dot([209,190-h*79])+label(122,219,'水平投影 √3 m')+
+    readout('腿长 '+fmt(len)+' m','竖向投影比 '+fmt(v),'竖直升速 1 m/s'),
+    '等角对称平台，图示一条腿的竖直截面。固定姿态纯升降时，每条腿的伸速为 '+fmt(v)+' m/s。高度为零时腿横置，微小抬升的一阶读数为零。']}
+ }
+ data.legRate={title:'同样逆时针转动 · 哪个分支的腿会缩短？',param:['平台角',-90,90,60,1,'°'],second:['平台角速度',-.2,.2,.1,.01,' rad/s'],presets:[['正分支',60,.1],['镜像',-60,.1],['对称点',0,.1]],display:(q,w=.1)=>{
+    const {s,ls}=triangleScene(q),d=2*sin(q*rad)/ls[0],v=d*w
+    return [s+readout('杆长 '+fmt(ls[0])+' m','伸速 '+fmt(v)+' m/s','每腿推力 10 N'),
+     '三腿的伸速相同。合转矩 '+fmt(30*d)+' N·m，功率 '+fmt(30*v)+' W。'+(q===0?'此时三个长度都对瞬时偏航不敏感。':'台面中心固定，换分支时伸速方向随之改变。')]}
+ }
+ data.closure={title:'四杆装配 · 两圆交点与等号边界',param:['中心距 d',0,7,4,.05,' m'],presets:[['内切',2],['两个交点',4],['外切',6],['分离',6.5]],display:d=>{
+   const a=[104,113],b=[104+d*21,113],ok=d>=2&&d<=6,touch=d===2||d===6
+   const x=ok?(d*d+12)/(2*d):0,y=ok?sqrt(Math.max(0,16-x*x)):0
+   const dotB=sign=>dot([104+x*21,113+sign*21*y],ink,5)
+   return [graphDisk((x,y)=>[x,y],84,a)+graphDisk((x,y)=>[x,y],42,b,gold)+line(a,b,pale,2)+dot(a,sea,4)+dot(b,gold,4)+(ok?dotB(1)+dotB(-1):'')+
+     panel(301,44,196,43,'半径 4 与 2 m')+panel(301,105,196,43,ok?(touch?'相切 · 一解':'相交 · 两解'):'无交点',gold)+label(400,187,'2 ≤ d ≤ 6 可装配'),
+     ok?'以大圆中心为原点，交点的轴向投影 '+fmt(x)+' m，法向偏移大小 '+fmt(y)+' m。':d<2?'小圆完全位于大圆内部，圆周没有公共点。':'两圆相离，没有可闭合的装配。']}
+ }
+ data.syncXY={title:'共用一路进度 · 先到终点的一轴怎样改变笔迹？',param:['时间进度',0,100,60,1,'%'],display:i=>{
+    const u=i/100,o=[35,166],p=[35+420*u,166-126*u],w=[35+420*u,166-126*Math.min(2*u,1)]
+    return [line(o,[455,40],sea,4)+path([o,[245,40],[455,40]],gold,3)+dot(w,gold,6)+dot(p,sea,6)+label(110,23,'橙色 · y 轴抢先走完',gold)+label(340,170,'绿色 · 两轴同步',sea)+label(245,210,'x 向右 100 mm · y 向上 30 mm'),
+     '对照用匀速段说明几何，未模拟起停。同步位置 '+vector(100*u,30*u)+' mm，y 轴提前完成时位置 '+vector(100*u,30*Math.min(2*u,1))+' mm。']}
+ }
+ const frame9=(title,x='进度 s',mid=false)=>line([37,185],[488,185],pale,2)+line([37,185],[37,28],pale,2)+label(39,19,title,ink,15,'start')+label(263,220,x,muted,15)+(mid?line([262,28],[262,185],pale,1,'3 4'):'')
+ const curve9=(fn,k,col)=>path(Array.from({length:241},(_,i)=>[37+450*i/240,185-k*fn(i/240)]),col,3)
+ data.polyTime={title:'同样用 1 s 走 100 mm · 三次与五次时标',param:['时间',0,1,.5,.01,' s'],display:t=>{
+   const v=u=>600*u*(1-u),w=u=>3000*u*u*(1-u)**2
+   return [frame9('速度 / (mm/s)','时间 0 至 1 s',true)+curve9(v,.8,sea)+curve9(w,.8,gold)+dot([37+450*t,185-.8*v(t)],sea)+dot([37+450*t,185-.8*w(t)],gold)+label(78,58,'三次',sea)+label(427,58,'五次',gold),
+    '三次速度 '+fmt(v(t))+' mm/s，五次速度 '+fmt(w(t))+' mm/s。橙色曲线两端斜率为零，包围的总面积仍然是 100 mm。']}
+ }
+ function travel(D,S){
+   const J=5000,A=500,V=200
+   const d0=S?100:80
+   let peak=V, tj=S?.1:0
+   if(D<d0){
+     if(S&&D<10){tj=Math.cbrt(D/(2*J));peak=J*tj*tj}
+     else peak=S?(-50+sqrt(2500+4*A*D))/2:sqrt(A*D)
+   }
+   const a=S?J*tj:A,ta=peak/a+tj,tv=Math.max(0,(D-d0)/V),T=2*ta+tv
+   const velocity=t=>t<tj?J*t*t/2:t<ta-tj?a*(t-tj/2):t<ta?peak-J*(ta-t)**2/2:peak
+   const v=u=>velocity(Math.min(u,1-u)*T)
+   return [frame9('速度 / (mm/s)','时间 0 至 '+fmt(T)+' s')+line([37,39],[487,39],pale,2,'5 5')+curve9(v,.73,sea)+
+    dot([37+450*ta/T,185-.73*peak],gold,5)+dot([487-450*ta/T,185-.73*peak],gold,5)+
+    label(478,23,'上限 200',muted,14,'end')+label(264,135,'行程 '+D+' mm',ink,17),
+    '峰速 '+fmt(peak)+' mm/s，峰值加速度 '+fmt(a)+' mm/s²，匀速 '+fmt(tv)+' s。'+(D<d0?'未达限速，按距离反求峰速。':D===d0?'橙色两点重合，刚好达到限速。':'两点之间是匀速段。')]
+ }
+ const distButtons=[5,10,80,100,120,150].map(x=>[x+' mm',x])
+ data.trapezoidRun={title:'梯形与三角形 · 加速度上限 500 mm/s²',param:['总行程',1,180,100,1,' mm'],presets:distButtons,display:d=>travel(d,false)}
+ data.doubleRun={title:'双 S · 额外限制加加速度为 5000 mm/s³',param:['总行程',1,180,100,1,' mm'],presets:distButtons,display:d=>travel(d,true)}
+ data.viaExtremum={title:'两端都在 x = 0 上 · 调整到达速度',param:['末端横向速度',0,1.5,1,.05,' m/s'],display:v=>{
+   const g=t=>v*t*t*(t-1)
+   return [line([37,48],[487,48],pale,2)+label(37,25,'横向位置 x / m',ink,15,'start')+path(Array.from({length:151},(_,i)=>[37+3*i,48-620*g(i/150)]),sea)+dot([337,48-620*g(2/3)],gold)+
+     label(251,218,'时刻 0 至 1 s')+label(340,25,'u = 2/3 s',gold,15),
+     '起点速度为零。最小横坐标 '+fmt(g(2/3))+' m。'+(v?'到达时若必须沿正 x 运动，到达前那一小段必然在负侧。':'此时整段横坐标恒为零。')]}
+ }
+ const cap9=s=>.5+8*(s-.5)**2
+ data.phaseCone={title:'两轴共用的加速度区间 · 越过边界就无法保持',param:['进度 s',0,1,.5,.01,''],second:['进度速率',0,1.6,.6,.02,' s⁻¹'],display:(s,v=.6)=>{
+    const B=cap9(s),u=B-v*v
+    return [frame9('进度速度 / s⁻¹')+curve9(x=>sqrt(cap9(x)),90,sea)+dot([37+450*s,185-90*v],u<0?gold:ink,6)+
+     label(260,26,u<0?'没有可行加速度':'可行',u<0?gold:sea,15),
+     '当前位置的速率上界 '+fmt(sqrt(B))+' s⁻¹。'+(u<0?'两个电机的允许区间不相交。':'公共加速度区间 ['+fmt(-u)+', '+fmt(u)+'] s⁻²。可行仍要检查后续能否及时刹车。')]}
+ }
+ data.switching={title:'两端反推 · 先制动才能通过中点',param:['进度 s',0,1,.22,.001,''],presets:[['首次制动',.219],['中间切点',.5],['末次制动',.781]],display:s=>{
+    const optimal=x=>{
+      const p=Math.min(x,1-x),z=p-.5
+      return sqrt(Math.max(0,p<=.218834?cap9(p)-8*z+4-10.5*exp(-2*p):cap9(p)+8*z+4-4*exp(2*z)))
+    }
+    return [frame9('进度速度 / s⁻¹','进度 0 至 1',true)+curve9(x=>sqrt(cap9(x)),94,gold)+curve9(optimal,94,sea)+dot([37+450*s,185-94*optimal(s)],ink,5)+label(469,19,'橙 · 约束上界',gold,15,'end'),
+     '绿色轨迹速率 '+fmt(optimal(s))+' s⁻¹，局部上界 '+fmt(sqrt(cap9(s)))+' s⁻¹。'+(s===.5?'此处相切，允许加速度只有零。':s<.218834||s>.5&&s<.781166?'沿上界加速。':'沿下界减速。')]}
+ }
  function draw(node,name,old){
   const item=data[name],params=[item.param,item.second].filter(Boolean)
   const values=Array.isArray(old)?old:[old]

@@ -34,6 +34,22 @@ for(const [id,fig] of Object.entries(figures)){
       const actual=caption.match(regex)
       assert(actual&&Math.abs(+actual[1]-expected)<0.000501,id+' '+x+' '+j)
     }
+    if(id==='legRate'){
+      const angle=(lo+i*step)*Math.PI/180,h=.00001
+      const length=t=>Math.hypot(2-Math.cos(t),Math.sin(t))
+      const rate=(length(angle+h)-length(angle-h))/(2*h)*j
+      assert(Math.abs(+caption.match(/功率 ([-\d.]+) W/)[1]-30*rate)<.000501)
+    }
+    if(id==='switching'){
+      const s=lo+i*step,B=.5+8*(s-.5)**2
+      const speed=+caption.match(/轨迹速率 ([-\d.]+)/)[1]
+      assert(speed>=0&&speed<=Math.sqrt(B)+.000501)
+    }
+    if(id==='doubleRun'||id==='trapezoidRun'){
+      const [v,a,t]=Array.from(caption.matchAll(/ (\d+(?:\.\d+)?) /g),m=>+m[1])
+      const distance=v*(v/a+(id==='doubleRun'?a/5000:0)+t)
+      assert(Math.abs(distance-lo-i*step)<.0015&&v<=200&&a<=500,id+': '+distance)
+    }
     n++
   }
 }
@@ -51,7 +67,15 @@ const checks = [
   ['toolOffset',50,'质心'],['height',3,'988.709'],['fkError',90,'200 mm'],
   ['torqueArm',90,'0 N·m'],['torqueArm',180,'-12.81 N·m'],
   ['transmit',1,'12 W'],['transmit',-.5,'3 W'],['recursion',3,'45.24 N·m'],
-  ['forwardTorque',14.81,'3 rad/s²'],['gearInertia',50,'0.5 kg·m²']
+  ['forwardTorque',14.81,'3 rad/s²'],['gearInertia',50,'0.5 kg·m²'],
+  ['speedSum',1,'(-1, 1)'],['wall',0,'肩 -2 N·m'],['elbowRank',0,'秩 1'],
+  ['manip',135,'比值 2.618'],['rollWheel',1,'(0, 1)'],['calibrate',10,'0.05 mm'],
+  ['branches',1,'(0, 90)'],['blindSpot',0,'残差 1 m'],['sharing',4,'-0.02'],
+  ['assembly',60,'1.732 m'],['tripod',.5,'1.75、3.25、4.75'],['platformLift',1,'0.5 m/s'],
+  ['legRate',-60,'-3 W'],['closure',2,'一解'],['closure',4,'两解'],['closure',6.5,'无交点'],
+  ['syncXY',60,'(60, 18)'],['polyTime',.5,'187.5 mm/s'],['trapezoidRun',100,'匀速 0.1 s'],
+  ['doubleRun',100,'匀速 0 s'],['doubleRun',5,'峰速 31.498'],['viaExtremum',1,'-0.148 m'],
+  ['phaseCone',.5,'[-0.14, 0.14]'],['switching',.5,'0.707 s⁻¹']
 ]
 for(const [id,value,needle] of checks){
   const result=figures[id].display(value).join(' ')

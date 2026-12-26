@@ -237,7 +237,7 @@ const url=slug=>new URL('books/'+slug+'/'+(file?'index.html':''),base).href
    assert.equal(await p.locator('[data-copy]').count(),3)
    await p.goto(root+'#chapter-8')
    await p.waitForFunction(()=>activeUnit==='8')
-   assert(await p.locator('.nextpair a[href="#chapter-7"]').count())
+   assert(await p.locator('.nextpair a[href="#7.6"]').count())
    for(const id of ['8','8.3','8.3.1','8.3.2','8.5','8.9.2']){
      await p.waitForFunction(i=>activeUnit===i,id)
      await p.click('.path-next a')
@@ -259,7 +259,45 @@ const url=slug=>new URL('books/'+slug+'/'+(file?'index.html':''),base).href
    await p.reload()
    assert.match(await p.innerText('.quiz'),/已掌握 28 张/)
    await fit()
-   await p.goto(root+'#9.2')
+   for(const k of ['5','6','7','9']){
+     await p.goto(root+'#chapter-'+k)
+     await p.waitForFunction(k=>activeUnit===k,k)
+     const chapter=await p.evaluate(k=>sequence.filter(i=>units[i].k===k),k)
+     const path=await p.evaluate(k=>tracks.find(t=>t.ids[0]===k),k)
+     for(const id of path.ids){
+       await p.waitForFunction(i=>activeUnit===i,id)
+       await p.click('.path-next a')
+     }
+     await p.waitForSelector('#assessment')
+     assert.equal(await p.locator('fieldset').count(),10)
+     await p.goto(root+'#quiz-'+k)
+     await p.waitForSelector('#flip')
+     await p.evaluate(ids=>{
+       for(const id of ids){
+         const record=decks.flatMap(d=>d.rows).find(row=>row.i===id)
+         if(!V.textContent.includes(record.q))throw Error('front '+id)
+         $('#flip').click()
+         if(!$('#back').textContent.includes(record.a)||!$('#back a[href="#'+id+'"]'))throw Error('back '+id)
+         $('#ok').click()
+       }
+     },chapter)
+     await p.reload()
+     assert((await p.innerText('.quiz')).includes('已掌握 '+chapter.length+' 张'))
+     await fit()
+   }
+   for(const id of ['5.6','6.2.1','7.2','9.4.1']){
+     await p.goto(root+'#'+id+'/code')
+     await p.waitForSelector('#code[open]')
+     assert.equal(await p.locator('[data-copy]').count(),3)
+     await fit()
+   }
+   await p.goto(root+'#9.2.2.3/demo')
+   await p.waitForSelector('#demo button')
+   for(const [mm,t] of [[100,0],[120,0.1],[150,0.25]]){
+     await p.click('#demo button:has-text("'+mm+' mm")')
+     assert((await p.innerText('#demo .result')).includes('匀速 '+t+' s'))
+   }
+   await p.goto(root+'#11.4')
    await p.waitForSelector('.summary-card')
    assert.match(await p.innerText('.summary-card'),/摘要卡/)
    await fit()

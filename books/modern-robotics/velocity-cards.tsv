@@ -1,0 +1,18 @@
+#separator:tab
+#html:true
+#tags column:3
+两根一米杆伸直，为什么不能沿杆向外起笔？	两个转轴的瞬时速度都垂直于杆，线速度只能沿切线。伸直处沿轴方向的点速度一阶不可达。<br><br><a href="https://books.jcsun.cc/books/modern-robotics/#5">回到 §5 精读</a>	modern-robotics::velocity::5
+空间旋量的线分量和笔尖速度有什么差别？	前者在固定原点取值。若笔尖在 p，实际点速度还需加空间角速度与 p 的叉积。<br><br><a href="https://books.jcsun.cc/books/modern-robotics/#5.1">回到 §5.1 精读</a>	modern-robotics::velocity::5.1
+空间雅可比的第 i 列为什么不依赖后续关节？	对位姿求偏导后右乘逆位姿，当前轴及其右侧因子抵消。只需以前 i−1 个指数的伴随搬动零位轴。<br><br><a href="https://books.jcsun.cc/books/modern-robotics/#5.1.1">回到 §5.1.1 精读</a>	modern-robotics::velocity::5.1.1
+工具雅可比最后一列会随前面关节变化吗？	刚性工具固定在末杆时，最后一列就是零位工具轴。求更前的列时才需要用后续运动的逆变换。<br><br><a href="https://books.jcsun.cc/books/modern-robotics/#5.1.2">回到 §5.1.2 精读</a>	modern-robotics::velocity::5.1.2
+五轴机构只动第三轴，求两种雅可比的第三列各看哪些角？	空间列看第一、二角，工具列看第四、五角且要反序取逆。两者都无需第三角自身。<br><br><a href="https://books.jcsun.cc/books/modern-robotics/#5.1.3">回到 §5.1.3 精读</a>	modern-robotics::velocity::5.1.3
+空间和本体雅可比的秩为何一致，线块的秩却可能不同？	两个完整矩阵相差可逆伴随变换。换点会把角速度的贡献叠到线速度里，仅截取下三行已改变任务。<br><br><a href="https://books.jcsun.cc/books/modern-robotics/#5.1.4">回到 §5.1.4 精读</a>	modern-robotics::velocity::5.1.4
+旋转向量的时间导数总是角速度吗？	只有在特殊条件下相等。一般需要局部微分映射，坐标分支跳变也可能来自表示法，不能据此判定机械奇异。<br><br><a href="https://books.jcsun.cc/books/modern-robotics/#5.1.5">回到 §5.1.5 精读</a>	modern-robotics::velocity::5.1.5
+给定速度能否由关节产生，首先要检验什么？	检验目标是否在雅可比列空间中。若可达，所有解等于一组特解加零空间，零空间维数为关节数减秩。<br><br><a href="https://books.jcsun.cc/books/modern-robotics/#5.1.6">回到 §5.1.6 精读</a>	modern-robotics::velocity::5.1.6
+直角双杆在 (1,1) m 处向右推 2 N，理想关节转矩各是多少？	肩和肘的有向力臂都给出 −2 N·m。按机器人对外输出计算，若拿到的是环境反力，则先反号。<br><br><a href="https://books.jcsun.cc/books/modern-robotics/#5.2">回到 §5.2 精读</a>	modern-robotics::velocity::5.2
+一个六行两列矩阵的秩只有二，能据此判定奇异吗？	不能。比较当前秩与同一机构、同一任务的最大秩。平面两杆的位置任务从二降到一才构成该任务的奇异。<br><br><a href="https://books.jcsun.cc/books/modern-robotics/#5.3">回到 §5.3 精读</a>	modern-robotics::velocity::5.3
+两个速度椭圆面积相同，方向性能也相同吗？	面积只决定半轴乘积。最慢方向看最小奇异值，方向性看奇异值比，还要说明关节限幅是二范数还是逐轴约束。<br><br><a href="https://books.jcsun.cc/books/modern-robotics/#5.4">回到 §5.4 精读</a>	modern-robotics::velocity::5.4
+把工具点平移后，为什么同一载荷不应改变关节转矩？	同一物理载荷要伴随换点重算力矩，速度和力的变换互为对偶。二者配套后虚功不变。<br><br><a href="https://books.jcsun.cc/books/modern-robotics/#5.5">回到 §5.5 精读</a>	modern-robotics::velocity::5.5
+验证雅可比程序时，为什么不能直接拿空间线块和笔尖位置差分比较？	空间线块的取点在固定原点。先加角速度与笔尖位置的叉积，再和中心差分比较，或将本体线块旋回固定系。<br><br><a href="https://books.jcsun.cc/books/modern-robotics/#5.6">回到 §5.6 精读</a>	modern-robotics::velocity::5.6
+读论文时如何比较两个可操作度数值？	确认任务点、量纲、转动与平移的权重、关节输入约束和指标定义一致。轴比与面积衡量的性能不同。<br><br><a href="https://books.jcsun.cc/books/modern-robotics/#5.7">回到 §5.7 精读</a>	modern-robotics::velocity::5.7
+半径 1 m 的轮子向右纯滚动，轮心每秒向右 1 m。接触点速度呢？	当前接触点瞬时为零，轮心速度由绕接触点旋转贡献。空间线分量取固定原点，与当下接触点不必重合。<br><br><a href="https://books.jcsun.cc/books/modern-robotics/#5.8">回到 §5.8 精读</a>	modern-robotics::velocity::5.8

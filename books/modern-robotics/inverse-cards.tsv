@@ -1,0 +1,16 @@
+#separator:tab
+#html:true
+#tags column:3
+两杆各长 1 m，要到 (1,1) m，有哪些基本肘形？	取角度 (0°,90°) 和 (90°,−90°)，两者到达同一点，末杆朝向却分别为 90° 和 0°。指定姿态后要另筛选。<br><br><a href="https://books.jcsun.cc/books/modern-robotics/#6">回到 §6 精读</a>	modern-robotics::inverse::6
+工具端比腕心多一段偏移，为什么不能直接拿末端位置解前三轴？	目标姿态会改变偏移的空间方向。先从目标位置减去按目标旋转矩阵变换的腕心至工具偏移，才能得到腕心坐标。<br><br><a href="https://books.jcsun.cc/books/modern-robotics/#6.1">回到 §6.1 精读</a>	modern-robotics::inverse::6.1
+PUMA 型为什么常有八个候选解？	理想一般位姿下肩有两种、肘有两种、腕翻转两种。边界会合并，腕奇异时会出现连续角组合，还要筛限位。<br><br><a href="https://books.jcsun.cc/books/modern-robotics/#6.1.1">回到 §6.1.1 精读</a>	modern-robotics::inverse::6.1.1
+肩到腕心的距离已知，读数为什么不一定等于它？	先按几何消去固定横向偏距，再扣除沿伸缩方向的结构长度，最后检查允许行程与正负分支。<br><br><a href="https://books.jcsun.cc/books/modern-robotics/#6.1.2">回到 §6.1.2 精读</a>	modern-robotics::inverse::6.1.2
+第二杆比图纸长 10 mm，在直角姿态先怎样修正？	目标 (1,1) m、两杆原长各 1 m。肩角先改 −0.01 rad，肘角改 +0.01 rad。随后用真实长度回代，剩余误差约 0.05 mm。<br><br><a href="https://books.jcsun.cc/books/modern-robotics/#6.2">回到 §6.2 精读</a>	modern-robotics::inverse::6.2
+完全伸直时求解器返回零步，目标一定已经到达吗？	不一定。水平残差可能正交于全部速度列，伪逆也给零步。要看残差是否达标，并尝试有肘弯的初值。<br><br><a href="https://books.jcsun.cc/books/modern-robotics/#6.2.1">回到 §6.2.1 精读</a>	modern-robotics::inverse::6.2.1
+本体雅可比应当配什么位姿误差？	取当前位姿逆乘目标位姿后作矩阵对数并还原成六维列。角误差和线误差分别检查，最后要正解回代。<br><br><a href="https://books.jcsun.cc/books/modern-robotics/#6.2.2">回到 §6.2.2 精读</a>	modern-robotics::inverse::6.2.2
+肩和肘速率之和为 −0.1 rad/s，等权最小范数解是多少？	各 −0.05 rad/s。若肩速度平方的权重为四，肘权重为一，改为 −0.02 和 −0.08 rad/s。未指定的速度也可能改变。<br><br><a href="https://books.jcsun.cc/books/modern-robotics/#6.3">回到 §6.3 精读</a>	modern-robotics::inverse::6.3
+工具任务沿闭合路径返回，关节就会回原值吗？	冗余机构可能积累内部位移，即使工具误差为零。必须另查关节首尾差、周期角和剩余限位。<br><br><a href="https://books.jcsun.cc/books/modern-robotics/#6.4">回到 §6.4 精读</a>	modern-robotics::inverse::6.4
+逆解通过正解回代后还要检查什么？	核对任务是否包含姿态，再查限位、碰撞、分支连续性及路径中间点。单帧末端误差合格不能证明整条运动可执行。<br><br><a href="https://books.jcsun.cc/books/modern-robotics/#6.5">回到 §6.5 精读</a>	modern-robotics::inverse::6.5
+同一机器人为何不能把空间轴表原样交给本体逆解？	本体轴表要用零位位姿逆的伴随换算。迭代中的本体误差则用当前位姿计算，不能把两个变换混用。<br><br><a href="https://books.jcsun.cc/books/modern-robotics/#6.6">回到 §6.6 精读</a>	modern-robotics::inverse::6.6
+一般六转轴逆解数与球腕的八组候选冲突吗？	不冲突。一般六轴的代数上界与满足球腕等几何条件的分解不同。代数根还要筛实数、限位和重复分支。<br><br><a href="https://books.jcsun.cc/books/modern-robotics/#6.7">回到 §6.7 精读</a>	modern-robotics::inverse::6.7
+初始朝向和目标恰差半圈，比较牛顿迭代表前先看什么？	先查初值与目标方向，再记录旋转对数选择的半圈分支。换成另一支时平移对数也要重算，不能只改角分量。<br><br><a href="https://books.jcsun.cc/books/modern-robotics/#6.8">回到 §6.8 精读</a>	modern-robotics::inverse::6.8

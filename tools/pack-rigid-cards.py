@@ -1,6 +1,6 @@
-"""Build independent chapters 3, 4 and 8 Anki decks with Python 3.10+ and genanki==0.13.1.
+"""Build independent chapters 3–9 Anki decks with Python 3.10+ and genanki==0.13.1.
 
-Edit rigid-cards.tsv, fk-cards.tsv or dynamics-cards.tsv in books/modern-robotics by hand. For an
+Edit chapter-specific *-cards.tsv files in books/modern-robotics by hand. For an
 updated chapter, advance its revision without changing the GUID namespace.
 Run python tools/pack-rigid-cards.py from the repository root.
 """
@@ -42,6 +42,14 @@ SPECS = (
          "工程书架::现代机器人学 · 刚体运动精读", datetime(2026, 12, 26, 10, 0, tzinfo=timezone.utc)),
     Spec("4", "fk", 1926103429, 1926103430, "Book Lab Forward Kinematics v1",
          "工程书架::现代机器人学 · 正运动学精读", datetime(2026, 12, 26, 11, 30, tzinfo=timezone.utc)),
+    Spec("5", "velocity", 1926103433, 1926103434, "Book Lab Velocity v1",
+         "工程书架::现代机器人学 · 速度与静力精读", datetime(2026, 12, 26, 13, 0, tzinfo=timezone.utc)),
+    Spec("6", "inverse", 1926103435, 1926103436, "Book Lab Inverse v1",
+         "工程书架::现代机器人学 · 逆运动学精读", datetime(2026, 12, 26, 13, 10, tzinfo=timezone.utc)),
+    Spec("7", "parallel", 1926103437, 1926103438, "Book Lab Parallel v1",
+         "工程书架::现代机器人学 · 闭链运动学精读", datetime(2026, 12, 26, 13, 20, tzinfo=timezone.utc)),
+    Spec("9", "timing", 1926103439, 1926103440, "Book Lab Timing v1",
+         "工程书架::现代机器人学 · 轨迹生成精读", datetime(2026, 12, 26, 13, 30, tzinfo=timezone.utc)),
     Spec("8", "dynamics", 1926103431, 1926103432, "Book Lab Open Chain Dynamics v1",
          "工程书架::现代机器人学 · 开链动力学精读", datetime(2026, 12, 26, 12, 0, tzinfo=timezone.utc)),
 )
@@ -57,7 +65,7 @@ def rows(spec, data, route):
     lines = (BOOK / (spec.prefix + ".tsv")).read_text("utf8").splitlines()
     assert lines[:3] == ["#separator:tab", "#html:true", "#tags column:3"]
     assert len(sections) == len(lines) - 3 == entry["count"]
-    for sid, line in zip(sections, lines[3:]):
+    for sid, line in zip(sections, lines[3:], strict=True):
         front, back, tag = line.split("\t")
         assert re.fullmatch(spec.chapter + r"(?:\.[1-9][0-9]?){0,3}", sid)
         assert tag == f"modern-robotics::{spec.key}::{sid}", sid
@@ -71,7 +79,7 @@ def rows(spec, data, route):
         # across wording edits and reorderings. Each section owns two integers.
         guid = genanki.guid_for(f"book-lab-mr-{spec.key}-v1", sid)
         slot = int(sid.replace(".", "").ljust(4, "0"))
-        if spec.chapter == "8":
+        if spec.chapter not in ("3", "4"):
             # Use two digits per component to distinguish 8.1 from 8.10.
             slot = int("".join(f"{int(v):02}" for v in sid.split(".")).ljust(8, "0"))
         nid = 1798250000000 + slot * 2

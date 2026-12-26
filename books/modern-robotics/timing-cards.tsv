@@ -1,0 +1,21 @@
+#separator:tab
+#html:true
+#tags column:3
+给定起点与终点是否已确定一条轨迹？	还缺中间路径和时间安排。即使走同一条路，也可有不同的速度、加速度和驱动力矩。<br><br><a href="https://books.jcsun.cc/books/modern-robotics/#9">回到 §9 精读</a>	modern-robotics::timing::9
+沿弯曲路径匀进度前进，关节加速度为什么仍可非零？	加速度含有路径二阶导数乘进度速度平方。进度加速度为零只去掉沿一阶导数的那一项。<br><br><a href="https://books.jcsun.cc/books/modern-robotics/#9.1">回到 §9.1 精读</a>	modern-robotics::timing::9.1
+两根滑台同时起步同时停下，笔尖一定走直线吗？	两轴在每一瞬间的归一化进度都要相同。只在端点同步不能保证中间不偏离。<br><br><a href="https://books.jcsun.cc/books/modern-robotics/#9.2">回到 §9.2 精读</a>	modern-robotics::timing::9.2
+机械臂关节线性插值和工具位置线性插值有何区别？	正运动学通常是非线性映射。关节直线常映成工具曲线，而工具直线需逐点检查逆解、分支和奇异。<br><br><a href="https://books.jcsun.cc/books/modern-robotics/#9.2.1">回到 §9.2.1 精读</a>	modern-robotics::timing::9.2.1
+两轴位移分别 100 mm 和 −30 mm，速度上限均为 60 mm/s，进度速度上限是多少？	非零位移轴分别给 0.6 和 2 每秒，取交集得到 0.6 每秒。限幅比较用位移绝对值。<br><br><a href="https://books.jcsun.cc/books/modern-robotics/#9.2.2">回到 §9.2.2 精读</a>	modern-robotics::timing::9.2.2
+同样位移和时间，静止起停的三次和五次时标谁的峰速高？	标准三次峰速是平均速度的 1.5 倍，端点加速度为零的标准五次为 1.875 倍。更平缓的起停会把速度挤到中段。<br><br><a href="https://books.jcsun.cc/books/modern-robotics/#9.2.2.1">回到 §9.2.2.1 精读</a>	modern-robotics::timing::9.2.2.1
+速度上限 200 mm/s，加速度上限 500 mm/s²，理想梯形从静止到静止的临界距离是多少？	两个三角形合计 V²/A＝80 mm。走 100 mm 时多出 20 mm，匀速 0.1 s。<br><br><a href="https://books.jcsun.cc/books/modern-robotics/#9.2.2.2">回到 §9.2.2.2 精读</a>	modern-robotics::timing::9.2.2.2
+同样走 100 mm，限速 200、加速度 500、加加速度 5000，双 S 为什么没有匀速？	按 mm、s 计，达到限速的加速侧用 0.5 s，走 50 mm，减速再走 50 mm。两侧已用完行程。<br><br><a href="https://books.jcsun.cc/books/modern-robotics/#9.2.2.3">回到 §9.2.2.3 精读</a>	modern-robotics::timing::9.2.2.3
+三次段 x＝u³−u² 两端都是零，最小值在哪？	在 0 到 1 内令导数 u(3u−2) 为零，除起点还有 u＝2/3，此处 x＝−4/27。只检验途经点会漏掉越界。<br><br><a href="https://books.jcsun.cc/books/modern-robotics/#9.3">回到 §9.3 精读</a>	modern-robotics::timing::9.3
+多个电机分别给出可行加速度区间，如何得到共同区间？	取所有下界的最大值与上界的最小值。路径惯量系数为负时交换方向，为零时单独检验剩余不等式。<br><br><a href="https://books.jcsun.cc/books/modern-robotics/#9.4">回到 §9.4 精读</a>	modern-robotics::timing::9.4
+曲线在限速线下，是否说明可以跟随？	还要看斜率所需的加速度 v 乘 dv/ds 能否落在可用区间。无法及时减速时，即使瞬时速度合格也不能跟随。<br><br><a href="https://books.jcsun.cc/books/modern-robotics/#9.4.1">回到 §9.4.1 精读</a>	modern-robotics::timing::9.4.1
+为什么需要从终点倒着算制动曲线？	它给出还能按时停下的速度边界。求交点时仍用正向运动的加速度下界，只反转积分方向。<br><br><a href="https://books.jcsun.cc/books/modern-robotics/#9.4.2">回到 §9.4.2 精读</a>	modern-robotics::timing::9.4.2
+已知光滑速度边界时，如何检查相切候选？	比较沿边界所需加速度和该点允许值，再把候选向前、向后积分并复查全程可行性。相切只是局部条件。<br><br><a href="https://books.jcsun.cc/books/modern-robotics/#9.4.3">回到 §9.4.3 精读</a>	modern-robotics::timing::9.4.3
+某个姿态无法静止保持，是否必然不能通过？	未必，非零速度的动力学项可能改变可行区间。须检查能否从起点到终点连续穿过该区域。<br><br><a href="https://books.jcsun.cc/books/modern-robotics/#9.4.4">回到 §9.4.4 精读</a>	modern-robotics::timing::9.4.4
+路径已经无碰撞，选择时标后还要查什么？	逐轴检验速度、加速度、加加速度和驱动力矩，另查起停条件及中间极值。跟踪偏差也可能吃掉几何余量。<br><br><a href="https://books.jcsun.cc/books/modern-robotics/#9.5">回到 §9.5 精读</a>	modern-robotics::timing::9.5
+总时长 2 s，包含起终点的 5 个均匀样本相隔多久？	共有 4 段，步长 0.5 s。相邻段拼接时共享端点只能计一次，样点合格不能代替连续峰值检查。<br><br><a href="https://books.jcsun.cc/books/modern-robotics/#9.6">回到 §9.6 精读</a>	modern-robotics::timing::9.6
+拉长时间为什么不能保证所有关节都不过载？	惯性和速度二次项随整体减速而减小，但重力和给定静态载荷不会消失。保持能力不足时需要改变路径或负载。<br><br><a href="https://books.jcsun.cc/books/modern-robotics/#9.7">回到 §9.7 精读</a>	modern-robotics::timing::9.7
+练习 9.25 的水平双杆能否直接套用竖直面重力项？	原题要求水平面并取 g＝0。含重力的竖直面是另一组工况，速度边界和数值不能直接移用。<br><br><a href="https://books.jcsun.cc/books/modern-robotics/#9.8">回到 §9.8 精读</a>	modern-robotics::timing::9.8

@@ -10,14 +10,14 @@
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | [自动机械与机器人轨迹规划](https://books.jcsun.cc/books/trajectory-planning/) | 69 | 79 | 0 | 0 | 0 | 0 | 0 | 69 | 148 |
 | [机器人操作的数学导论](https://books.jcsun.cc/books/robotic-manipulation/) | 0 | 0 | 1 | 0 | 26 | 10 | 147 | 27 | 184 |
-| [现代机器人学](https://books.jcsun.cc/books/modern-robotics/) | 0 | 0 | 78 | 43 | 19 | 10 | 128 | 97 | 278 |
+| [现代机器人学](https://books.jcsun.cc/books/modern-robotics/) | 0 | 0 | 136 | 38 | 11 | 6 | 87 | 147 | 278 |
 | [机器人学导论](https://books.jcsun.cc/books/craig-robotics/) | 0 | 0 | 1 | 18 | 24 | 13 | 71 | 25 | 127 |
 | [机器人学：建模、规划与控制](https://books.jcsun.cc/books/robotics-modelling/) | 0 | 0 | 1 | 0 | 28 | 17 | 209 | 29 | 255 |
 | [鲁棒控制精要](https://books.jcsun.cc/books/robust-control/) | 0 | 0 | 1 | 0 | 22 | 17 | 90 | 23 | 130 |
 | [系统与控制理论中的线性矩阵不等式](https://books.jcsun.cc/books/lmi-control/) | 0 | 0 | 1 | 0 | 17 | 10 | 28 | 18 | 56 |
 | [应用非线性控制](https://books.jcsun.cc/books/applied-nonlinear-control/) | 0 | 0 | 1 | 0 | 18 | 9 | 0 | 19 | 28 |
 | [时滞系统导论](https://books.jcsun.cc/books/time-delay-systems/) | 0 | 0 | 1 | 0 | 17 | 7 | 156 | 18 | 181 |
-| 合计 | 69 | 79 | 85 | 61 | 171 | 93 | 829 | 325 | 1387 |
+| 合计 | 69 | 79 | 143 | 56 | 163 | 89 | 788 | 375 | 1387 |
 
 ## 自动机械与机器人轨迹规划
 
@@ -415,46 +415,46 @@
 | [4.4](https://books.jcsun.cc/books/modern-robotics/#4.4) | Software | 精读 | 157 | 177 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-4.4) |
 | [4.5](https://books.jcsun.cc/books/modern-robotics/#4.5) | Notes and References | 精读 | 158 | 178 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-4.5) |
 | [4.6](https://books.jcsun.cc/books/modern-robotics/#4.6) | Exercises | 精读 | 158 | 178 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-4.6) |
-| [5](https://books.jcsun.cc/books/modern-robotics/#5) | Velocity Kinematics and Statics | 章导读 | 169 | 189 | — |
-| [5.1](https://books.jcsun.cc/books/modern-robotics/#5.1) | Manipulator Jacobian | 摘要卡 | 176 | 196 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-5.1) |
-| [5.1.1](https://books.jcsun.cc/books/modern-robotics/#5.1.1) | Space Jacobian | 仅定位 | 176 | 196 | — |
-| [5.1.2](https://books.jcsun.cc/books/modern-robotics/#5.1.2) | Body Jacobian | 仅定位 | 181 | 201 | — |
-| [5.1.3](https://books.jcsun.cc/books/modern-robotics/#5.1.3) | Visualizing the Space and Body Jacobian | 仅定位 | 183 | 203 | — |
-| [5.1.4](https://books.jcsun.cc/books/modern-robotics/#5.1.4) | Relationship between the Space and Body Jacobian | 仅定位 | 185 | 205 | — |
-| [5.1.5](https://books.jcsun.cc/books/modern-robotics/#5.1.5) | Alternative Notions of the Jacobian | 仅定位 | 185 | 205 | — |
-| [5.1.6](https://books.jcsun.cc/books/modern-robotics/#5.1.6) | Looking Ahead to Inverse Velocity Kinematics | 仅定位 | 187 | 207 | — |
-| [5.2](https://books.jcsun.cc/books/modern-robotics/#5.2) | Statics of Open Chains | 仅定位 | 188 | 208 | — |
-| [5.3](https://books.jcsun.cc/books/modern-robotics/#5.3) | Singularity Analysis | 摘要卡 | 189 | 209 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-5.3) |
-| [5.4](https://books.jcsun.cc/books/modern-robotics/#5.4) | Manipulability | 摘要卡 | 194 | 214 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-5.4) |
-| [5.5](https://books.jcsun.cc/books/modern-robotics/#5.5) | Summary | 仅定位 | 198 | 218 | — |
-| [5.6](https://books.jcsun.cc/books/modern-robotics/#5.6) | Software | 仅定位 | 199 | 219 | — |
-| [5.7](https://books.jcsun.cc/books/modern-robotics/#5.7) | Notes and References | 仅定位 | 199 | 219 | — |
-| [5.8](https://books.jcsun.cc/books/modern-robotics/#5.8) | Exercises | 仅定位 | 200 | 220 | — |
-| [6](https://books.jcsun.cc/books/modern-robotics/#6) | Inverse Kinematics | 章导读 | 217 | 237 | — |
-| [6.1](https://books.jcsun.cc/books/modern-robotics/#6.1) | Analytic Inverse Kinematics | 摘要卡 | 219 | 239 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-6.1) |
-| [6.1.1](https://books.jcsun.cc/books/modern-robotics/#6.1.1) | 6R PUMA-Type Arm | 补讲 | 219 | 239 | — |
-| [6.1.2](https://books.jcsun.cc/books/modern-robotics/#6.1.2) | Stanford-Type Arms | 仅定位 | 223 | 243 | — |
-| [6.2](https://books.jcsun.cc/books/modern-robotics/#6.2) | Numerical Inverse Kinematics | 摘要卡 | 224 | 244 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-6.2) |
-| [6.2.1](https://books.jcsun.cc/books/modern-robotics/#6.2.1) | Newton–Raphson Method | 仅定位 | 225 | 245 | — |
-| [6.2.2](https://books.jcsun.cc/books/modern-robotics/#6.2.2) | Numerical Inverse Kinematics Algorithm | 仅定位 | 225 | 245 | — |
-| [6.3](https://books.jcsun.cc/books/modern-robotics/#6.3) | Inverse Velocity Kinematics | 仅定位 | 230 | 250 | — |
-| [6.4](https://books.jcsun.cc/books/modern-robotics/#6.4) | A Note on Closed Loops | 仅定位 | 232 | 252 | — |
-| [6.5](https://books.jcsun.cc/books/modern-robotics/#6.5) | Summary | 仅定位 | 233 | 253 | — |
-| [6.6](https://books.jcsun.cc/books/modern-robotics/#6.6) | Software | 仅定位 | 233 | 253 | — |
-| [6.7](https://books.jcsun.cc/books/modern-robotics/#6.7) | Notes and References | 仅定位 | 234 | 254 | — |
-| [6.8](https://books.jcsun.cc/books/modern-robotics/#6.8) | Exercises | 仅定位 | 234 | 254 | — |
-| [7](https://books.jcsun.cc/books/modern-robotics/#7) | Kinematics of Closed Chains | 章导读 | 243 | 263 | — |
-| [7.1](https://books.jcsun.cc/books/modern-robotics/#7.1) | Inverse and Forward Kinematics | 仅定位 | 245 | 265 | — |
-| [7.1.1](https://books.jcsun.cc/books/modern-robotics/#7.1.1) | 3×RPR Planar Parallel Mechanism | 补讲 | 245 | 265 | — |
-| [7.1.2](https://books.jcsun.cc/books/modern-robotics/#7.1.2) | Stewart–Gough Platform | 仅定位 | 247 | 267 | — |
-| [7.1.3](https://books.jcsun.cc/books/modern-robotics/#7.1.3) | General Parallel Mechanisms | 仅定位 | 249 | 269 | — |
-| [7.2](https://books.jcsun.cc/books/modern-robotics/#7.2) | Differential Kinematics | 摘要卡 | 250 | 270 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-7.2) |
-| [7.2.1](https://books.jcsun.cc/books/modern-robotics/#7.2.1) | Stewart–Gough Platform | 仅定位 | 250 | 270 | — |
-| [7.2.2](https://books.jcsun.cc/books/modern-robotics/#7.2.2) | General Parallel Mechanisms | 仅定位 | 252 | 272 | — |
-| [7.3](https://books.jcsun.cc/books/modern-robotics/#7.3) | Singularities | 仅定位 | 254 | 274 | — |
-| [7.4](https://books.jcsun.cc/books/modern-robotics/#7.4) | Summary | 仅定位 | 259 | 279 | — |
-| [7.5](https://books.jcsun.cc/books/modern-robotics/#7.5) | Notes and References | 仅定位 | 260 | 280 | — |
-| [7.6](https://books.jcsun.cc/books/modern-robotics/#7.6) | Exercises | 仅定位 | 261 | 281 | — |
+| [5](https://books.jcsun.cc/books/modern-robotics/#5) | Velocity Kinematics and Statics | 精读 | 169 | 189 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-5) |
+| [5.1](https://books.jcsun.cc/books/modern-robotics/#5.1) | Manipulator Jacobian | 精读 | 176 | 196 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-5.1) |
+| [5.1.1](https://books.jcsun.cc/books/modern-robotics/#5.1.1) | Space Jacobian | 精读 | 176 | 196 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-5.1.1) |
+| [5.1.2](https://books.jcsun.cc/books/modern-robotics/#5.1.2) | Body Jacobian | 精读 | 181 | 201 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-5.1.2) |
+| [5.1.3](https://books.jcsun.cc/books/modern-robotics/#5.1.3) | Visualizing the Space and Body Jacobian | 精读 | 183 | 203 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-5.1.3) |
+| [5.1.4](https://books.jcsun.cc/books/modern-robotics/#5.1.4) | Relationship between the Space and Body Jacobian | 精读 | 185 | 205 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-5.1.4) |
+| [5.1.5](https://books.jcsun.cc/books/modern-robotics/#5.1.5) | Alternative Notions of the Jacobian | 精读 | 185 | 205 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-5.1.5) |
+| [5.1.6](https://books.jcsun.cc/books/modern-robotics/#5.1.6) | Looking Ahead to Inverse Velocity Kinematics | 精读 | 187 | 207 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-5.1.6) |
+| [5.2](https://books.jcsun.cc/books/modern-robotics/#5.2) | Statics of Open Chains | 精读 | 188 | 208 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-5.2) |
+| [5.3](https://books.jcsun.cc/books/modern-robotics/#5.3) | Singularity Analysis | 精读 | 189 | 209 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-5.3) |
+| [5.4](https://books.jcsun.cc/books/modern-robotics/#5.4) | Manipulability | 精读 | 194 | 214 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-5.4) |
+| [5.5](https://books.jcsun.cc/books/modern-robotics/#5.5) | Summary | 精读 | 198 | 218 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-5.5) |
+| [5.6](https://books.jcsun.cc/books/modern-robotics/#5.6) | Software | 精读 | 199 | 219 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-5.6) |
+| [5.7](https://books.jcsun.cc/books/modern-robotics/#5.7) | Notes and References | 精读 | 199 | 219 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-5.7) |
+| [5.8](https://books.jcsun.cc/books/modern-robotics/#5.8) | Exercises | 精读 | 200 | 220 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-5.8) |
+| [6](https://books.jcsun.cc/books/modern-robotics/#6) | Inverse Kinematics | 精读 | 217 | 237 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-6) |
+| [6.1](https://books.jcsun.cc/books/modern-robotics/#6.1) | Analytic Inverse Kinematics | 精读 | 219 | 239 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-6.1) |
+| [6.1.1](https://books.jcsun.cc/books/modern-robotics/#6.1.1) | 6R PUMA-Type Arm | 精读 | 219 | 239 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-6.1.1) |
+| [6.1.2](https://books.jcsun.cc/books/modern-robotics/#6.1.2) | Stanford-Type Arms | 精读 | 223 | 243 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-6.1.2) |
+| [6.2](https://books.jcsun.cc/books/modern-robotics/#6.2) | Numerical Inverse Kinematics | 精读 | 224 | 244 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-6.2) |
+| [6.2.1](https://books.jcsun.cc/books/modern-robotics/#6.2.1) | Newton–Raphson Method | 精读 | 225 | 245 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-6.2.1) |
+| [6.2.2](https://books.jcsun.cc/books/modern-robotics/#6.2.2) | Numerical Inverse Kinematics Algorithm | 精读 | 225 | 245 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-6.2.2) |
+| [6.3](https://books.jcsun.cc/books/modern-robotics/#6.3) | Inverse Velocity Kinematics | 精读 | 230 | 250 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-6.3) |
+| [6.4](https://books.jcsun.cc/books/modern-robotics/#6.4) | A Note on Closed Loops | 精读 | 232 | 252 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-6.4) |
+| [6.5](https://books.jcsun.cc/books/modern-robotics/#6.5) | Summary | 精读 | 233 | 253 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-6.5) |
+| [6.6](https://books.jcsun.cc/books/modern-robotics/#6.6) | Software | 精读 | 233 | 253 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-6.6) |
+| [6.7](https://books.jcsun.cc/books/modern-robotics/#6.7) | Notes and References | 精读 | 234 | 254 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-6.7) |
+| [6.8](https://books.jcsun.cc/books/modern-robotics/#6.8) | Exercises | 精读 | 234 | 254 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-6.8) |
+| [7](https://books.jcsun.cc/books/modern-robotics/#7) | Kinematics of Closed Chains | 精读 | 243 | 263 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-7) |
+| [7.1](https://books.jcsun.cc/books/modern-robotics/#7.1) | Inverse and Forward Kinematics | 精读 | 245 | 265 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-7.1) |
+| [7.1.1](https://books.jcsun.cc/books/modern-robotics/#7.1.1) | 3×RPR Planar Parallel Mechanism | 精读 | 245 | 265 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-7.1.1) |
+| [7.1.2](https://books.jcsun.cc/books/modern-robotics/#7.1.2) | Stewart–Gough Platform | 精读 | 247 | 267 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-7.1.2) |
+| [7.1.3](https://books.jcsun.cc/books/modern-robotics/#7.1.3) | General Parallel Mechanisms | 精读 | 249 | 269 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-7.1.3) |
+| [7.2](https://books.jcsun.cc/books/modern-robotics/#7.2) | Differential Kinematics | 精读 | 250 | 270 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-7.2) |
+| [7.2.1](https://books.jcsun.cc/books/modern-robotics/#7.2.1) | Stewart–Gough Platform | 精读 | 250 | 270 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-7.2.1) |
+| [7.2.2](https://books.jcsun.cc/books/modern-robotics/#7.2.2) | General Parallel Mechanisms | 精读 | 252 | 272 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-7.2.2) |
+| [7.3](https://books.jcsun.cc/books/modern-robotics/#7.3) | Singularities | 精读 | 254 | 274 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-7.3) |
+| [7.4](https://books.jcsun.cc/books/modern-robotics/#7.4) | Summary | 精读 | 259 | 279 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-7.4) |
+| [7.5](https://books.jcsun.cc/books/modern-robotics/#7.5) | Notes and References | 精读 | 260 | 280 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-7.5) |
+| [7.6](https://books.jcsun.cc/books/modern-robotics/#7.6) | Exercises | 精读 | 261 | 281 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-7.6) |
 | [8](https://books.jcsun.cc/books/modern-robotics/#8) | Dynamics of Open Chains | 精读 | 269 | 289 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-8) |
 | [8.1](https://books.jcsun.cc/books/modern-robotics/#8.1) | Lagrangian Formulation | 精读 | 270 | 290 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-8.1) |
 | [8.1.1](https://books.jcsun.cc/books/modern-robotics/#8.1.1) | Basic Concepts and Motivating Examples | 精读 | 270 | 290 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-8.1.1) |
@@ -483,24 +483,24 @@
 | [8.11](https://books.jcsun.cc/books/modern-robotics/#8.11) | Software | 精读 | 320 | 340 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-8.11) |
 | [8.12](https://books.jcsun.cc/books/modern-robotics/#8.12) | Notes and References | 精读 | 322 | 342 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-8.12) |
 | [8.13](https://books.jcsun.cc/books/modern-robotics/#8.13) | Exercises | 精读 | 323 | 343 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-8.13) |
-| [9](https://books.jcsun.cc/books/modern-robotics/#9) | Trajectory Generation | 章导读 | 327 | 347 | — |
-| [9.1](https://books.jcsun.cc/books/modern-robotics/#9.1) | Definitions | 仅定位 | 327 | 347 | — |
-| [9.2](https://books.jcsun.cc/books/modern-robotics/#9.2) | Point-to-Point Trajectories | 摘要卡 | 328 | 348 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-9.2) |
-| [9.2.1](https://books.jcsun.cc/books/modern-robotics/#9.2.1) | Straight-Line Paths | 仅定位 | 328 | 348 | — |
-| [9.2.2](https://books.jcsun.cc/books/modern-robotics/#9.2.2) | Time Scaling a Straight-Line Path | 仅定位 | 330 | 350 | — |
-| [9.2.2.1](https://books.jcsun.cc/books/modern-robotics/#9.2.2.1) | Polynomial Time Scaling | 补讲 | 331 | 351 | — |
-| [9.2.2.2](https://books.jcsun.cc/books/modern-robotics/#9.2.2.2) | Trapezoidal Motion Profiles | 补讲 | 332 | 352 | — |
-| [9.2.2.3](https://books.jcsun.cc/books/modern-robotics/#9.2.2.3) | S-Curve Time Scalings | 补讲 | 335 | 355 | — |
-| [9.3](https://books.jcsun.cc/books/modern-robotics/#9.3) | Polynomial Via Point Trajectories | 仅定位 | 336 | 356 | — |
-| [9.4](https://books.jcsun.cc/books/modern-robotics/#9.4) | Time-Optimal Time Scaling | 摘要卡 | 338 | 358 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-9.4) |
-| [9.4.1](https://books.jcsun.cc/books/modern-robotics/#9.4.1) | The (s, ṡ) Phase Plane | 仅定位 | 341 | 361 | — |
-| [9.4.2](https://books.jcsun.cc/books/modern-robotics/#9.4.2) | The Time-Scaling Algorithm | 仅定位 | 343 | 363 | — |
-| [9.4.3](https://books.jcsun.cc/books/modern-robotics/#9.4.3) | A Variation on the Time-Scaling Algorithm | 仅定位 | 344 | 364 | — |
-| [9.4.4](https://books.jcsun.cc/books/modern-robotics/#9.4.4) | Assumptions and Caveats | 仅定位 | 346 | 366 | — |
-| [9.5](https://books.jcsun.cc/books/modern-robotics/#9.5) | Summary | 仅定位 | 347 | 367 | — |
-| [9.6](https://books.jcsun.cc/books/modern-robotics/#9.6) | Software | 仅定位 | 348 | 368 | — |
-| [9.7](https://books.jcsun.cc/books/modern-robotics/#9.7) | Notes and References | 仅定位 | 349 | 369 | — |
-| [9.8](https://books.jcsun.cc/books/modern-robotics/#9.8) | Exercises | 仅定位 | 350 | 370 | — |
+| [9](https://books.jcsun.cc/books/modern-robotics/#9) | Trajectory Generation | 精读 | 327 | 347 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-9) |
+| [9.1](https://books.jcsun.cc/books/modern-robotics/#9.1) | Definitions | 精读 | 327 | 347 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-9.1) |
+| [9.2](https://books.jcsun.cc/books/modern-robotics/#9.2) | Point-to-Point Trajectories | 精读 | 328 | 348 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-9.2) |
+| [9.2.1](https://books.jcsun.cc/books/modern-robotics/#9.2.1) | Straight-Line Paths | 精读 | 328 | 348 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-9.2.1) |
+| [9.2.2](https://books.jcsun.cc/books/modern-robotics/#9.2.2) | Time Scaling a Straight-Line Path | 精读 | 330 | 350 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-9.2.2) |
+| [9.2.2.1](https://books.jcsun.cc/books/modern-robotics/#9.2.2.1) | Polynomial Time Scaling | 精读 | 331 | 351 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-9.2.2.1) |
+| [9.2.2.2](https://books.jcsun.cc/books/modern-robotics/#9.2.2.2) | Trapezoidal Motion Profiles | 精读 | 332 | 352 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-9.2.2.2) |
+| [9.2.2.3](https://books.jcsun.cc/books/modern-robotics/#9.2.2.3) | S-Curve Time Scalings | 精读 | 335 | 355 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-9.2.2.3) |
+| [9.3](https://books.jcsun.cc/books/modern-robotics/#9.3) | Polynomial Via Point Trajectories | 精读 | 336 | 356 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-9.3) |
+| [9.4](https://books.jcsun.cc/books/modern-robotics/#9.4) | Time-Optimal Time Scaling | 精读 | 338 | 358 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-9.4) |
+| [9.4.1](https://books.jcsun.cc/books/modern-robotics/#9.4.1) | The (s, ṡ) Phase Plane | 精读 | 341 | 361 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-9.4.1) |
+| [9.4.2](https://books.jcsun.cc/books/modern-robotics/#9.4.2) | The Time-Scaling Algorithm | 精读 | 343 | 363 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-9.4.2) |
+| [9.4.3](https://books.jcsun.cc/books/modern-robotics/#9.4.3) | A Variation on the Time-Scaling Algorithm | 精读 | 344 | 364 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-9.4.3) |
+| [9.4.4](https://books.jcsun.cc/books/modern-robotics/#9.4.4) | Assumptions and Caveats | 精读 | 346 | 366 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-9.4.4) |
+| [9.5](https://books.jcsun.cc/books/modern-robotics/#9.5) | Summary | 精读 | 347 | 367 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-9.5) |
+| [9.6](https://books.jcsun.cc/books/modern-robotics/#9.6) | Software | 精读 | 348 | 368 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-9.6) |
+| [9.7](https://books.jcsun.cc/books/modern-robotics/#9.7) | Notes and References | 精读 | 349 | 369 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-9.7) |
+| [9.8](https://books.jcsun.cc/books/modern-robotics/#9.8) | Exercises | 精读 | 350 | 370 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-9.8) |
 | [10](https://books.jcsun.cc/books/modern-robotics/#10) | Motion Planning | 章导读 | 355 | 375 | — |
 | [10.1](https://books.jcsun.cc/books/modern-robotics/#10.1) | Overview of Motion Planning | 仅定位 | 355 | 375 | — |
 | [10.1.1](https://books.jcsun.cc/books/modern-robotics/#10.1.1) | Types of Motion Planning Problems | 仅定位 | 356 | 376 | — |
