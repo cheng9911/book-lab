@@ -1,0 +1,10 @@
+#separator:tab
+#html:true
+#tags column:3
+旋转有多种表示，怎样检查两个程序是否给了同一姿态？	先统一坐标系、主被动约定、角度单位和分量次序，分别重建旋转矩阵。检查正交性和行列式，再比较相对旋转是否为单位阵。参数不同仍可能等价。<br><br><a href="https://books.jcsun.cc/books/modern-robotics/#B">回到 §B 精读</a>	modern-robotics::orientation::B
+ZYX 欧拉角中哪一个角决定是否发生万向锁？	中间的俯仰角 β。cos β 为零时第一轴和第三轴重合或反向，两个外角无法分别确定。姿态矩阵仍然有效。<br><br><a href="https://books.jcsun.cc/books/modern-robotics/#B.1">回到 §B.1 精读</a>	modern-robotics::orientation::B.1
+已知 R=Rz(α)Ry(β)Rx(γ)，在 cos β 为正的分支怎样提取 β？	β = atan2(−R₃₁, √(R₁₁²+R₂₁²))。两项平方和接近零时改用奇异分支，固定一个外角再解另一个，并重建 R。<br><br><a href="https://books.jcsun.cc/books/modern-robotics/#B.1.1">回到 §B.1.1 精读</a>	modern-robotics::orientation::B.1.1
+ZYZ 和 ZYX 的奇异姿态能用同一套角度判断吗？	不能。ZYZ 在 sin β 为零时两根 z 轴共线，ZYX 则在 cos β 为零时外轴共线。先确定旋转序列。<br><br><a href="https://books.jcsun.cc/books/modern-robotics/#B.1.2">回到 §B.1.2 精读</a>	modern-robotics::orientation::B.1.2
+为什么固定轴依次滚转、俯仰、偏航的矩阵最右边是滚转？	按列向量主动旋转，每次绕固定轴左乘。先 x 再 y 再 z 给 Rz Ry Rx，等效于绕随动轴按 z、y、x 依次旋转。<br><br><a href="https://books.jcsun.cc/books/modern-robotics/#B.2">回到 §B.2 精读</a>	modern-robotics::orientation::B.2
+单位四元数 q 和 −q 的姿态差是多少？	零。旋转矩阵由分量的二次项构成，整体变号不变。插值前可按内积统一半球，避免走长弧。<br><br><a href="https://books.jcsun.cc/books/modern-robotics/#B.3">回到 §B.3 精读</a>	modern-robotics::orientation::B.3
+正向轴角的 Cayley–Rodrigues 向量何时没有有限值？	转角为 π 时 tan(θ/2) 发散，I+R 奇异。换用旋转矩阵或单位四元数，不要直接求逆。<br><br><a href="https://books.jcsun.cc/books/modern-robotics/#B.4">回到 §B.4 精读</a>	modern-robotics::orientation::B.4

@@ -1,0 +1,27 @@
+#separator:tab
+#html:true
+#tags column:3
+车头指向世界正 y，车身前进 0.4 m/s 又向左移 0.1 m/s。世界速度是多少？	将车身平移向量按航向旋转 90°，得世界速度 (−0.1, 0.4) m/s。若已知世界速度要反推车身速度，才使用负航向角。<br><br><a href="https://books.jcsun.cc/books/modern-robotics/#13">回到 §13 精读</a>	modern-robotics::mobile::13
+全向轮的滚子在横向滚动，是否已经违反无滑移假设？	没有。滚子允许一个被动运动方向。要检查的是驱动方向是否按规定纯滚。普通固定轮通常还要满足侧向无滑移，不能照搬同一模型。<br><br><a href="https://books.jcsun.cc/books/modern-robotics/#13.1">回到 §13.1 精读</a>	modern-robotics::mobile::13.1
+四轮车比三轮车多一台电机，为什么仍只有三个底盘速度分量？	平面刚体只有偏航、前进、横移三个瞬时分量。第四个轮速必须与同一刚体运动相容。多一只轮可以改变承载能力和限速范围，不能增加平面刚体的自由度。<br><br><a href="https://books.jcsun.cc/books/modern-robotics/#13.2">回到 §13.2 精读</a>	modern-robotics::mobile::13.2
+一只麦克纳姆轮在驱动轴和横轴上的轮心速度为 0.3、0.1 m/s，滚子角 45°、半径 0.05 m，驱动速度是多少？	消去自由滚动分量，ru＝0.3＋0.1 tan45°＝0.4 m/s，故 u＝8 rad/s。横向分量也参与驱动速度换算。<br><br><a href="https://books.jcsun.cc/books/modern-robotics/#13.2.1">回到 §13.2.1 精读</a>	modern-robotics::mobile::13.2.1
+车半径 0.2 m，柱半径 0.3 m。连接两个无碰点的线段离柱心最近 0.49 m，能通过吗？	不能。按圆心规划时应将柱的半径膨胀到 0.5 m，整条边的最小净间隙为 −0.01 m。只测两个端点会漏掉中段碰撞。<br><br><a href="https://books.jcsun.cc/books/modern-robotics/#13.2.2">回到 §13.2.2 精读</a>	modern-robotics::mobile::13.2.2
+直线目标以 0.4 m/s 前进，底盘落后 0.1 m，比例增益 3 s⁻¹，积分为零。前馈加反馈指令是多少？	前馈 0.4 m/s 加上 3×0.1＝0.3 m/s 的纠偏，合计 0.7 m/s。若只给比例项，当前输出比目标还慢。还要核查各轮限速。<br><br><a href="https://books.jcsun.cc/books/modern-robotics/#13.2.3">回到 §13.2.3 精读</a>	modern-robotics::mobile::13.2.3
+非完整车航向为零时不能瞬时横移，为什么仍可能侧方停车？	零侧速是每个时刻的约束。先转向再行驶会改变允许的世界速度方向，若能倒车，可组合多个动作到达侧后方。还要检查可用空间和转向限制。<br><br><a href="https://books.jcsun.cc/books/modern-robotics/#13.3">回到 §13.3 精读</a>	modern-robotics::mobile::13.3
+何时不能只把转向角当成可以任意指定的输入？	若转向执行器改变角度的速率与行驶时间尺度相当，就要把转向角列为状态，以转向速率作输入，再同时施加角度和速率限制。<br><br><a href="https://books.jcsun.cc/books/modern-robotics/#13.3.1">回到 §13.3.1 精读</a>	modern-robotics::mobile::13.3.1
+独轮半径 0.2 m，滚速 3 rad/s，航向 60°，当前不转向。世界位置变化率是多少？	沿车头速度 0.6 m/s，投影得 (0.3, 0.3√3) m/s，约为 (0.3, 0.520)。滚角在增大，航向角保持不变。<br><br><a href="https://books.jcsun.cc/books/modern-robotics/#13.3.1.1">回到 §13.3.1.1 精读</a>	modern-robotics::mobile::13.3.1.1
+差速车轮半径 0.1 m、轮距 0.4 m，左右轮速分别为 2 和 6 rad/s。车往哪边转，半径多大？	前进速度为 0.1×(2＋6)/2＝0.4 m/s。角速度为 0.1×(6−2)/0.4＝1 rad/s，向左转。轴心轨迹半径为 0.4 m。<br><br><a href="https://books.jcsun.cc/books/modern-robotics/#13.3.1.2">回到 §13.3.1.2 精读</a>	modern-robotics::mobile::13.3.1.2
+轴距 2 m，虚拟前轮转角 45°，后轴中点以 1 m/s 前进。汽车转弯半径和角速度是多少？	半径为 2/tan45°＝2 m，角速度为 1/2＝0.5 rad/s。内侧前轮离瞬心更近，所以实际转角比外侧更大。<br><br><a href="https://books.jcsun.cc/books/modern-robotics/#13.3.1.3">回到 §13.3.1.3 精读</a>	modern-robotics::mobile::13.3.1.3
+相机装在差速车轴心正前方 0.25 m。希望它瞬时向左移 0.1 m/s 而无纵向速度，底盘怎样动？	令前进速度为零，取角速度 0.1/0.25＝0.4 rad/s。相机沿切线向左运动。若装在轴线上，转动无法提供这一横向分量。<br><br><a href="https://books.jcsun.cc/books/modern-robotics/#13.3.1.4">回到 §13.3.1.4 精读</a>	modern-robotics::mobile::13.3.1.4
+差速车能靠有限个动作回到某个位姿，是否说明一定有连续时不变定点反馈？	不能。可控性说明存在可行的动作序列。连续时不变的完整位姿定点稳定律还有额外限制。轨迹跟踪、时变或不连续控制需要分别分析。<br><br><a href="https://books.jcsun.cc/books/modern-robotics/#13.3.2">回到 §13.3.2 精读</a>	modern-robotics::mobile::13.3.2
+单向滑台短时可达一整段正向区间，为何只有 STLA 而没有 STLC？	正向区间具有一维内部，满足小时间局部可达。起点位于端点，负向再近的点也去不了，所以可达集不能包含起点的开邻域。<br><br><a href="https://books.jcsun.cc/books/modern-robotics/#13.3.2.1">回到 §13.3.2.1 精读</a>	modern-robotics::mobile::13.3.2.1
+零航向先前进 h、左转 ε、倒行 h、再转回。两项都减半时，侧移近似缩小到几分之几？	侧移为 −h sin ε，小角度时约为 −hε。两项都减半后侧移约为原来的四分之一。前向残差 h(1−cos ε) 约为原来的八分之一。<br><br><a href="https://books.jcsun.cc/books/modern-robotics/#13.3.2.2">回到 §13.3.2.2 精读</a>	modern-robotics::mobile::13.3.2.2
+两条路线一条平移短 0.1 m，却多转了 0.3 rad。直行、转动分别以 1 m/s、1 rad/s 分段进行，哪条更快？	短路线少花 0.1 s，却多用 0.3 s 转向，合计慢 0.2 s。只有用时作为代价时，才能把原地转动的成本计入比较。<br><br><a href="https://books.jcsun.cc/books/modern-robotics/#13.3.3">回到 §13.3.3 精读</a>	modern-robotics::mobile::13.3.3
+只准前进的汽车和允许倒车的汽车，为什么不能共用同一个最短路径候选表？	只前进时考查圆弧与直线构成的 CSC 或交替的 CCC。允许倒车后还要纳入换向尖点和反向行驶。两者都假设空旷场地、曲率有限。<br><br><a href="https://books.jcsun.cc/books/modern-robotics/#13.3.3.1">回到 §13.3.3.1 精读</a>	modern-robotics::mobile::13.3.3.1
+两端位姿都安全，汽车的最短局部连接却碰墙。下一步怎样处理？	可从已有正间隙几何路径选中间位姿，递归缩短连接段，并检查整段车身扫掠。细分能奏效的论证依赖局部机动能力，只前进车不能直接套用。<br><br><a href="https://books.jcsun.cc/books/modern-robotics/#13.3.3.2">回到 §13.3.3.2 精读</a>	modern-robotics::mobile::13.3.3.2
+对一个移动参考点只做比例反馈，参考以 1 m/s 走直线，增益 2 s⁻¹。理想稳态沿程落后多少？	稳态下实际点需要同样的 1 m/s，比例误差必须为 1/2＝0.5 m。即使横向误差趋零，沿程仍可能滞后，车身朝向也未被单独规定。<br><br><a href="https://books.jcsun.cc/books/modern-robotics/#13.3.4">回到 §13.3.4 精读</a>	modern-robotics::mobile::13.3.4
+一步内车身体速度恒定，累计前向 1 m、左转 π/2、横移为零。旧车身系实际位移是多少？	积分持续旋转的车头方向，得到 (sin a/a, (1−cos a)/a) m，其中 a＝π/2。两分量都是 2/π m，约 0.637 m。转到世界系要使用这一步开始时的航向。<br><br><a href="https://books.jcsun.cc/books/modern-robotics/#13.4">回到 §13.4 精读</a>	modern-robotics::mobile::13.4
+差速底盘加一根平面转臂，为什么关节装在轴心时末端雅可比失秩？	原地转向与关节旋转绕同一轴，对末端的瞬时作用重合。按左右轮角速度输入，行列式为 xᵣr²/(2d)。前伸量 xᵣ 为零时改变臂长也不能恢复满秩。<br><br><a href="https://books.jcsun.cc/books/modern-robotics/#13.5">回到 §13.5 精读</a>	modern-robotics::mobile::13.5
+四轮顺序为左前、右前、右后、左后。轮速 (−2,14,6,6) 超过 10 rad/s 的上限，怎样保留运动方向？	将所有分量同时乘 10/14。前后轮速之和仍相等。若只截第二轮，前轮和变成 8，后轮和仍为 12，不再满足共同无滑移条件。<br><br><a href="https://books.jcsun.cc/books/modern-robotics/#13.6">回到 §13.6 精读</a>	modern-robotics::mobile::13.6
+一条倒车方案原本比另一条全前进方案快 0.354 s。若额外换挡用时 0.5 s，排序怎样改变？	倒车方案增加的时间超过原优势，现慢约 0.146 s。这只改变已给两条路径的排序，增添换挡代价后应重新考虑全局最优解。<br><br><a href="https://books.jcsun.cc/books/modern-robotics/#13.7">回到 §13.7 精读</a>	modern-robotics::mobile::13.7
+转向轮当前指向 170°，要求轮心速度沿车身正 x。若可反向驱动，怎样减少转向量？	取 180° 并反向驱动，只需转 10°。等价组合为转角增加半圈同时驱动反号。若转向速率上限为 60°/s，仍至少需要约 0.167 s。<br><br><a href="https://books.jcsun.cc/books/modern-robotics/#13.8">回到 §13.8 精读</a>	modern-robotics::mobile::13.8

@@ -1,0 +1,10 @@
+#separator:tab
+#html:true
+#tags column:3
+只有一张 D–H 表，移植前最该确认哪些约定？	核对轴编号、乘法次序、转角零偏、关节类型、长度和角度单位，以及基座和工具的固定变换。用非零关节姿态比较实际末端。<br><br><a href="https://books.jcsun.cc/books/modern-robotics/#C">回到 §C 精读</a>	modern-robotics::dh::C
+本书把哪根轴沿着第 i 个关节的运动轴放置？	zᵢ。xᵢ 沿 zᵢ 和 zᵢ₊₁ 的公法线，yᵢ 按右手系确定。平行、相交或重合时需明确选择自由度。<br><br><a href="https://books.jcsun.cc/books/modern-robotics/#C.1">回到 §C.1 精读</a>	modern-robotics::dh::C.1
+任意两标架的相对位姿都有六个自由度，为什么连杆间常只要四个参数？	建系规则强制相邻特定的 x 轴和 z 轴相交且垂直，消去两个自由度。任意给定的基座或工具标架未必满足这两个条件。<br><br><a href="https://books.jcsun.cc/books/modern-robotics/#C.2">回到 §C.2 精读</a>	modern-robotics::dh::C.2
+按本书约定固定 α、a、d，改变本行的 φ，原点坐标如何变化？	不变。先绕 x 扭转并沿 x 移动，再沿新 z 平移并自转，平移列为 (a,−d sin α,d cos α)。偏置工具点仍可能移动。<br><br><a href="https://books.jcsun.cc/books/modern-robotics/#C.3">回到 §C.3 精读</a>	modern-robotics::dh::C.3
+怎样从 D–H 表辨认旋转关节和移动关节？	旋转关节的 φ 随关节量变化，移动关节的 d 随关节量变化。保留常数偏置，用一个关节的小正增量核对转向或平移方向。<br><br><a href="https://books.jcsun.cc/books/modern-robotics/#C.4">回到 §C.4 精读</a>	modern-robotics::dh::C.4
+把 D–H 表换成空间指数积，要在哪个姿态找轴？	在选定的零位求各轴在空间系的方向和轴上一点，旋转轴的线速度部分为 −ω×q。再记录完整的末端零位 M，含工具变换。<br><br><a href="https://books.jcsun.cc/books/modern-robotics/#C.5">回到 §C.5 精读</a>	modern-robotics::dh::C.5
+两套模型在零位相同，为什么仍可能在运动时不一致？	零位只验证常数积。零位逐轴扰动能查出轴向、位置和单位问题。还要用多轴非零姿态核对耦合与乘法顺序。<br><br><a href="https://books.jcsun.cc/books/modern-robotics/#C.6">回到 §C.6 精读</a>	modern-robotics::dh::C.6

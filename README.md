@@ -20,7 +20,7 @@
 
 第 8 章 28 个编号已补精读。先在[水平杆实验](https://books.jcsun.cc/books/modern-robotics/#8.3)观察托物和加速的区别，再由[虚功率推导回传式](https://books.jcsun.cc/books/modern-robotics/#8.3.1)，[逐行核对力、力矩和代码](https://books.jcsun.cc/books/modern-robotics/#8.3.2)。[正动力学](https://books.jcsun.cc/books/modern-robotics/#8.5)用同一组参数反算。全章含 6 张交互图、[15 道原题指引](https://books.jcsun.cc/books/modern-robotics/#8.13)、[10 道章测题](https://books.jcsun.cc/books/modern-robotics/#test-8)及 28 张[网页闪卡](https://books.jcsun.cc/books/modern-robotics/#quiz-8)（[Anki](books/modern-robotics/dynamics-cards.apkg) 或 [TSV](books/modern-robotics/dynamics-cards.tsv)）。§8.7 和 §8.11 的维度疑点属本站复核意见。
 
-目前第 1–12 章有 238 条连续精读。第 13 章和附录仍为导读。下表中第 5–7、9 章的四条路线合计 58 节、23 个交互图、40 道章测、58 张新卡，另含 76 道原题指引。涉及一般空间机构的部分题保留向量形式、推算和检查点，尚未穷举所有子问。
+第 1–13 章有 262 篇精读，附录 A–D 有 16 篇，合计覆盖站内 278 个目录条目。含章首、习题与参考文献导读，独立记录教学验收进度。下表中第 5–7、9 章的四条路线合计 58 节、23 个交互图、40 道章测、58 张新卡，另含 76 道原题指引。涉及一般空间机构的部分题保留向量形式、推算和检查点，尚未穷举所有子问。
 
 | 路线 | 主要实验 | 章测与复习 |
 |---|---|---|
@@ -36,9 +36,13 @@
 
 第 12 章 [抓取与操作](https://books.jcsun.cc/books/modern-robotics/#12) 共 26 篇精读和 12 张交互图。先看[单点接触](https://books.jcsun.cc/books/modern-robotics/#12.1.2/demo)，再试[三角形的摩擦临界角](https://books.jcsun.cc/books/modern-robotics/#12.2.3.1/demo)，最后用[例 12.9](https://books.jcsun.cc/books/modern-robotics/#12.3/demo)求两指夹持的加速度范围。另有[三语言算例](https://books.jcsun.cc/books/modern-robotics/#12.3/code)、[31 道原题指引与 15 幅重绘图](https://books.jcsun.cc/books/modern-robotics/#12.6)、[15 道章测](https://books.jcsun.cc/books/modern-robotics/#test-12)、[26 张复习卡](https://books.jcsun.cc/books/modern-robotics/#quiz-12)、[Anki](books/modern-robotics/grasp-cards.apkg) 和 [TSV](books/modern-robotics/grasp-cards.tsv)。临界角为本站按指定几何条件独立推导，示意图估读值不作精确尺寸。
 
+第 13 章 [轮式移动机器人](https://books.jcsun.cc/books/modern-robotics/#13) 共 24 篇精读和 12 张交互图。对比[四轮限速](https://books.jcsun.cc/books/modern-robotics/#13.2.1/demo)、[差速车转弯](https://books.jcsun.cc/books/modern-robotics/#13.3.1.2/demo)、[里程计](https://books.jcsun.cc/books/modern-robotics/#13.4/demo)与[移动操作](https://books.jcsun.cc/books/modern-robotics/#13.5/demo)。附[三语言四轮算例](https://books.jcsun.cc/books/modern-robotics/#13.2.1/code)、[34 道原题指引与 6 幅自绘图](https://books.jcsun.cc/books/modern-robotics/#13.8)、[15 道章测](https://books.jcsun.cc/books/modern-robotics/#test-13)、[24 张复习卡](https://books.jcsun.cc/books/modern-robotics/#quiz-13)、[Anki](books/modern-robotics/mobile-cards.apkg) 和 [TSV](books/modern-robotics/mobile-cards.tsv)。第 13.31 题明确列出自设条件，第 13.33 题给出误差曲线和数值核查，未制作影片。
+
+附录包括 [A 公式选取](https://books.jcsun.cc/books/modern-robotics/#A)、[B 姿态表示](https://books.jcsun.cc/books/modern-robotics/#B)、[C 连杆参数](https://books.jcsun.cc/books/modern-robotics/#C) 和 [D 约束优化](https://books.jcsun.cc/books/modern-robotics/#D)。附 6 张交互图、26 道选择题和 16 张独立增补卡。可从[四元数双覆盖](https://books.jcsun.cc/books/modern-robotics/#B.3/demo)、[连杆末端工具偏置](https://books.jcsun.cc/books/modern-robotics/#C.3/demo)或[等式约束下的最小点](https://books.jcsun.cc/books/modern-robotics/#D/demo)开始。附录 B 与 D 的符号和维数疑点均为本站对本预印本的独立复核，未经出版方确认。[下载笔记、Skill 和各章增补牌组](https://books.jcsun.cc/books/modern-robotics/#downloads)。
+
 书页 194 的叉积符号、式 7.25 后的不等式和 §7.5 的书目编号均标为本站复核，未经出版方确认。练习 6.9 的初值为 (0°,30°)，目标对应 (90°,120°)。练习 9.25 使用水平面和零重力项。本站含重力的转矩图只作扩展比较。
 
-其余七本各精读一个专题。全书仍按导读版标识。Siciliano 一书现有提取文本，原页图待复核。各书精读正文、来源和答案同步到本书的 notes.zip 与 skill.zip。三语言示例未执行。
+其余七本各精读一个专题，仍按导读版标识。Siciliano 一书现有提取文本，原页图待复核。各书精读正文、来源和答案同步到本书的 notes.zip 与 skill.zip。三语言示例未执行。
 
 | 书名 | 专题 | 学完能回答的问题 |
 |---|---|---|
@@ -88,14 +92,14 @@ python skills/plan-robot-trajectories/scripts/profile.py 0 100 200 500 5000 --ki
 
 ## 分批入库
 
-以下 8 本为导读版，尚未按新版教材标准逐章重写。
+以下 8 本共用同一阅读器。《现代机器人学》提供逐节精读，其余七本提供导读和单个精读专题。表中闪卡数包含原牌组和各章独立增补牌组。
 
 [上游分类与文件清单](sources/README.md) · [检索全部来源](https://books.jcsun.cc/sources/)
 
 | 学习台 | 笔记 | 技能 | 闪卡 | 实操 |
 |---|---|---|---:|---:|
 | [机器人操作的数学导论](https://books.jcsun.cc/books/robotic-manipulation/) | [章节与概念](notes/robotic-manipulation/) | [analyze-dexterous-manipulation](skills/analyze-dexterous-manipulation/SKILL.md) | 27 | 3 |
-| [现代机器人学](https://books.jcsun.cc/books/modern-robotics/) | [章节与概念](notes/modern-robotics/) | [solve-modern-robotics](skills/solve-modern-robotics/SKILL.md) | 27 | 3 |
+| [现代机器人学](https://books.jcsun.cc/books/modern-robotics/) | [章节与概念](notes/modern-robotics/) | [solve-modern-robotics](skills/solve-modern-robotics/SKILL.md) | 291 | 3 |
 | [机器人学导论](https://books.jcsun.cc/books/craig-robotics/) | [章节与概念](notes/craig-robotics/) | [check-manipulator-design](skills/check-manipulator-design/SKILL.md) | 25 | 3 |
 | [机器人学：建模、规划与控制](https://books.jcsun.cc/books/robotics-modelling/) | [章节与概念](notes/robotics-modelling/) | [design-robot-control](skills/design-robot-control/SKILL.md) | 29 | 3 |
 | [鲁棒控制精要](https://books.jcsun.cc/books/robust-control/) | [章节与概念](notes/robust-control/) | [review-robust-control](skills/review-robust-control/SKILL.md) | 23 | 3 |

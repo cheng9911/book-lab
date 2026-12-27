@@ -269,12 +269,15 @@ const url=slug=>new URL('books/'+slug+'/'+(file?'index.html':''),base).href
    await p.reload()
    assert.match(await p.innerText('.quiz'),/已掌握 28 张/)
    await fit()
-   for(const [k,expected] of Object.entries({5:10,6:10,7:10,9:10,10:15,11:15,12:15})){
+   for(const [k,expected] of Object.entries({5:10,6:10,7:10,9:10,10:15,11:15,12:15,13:15,A:4,B:9,C:8,D:5})){
      await p.goto(root+'#chapter-'+k)
      await p.waitForFunction(k=>activeUnit===k,k)
      const chapter=await p.evaluate(k=>sequence.filter(i=>units[i].k===k),k)
      const path=await p.evaluate(k=>tracks.find(t=>t.ids[0]===k),k)
-     for(const id of path.ids){
+     if(k==='A'||k==='D'){
+       assert.equal(chapter.length,1)
+       await p.click('.done a[href="#test-'+k+'"]')
+     }else for(const id of path.ids){
        await p.waitForFunction(i=>activeUnit===i,id)
        await p.click('.path-next a')
      }
@@ -295,7 +298,7 @@ const url=slug=>new URL('books/'+slug+'/'+(file?'index.html':''),base).href
      assert((await p.innerText('.quiz')).includes('已掌握 '+chapter.length+' 张'))
      await fit()
    }
-   for(const id of ['5.6','6.2.1','7.2','9.4.1','10.5.2','11.4.2.2','12.3']){
+   for(const id of ['5.6','6.2.1','7.2','9.4.1','10.5.2','11.4.2.2','12.3','13.2.1']){
      await p.goto(root+'#'+id+'/code')
      await p.waitForSelector('#code[open]')
      assert.equal(await p.locator('[data-copy]').count(),3)
@@ -341,7 +344,33 @@ const url=slug=>new URL('books/'+slug+'/'+(file?'index.html':''),base).href
      await p.click('#demo button:has-text("'+name+'")')
      assert((await p.innerText('#demo')).includes(state))
    }
-   await p.goto(root+'#13.3')
+   await p.goto(root+'#13.8')
+   await p.waitForFunction(()=>activeUnit==='13.8')
+   assert.equal(await p.locator('.lesson section:not(.check) details').count(),35)
+   assert.equal(await p.locator('.lesson section:not(.check) svg:not(.katex svg)').count(),6)
+   await p.click('#unfold')
+   await fit()
+   await p.goto(root+'#13.2.1/demo')
+   await p.waitForSelector('#demo button')
+   for(const [name,state] of [['原算例','逐轮截断不相容'],['仅前进','原命令可用']]){
+     await p.click('#demo button:has-text("'+name+'")')
+     assert((await p.innerText('#demo')).includes(state))
+   }
+   await p.goto(root+'#13.8')
+   await p.waitForFunction(()=>activeUnit==='13.8')
+   await p.click('.nextpair a[href="#A"]')
+   await p.waitForFunction(()=>activeUnit==='A')
+   assert.match(await p.innerText('.crumb'),/附录 A/)
+   await p.goto(root+'#D/demo')
+   await p.click('#demo button:has-text("正偏置")')
+   assert.match(await p.innerText('#demo'),/λ = -1/)
+   await p.click('.nextpair a[href="#route"]')
+   await p.waitForSelector('.route-row')
+   assert.equal(await p.locator('.chapter-list').count(),17)
+   await p.goto(url('robotic-manipulation'))
+   const summary=await p.evaluate(()=>Object.keys(c).find(i=>kind(i)==='摘要卡'))
+   assert(summary)
+   await p.goto(url('robotic-manipulation')+'#'+summary)
    await p.waitForSelector('.summary-card')
    assert.match(await p.innerText('.summary-card'),/摘要卡/)
    await fit()

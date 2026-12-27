@@ -1019,6 +1019,293 @@ const readingFigures=(()=>{
        '下指支持力等于重量。虚线是正负摩擦极限，绿色段还要求上指只能推。当前 H − P = '+fmt(h-p)+'，H + P = 3。只检验此接触模式，未限制执行器能力。']
    }}
  }
+// Chapter 13. Fixed world axes, local wheel geometry, speed feasibility and tracking.
+ {
+  const blue='#225983',red='#9d3622',eps=1e-9
+  const note=(y,t,c=ink)=>label(393,y,t,c,15)
+  const cell=(y,t,c=sea)=>panel(286,y,214,35,t,c)
+  const vec=(a,b,c,w=3)=>{
+    const dx=b[0]-a[0],dy=b[1]-a[1],t=atan2(dy,dx),l=Math.min(9,.52*hypot(dx,dy))
+    const end=u=>[b[0]-l*cos(t+u),b[1]-l*sin(t+u)]
+    return l<eps?'':line(a,b,c,w)+path([end(.52),b,end(-.52)],c,w)
+  }
+  data.bodyHeading={title:'车头朝向改变，地图速度怎样跟着转？',
+    param:['航向角',-180,180,90,5,'°'],second:['车身前进速度',0,1,1,.1,' m/s'],
+    presets:[['朝东',0,1],['偏北 30°',30,1],['朝北',90,1],['朝西南',-135,.7],['停车',90,0]],
+    display:(deg,v=1)=>{
+      const a=deg*rad,c=cos(a),s=sin(a),o=[131,108],vx=v*c,vy=v*s
+      const p=(x,y)=>[131+83*x,108-83*y],b=(x,y)=>p(c*x-s*y,s*x+c*y)
+      return [line([25,108],[237,108],pale,1.5)+line([131,13],[131,204],pale,1.5)+
+        label(252,113,'东',muted,14)+label(151,22,'北',muted,14)+
+        path([b(-.29,-.19),b(.17,-.19),b(.32,0),b(.17,.19),b(-.29,.19),b(-.29,-.19)],muted,2)+
+        line(p(vx,0),p(vx,vy),gold,1.6,'4 4')+line(p(0,vy),p(vx,vy),blue,1.6,'4 4')+
+        vec(o,p(vx,vy),sea,4)+dot(o,ink,3)+label(132,224,'绿色为速度 · 地图上北下南',ink,15)+
+        note(26,'航向 '+deg+'° · 车身只前进')+cell(44,'向东 '+fmt(vx)+' m/s',blue)+cell(90,'向北 '+fmt(vy)+' m/s',gold)+
+        note(160,'地图合速度 '+fmt(hypot(vx,vy))+' m/s')+note(194,'车身横向速度 0 m/s'),
+        '车身系前进 '+fmt(v)+' m/s，地图速度 ('+fmt(vx)+', '+fmt(vy)+') m/s。'+
+        (v===0?'停车时仍可定义航向，速度向量为零。':'用前进速度分别乘以航向角的余弦、正弦，得到东向和北向分量。旋转坐标轴不改变合速度大小。')]
+    }}
+  data.rollerSpeed={title:'轮心同样斜移，为什么滚子角会改变电机转速？',
+    param:['滚子角 γ',-45,45,45,15,'°'],second:['轮侧向速度',-.2,.2,.2,.05,' m/s'],
+    presets:[['负 45°',-45,.2],['全向轮',0,.2],['正 45°',45,.2],['反向横移',45,-.2],['沿轮面',0,0]],
+    display:(deg,b=.2)=>{
+      const t=deg*rad,s=b/cos(t),a=.30,drive=a+s*sin(t),u=drive/.05
+      const p=(x,y)=>[42+400*x,112-400*y],o=p(0,0),d=p(drive,0),v=p(a,b)
+      return [line([16,112],[266,112],pale,1.5)+line([42,20],[42,203],pale,1.5)+
+        vec(o,d,gold,4)+vec(d,v,blue,4)+vec(o,v,sea,3)+dot(o,ink,3)+
+        label(145,224,'橙色驱动 ＋ 蓝色自由滚动',ink,15)+
+        note(22,'轮心前向 0.30 m/s')+cell(36,'驱动 '+fmt(drive)+' m/s',gold)+cell(82,'自由 '+fmt(s)+' m/s',blue)+
+        cell(128,'轮速 '+fmt(u)+' rad/s')+note(192,'轮半径 0.05 m')+note(214,'绿色为轮心合速度',sea),
+        '轮心速度 (0.3, '+fmt(b)+') m/s。自由分量 ('+fmt(-s*sin(t))+', '+fmt(b)+') m/s，'+
+        '沿轮面补上 '+fmt(drive)+' m/s，电机角速度 '+fmt(u)+' rad/s。'+
+        (abs(b)<eps?'此时滚子没有贡献，驱动箭头与合速度重合。':'自由分量由滚子被动转动提供。')]
+    }}
+  data.mecanumBudget={title:'四轮车 · 只截断超速轮还能同时无滑动吗？',
+    param:['底盘逆时针角速度',-1,1,.5,.05,' rad/s'],second:['车身左向速度',-.3,.3,.2,.05,' m/s'],
+    presets:[['原算例',.5,.2],['仅前进',0,0],['刚到上限',.5,0],['反向转弯',-.5,.2],['向右横移分量',.5,-.2]],
+    display:(omega,vy=.2)=>{
+      const k=.4*omega,vx=.3,u=[vx-k-vy,vx+k+vy,vx+k-vy,vx-k+vy].map(z=>z/.05)
+      const peak=Math.max(...u.map(abs)),factor=Math.min(1,10/peak),ok=peak<=10+eps
+      const limited=u.map(v=>Math.max(-10,Math.min(10,v))),gap=limited[0]+limited[1]-limited[2]-limited[3]
+      const x=z=>154+5.2*z
+      const rows=u.map((z,i)=>{
+        const y=47+39*i
+        return label(6,y+6,['左前','右前','右后','左后'][i],ink,14,'start')+
+          line([x(-20),y+3],[x(20),y+3],pale,1)+line([x(0),y-3],[x(z),y-3],abs(z)>10+eps?red:muted,6)+
+          line([x(0),y+7],[x(z*factor),y+7],sea,5)+dot([x(z),y-3],abs(z)>10+eps?red:muted,2)
+      }).join('')
+      return [label(154,20,'驱动轮速 / (rad/s)',ink,15)+rows+[-10,0,10].map(v=>
+        line([x(v),28],[x(v),185],v===0?muted:gold,1.6,v===0?'':'4 4')+label(x(v),202,v,muted,14)).join('')+
+        label(143,224,'上条为请求 · 下条为同比缩放',sea,14)+
+        note(24,'车身前向 0.30 m/s')+cell(38,'峰值 '+fmt(peak)+' rad/s',ok?sea:gold)+
+        cell(82,'统一乘 '+fmt(factor))+note(151,'逐轮截断后的相容差')+note(177,fmt(gap)+' rad/s',abs(gap)>eps?red:sea)+
+        note(211,ok?'原命令可用':abs(gap)>eps?'逐轮截断不相容':'截断仍相容，方向需查',ok?sea:gold),
+        '左前、右前、右后、左后请求 ('+u.map(fmt).join(', ')+') rad/s。同比缩放后 ('+u.map(v=>fmt(v*factor)).join(', ')+
+        ') rad/s，三个车身分量都乘 '+fmt(factor)+'。若改为逐轮截断，前两轮之和减去后两轮之和为 '+fmt(gap)+' rad/s。'+
+        (abs(gap)>eps?'四个截断值没有共同的无滑动解。':'满足轮速相容条件，仍须核对与原轨迹的速度和时间要求。')]
+    }}
+  data.baseTracking={title:'追赶移动目标 · 比例增益翻倍后，前半段受什么限制？',
+    param:['观察时间',0,1,.5,.01,' s'],second:['比例增益',1,6,4,.5,' s⁻¹'],
+    presets:[['增益 2',.5,2],['增益 4',.5,4],['刚起步',0,4],['解除限速',.25,4],['一秒后',1,4]],
+    display:(t,k=4)=>{
+      const e0=.1,spare=.2,es=Math.min(e0,spare/k),ts=(e0-es)/spare
+      const ideal=x=>e0*exp(-k*x),actual=x=>x<ts?e0-spare*x:es*exp(-k*(x-ts))
+      const e=actual(t),u=.3+k*e,v=Math.min(.5,u),busy=u>.5+eps
+      const p=(x,y)=>[42+220*x,187-1450*y],curve=(f,c)=>path(Array.from({length:101},(_,i)=>p(i/100,f(i/100))),c,3)
+      return [label(147,19,'落后距离 / mm',ink,15)+[0,.05,.1].map(y=>
+        line(p(0,y),p(1,y),pale,1)+label(33,p(0,y)[1]+4,Math.round(1000*y),muted,13,'end')).join('')+
+        [0,.5,1].map(x=>label(p(x,0)[0],205,x,muted,14)).join('')+label(151,226,'时间 / s',ink,14)+
+        (ts>eps?line(p(ts,0),p(ts,.1),muted,1.5,'4 4'):'')+
+        curve(ideal,gold)+curve(actual,sea)+line(p(t,0),p(t,e),blue,1.7,'3 4')+dot(p(t,e),sea,4)+
+        note(22,'目标 0.30 · 上限 0.50 m/s')+cell(38,'落后 '+fmt(e*1000)+' mm')+
+        cell(82,'请求 '+fmt(u)+' m/s',busy?gold:sea)+cell(126,'实现 '+fmt(v)+' m/s')+
+        note(190,ts>eps?'限速持续 '+fmt(ts)+' s':'无需限速，两线重合')+note(213,'橙色为不限速预测',gold),
+        '固定航向，速度前馈加比例反馈。经过 '+fmt(t)+' s，实际落后 '+fmt(e*1000)+' mm，不限速预测为 '+fmt(ideal(t)*1000)+
+        ' mm。'+(busy?'当前只能以 0.2 m/s 缩小差距。':ts>eps?'限速已解除，余下偏差按指数衰减。':'起步请求未超过上限，全程按指数衰减。')]
+    }}
+ }
+// Chapter 13. Local vehicle axes point forward and left. Positive angles turn counterclockwise.
+ {
+  const red='#a23b27',blue='#335e9a'
+  const num=(x,d=4)=>Number(x.toFixed(d))
+  const note=(y,t,c=ink,s=16)=>label(399,y,t,c,s)
+  const box=(y,t,c=sea)=>panel(298,y,202,37,t,c)
+  const arr=(p,q,c,w=3)=>{
+    if(hypot(q[0]-p[0],q[1]-p[1])<2)return ''
+    const t=atan2(q[1]-p[1],q[0]-p[0]),end=u=>[q[0]-7*cos(t+u),q[1]-7*sin(t+u)]
+    return line(p,q,c,w)+path([end(.54),q,end(-.54)],c,w)
+  }
+  const shift=([x,y],len,t)=>[x+len*cos(t),y-len*sin(t)]
+  const arcPt=(a,t,b=1)=>a?[b*sin(t*a)/a,b*2*sin(t*a/2)**2/a]:[b*t,0]
+  const trail=(pt,c=sea)=>path(Array.from({length:41},(_,i)=>pt(i/40)),c,3.5)
+  data.diffArc={title:'差速车 · 两轮各转一秒，轴心走到哪里？',param:['左轮速度',-4,4,2,.25,' rad/s'],second:['右轮速度',-4,4,4,.25,' rad/s'],presets:[['左转',2,4],['直行',3,3],['原地转',-2,2],['绕左轮',0,4],['倒车',-2,-4],['停下',0,0]],display:(l,r=4)=>{
+    const v=.05*(l+r),w=.25*(r-l),o=[144,111],pos=t=>{
+      const [x,y]=arcPt(w,t,v)
+      return [o[0]+235*x,o[1]-235*y]
+    }
+    const p=pos(1),state=!w?v?'直线':'静止':!v?'原地转动':'有符号 R = '+fmt(v/w)+' m'
+    const [x,y]=arcPt(w,1,v)
+    return [label(144,18,'车头从向右开始',muted,15)+line([15,111],[274,111],pale,1.6,'5 5')+
+      line([144,33],[144,190],pale,1.6,'5 5')+line([144,64],[144,158],muted,2,'3 4')+
+      trail(pos)+line(shift(p,47,w+PI/2),shift(p,47,w-PI/2),ink,2.3)+
+      dot(shift(p,47,w+PI/2),blue,5)+dot(shift(p,47,w-PI/2),gold,5)+
+      arr(p,shift(p,26,w),red)+dot(o,muted,4)+dot(p,sea,4,sea)+
+      label(53,219,'左轮',blue,15)+label(146,219,'轴心轨迹',sea,15)+label(239,219,'右轮',gold,15)+
+      note(26,'轮半径 0.1 m')+note(51,'轮距 0.4 m')+box(65,'v = '+fmt(v)+' m/s')+box(110,'ω = '+fmt(w)+' rad/s',gold)+
+      note(176,state,ink,15)+note(207,'末航向 '+num(w/rad,2)+'°',red),
+      '轮速保持 1 s，轴心终点 ('+num(x)+', '+num(y)+') m。红箭头指车头，虚线轮轴是初始姿态。'+
+      (!v&&w?'两轮等量反转，轴心不动。':!w?'轮速差为零，直接取零转角，无需求半径。':'R = v/ω 的正号表示瞬心在车身左侧，倒车时也沿用这个定义。')]
+  }}
+  data.ackermann={title:'汽车转向 · 两个前轮能指向同一个转动中心吗？',param:['虚拟前轮转角',-30,30,30,1,'°'],presets:[['左极限',30],['小角度',10],['直行',0],['右极限',-30]],display:deg=>{
+    const t=deg*rad,k=Math.tan(t)/.6,w=.3*k,R=k?1/k:0
+    const a=Math.atan(.6*k/(1-.2*k)),b=Math.atan(.6*k/(1+.2*k))
+    const c=145-110*R,inFrame=k&&c>=17&&c<=273
+    const wheel=(p,u,col)=>line(shift(p,-12,PI/2+u),shift(p,12,PI/2+u),col,7)
+    let svg=label(145,19,'车头朝上 · 轴距 0.6 m',ink,15)+rect(118,52,54,100)+line([17,135],[273,135],muted,1.4,'5 5')+
+      line([145,45],[145,153],muted,1.1,'4 4')+line([123,69],[167,69],muted,1.6)
+    for(const [x,u,col] of [[123,a,blue],[167,b,gold]]){
+      const end=inFrame?c:deg>0||!deg&&x<145?17:273
+      svg+=line([x,69],[end,deg?69-(end-x)*Math.tan(u):69],col,1.6,'4 3')+
+        wheel([x,69],u,col)+wheel([x,135],0,ink)
+    }
+    if(inFrame)svg+=dot([c,135],sea,5,sea)
+    svg+=wheel([145,69],t,sea)+dot([145,135],ink,4)
+    return [svg+label(145,184,!k?'轮轴平行':inFrame?'绿色点为瞬心':deg>0?'瞬心在图外左侧':'瞬心在图外右侧',muted,15)+
+      label(145,215,'虚拟轮 '+deg+'°',sea,16)+note(30,'真实前轮转角')+
+      note(65,'左轮 '+num(a/rad,2)+'°',blue,17)+note(95,'右轮 '+num(b/rad,2)+'°',gold,17)+
+      box(112,k?'半径 '+num(abs(R))+' m':'直行 · 无有限瞬心')+
+      note(176,'后轴速度 0.3 m/s')+note(209,'ω = '+num(w)+' rad/s',ink,16),
+      '蓝、橙虚线是实际前轮的轮轴延长线。'+(k?(deg>0?'左':'右')+'前轮在内侧，转角绝对值更大。若两轮平行转过同一非零角，它们在后轴线上给出的瞬心相差 0.4 m。':'两轮都朝正前方，车身不转。')]
+  }}
+  data.cameraSpeed={title:'侧移 0.1 m/s · 相机离轮轴多远才够用？',param:['前伸 xᵣ',-.25,.25,.2,.01,' m'],second:['左偏 yᵣ',-.1,.1,0,.01,' m'],presets:[['前置',.2,0],['刚好限速',.05,0],['超速',.02,0],['轴线上',0,0],['偏左',.2,.05],['后置',-.2,0]],display:(x,y=0)=>{
+    const w=x?.1/x:0,v=y*w,l=(v-.2*w)/.1,r=(v+.2*w)/.1
+    const peak=Math.max(abs(l),abs(r)),over=peak>4+1e-9,edge=abs(peak-4)<1e-9
+    const state=!x?'横向无解':over?'超出轮速':edge?'刚好限速':'可行'
+    const gauge=(Y,u,name)=>{
+      const col=abs(u)>4+1e-9?red:sea
+      return label(143,Y-20,name+'  '+(x?fmt(u)+' rad/s':'无解'),x?col:red,16)+
+        line([27,Y],[259,Y],pale,2)+line([71,Y],[215,Y],pale,8)+line([143,Y-9],[143,Y+9],ink,1.6)+
+        (x?dot([143+18*Math.max(-6,Math.min(6,u)),Y],col,5,col):'')
+    }
+    return [label(143,22,'轮速限制 ±4 rad/s',ink,16)+gauge(83,l,'左轮')+gauge(154,r,'右轮')+
+      label(71,184,'−4',muted,14)+label(143,184,'0',muted,14)+label(215,184,'4',muted,14)+
+      label(143,214,'超出 ±6 时标记停在边缘',muted,14)+note(31,'车身轴上的相机目标')+note(57,'向左 0.1 m/s',blue)+
+      box(73,x?'ω = '+fmt(w)+' rad/s':'xᵣ ω 恒为零',x?sea:gold)+
+      box(119,x?'v = '+fmt(v)+' m/s':'无法构造输入',x?sea:gold)+note(198,state,over||!x?red:sea,18),
+      !x?'轴线上的点转动时只产生纵向速度。即使取消轮速上限，目标也不可达。':
+      '横向 xᵣ ω = '+fmt(x*w)+' m/s，纵向 v − yᵣ ω = '+fmt(v-y*w)+' m/s。轮半径 0.1 m，半轮距 0.2 m，所需最大轮速 '+fmt(peak)+' rad/s。'+(over?'几何上有解，执行器达不到。':'输入满足两轮限速。')]
+  }}
+  data.localReach={title:'局部可达 · 起点在端点还是内部？',param:['时间上限 T',0,1,.25,.01,' s'],presets:[['起始时刻',0],['很短',.05],['四分之一秒',.25],['到达窗口',.4],['等待',1]],display:t=>{
+    const h=Math.min(t,.4),X=x=>146+300*x
+    const row=(y,l,c,name)=>label(146,y-24,name,c,16)+line([X(-.4),y],[X(.4),y],pale,2)+
+      line([X(l),y],[X(h),y],c,8)+dot([X(l),y],c,4,c)+dot([X(h),y],c,4,c)+dot([146,y],ink,4)
+    return [line([146,46],[146,151],muted,1.4,'3 4')+row(60,0,gold,'单向滑台')+row(145,-h,sea,'双向滑台')+
+      label(26,178,'−0.4',ink,14)+label(146,178,'0',ink,14)+label(266,178,'0.4',ink,14)+label(146,215,'位置 x / m',muted,15)+
+      note(25,'速度上限 1 m/s')+box(41,'[0, '+fmt(h)+'] m',gold)+note(101,t?'起点是左端点':'仅有起点',gold)+
+      box(118,'['+fmt(-h)+', '+fmt(h)+'] m')+note(179,t?'起点在内部':'仅有起点',sea)+
+      note(216,t>=.4?'受空间窗口限制':'受时间限制',muted,15),
+      '空心点标记起点。沿途必须留在 [−0.4, 0.4] m 内。'+(t?'两个区间都有长度，只有双向滑台可在起点两侧移动。任意正时间下都要成立，才能据此判断 STLC。':'T = 0 用于对照，STLA 和 STLC 考察任意正时间。')]
+  }}
+  data.bracketLoop={title:'先走再转 · 四步之后为什么没有回到原位？',param:['每次平移 h',0,.2,.1,.01,' m'],second:['中途转角 ε',-.4,.4,.1,.01,' rad'],presets:[['正文',.1,.1],['同减半',.05,.05],['右转',.1,-.1],['放大',.2,.4],['不转向',.1,0]],display:(h,e=.1)=>{
+    const x=h*(1-cos(e)),y=-h*sin(e),a=[39,112],b=[39+1080*h,112],c=[39+1080*x,112-1080*y]
+    const between=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t)
+    const leg=(a,b,col)=>line(a,b,col,3)+(h>.025?arr(between(a,b,.4),between(a,b,.62),col,2.8):'')
+    return [label(146,18,'向右前进 · 转向后倒退',ink,15)+line(a,[268,112],pale,1.5,'3 5')+
+      line([39,25],[39,198],pale,1.5,'3 5')+leg(a,b,sea)+leg(b,c,gold)+
+      arr(b,shift(b,27,e),blue,2.2)+dot(b,blue,4)+dot(a,ink,5)+dot(c,red,4,red)+
+      label(146,221,'红点为终点 · 末航向 0',muted,15)+note(26,'净位移 / mm')+
+      box(44,'Δx = '+num(x*1000))+box(90,'Δy = '+num(y*1000),gold)+
+      note(156,'二阶近似 −h ε')+note(183,num(-1000*h*e)+' mm',blue,17)+note(216,'余差 '+num((y+h*e)*1000)+' mm',muted,15),
+      '绕自身左转为正。前进后转 ε，沿新方向倒退等长，再反转 ε。'+(x||y?'横向位移取 −h sin ε，纵向余量取 h(1 − cos ε)。两参数同减半时，横向量约剩四分之一。':'没有平移或没有转向时，净位移为零。')]
+  }}
+  data.routeClock={title:'比较两条路线 · 少走 0.038 m 一定更快吗？',param:['原地角速度上限 Ω',.5,12,1,.01,' rad/s'],second:['换向等待',0,.5,0,.05,' s'],presets:[['原图',1,0],['接近交点',10.21,0],['越过交点',10.22,0],['快转',12,0],['等待半秒',1,.5]],display:(w,wait=0)=>{
+    const d=2*cos(PI/16),ta=PI/w,tb=7*PI/(8*w),A=d+ta,B=2+tb+wait
+    const delta=A-B,threshold=PI/(8*(2+wait-d)),tie=abs(delta)<1e-9
+    const s=249/Math.max(A,B),bar=(y,name,len,turn,pause)=>label(149,y-13,name,ink,16)+
+      rect(24,y,s*len,19,sea)+rect(24+s*len,y,s*turn,19,gold)+(pause?rect(24+s*(len+turn),y,s*pause,19,blue):'')
+    return [label(149,24,'两条路线取同一时间比例',muted,15)+bar(73,'LFR · 左转、直行、右转',d,ta,0)+bar(149,'FRB · 直行、右转、倒车',2,tb,wait)+
+      label(59,210,'平移',sea,15)+label(145,210,'旋转',gold,15)+label(233,210,'等待',blue,15)+note(24,'直行与倒车 1 m/s')+
+      box(40,'LFR '+num(A,5)+' s')+box(86,'FRB '+num(B,5)+' s',gold)+
+      note(151,tie?'两者等时':delta>0?'FRB 更快':'LFR 更快',tie?ink:delta>0?gold:sea,17)+
+      note(179,'相差 '+num(abs(delta),6)+' s',ink,15)+note(212,'交点 '+num(threshold,3)+' rad/s',muted,15),
+      '条形按耗时分类汇总。LFR 走 '+num(d,5)+' m、旋转 π，FRB 走 2 m、旋转 7π/8，只有后者加换向等待。Ω 低于交点时，节省旋转时间更划算。仅比较这两条候选。']
+  }}
+  data.odomArc={title:'里程计 · 一米路程投影到哪里？',param:['本段转角',-180,180,90,5,'°'],second:['旧航向',-180,180,0,15,'°'],presets:[['四分之一圆',90,0],['从北出发',90,90],['直行',0,0],['右转',-90,0],['半圆',180,0]],display:(deg,head=0)=>{
+    const a=deg*rad,p=head*rad,world=t=>{
+      const [x,y]=arcPt(a,t)
+      return [x*cos(p)-y*sin(p),x*sin(p)+y*cos(p)]
+    }
+    const o=[143,113],pt=t=>{const [x,y]=world(t);return [143+77*x,113-77*y]}
+    const [x,y]=world(1),end=pt(1)
+    return [line([39,113],[255,113],pale,1.5)+line([143,23],[143,205],pale,1.5)+
+      label(120,17,'北',muted,14)+label(268,118,'东',muted,14)+
+      line(o,shift(o,77,p),gold,2.2,'4 4')+dot(shift(o,77,p),gold,4)+trail(pt)+
+      arr(end,shift(end,14,p+a),sea,2.8)+dot(o,ink,4)+dot(end,sea,4,sea)+
+      label(143,223,'橙圈为先直行 1 m 的落点',gold,14)+
+      note(24,'轮缘路程 / m')+note(51,'左 '+num(1-.2*a)+'   右 '+num(1+.2*a),ink,15)+
+      box(72,'Δx = '+num(x,5)+' m')+box(118,'Δy = '+num(y,5)+' m')+
+      note(181,'末航向 '+(deg+head)+'°')+note(212,'弦长 '+num(hypot(x,y),5)+' m',muted,15),
+      '旧航向 '+head+'°，世界系终点 ('+num(x,5)+', '+num(y,5)+') m。轮距 0.4 m，两轮平均走 1 m。'+
+      (deg?'绿色曲线按恒定轮速积分。橙圈对应同样轮角总量、先直走再原地旋转的另一种运动。':'两轮等速时取 sin(a)/a 的极限 1，绿色与橙色终点重合。')]
+  }}
+  data.mobileTip={title:'移动操作 · 夹具保持朝向时，谁提供横向速度？',param:['关节前伸 xᵣ',-.3,.3,.2,.01,' m'],second:['臂角 θ₁',-180,180,0,5,'°'],presets:[['向前伸',.2,0],['臂向左',.2,90],['关节在轴心',0,0],['关节后置',-.2,45],['近奇异',.02,0]],display:(x,deg=0)=>{
+    const t=deg*rad,omega=x?.1/x:0,a=.5*cos(t),b=.5*sin(t),o=[144,118],p=[144+136*x,118],e=shift(p,68,t)
+    const base=(x+a)*omega,arm=-a*omega,wheel=2*omega
+    let svg=label(144,19,'车头向右 · 臂长 0.5 m',ink,15)+rect(128,89,32,58)+line([144,89],[144,147],ink,3)+
+      line(o,p,blue,6)+line(p,e,sea,5)+dot(o,ink,5,ink)+dot(p,blue,5)+dot(e,sea,4)+
+      arr(e,shift(e,20,PI/2),gold)+label(144,220,'橙箭头为左向速度目标',gold,15)+
+      note(25,'平面雅可比行列式')+box(40,''+num(.025*x,5),x?sea:gold)
+    if(!x)return [svg+note(114,'秩 2 · 两轴重合',red,17)+note(154,'保持朝向时')+note(181,'左向速度只能为 0',red,15),
+      '轮半径 0.1 m，半轮距 0.2 m。两种转动若互相抵消，工具的横向速度也同时抵消，目标 0.1 m/s 无解。']
+    svg+=note(103,'左向分量 / (m/s)',muted,15)+note(130,'底盘 '+num(base),blue)+note(155,'臂 '+num(arm),sea)+
+      note(184,'合计 '+fmt(base+arm),gold,17)+note(215,'ω = '+fmt(omega)+' rad/s',ink,16)
+    return [svg,'按车身轴分解。纵向速度 '+num(-b*omega)+' 与 '+num(b*omega)+' m/s 抵消。关节速率 '+fmt(-omega)+' rad/s，左、右轮速 ('+fmt(-wheel)+', '+fmt(wheel)+') rad/s。'+
+      (abs(wheel)>4+1e-9?'几何满秩，但若轮速上限为 4 rad/s 则超限。':'转臂角度改变速度分工，保持朝向时合成侧移仍为 0.1 m/s。')]
+  }}
+ }
+// Appendix checks. Use right-handed active rotations and column vectors.
+ {
+  const note=(y,s,c=ink)=>label(399,y,s,c,16)
+  const cell=(y,s,c=sea)=>panel(296,y,206,36,s,c)
+  const ring=(p,r)=>'<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+r+'" fill="none" stroke="'+pale+'" stroke-width="2"/>'
+  const polar=(p,r,a)=>[p[0]+r*cos(a*rad),p[1]-r*sin(a*rad)]
+  data.refMoment={title:'同一个力 · 换参考点会改变功率吗？',param:['参考点 P 的横坐标',-.2,.4,0,.01,' m'],presets:[['原点',0],['杆中心',.2],['作用点',.4]],
+    display:x=>{
+     const m=10*(.4-x),v=2*x,p=[102+370*x,130],o=[102,130],a=[250,130]
+     return [line([15,130],[270,130],pale,3)+line(a,[250,48],sea,6)+path([[241,58],[250,48],[259,58]])+
+       label(208,52,'10 N')+dot(o,ink)+dot(a,sea)+dot(p,gold,5,gold)+line(p,[p[0],130-77*v],gold,3)+
+       label(142,21,'绕原点以 2 rad/s 正转',ink,15)+label(142,216,'绿为力 · 橙为 P 点速度',muted,15)+
+       cell(18,'力矩 '+fmt(m)+' N·m')+cell(61,'平移功率 '+fmt(10*v)+' W')+cell(104,'转动功率 '+fmt(2*m)+' W')+note(182,'合计 '+fmt(2*m+10*v)+' W'),
+       '工具沿正 y 对环境施加 10 N 的力，作用点横坐标为 0.4 m。此图只计工具输出功率。P 是随杆运动的参考点，瞬时竖直速度 '+fmt(v)+' m/s。力臂改变时，力矩乘角速度和力乘参考点速度此消彼长。']
+    }}
+  data.zyxChart={title:'ZYX · 偏航和滚转同增 30°，姿态还分得开吗？',param:['中间俯仰角 β',-90,90,60,1,'°'],presets:[['零俯仰',0],['临近锁定',89],['正直角',90],['负直角',-90]],
+    display:b=>{
+     const c=cos(b*rad),s=sin(b*rad),o=[139,117],p=[139+79*c,117+79*s]
+     // Compare Ry(b) and Rz(30) Ry(b) Rx(30) via the relative quaternion scalar.
+     const delta=2*Math.acos(Math.min(1,cos(15*rad)**2+sin(15*rad)**2*s))/rad
+     return [ring(o,79)+line(o,[139,38],sea,6)+line(o,p,gold,3)+dot(p,gold)+dot(o,ink,4)+
+       label(139,21,'第一轴与第三轴',muted,15)+label(139,220,'绿为 z · 橙为随动 x',ink,15)+
+       note(35,'两轴叉积的长度')+cell(49,''+fmt(abs(c)))+note(119,'两种姿态的夹角')+cell(134,fmt(delta)+'°')+
+       note(209,abs(b)===90?(b>0?'只剩外角差':'只剩外角和'):'外角可局部区分',abs(b)===90?gold:sea),
+       '图中画初始外角均为零的两根轴。在同一 β 下，把外角从 (0°,0°) 改成 (30°,30°)。'+(b===90?'外角差仍为零，姿态完全相同。':b===-90?'两轴同向，外角和增加 60°。':'第一轴与第三轴仍独立。')]
+    }}
+  data.doubleQuat={title:'绕 z 轴旋转 · 转满一圈，哪个量回到了起点？',param:['实际转角 θ',0,720,360,5,'°'],presets:[['起点',0],['半圈',180],['一圈',360],['两圈',720]],
+    display:a=>{
+     const p=[80,114],q=[217,114],x=polar(p,55,a),y=polar(q,55,a/2)
+     return [ring(p,55)+ring(q,55)+line(p,x)+dot(x,sea)+line(q,y,gold)+dot(y,gold)+
+       label(80,33,'工具 x 轴')+label(217,33,'四元数')+label(80,198,'平面 (x, y)',muted,14)+label(217,198,'平面 (w, z)',muted,14)+
+       note(35,'q = (w, 0, 0, z)')+cell(52,'w = '+fmt(cos(a*rad/2)))+cell(98,'z = '+fmt(sin(a*rad/2)))+
+       note(168,a%360===0?'姿态已对齐起点':'姿态不同于起点')+note(203,a%720===0?'q 与初值相同':a===360?'q 为初值的相反数':'q 沿半角转动',gold),
+       '左边转 '+a+'°，右边转 '+a/2+'°。从连续的单位四元数出发，q 和 −q 作用于刚体时给出同一个旋转。']
+    }}
+  data.halfTurn={title:'半角正切 · 接近半转时，为什么一个小角度差会被放大？',param:['绕 z 正转',0,180,90,1,'°'],presets:[['正直角',90],['差十度',170],['差一度',179],['半转',180]],
+    display:a=>{
+     const p=[142,120],x=polar(p,80,a),y=polar(p,80,a/2)
+     const den=2+2*cos(a*rad)
+     return [ring(p,80)+line(p,[222,120],pale,2)+line(p,x)+dot(x)+line(p,y,gold,3)+dot(y,gold,4)+
+       label(142,23,'绿为转角 · 橙为半角',ink,15)+cell(20,a===180?'无有限参数':'r_z = '+fmt(Math.tan(a*rad/2)),a===180?gold:sea)+
+       note(97,'1 + tr R')+cell(110,String(Number(den.toFixed(6))))+note(184,a===180?'I + R 奇异':'I + R 可逆')+
+       note(213,'采用正向轴角',muted),
+       '按正向叉积约定，r_z = tan(θ/2)。'+(a===180?'改用四元数 (0,0,0,1) 表示这个有效旋转。':'用 r_z 重建矩阵，第一列应为 ('+fmt(cos(a*rad))+', '+fmt(sin(a*rad))+', 0)。')]
+    }}
+  data.dhFrame={title:'只转最后一个关节 · 哪一个点会动？',param:['本行转角 φ',-180,180,0,5,'°'],presets:[['零位',0],['正直角',90],['反向',-90],['半转',180]],
+    display:a=>{
+     const p=[139,116],x=polar(p,74,a),u=.3+.1*cos(a*rad),v=.1*sin(a*rad)
+     return [ring(p,74)+line([42,116],[236,116],pale,1)+line([139,33],[139,199],pale,1)+
+       line(p,x)+dot(p,ink)+dot(x,sea,6,sea)+label(139,23,'从 −y 侧看 x-z 平面',ink,15)+label(139,220,'圆心为本行标架原点',muted,15)+
+       note(28,'原点 (0.3, −0.2, 0) m')+note(69,'工具点坐标')+cell(83,'x = '+fmt(u)+' m')+cell(126,'y = −0.2 m')+cell(169,'z = '+fmt(v)+' m'),
+       '本书的变换次序，α = 90°，a = 0.3 m，d = 0.2 m。工具点沿本行局部 x 轴偏置 0.1 m。原点不动，工具点沿圆周运动。图中横向为 x，竖直为 z。']
+    }}
+  data.projectCost={title:'等式约束优化 · 改变线性项，最小点往哪边移？',param:['线性项系数 c',-1.5,1.5,1,.05,''],presets:[['无偏置',0],['正偏置',1],['负偏置',-1],['越过截距',1.5]],
+    display:c=>{
+     const x=(1-c)/2,y=1-x,l=-y,q=(u,v)=>[151+72*u,137-72*v],t=q(x,y),h=q(-c,0)
+     return [line(q(-1.7,0),q(1.75,0),pale,1)+line(q(0,-.7),q(0,1.5),pale,1)+line(q(-.5,1.5),q(1.6,-.6),sea,3)+
+       line(h,t,gold,2,'4 4')+dot(h,gold,5)+dot(t,sea,5,sea)+label(144,22,'可行直线 x + y = 1',ink,15)+
+       label(144,218,'橙为无约束点 · 绿为投影',muted,15)+note(29,'目标 (x² + y²)/2 + cx')+cell(49,'x = '+fmt(x))+cell(91,'y = '+fmt(y))+
+       cell(133,'λ = '+fmt(l),gold)+note(202,'两条驻点方程均满足'),
+       '沿直线代入 y = 1−x，导数为 2x−1+c。最小点 ('+fmt(x)+', '+fmt(y)+') 满足 x+c+λ = y+λ = 0。乘子按加上 λ(x+y−1) 定义。']
+    }}
+ }
  function draw(node,name,old){
   const item=data[name],params=[item.param,item.second].filter(Boolean)
   const values=Array.isArray(old)?old:[old]

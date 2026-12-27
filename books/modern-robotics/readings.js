@@ -238,7 +238,47 @@ const readingBook = {
   "12.3",
   "12.4",
   "12.5",
-  "12.6"
+  "12.6",
+  "13",
+  "13.1",
+  "13.2",
+  "13.2.1",
+  "13.2.2",
+  "13.2.3",
+  "13.3",
+  "13.3.1",
+  "13.3.1.1",
+  "13.3.1.2",
+  "13.3.1.3",
+  "13.3.1.4",
+  "13.3.2",
+  "13.3.2.1",
+  "13.3.2.2",
+  "13.3.3",
+  "13.3.3.1",
+  "13.3.3.2",
+  "13.3.4",
+  "13.4",
+  "13.5",
+  "13.6",
+  "13.7",
+  "13.8",
+  "A",
+  "B",
+  "B.1",
+  "B.1.1",
+  "B.1.2",
+  "B.2",
+  "B.3",
+  "B.4",
+  "C",
+  "C.1",
+  "C.2",
+  "C.3",
+  "C.4",
+  "C.5",
+  "C.6",
+  "D"
  ],
  "covered": [
   "1",
@@ -252,10 +292,15 @@ const readingBook = {
   "9",
   "10",
   "11",
-  "12"
+  "12",
+  "13",
+  "A",
+  "B",
+  "C",
+  "D"
  ],
- "routeTitle": "从工具定位到运动控制与物体抓取",
- "routeIntro": "从几何关系算位置，用速度和静力检查方向与受力。反求关节，辨认闭链装配，求驱动力矩，安排时间，绕过障碍。控制笔尖在板上画线，再换成手指，检查物体会不会滑落。第 1–12 章按原书编号精读，第 13 章和附录保留导读。也可按下面的问题选择短路线。",
+ "routeTitle": "从工具定位到移动操作",
+ "routeIntro": "从标架和关节出发，计算末端位置与速度。反求关节，辨认闭链装配，求驱动力矩，规划避障轨迹。控制笔尖在板上画线，用两指夹持物体，再把机械臂装到车上。第 1–13 章与附录 A–D 共 278 个目录条目。可按原书顺序阅读，也可以从一个具体问题开始。每节末尾提供自检与出处。",
  "track": {
   "name": "转台上的 6 W 从哪里来？",
   "ids": [
@@ -607,6 +652,69 @@ const readingBook = {
     "把允许的接触力换成力旋量",
     "判断能否抵抗任意扰动",
     "求两指随物体平移时可用的加速度区间"
+   ]
+  },
+  {
+   "name": "把机械臂装到车上，轮子和关节怎样配合？",
+   "ids": [
+    "13",
+    "13.1",
+    "13.2.1",
+    "13.3.1.2",
+    "13.3.1.4",
+    "13.3.2.2",
+    "13.4",
+    "13.5"
+   ],
+   "goals": [
+    "把车身速度转到地图坐标",
+    "找出滚子允许的被动速度",
+    "检查四轮速度是否相容",
+    "从差速得到底盘转动",
+    "把速度换到前置相机",
+    "用一组转向和平移近似侧移",
+    "用轮子增量估计位姿",
+    "把底盘和关节的贡献写进同一个雅可比矩阵"
+   ]
+  },
+  {
+   "name": "换了姿态表示，机械臂真的转了吗？",
+   "ids": [
+    "B",
+    "B.1",
+    "B.1.1",
+    "B.2",
+    "B.3",
+    "B.4"
+   ],
+   "goals": [
+    "用相对旋转检查等价性",
+    "找出外角失去独立性的姿态",
+    "分支求角并用矩阵回代",
+    "区分固定轴和随动轴",
+    "解释转满一圈后四元数变号",
+    "处理半转处的奇异参数"
+   ]
+  },
+  {
+   "name": "连杆参数表和螺旋轴模型怎样互相核对？",
+   "ids": [
+    "C",
+    "C.1",
+    "C.2",
+    "C.3",
+    "C.4",
+    "C.5",
+    "C.6"
+   ],
+   "goals": [
+    "读懂不同表格的约定",
+    "从关节轴建立连杆标架",
+    "判断能否直接使用四个参数",
+    "对照一行矩阵和工具偏置",
+    "代入非零关节量",
+    "转成零位螺旋轴",
+    "按零位、单轴与多轴分开验算"
    ]
   }
  ],
@@ -1672,6 +1780,246 @@ const readingBook = {
      "a": "准静态下滑动门槛为 μmg，绕前下角翻倒门槛为 bmg/(2h)。比较 μ 与 b/(2h)，前者小则先滑。近等号需考虑图面误差。"
     }
    ]
+  },
+  {
+   "prefix": "mobile-cards",
+   "chapter": "13",
+   "name": "第 13 章精读",
+   "count": 24,
+   "rows": [
+    {
+     "i": "13",
+     "q": "车头指向世界正 y，车身前进 0.4 m/s 又向左移 0.1 m/s。世界速度是多少？",
+     "a": "将车身平移向量按航向旋转 90°，得世界速度 (−0.1, 0.4) m/s。若已知世界速度要反推车身速度，才使用负航向角。"
+    },
+    {
+     "i": "13.1",
+     "q": "全向轮的滚子在横向滚动，是否已经违反无滑移假设？",
+     "a": "没有。滚子允许一个被动运动方向。要检查的是驱动方向是否按规定纯滚。普通固定轮通常还要满足侧向无滑移，不能照搬同一模型。"
+    },
+    {
+     "i": "13.2",
+     "q": "四轮车比三轮车多一台电机，为什么仍只有三个底盘速度分量？",
+     "a": "平面刚体只有偏航、前进、横移三个瞬时分量。第四个轮速必须与同一刚体运动相容。多一只轮可以改变承载能力和限速范围，不能增加平面刚体的自由度。"
+    },
+    {
+     "i": "13.2.1",
+     "q": "一只麦克纳姆轮在驱动轴和横轴上的轮心速度为 0.3、0.1 m/s，滚子角 45°、半径 0.05 m，驱动速度是多少？",
+     "a": "消去自由滚动分量，ru＝0.3＋0.1 tan45°＝0.4 m/s，故 u＝8 rad/s。横向分量也参与驱动速度换算。"
+    },
+    {
+     "i": "13.2.2",
+     "q": "车半径 0.2 m，柱半径 0.3 m。连接两个无碰点的线段离柱心最近 0.49 m，能通过吗？",
+     "a": "不能。按圆心规划时应将柱的半径膨胀到 0.5 m，整条边的最小净间隙为 −0.01 m。只测两个端点会漏掉中段碰撞。"
+    },
+    {
+     "i": "13.2.3",
+     "q": "直线目标以 0.4 m/s 前进，底盘落后 0.1 m，比例增益 3 s⁻¹，积分为零。前馈加反馈指令是多少？",
+     "a": "前馈 0.4 m/s 加上 3×0.1＝0.3 m/s 的纠偏，合计 0.7 m/s。若只给比例项，当前输出比目标还慢。还要核查各轮限速。"
+    },
+    {
+     "i": "13.3",
+     "q": "非完整车航向为零时不能瞬时横移，为什么仍可能侧方停车？",
+     "a": "零侧速是每个时刻的约束。先转向再行驶会改变允许的世界速度方向，若能倒车，可组合多个动作到达侧后方。还要检查可用空间和转向限制。"
+    },
+    {
+     "i": "13.3.1",
+     "q": "何时不能只把转向角当成可以任意指定的输入？",
+     "a": "若转向执行器改变角度的速率与行驶时间尺度相当，就要把转向角列为状态，以转向速率作输入，再同时施加角度和速率限制。"
+    },
+    {
+     "i": "13.3.1.1",
+     "q": "独轮半径 0.2 m，滚速 3 rad/s，航向 60°，当前不转向。世界位置变化率是多少？",
+     "a": "沿车头速度 0.6 m/s，投影得 (0.3, 0.3√3) m/s，约为 (0.3, 0.520)。滚角在增大，航向角保持不变。"
+    },
+    {
+     "i": "13.3.1.2",
+     "q": "差速车轮半径 0.1 m、轮距 0.4 m，左右轮速分别为 2 和 6 rad/s。车往哪边转，半径多大？",
+     "a": "前进速度为 0.1×(2＋6)/2＝0.4 m/s。角速度为 0.1×(6−2)/0.4＝1 rad/s，向左转。轴心轨迹半径为 0.4 m。"
+    },
+    {
+     "i": "13.3.1.3",
+     "q": "轴距 2 m，虚拟前轮转角 45°，后轴中点以 1 m/s 前进。汽车转弯半径和角速度是多少？",
+     "a": "半径为 2/tan45°＝2 m，角速度为 1/2＝0.5 rad/s。内侧前轮离瞬心更近，所以实际转角比外侧更大。"
+    },
+    {
+     "i": "13.3.1.4",
+     "q": "相机装在差速车轴心正前方 0.25 m。希望它瞬时向左移 0.1 m/s 而无纵向速度，底盘怎样动？",
+     "a": "令前进速度为零，取角速度 0.1/0.25＝0.4 rad/s。相机沿切线向左运动。若装在轴线上，转动无法提供这一横向分量。"
+    },
+    {
+     "i": "13.3.2",
+     "q": "差速车能靠有限个动作回到某个位姿，是否说明一定有连续时不变定点反馈？",
+     "a": "不能。可控性说明存在可行的动作序列。连续时不变的完整位姿定点稳定律还有额外限制。轨迹跟踪、时变或不连续控制需要分别分析。"
+    },
+    {
+     "i": "13.3.2.1",
+     "q": "单向滑台短时可达一整段正向区间，为何只有 STLA 而没有 STLC？",
+     "a": "正向区间具有一维内部，满足小时间局部可达。起点位于端点，负向再近的点也去不了，所以可达集不能包含起点的开邻域。"
+    },
+    {
+     "i": "13.3.2.2",
+     "q": "零航向先前进 h、左转 ε、倒行 h、再转回。两项都减半时，侧移近似缩小到几分之几？",
+     "a": "侧移为 −h sin ε，小角度时约为 −hε。两项都减半后侧移约为原来的四分之一。前向残差 h(1−cos ε) 约为原来的八分之一。"
+    },
+    {
+     "i": "13.3.3",
+     "q": "两条路线一条平移短 0.1 m，却多转了 0.3 rad。直行、转动分别以 1 m/s、1 rad/s 分段进行，哪条更快？",
+     "a": "短路线少花 0.1 s，却多用 0.3 s 转向，合计慢 0.2 s。只有用时作为代价时，才能把原地转动的成本计入比较。"
+    },
+    {
+     "i": "13.3.3.1",
+     "q": "只准前进的汽车和允许倒车的汽车，为什么不能共用同一个最短路径候选表？",
+     "a": "只前进时考查圆弧与直线构成的 CSC 或交替的 CCC。允许倒车后还要纳入换向尖点和反向行驶。两者都假设空旷场地、曲率有限。"
+    },
+    {
+     "i": "13.3.3.2",
+     "q": "两端位姿都安全，汽车的最短局部连接却碰墙。下一步怎样处理？",
+     "a": "可从已有正间隙几何路径选中间位姿，递归缩短连接段，并检查整段车身扫掠。细分能奏效的论证依赖局部机动能力，只前进车不能直接套用。"
+    },
+    {
+     "i": "13.3.4",
+     "q": "对一个移动参考点只做比例反馈，参考以 1 m/s 走直线，增益 2 s⁻¹。理想稳态沿程落后多少？",
+     "a": "稳态下实际点需要同样的 1 m/s，比例误差必须为 1/2＝0.5 m。即使横向误差趋零，沿程仍可能滞后，车身朝向也未被单独规定。"
+    },
+    {
+     "i": "13.4",
+     "q": "一步内车身体速度恒定，累计前向 1 m、左转 π/2、横移为零。旧车身系实际位移是多少？",
+     "a": "积分持续旋转的车头方向，得到 (sin a/a, (1−cos a)/a) m，其中 a＝π/2。两分量都是 2/π m，约 0.637 m。转到世界系要使用这一步开始时的航向。"
+    },
+    {
+     "i": "13.5",
+     "q": "差速底盘加一根平面转臂，为什么关节装在轴心时末端雅可比失秩？",
+     "a": "原地转向与关节旋转绕同一轴，对末端的瞬时作用重合。按左右轮角速度输入，行列式为 xᵣr²/(2d)。前伸量 xᵣ 为零时改变臂长也不能恢复满秩。"
+    },
+    {
+     "i": "13.6",
+     "q": "四轮顺序为左前、右前、右后、左后。轮速 (−2,14,6,6) 超过 10 rad/s 的上限，怎样保留运动方向？",
+     "a": "将所有分量同时乘 10/14。前后轮速之和仍相等。若只截第二轮，前轮和变成 8，后轮和仍为 12，不再满足共同无滑移条件。"
+    },
+    {
+     "i": "13.7",
+     "q": "一条倒车方案原本比另一条全前进方案快 0.354 s。若额外换挡用时 0.5 s，排序怎样改变？",
+     "a": "倒车方案增加的时间超过原优势，现慢约 0.146 s。这只改变已给两条路径的排序，增添换挡代价后应重新考虑全局最优解。"
+    },
+    {
+     "i": "13.8",
+     "q": "转向轮当前指向 170°，要求轮心速度沿车身正 x。若可反向驱动，怎样减少转向量？",
+     "a": "取 180° 并反向驱动，只需转 10°。等价组合为转角增加半圈同时驱动反号。若转向速率上限为 60°/s，仍至少需要约 0.167 s。"
+    }
+   ]
+  },
+  {
+   "prefix": "formulas-cards",
+   "chapter": "A",
+   "name": "附录 A 精读",
+   "count": 1,
+   "rows": [
+    {
+     "i": "A",
+     "q": "为什么平移参考点后要重新计算力矩？",
+     "a": "关于 O 点的力矩是作用点相对 O 的位置叉乘力。把参考点沿 d 移到 P，力不变，力矩减去 d×f。扭量的线速度部分也应改到同一点，才能核对功率。"
+    }
+   ]
+  },
+  {
+   "prefix": "orientation-cards",
+   "chapter": "B",
+   "name": "附录 B 精读",
+   "count": 7,
+   "rows": [
+    {
+     "i": "B",
+     "q": "旋转有多种表示，怎样检查两个程序是否给了同一姿态？",
+     "a": "先统一坐标系、主被动约定、角度单位和分量次序，分别重建旋转矩阵。检查正交性和行列式，再比较相对旋转是否为单位阵。参数不同仍可能等价。"
+    },
+    {
+     "i": "B.1",
+     "q": "ZYX 欧拉角中哪一个角决定是否发生万向锁？",
+     "a": "中间的俯仰角 β。cos β 为零时第一轴和第三轴重合或反向，两个外角无法分别确定。姿态矩阵仍然有效。"
+    },
+    {
+     "i": "B.1.1",
+     "q": "已知 R=Rz(α)Ry(β)Rx(γ)，在 cos β 为正的分支怎样提取 β？",
+     "a": "β = atan2(−R₃₁, √(R₁₁²+R₂₁²))。两项平方和接近零时改用奇异分支，固定一个外角再解另一个，并重建 R。"
+    },
+    {
+     "i": "B.1.2",
+     "q": "ZYZ 和 ZYX 的奇异姿态能用同一套角度判断吗？",
+     "a": "不能。ZYZ 在 sin β 为零时两根 z 轴共线，ZYX 则在 cos β 为零时外轴共线。先确定旋转序列。"
+    },
+    {
+     "i": "B.2",
+     "q": "为什么固定轴依次滚转、俯仰、偏航的矩阵最右边是滚转？",
+     "a": "按列向量主动旋转，每次绕固定轴左乘。先 x 再 y 再 z 给 Rz Ry Rx，等效于绕随动轴按 z、y、x 依次旋转。"
+    },
+    {
+     "i": "B.3",
+     "q": "单位四元数 q 和 −q 的姿态差是多少？",
+     "a": "零。旋转矩阵由分量的二次项构成，整体变号不变。插值前可按内积统一半球，避免走长弧。"
+    },
+    {
+     "i": "B.4",
+     "q": "正向轴角的 Cayley–Rodrigues 向量何时没有有限值？",
+     "a": "转角为 π 时 tan(θ/2) 发散，I+R 奇异。换用旋转矩阵或单位四元数，不要直接求逆。"
+    }
+   ]
+  },
+  {
+   "prefix": "dh-cards",
+   "chapter": "C",
+   "name": "附录 C 精读",
+   "count": 7,
+   "rows": [
+    {
+     "i": "C",
+     "q": "只有一张 D–H 表，移植前最该确认哪些约定？",
+     "a": "核对轴编号、乘法次序、转角零偏、关节类型、长度和角度单位，以及基座和工具的固定变换。用非零关节姿态比较实际末端。"
+    },
+    {
+     "i": "C.1",
+     "q": "本书把哪根轴沿着第 i 个关节的运动轴放置？",
+     "a": "zᵢ。xᵢ 沿 zᵢ 和 zᵢ₊₁ 的公法线，yᵢ 按右手系确定。平行、相交或重合时需明确选择自由度。"
+    },
+    {
+     "i": "C.2",
+     "q": "任意两标架的相对位姿都有六个自由度，为什么连杆间常只要四个参数？",
+     "a": "建系规则强制相邻特定的 x 轴和 z 轴相交且垂直，消去两个自由度。任意给定的基座或工具标架未必满足这两个条件。"
+    },
+    {
+     "i": "C.3",
+     "q": "按本书约定固定 α、a、d，改变本行的 φ，原点坐标如何变化？",
+     "a": "不变。先绕 x 扭转并沿 x 移动，再沿新 z 平移并自转，平移列为 (a,−d sin α,d cos α)。偏置工具点仍可能移动。"
+    },
+    {
+     "i": "C.4",
+     "q": "怎样从 D–H 表辨认旋转关节和移动关节？",
+     "a": "旋转关节的 φ 随关节量变化，移动关节的 d 随关节量变化。保留常数偏置，用一个关节的小正增量核对转向或平移方向。"
+    },
+    {
+     "i": "C.5",
+     "q": "把 D–H 表换成空间指数积，要在哪个姿态找轴？",
+     "a": "在选定的零位求各轴在空间系的方向和轴上一点，旋转轴的线速度部分为 −ω×q。再记录完整的末端零位 M，含工具变换。"
+    },
+    {
+     "i": "C.6",
+     "q": "两套模型在零位相同，为什么仍可能在运动时不一致？",
+     "a": "零位只验证常数积。零位逐轴扰动能查出轴向、位置和单位问题。还要用多轴非零姿态核对耦合与乘法顺序。"
+    }
+   ]
+  },
+  {
+   "prefix": "optimization-cards",
+   "chapter": "D",
+   "name": "附录 D 精读",
+   "count": 1,
+   "rows": [
+    {
+     "i": "D",
+     "q": "对等式约束 min f(x)，何时可要求存在 ∇f+Jᵀλ=0 的乘子？",
+     "a": "在光滑的可行局部极小点，若约束雅可比 J 行满秩，就有该一阶必要条件。还要检查可行性及极值性质。正定二次目标配仿射等式时，可行驻点给唯一全局解。"
+    }
+   ]
   }
  ],
  "units": {
@@ -2559,6 +2907,81 @@ const readingBook = {
      "anchor": "source",
      "html": "<p>第 12 章起于书 463 / PDF 483。刚体假设、接触运动学、接触力和动力学的分工见书 463–464 / PDF 483–484。三种张成及向量数下界见书 464–465 / PDF 484–485，图 12.1、定义 12.1。挡块、导轨和限力数值为本站自编。</p>\n",
      "text": "第 12 章起于书 463 / PDF 483。刚体假设、接触运动学、接触力和动力学的分工见书 463–464 / PDF 483–484。三种张成及向量数下界见书 464–465 / PDF 484–485，图 12.1、定义 12.1。挡块、导轨和限力数值为本站自编。",
+     "answer": null
+    }
+   ]
+  },
+  "13": {
+   "id": "13",
+   "links": [
+    [
+     "3.3.1",
+     "区分底盘标架和地图标架"
+    ],
+    [
+     "2.4",
+     "速度限制如何写成方程"
+    ]
+   ],
+   "fig": "bodyHeading",
+   "shortcuts": [
+    [
+     "13.2.1/demo",
+     "比较两种轮速处理"
+    ],
+    [
+     "13.2.1/code",
+     "三语言四轮算例"
+    ],
+    [
+     "13.4/demo",
+     "里程计积分"
+    ]
+   ],
+   "k": "13",
+   "title": "车头朝北时，“向前一米”该写在哪一列",
+   "question": "地图上的目标是沿正 y 方向每秒走一米，车头已经朝正 y。为什么给底盘的命令里横向速度却应写成零？",
+   "intro": "<p>地图的正 y 恰好是此刻车头的前方。地图上的速度为向北 1 m/s，在车身上看就是向前 1 m/s、向左 0 m/s。若把地图里的两个数直接交给以车身为准的接口，控制器便会让车往左横移。先弄清速度的参考点和坐标系，再谈轮子朝哪边转。</p>\n",
+   "plain": "地图的正 y 恰好是此刻车头的前方。地图上的速度为向北 1 m/s，在车身上看就是向前 1 m/s、向左 0 m/s。若把地图里的两个数直接交给以车身为准的接口，控制器便会让车往左横移。先弄清速度的参考点和坐标系，再谈轮子朝哪边转。\n",
+   "parts": [
+    {
+     "label": "预备 · 给地图和车身各画一对轴",
+     "kind": "basic",
+     "anchor": "basic",
+     "html": "<p>本章先研究单个刚性底盘在坚硬、平坦的水平地面上无打滑滚动。运动学联系轮速与底盘速度，动力学才进一步联系驱动转矩与底盘加速度。这里不处理靠侧滑转向的履带车，也没有把牵引车和铰接挂车简化成一个刚体。</p>\n<p>固定空间系记为 <span data-tex=\"inline\">\\{s\\}</span>，取 x 向东、y 向北。车身系 <span data-tex=\"inline\">\\{b\\}</span> 的 x 轴向车头，y 轴向车身左侧。位姿 <span data-tex=\"inline\">T_{sb}\\in SE(2)</span> 把车身坐标映到地图。书中按 <span data-tex=\"inline\">q=(\\phi,x,y)^T</span> 排列，先写逆时针航向角，再写车身原点的地图坐标。角度计算用 rad，长度用 m。</p>\n",
+     "text": "本章先研究单个刚性底盘在坚硬、平坦的水平地面上无打滑滚动。运动学联系轮速与底盘速度，动力学才进一步联系驱动转矩与底盘加速度。这里不处理靠侧滑转向的履带车，也没有把牵引车和铰接挂车简化成一个刚体。\n\n固定空间系记为 $\\{s\\}$，取 x 向东、y 向北。车身系 $\\{b\\}$ 的 x 轴向车头，y 轴向车身左侧。位姿 $T_{sb}\\in SE(2)$ 把车身坐标映到地图。书中按 $q=(\\phi,x,y)^T$ 排列，先写逆时针航向角，再写车身原点的地图坐标。角度计算用 rad，长度用 m。",
+     "answer": null
+    },
+    {
+     "label": "推导 · 先写车头与车左的地图方向",
+     "kind": "proof",
+     "anchor": "proof",
+     "html": "<p>车头单位向量为 <span data-tex=\"inline\">(\\cos\\phi,\\sin\\phi)^T</span>。向左再转 90° 得 <span data-tex=\"inline\">(-\\sin\\phi,\\cos\\phi)^T</span>。若车身原点此刻向前速度为 <span data-tex=\"inline\">v_x</span>，向左速度为 <span data-tex=\"inline\">v_y</span>，将两个方向各乘对应速度再相加，便得到地图速度。角速度 <span data-tex=\"inline\">\\omega</span> 仍等于 <span data-tex=\"inline\">\\dot\\phi</span>。</p>\n<p><span data-tex=\"block\">\\begin{bmatrix}\\dot x\\\\\\dot y\\end{bmatrix}\n=\\underbrace{\\begin{bmatrix}\\cos\\phi&amp;-\\sin\\phi\\\\\\sin\\phi&amp;\\cos\\phi\\end{bmatrix}}_{R(\\phi)}\n\\begin{bmatrix}v_x\\\\v_y\\end{bmatrix}.</span></p>\n<p>两列互相垂直且长度为 1，故逆变换只需转置。对给定地图轨迹，体速度旋量为</p>\n<p><span data-tex=\"block\">V_b=\\begin{bmatrix}\\omega\\\\v_x\\\\v_y\\end{bmatrix}\n=\\begin{bmatrix}\\dot\\phi\\\\\\dot x\\cos\\phi+\\dot y\\sin\\phi\\\\-\\dot x\\sin\\phi+\\dot y\\cos\\phi\\end{bmatrix}.</span></p>\n<p>两种写法都描述车身原点的运动。若换成车头摄像头的位置，还要另算偏置点因转动产生的速度。</p>\n",
+     "text": "车头单位向量为 $(\\cos\\phi,\\sin\\phi)^T$。向左再转 90° 得 $(-\\sin\\phi,\\cos\\phi)^T$。若车身原点此刻向前速度为 $v_x$，向左速度为 $v_y$，将两个方向各乘对应速度再相加，便得到地图速度。角速度 $\\omega$ 仍等于 $\\dot\\phi$。\n\n$$\\begin{bmatrix}\\dot x\\\\\\dot y\\end{bmatrix}\n=\\underbrace{\\begin{bmatrix}\\cos\\phi&-\\sin\\phi\\\\\\sin\\phi&\\cos\\phi\\end{bmatrix}}_{R(\\phi)}\n\\begin{bmatrix}v_x\\\\v_y\\end{bmatrix}.$$\n\n两列互相垂直且长度为 1，故逆变换只需转置。对给定地图轨迹，体速度旋量为\n\n$$V_b=\\begin{bmatrix}\\omega\\\\v_x\\\\v_y\\end{bmatrix}\n=\\begin{bmatrix}\\dot\\phi\\\\\\dot x\\cos\\phi+\\dot y\\sin\\phi\\\\-\\dot x\\sin\\phi+\\dot y\\cos\\phi\\end{bmatrix}.$$\n\n两种写法都描述车身原点的运动。若换成车头摄像头的位置，还要另算偏置点因转动产生的速度。",
+     "answer": null
+    },
+    {
+     "label": "在三个航向下重算同一动作",
+     "kind": "read",
+     "anchor": "part2",
+     "html": "<p>保持车身向前 1 m/s、无横移、无转动，按上式代入。</p>\n<table>\n<thead>\n<tr>\n<th>航向</th>\n<th>地图速度 / (m/s)</th>\n<th>朝向</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>0°</td>\n<td>(1,0)</td>\n<td>东</td>\n</tr>\n<tr>\n<td>30°</td>\n<td>(0.866,0.500)</td>\n<td>东偏北 30°</td>\n</tr>\n<tr>\n<td>90°</td>\n<td>(0,1)</td>\n<td>北</td>\n</tr>\n</tbody></table>\n<p>反过来，航向为 90°，若误把地图指令 <span data-tex=\"inline\">(0,1)</span> 当成车身指令，代入得到地图速度 <span data-tex=\"inline\">(-1,0)</span> m/s，车往西走。检验变换时除了查 <span data-tex=\"inline\">\\dot x^2+\\dot y^2=v_x^2+v_y^2</span>，还要用这个直角特例查方向。反向旋转同样保长度，单看速度大小抓不出符号错误。</p>\n",
+     "text": "保持车身向前 1 m/s、无横移、无转动，按上式代入。\n\n| 航向 | 地图速度 / (m/s) | 朝向 |\n|---|---|---|\n| 0° | (1,0) | 东 |\n| 30° | (0.866,0.500) | 东偏北 30° |\n| 90° | (0,1) | 北 |\n\n反过来，航向为 90°，若误把地图指令 $(0,1)$ 当成车身指令，代入得到地图速度 $(-1,0)$ m/s，车往西走。检验变换时除了查 $\\dot x^2+\\dot y^2=v_x^2+v_y^2$，还要用这个直角特例查方向。反向旋转同样保长度，单看速度大小抓不出符号错误。",
+     "answer": null
+    },
+    {
+     "label": "自检 · 角速度不为零时",
+     "kind": "quiz",
+     "anchor": "quiz",
+     "html": "<p>航向 90°，车身速度为 <span data-tex=\"inline\">(0.5,0.30,0.20)^T</span>，单位依次为 rad/s、m/s、m/s。此刻地图坐标变化率是多少？能否直接乘 2 s 预测位移？</p>\n",
+     "text": "航向 90°，车身速度为 $(0.5,0.30,0.20)^T$，单位依次为 rad/s、m/s、m/s。此刻地图坐标变化率是多少？能否直接乘 2 s 预测位移？\n",
+     "answer": "<p><span data-tex=\"inline\">\\dot q=(0.5,-0.20,0.30)^T</span>。车身左侧朝西，所以 x 分量为负。若持续保持这组体速度，两秒内航向改变 1 rad，地图速度方向也跟着变。应把随时间变化的 <span data-tex=\"inline\">R(\\phi(t))</span> 放进积分，不能把起始地图速度当作两秒的恒定速度。</p>\n"
+    },
+    {
+     "label": "原书定位",
+     "kind": "source",
+     "anchor": "source",
+     "html": "<p>第 13 章起于书 515 / PDF 535。运动学假设、底盘位姿、体速度和地图坐标变化率的互换见书 515 / PDF 535，式 13.1–13.2。地图朝向、三组航向及持续转动例为本站推演。</p>\n",
+     "text": "第 13 章起于书 515 / PDF 535。运动学假设、底盘位姿、体速度和地图坐标变化率的互换见书 515 / PDF 535，式 13.1–13.2。地图朝向、三组航向及持续转动例为本站推演。",
      "answer": null
     }
    ]
@@ -19769,6 +20192,3239 @@ const readingBook = {
      "answer": null
     }
    ]
+  },
+  "13.1": {
+   "id": "13.1",
+   "links": [
+    [
+     "13",
+     "将轮心速度写在底盘标架"
+    ],
+    [
+     "12.1.2",
+     "检查哪一个接触方向允许滑动"
+    ]
+   ],
+   "fig": "rollerSpeed",
+   "k": "13",
+   "title": "哪种轮子允许车身直接横移",
+   "question": "轮轴方向都固定，为什么普通车轮会拦住侧向运动，带小滚子的轮子却可能让底盘平移到旁边？",
+   "intro": "<p>普通轮在理想无侧滑模型中只能沿轮面方向滚动。全向轮和麦克纳姆轮在外缘装有能自由转动的小滚子，给轮心多留了一个运动方向。要让整车主动横移，还需检查所有驱动轮的安装方向能否共同产生所需运动。</p>\n",
+   "plain": "普通轮在理想无侧滑模型中只能沿轮面方向滚动。全向轮和麦克纳姆轮在外缘装有能自由转动的小滚子，给轮心多留了一个运动方向。要让整车主动横移，还需检查所有驱动轮的安装方向能否共同产生所需运动。\n",
+   "parts": [
+    {
+     "label": "预备 · 此刻能往哪走和最后能去哪",
+     "kind": "basic",
+     "anchor": "basic",
+     "html": "<p>沿车头取车身 x 轴，向左取 y 轴，航向 <span data-tex=\"inline\">\\phi</span> 从地图正 x 方向逆时针量起。普通轮绕轮轴转动，若另有转向机构，还能改变轮面朝向。给定当前轮面朝向，理想轮心在横向的速度为零。</p>\n<p>例如以车后轴中点为参考，后轮与车头平行且无侧滑。把地图速度投影到车身左向，得</p>\n<p><span data-tex=\"block\">-\\sin\\phi\\,\\dot x+\\cos\\phi\\,\\dot y=0.</span></p>\n<p>这是关于瞬时速度的线性等式，又称 Pfaff 约束。车头朝东时它要求 <span data-tex=\"inline\">\\dot y=0</span>。车头改朝北后，向北前进却完全允许。带转向的车能在开阔地通过一系列动作实现侧向位置变化，不能把上面的约束积分成“某个地图坐标永远不变”。这类速度约束称为非完整约束。</p>\n",
+     "text": "沿车头取车身 x 轴，向左取 y 轴，航向 $\\phi$ 从地图正 x 方向逆时针量起。普通轮绕轮轴转动，若另有转向机构，还能改变轮面朝向。给定当前轮面朝向，理想轮心在横向的速度为零。\n\n例如以车后轴中点为参考，后轮与车头平行且无侧滑。把地图速度投影到车身左向，得\n\n$$-\\sin\\phi\\,\\dot x+\\cos\\phi\\,\\dot y=0.$$\n\n这是关于瞬时速度的线性等式，又称 Pfaff 约束。车头朝东时它要求 $\\dot y=0$。车头改朝北后，向北前进却完全允许。带转向的车能在开阔地通过一系列动作实现侧向位置变化，不能把上面的约束积分成“某个地图坐标永远不变”。这类速度约束称为非完整约束。",
+     "answer": null
+    },
+    {
+     "label": "推导 · 一只带滚子的轮怎样容纳横向速度",
+     "kind": "proof",
+     "anchor": "proof",
+     "html": "<p>按图 13.1 和图 13.3，把轮心速度写成轮坐标中的 <span data-tex=\"inline\">(a,b)</span>，单位 m/s。轮系 x 轴沿电机驱动的前进方向，y 轴向左。轮半径 <span data-tex=\"inline\">r</span> 用 m，驱动角速度 <span data-tex=\"inline\">u</span> 用 rad/s。小滚子允许轮心沿 <span data-tex=\"inline\">(-\\sin\\gamma,\\cos\\gamma)</span> 自由运动，带符号的速度大小记为 <span data-tex=\"inline\">s</span>。</p>\n<p><span data-tex=\"block\">a=ru-s\\sin\\gamma,\\qquad b=s\\cos\\gamma.</span></p>\n<p>全向轮取 <span data-tex=\"inline\">\\gamma=0</span>，自由方向正好垂直于驱动方向。麦克纳姆轮的小滚子轴倾斜，常取 <span data-tex=\"inline\">\\gamma=\\pm45^\\circ</span>。若 <span data-tex=\"inline\">\\cos\\gamma\\ne0</span>，先从第二式求 <span data-tex=\"inline\">s=b/\\cos\\gamma</span>，代回第一式得 <span data-tex=\"inline\">u=(a+b\\tan\\gamma)/r</span>。</p>\n",
+     "text": "按图 13.1 和图 13.3，把轮心速度写成轮坐标中的 $(a,b)$，单位 m/s。轮系 x 轴沿电机驱动的前进方向，y 轴向左。轮半径 $r$ 用 m，驱动角速度 $u$ 用 rad/s。小滚子允许轮心沿 $(-\\sin\\gamma,\\cos\\gamma)$ 自由运动，带符号的速度大小记为 $s$。\n\n$$a=ru-s\\sin\\gamma,\\qquad b=s\\cos\\gamma.$$\n\n全向轮取 $\\gamma=0$，自由方向正好垂直于驱动方向。麦克纳姆轮的小滚子轴倾斜，常取 $\\gamma=\\pm45^\\circ$。若 $\\cos\\gamma\\ne0$，先从第二式求 $s=b/\\cos\\gamma$，代回第一式得 $u=(a+b\\tan\\gamma)/r$。",
+     "answer": null
+    },
+    {
+     "label": "同样斜着走，哪只轮转得更快",
+     "kind": "read",
+     "anchor": "part2",
+     "html": "<p>取 <span data-tex=\"inline\">r=0.05</span> m，要求轮心向前 0.30 m/s、向左 0.20 m/s。比较三种滚子方向。</p>\n<table>\n<thead>\n<tr>\n<th>滚子角</th>\n<th align=\"right\">自由速度 / (m/s)</th>\n<th align=\"right\">驱动线速度 / (m/s)</th>\n<th align=\"right\">驱动角速度 / (rad/s)</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>−45°</td>\n<td align=\"right\">0.283</td>\n<td align=\"right\">0.10</td>\n<td align=\"right\">2</td>\n</tr>\n<tr>\n<td>0°</td>\n<td align=\"right\">0.200</td>\n<td align=\"right\">0.30</td>\n<td align=\"right\">6</td>\n</tr>\n<tr>\n<td>＋45°</td>\n<td align=\"right\">0.283</td>\n<td align=\"right\">0.50</td>\n<td align=\"right\">10</td>\n</tr>\n</tbody></table>\n<p>以正 45° 为例，自由运动贡献 <span data-tex=\"inline\">(-0.20,0.20)</span> m/s，故电机要补上 <span data-tex=\"inline\">(0.50,0)</span> m/s，合成后才是要求的速度。若换成与当前轮系同向的普通固定轮，<span data-tex=\"inline\">b=0.20</span> 本身已经违反无侧滑条件。模型中的自由运动来自被动滚子的转动，不能解释成允许驱动方向任意打滑。</p>\n",
+     "text": "取 $r=0.05$ m，要求轮心向前 0.30 m/s、向左 0.20 m/s。比较三种滚子方向。\n\n| 滚子角 | 自由速度 / (m/s) | 驱动线速度 / (m/s) | 驱动角速度 / (rad/s) |\n|---|---:|---:|---:|\n| −45° | 0.283 | 0.10 | 2 |\n| 0° | 0.200 | 0.30 | 6 |\n| ＋45° | 0.283 | 0.50 | 10 |\n\n以正 45° 为例，自由运动贡献 $(-0.20,0.20)$ m/s，故电机要补上 $(0.50,0)$ m/s，合成后才是要求的速度。若换成与当前轮系同向的普通固定轮，$b=0.20$ 本身已经违反无侧滑条件。模型中的自由运动来自被动滚子的转动，不能解释成允许驱动方向任意打滑。",
+     "answer": null
+    },
+    {
+     "label": "选车时还要看轮子的组合",
+     "kind": "read",
+     "anchor": "part3",
+     "html": "<p>单个滚子让横向移动在几何上成为可能，但若所有全向轮的驱动方向都平行，底盘沿自由方向的速度可能根本不受电机控制。下一节要用轮速映射的秩检查这一点。小滚子直径有限，硬而平的路面是本章模型的重要前提。</p>\n",
+     "text": "单个滚子让横向移动在几何上成为可能，但若所有全向轮的驱动方向都平行，底盘沿自由方向的速度可能根本不受电机控制。下一节要用轮速映射的秩检查这一点。小滚子直径有限，硬而平的路面是本章模型的重要前提。",
+     "answer": null
+    },
+    {
+     "label": "自检 · 电机停转时轮心能动吗",
+     "kind": "quiz",
+     "anchor": "quiz",
+     "html": "<p>滚子角为 <span data-tex=\"inline\">-45^\\circ</span>，轮半径 0.05 m，轮心速度为 <span data-tex=\"inline\">(0.20,0.20)</span> m/s。电机应该转多快？</p>\n",
+     "text": "滚子角为 $-45^\\circ$，轮半径 0.05 m，轮心速度为 $(0.20,0.20)$ m/s。电机应该转多快？\n",
+     "answer": "<p><span data-tex=\"inline\">u=(0.20-0.20)/0.05=0</span> rad/s，自由速度为 <span data-tex=\"inline\">0.20/\\cos45^\\circ\\approx0.283</span> m/s。此刻轮心恰沿滚子允许的方向运动。只看一只驱动轮的编码器读数为零，无法断定整车静止。</p>\n"
+    },
+    {
+     "label": "原书定位",
+     "kind": "source",
+     "anchor": "source",
+     "html": "<p>§13.1 起于书 516 / PDF 536。底盘分类、侧向限制、普通轮、全向轮与麦克纳姆轮见书 516–517 / PDF 536–537，图 13.1。轮速分解依据书 517–519 / PDF 537–539，式 13.3–13.4、图 13.3。三种滚子角对照与停转例为本站自编。</p>\n",
+     "text": "§13.1 起于书 516 / PDF 536。底盘分类、侧向限制、普通轮、全向轮与麦克纳姆轮见书 516–517 / PDF 536–537，图 13.1。轮速分解依据书 517–519 / PDF 537–539，式 13.3–13.4、图 13.3。三种滚子角对照与停转例为本站自编。",
+     "answer": null
+    }
+   ]
+  },
+  "13.2": {
+   "id": "13.2",
+   "links": [
+    [
+     "13.1",
+     "轮子能否被动横移"
+    ],
+    [
+     "5.3",
+     "区分输入数量和独立速度维数"
+    ]
+   ],
+   "k": "13",
+   "title": "底盘有三个速度分量，第四只轮子多做了什么",
+   "question": "三只全向轮已经能让底盘转向、前进和横移。加到四只麦克纳姆轮以后，能否让前三只轮照旧转，单独改变第四只轮来修正方向？",
+   "intro": "<p>刚性底盘在平面上的瞬时运动仍只有三个独立分量。图 13.5 的四轮布置中，任意三只轮的转速已能确定这三个分量，第四只的速度随之确定。若单独改它，四个命令通常无法由一次共同的无滑动运动实现。</p>\n",
+   "plain": "刚性底盘在平面上的瞬时运动仍只有三个独立分量。图 13.5 的四轮布置中，任意三只轮的转速已能确定这三个分量，第四只的速度随之确定。若单独改它，四个命令通常无法由一次共同的无滑动运动实现。\n",
+   "parts": [
+    {
+     "label": "预备 · 分清主动驱动和被动滚动",
+     "kind": "basic",
+     "anchor": "basic",
+     "html": "<p>用车身系表示底盘速度 <span data-tex=\"inline\">V_b=(\\omega,v_x,v_y)^T</span>。<span data-tex=\"inline\">\\omega</span> 为逆时针角速度，单位 rad/s，<span data-tex=\"inline\">v_x,v_y</span> 为前向、左向速度，单位 m/s。每个电机给出一个主动轮速 <span data-tex=\"inline\">u_i</span>，单位 rad/s。小滚子可以自行转动，允许轮心具有另一方向的速度，但没有额外的独立电机指令。</p>\n<p>将各轮的关系写成 <span data-tex=\"inline\">u_i=h_i V_b</span>，逐行堆叠得 <span data-tex=\"inline\">u=H(0)V_b</span>。有 <span data-tex=\"inline\">m</span> 只独立驱动轮，就有 <span data-tex=\"inline\">m</span> 行、3 列。要用电机区分全部三个底盘速度分量，列秩必须是 3。因此至少要有三只这样的轮，且安装位置、角度要配合。</p>\n",
+     "text": "用车身系表示底盘速度 $V_b=(\\omega,v_x,v_y)^T$。$\\omega$ 为逆时针角速度，单位 rad/s，$v_x,v_y$ 为前向、左向速度，单位 m/s。每个电机给出一个主动轮速 $u_i$，单位 rad/s。小滚子可以自行转动，允许轮心具有另一方向的速度，但没有额外的独立电机指令。\n\n将各轮的关系写成 $u_i=h_i V_b$，逐行堆叠得 $u=H(0)V_b$。有 $m$ 只独立驱动轮，就有 $m$ 行、3 列。要用电机区分全部三个底盘速度分量，列秩必须是 3。因此至少要有三只这样的轮，且安装位置、角度要配合。",
+     "answer": null
+    },
+    {
+     "label": "推导 · 三轮为什么有机会做到一一对应",
+     "kind": "proof",
+     "anchor": "proof",
+     "html": "<p>看图 13.5 左图。三只全向轮距车身原点都为 <span data-tex=\"inline\">d&gt;0</span>，驱动方向相差 120°，取半径同为 <span data-tex=\"inline\">r&gt;0</span>。沿原书轮序，将式 13.9 逐行写成</p>\n<p><span data-tex=\"block\">\\begin{aligned}\nru_1&amp;=-d\\omega+v_x,\\\\\nru_2&amp;=-d\\omega-v_x/2-\\sqrt3\\,v_y/2,\\\\\nru_3&amp;=-d\\omega-v_x/2+\\sqrt3\\,v_y/2.\n\\end{aligned}</span></p>\n<p>三行相加，平移项全消失。第三行减第二行，转动和前向项消失。再把角速度代回第一行，得到</p>\n<p><span data-tex=\"block\">\\omega=-\\frac{r(u_1+u_2+u_3)}{3d},\\qquad\nv_y=\\frac{r(u_3-u_2)}{\\sqrt3},\\qquad\nv_x=\\frac{r(2u_1-u_2-u_3)}3.</span></p>\n<p>取 <span data-tex=\"inline\">r=0.05</span> m、<span data-tex=\"inline\">d=0.20</span> m，轮速 <span data-tex=\"inline\">(4,-2,-2)^T</span> rad/s。转速和为零，后两轮相同，故 <span data-tex=\"inline\">\\omega=v_y=0</span>。前向速度为 <span data-tex=\"inline\">0.05(8+2+2)/3=0.20</span> m/s。三只轮一正两负，车却沿正前方平移。</p>\n",
+     "text": "看图 13.5 左图。三只全向轮距车身原点都为 $d>0$，驱动方向相差 120°，取半径同为 $r>0$。沿原书轮序，将式 13.9 逐行写成\n\n$$\\begin{aligned}\nru_1&=-d\\omega+v_x,\\\\\nru_2&=-d\\omega-v_x/2-\\sqrt3\\,v_y/2,\\\\\nru_3&=-d\\omega-v_x/2+\\sqrt3\\,v_y/2.\n\\end{aligned}$$\n\n三行相加，平移项全消失。第三行减第二行，转动和前向项消失。再把角速度代回第一行，得到\n\n$$\\omega=-\\frac{r(u_1+u_2+u_3)}{3d},\\qquad\nv_y=\\frac{r(u_3-u_2)}{\\sqrt3},\\qquad\nv_x=\\frac{r(2u_1-u_2-u_3)}3.$$\n\n取 $r=0.05$ m、$d=0.20$ m，轮速 $(4,-2,-2)^T$ rad/s。转速和为零，后两轮相同，故 $\\omega=v_y=0$。前向速度为 $0.05(8+2+2)/3=0.20$ m/s。三只轮一正两负，车却沿正前方平移。",
+     "answer": null
+    },
+    {
+     "label": "多一只轮，为什么多一条相容条件",
+     "kind": "read",
+     "anchor": "part2",
+     "html": "<p>改看图 13.5 右图的四轮底盘。轮序为左前、右前、右后、左后。按式 13.10，前两轮的驱动速度相加时，转动和横移贡献抵消，得到 <span data-tex=\"inline\">r(u_1+u_2)=2v_x</span>。后两轮相加同样得到 <span data-tex=\"inline\">r(u_3+u_4)=2v_x</span>。于是必须有</p>\n<p><span data-tex=\"block\">u_1+u_2=u_3+u_4.</span></p>\n<p>例如 <span data-tex=\"inline\">(1,0,0,0)^T</span> rad/s 即使每轮都未超速，左右两边仍相差 1 rad/s。给定底盘速度求轮速，总能按矩阵算出唯一的指令列。反向给定任意四个轮速时，却要先检查它是否落在三维列空间内。若不相容，实际系统需通过打滑、弹性或偏离命令等方式消化冲突。</p>\n",
+     "text": "改看图 13.5 右图的四轮底盘。轮序为左前、右前、右后、左后。按式 13.10，前两轮的驱动速度相加时，转动和横移贡献抵消，得到 $r(u_1+u_2)=2v_x$。后两轮相加同样得到 $r(u_3+u_4)=2v_x$。于是必须有\n\n$$u_1+u_2=u_3+u_4.$$\n\n例如 $(1,0,0,0)^T$ rad/s 即使每轮都未超速，左右两边仍相差 1 rad/s。给定底盘速度求轮速，总能按矩阵算出唯一的指令列。反向给定任意四个轮速时，却要先检查它是否落在三维列空间内。若不相容，实际系统需通过打滑、弹性或偏离命令等方式消化冲突。",
+     "answer": null
+    },
+    {
+     "label": "边界 · 三只轮也可能不够用",
+     "kind": "read",
+     "anchor": "part3",
+     "html": "<p>若把三只全向轮的驱动方向都改为车身前方，横移只能让滚子被动转动，各行中的 <span data-tex=\"inline\">v_y</span> 系数均为零。即使轮数达到下界，电机也无法主动区分零横速与非零横速。检查秩之后，还要继续查每个电机的速度限制。</p>\n",
+     "text": "若把三只全向轮的驱动方向都改为车身前方，横移只能让滚子被动转动，各行中的 $v_y$ 系数均为零。即使轮数达到下界，电机也无法主动区分零横速与非零横速。检查秩之后，还要继续查每个电机的速度限制。",
+     "answer": null
+    },
+    {
+     "label": "自检 · 只改第四轮",
+     "kind": "quiz",
+     "anchor": "quiz",
+     "html": "<p>上述四轮车的前三轮依次为 <span data-tex=\"inline\">-2,10,6</span> rad/s。若不打滑，第四轮应是多少？换成 6 rad/s 会怎样？</p>\n",
+     "text": "上述四轮车的前三轮依次为 $-2,10,6$ rad/s。若不打滑，第四轮应是多少？换成 6 rad/s 会怎样？\n",
+     "answer": "<p>由相容条件得 <span data-tex=\"inline\">u_4=-2+10-6=2</span> rad/s。若换成 6，前轮和为 8，后轮和为 12，同一个 <span data-tex=\"inline\">v_x</span> 得到两个不同数值。限速即使都是 10 rad/s，也不能消除这个几何矛盾。</p>\n"
+    },
+    {
+     "label": "原书定位",
+     "kind": "source",
+     "anchor": "source",
+     "html": "<p>§13.2 起于书 517 / PDF 537。车辆与驱动方向见书 517–518 / PDF 537–538，图 13.2。列秩、三轮和四轮的布置与矩阵见书 520–521 / PDF 540–541，图 13.5、式 13.8–13.10。三轮反解、相容检验和数值例为本站推导。</p>\n",
+     "text": "§13.2 起于书 517 / PDF 537。车辆与驱动方向见书 517–518 / PDF 537–538，图 13.2。列秩、三轮和四轮的布置与矩阵见书 520–521 / PDF 540–541，图 13.5、式 13.8–13.10。三轮反解、相容检验和数值例为本站推导。",
+     "answer": null
+    }
+   ]
+  },
+  "13.2.1": {
+   "id": "13.2.1",
+   "links": [
+    [
+     "13.2",
+     "从可控方向到轮速映射"
+    ],
+    [
+     "6.2",
+     "分清精确解与最小二乘解"
+    ]
+   ],
+   "fig": "mecanumBudget",
+   "files": {
+    "Python": "mobile.py",
+    "MATLAB": "mobile.m",
+    "C++": "mobile.cpp"
+   },
+   "codeTitle": "麦克纳姆轮 · 统一降速与逐轮截断",
+   "codeHelp": "从底盘速度算四个轮速，限速后重建底盘速度，检查轮速残差。使用平面无滑动模型，最小二乘只给出拟合值，不能由此推断打滑后的实际车速。",
+   "code": {
+    "Python": "\"\"\"§13.2.1 四轮麦克纳姆车，Python 3，运行 python mobile.py。\n车身 x 向前，y 向左，逆时针为正。轮序为左前、右前、右后、左后。\n理想刚体、平地、无打滑。拟合值是数学估计，无法预测打滑后的实际运动。\n\"\"\"\nfrom math import isfinite, sqrt\n\n\ndef wheel_rates(twist, r, L):\n    \"\"\"输入 (rad/s, m/s, m/s)，按式 13.10 返回四个轮速 rad/s。\"\"\"\n    omega, vx, vy = twist\n    k = L * omega\n    return ((vx - vy - k) / r, (vx + vy + k) / r,\n            (vx - vy + k) / r, (vx + vy - k) / r)\n\n\ndef reconstruct(u, r, L):\n    \"\"\"H 三列正交。按列内积除以列范数平方，求等权最小二乘解。\"\"\"\n    a, b, c, d = u\n    return (r * (-a + b + c - d) / (4 * L),\n            r * (a + b + c + d) / 4,\n            r * (-a + b - c + d) / 4)\n\n\ndef report(name, u, r, L, limit):\n    fit = reconstruct(u, r, L)\n    rebuilt = wheel_rates(fit, r, L)\n    residual = tuple(x - y for x, y in zip(u, rebuilt))\n    norm = sqrt(sum(e * e for e in residual))\n    gap = u[0] + u[1] - u[2] - u[3]\n    tol = 1e-9 * max(1.0, limit, max(map(abs, u)))\n\n    def show(values):\n        return \"(\" + \", \".join(f\"{x:.6f}\" for x in values) + \")\"\n\n    print(\"\\n\" + name)\n    print(\"wheel input (rad/s)       \", show(u))\n    print(\"fit (rad/s, m/s, m/s)     \", show(fit))\n    print(\"reconstructed (rad/s)     \", show(rebuilt))\n    print(\"input - rebuilt (rad/s)   \", show(residual))\n    print(f\"gap = {gap:.6f}, residual norm = {norm:.6f} rad/s\")\n    print(\"compatible:\", norm <= tol, \"input within limit:\",\n          max(map(abs, u)) <= limit + tol, \"fit within limit:\",\n          max(map(abs, rebuilt)) <= limit + tol)\n\n\ndef mobile(twist=(0.5, 0.30, 0.20), r=0.05, ell=0.25, width_half=0.15, limit=10.0):\n    \"\"\"r、前后半距 ell、左右半距 width_half 用 m，统一轮速上限用 rad/s。\"\"\"\n    if len(twist) != 3 or not all(map(isfinite, twist)):\n        raise ValueError(\"Expected three finite body velocity components\")\n    if not all(isfinite(x) and x > 0 for x in (r, ell, width_half, limit)):\n        raise ValueError(\"Geometry and wheel limit must be finite and positive\")\n    L = ell + width_half\n    u = wheel_rates(twist, r, L)\n    if not all(map(isfinite, u)):\n        raise ValueError(\"Wheel rate outside representable range\")\n    peak = max(map(abs, u))\n    # 零速度时保留系数 1，同时避免除零。\n    scale = limit / peak if peak > limit else 1.0\n    scaled = tuple(scale * x for x in u)\n    clipped = tuple(max(-limit, min(limit, x)) for x in u)\n    print(f\"uniform scale = {scale:.6f}\")\n    report(\"requested\", u, r, L, limit)\n    report(\"uniform scaling\", scaled, r, L, limit)\n    report(\"individual clipping\", clipped, r, L, limit)\n\n\nif __name__ == \"__main__\":\n    mobile()\n",
+    "MATLAB": "function mobile(twist, r, ell, widthHalf, limit)\n% §13.2.1 四轮麦克纳姆车。保存为 mobile.m，运行 mobile 或传入全部五项参数。\n% 车身 x 向前，y 向左，逆时针为正。轮序为左前、右前、右后、左后。\n% 体速度单位为 rad/s、m/s、m/s。几何参数用 m，轮速上限用 rad/s。\n% 理想平地无滑动。若轮速不相容，拟合值不能作为真实打滑速度。\nif nargin == 0\n    twist = [0.5; 0.30; 0.20];\n    r = 0.05;\n    ell = 0.25;\n    widthHalf = 0.15;\n    limit = 10;\nelseif nargin ~= 5\n    error('Supply all five parameters or use mobile without arguments.');\nend\nvalidateattributes(twist, {'double'}, {'real','finite','vector','numel',3});\nfor value = {r, ell, widthHalf, limit}\n    validateattributes(value{1}, {'double'}, {'real','finite','scalar','positive'});\nend\nL = ell + widthHalf;\nH = [-L 1 -1; L 1 1; L 1 -1; -L 1 1] / r;\nu = H * twist(:);\nif any(~isfinite(u))\n    error('Wheel rate outside representable range.');\nend\npeak = norm(u, inf);\nscale = 1;\nif peak > limit\n    scale = limit / peak;\nend\nscaled = scale * u;\nclipped = max(-limit, min(limit, u));\nfprintf('uniform scale = %.6f\\n', scale);\nreport('requested', H, u, limit);\nreport('uniform scaling', H, scaled, limit);\nreport('individual clipping', H, clipped, limit);\nend\n\nfunction report(name, H, u, limit)\n% 满列秩 4×3 矩阵的左除给等权最小二乘估计。\nfit = H \\ u;\nrebuilt = H * fit;\nresidual = u - rebuilt;\ngap = [1 1 -1 -1] * u;\ntol = 1e-9 * max([1, limit, norm(u, inf)]);\nfprintf('\\n%s\\n', name);\nfprintf('wheel input (rad/s)        % .6f % .6f % .6f % .6f\\n', u);\nfprintf('fit (rad/s, m/s, m/s)      % .6f % .6f % .6f\\n', fit);\nfprintf('reconstructed (rad/s)      % .6f % .6f % .6f % .6f\\n', rebuilt);\nfprintf('input - rebuilt (rad/s)    % .6f % .6f % .6f % .6f\\n', residual);\nfprintf('gap = %.6f, residual norm = %.6f rad/s\\n', gap, norm(residual));\nfprintf('compatible: %d, input within limit: %d, fit within limit: %d\\n', ...\n    norm(residual) <= tol, norm(u, inf) <= limit + tol, ...\n    norm(rebuilt, inf) <= limit + tol);\nend\n",
+    "C++": "// §13.2.1 四轮麦克纳姆车。C++17，示例编译 g++ -std=c++17 mobile.cpp -o mobile\n// 车身 x 向前、y 向左，逆时针为正。轮序为左前、右前、右后、左后。\n// 假设刚体平地无打滑。若不相容，最小二乘拟合不代表真实打滑后的运动。\n#include <algorithm>\n#include <array>\n#include <cmath>\n#include <iomanip>\n#include <iostream>\n#include <stdexcept>\n\nusing Twist = std::array<double, 3>;  // rad/s, m/s, m/s\nusing Wheels = std::array<double, 4>; // rad/s\n\nWheels wheel_rates(const Twist& v, double r, double L) {\n    const auto [omega, x, y] = v;\n    const double k = L * omega;\n    return {(x-y-k)/r, (x+y+k)/r, (x-y+k)/r, (x+y-k)/r};\n}\n\nTwist reconstruct(const Wheels& u, double r, double L) {\n    // H 的三列正交。按列内积除以各列范数平方。\n    const auto [a, b, c, d] = u;\n    return {r*(-a+b+c-d)/(4*L), r*(a+b+c+d)/4, r*(-a+b-c+d)/4};\n}\n\ndouble peak(const Wheels& u) {\n    double p = 0;\n    for (double x : u) p = std::max(p, std::abs(x));\n    return p;\n}\n\ntemplate<class Array>\nvoid show(const char* title, const Array& values) {\n    std::cout << title;\n    for (double x : values) std::cout << ' ' << x;\n    std::cout << '\\n';\n}\n\nvoid report(const char* name, const Wheels& u, double r, double L, double limit) {\n    const auto fit = reconstruct(u, r, L);\n    const auto rebuilt = wheel_rates(fit, r, L);\n    Wheels residual{};\n    double norm = 0;\n    for (std::size_t i=0; i<u.size(); ++i) {\n        residual[i] = u[i] - rebuilt[i];\n        norm = std::hypot(norm, residual[i]);\n    }\n    const double gap = u[0]+u[1]-u[2]-u[3];\n    const double tol = 1e-9 * std::max({1.0, limit, peak(u)});\n    std::cout << '\\n' << name << '\\n';\n    show(\"wheel input (rad/s)       \", u);\n    show(\"fit (rad/s, m/s, m/s)     \", fit);\n    show(\"reconstructed (rad/s)     \", rebuilt);\n    show(\"input - rebuilt (rad/s)   \", residual);\n    std::cout << \"gap = \" << gap << \", residual norm = \" << norm << \" rad/s\\n\"\n              << \"compatible: \" << (norm <= tol)\n              << \", input within limit: \" << (peak(u) <= limit+tol)\n              << \", fit within limit: \" << (peak(rebuilt) <= limit+tol) << '\\n';\n}\n\nint main() {\n    const double r=0.05, ell=0.25, width_half=0.15, limit=10.0; // m, m, m, rad/s\n    const Twist twist{0.5, 0.30, 0.20};\n    for (double x : {r, ell, width_half, limit})\n        if (!std::isfinite(x) || x <= 0)\n            throw std::invalid_argument(\"Expected positive finite geometry and limit\");\n    for (double x : twist)\n        if (!std::isfinite(x)) throw std::invalid_argument(\"Expected finite twist\");\n    const double L = ell + width_half;\n    const auto u = wheel_rates(twist, r, L);\n    for (double x : u)\n        if (!std::isfinite(x)) throw std::overflow_error(\"Invalid wheel rate\");\n    const double top = peak(u);\n    const double factor = top > limit ? limit/top : 1.0;\n    Wheels scaled{}, clipped{};\n    for (std::size_t i=0; i<u.size(); ++i) {\n        scaled[i] = factor*u[i];\n        clipped[i] = std::clamp(u[i], -limit, limit);\n    }\n    std::cout << std::fixed << std::setprecision(6) << std::boolalpha\n              << \"uniform scale = \" << factor << '\\n';\n    report(\"requested\", u, r, L, limit);\n    report(\"uniform scaling\", scaled, r, L, limit);\n    report(\"individual clipping\", clipped, r, L, limit);\n}\n"
+   },
+   "k": "13",
+   "title": "从车身速度算轮速，再用轮速反查底盘",
+   "question": "四轮车的第二只轮需要每秒 14 弧度，但电机最多只能给 10。把这一只改成 10，其他三只保持原值，车会按什么速度走？",
+   "intro": "<p>这四个数字已经没有共同的无打滑解。以本节的底盘为例，独立截断后前两轮的速度和为 8，后两轮为 12，不能同时代表同一个前进速度。若希望保留当前运动方向，可以把四轮都乘以 5/7。若要求按原时刻抵达，还要回到轨迹规划检查时间是否够用。</p>\n",
+   "plain": "这四个数字已经没有共同的无打滑解。以本节的底盘为例，独立截断后前两轮的速度和为 8，后两轮为 12，不能同时代表同一个前进速度。若希望保留当前运动方向，可以把四轮都乘以 5/7。若要求按原时刻抵达，还要回到轨迹规划检查时间是否够用。\n",
+   "parts": [
+    {
+     "label": "预备 · 每一项速度属于哪个坐标系",
+     "kind": "basic",
+     "anchor": "basic",
+     "html": "<p>沿图 13.4，地图中的底盘构型为 <span data-tex=\"inline\">q=(\\phi,x,y)^T</span>。车身系原点在底盘中心，x 向前，y 向左，逆时针转向为正。车身速度 <span data-tex=\"inline\">V_b=(\\omega,v_x,v_y)^T</span> 中 <span data-tex=\"inline\">\\omega=\\dot\\phi</span>，平移项为 <span data-tex=\"inline\">R(-\\phi)(\\dot x,\\dot y)^T</span>。角度和角速度用 rad、rad/s，长度和线速度用 m、m/s。</p>\n<p>第 <span data-tex=\"inline\">i</span> 只轮的轮心车身坐标为 <span data-tex=\"inline\">(x_i,y_i)</span>，半径 <span data-tex=\"inline\">r_i&gt;0</span>。驱动方向相对车头转过 <span data-tex=\"inline\">\\beta_i</span>。滚子使轮心能沿轮系 <span data-tex=\"inline\">(-\\sin\\gamma_i,\\cos\\gamma_i)^T</span> 自由运动。约定驱动角速度 <span data-tex=\"inline\">u_i</span> 的正向对应沿驱动方向前进。</p>\n",
+     "text": "沿图 13.4，地图中的底盘构型为 $q=(\\phi,x,y)^T$。车身系原点在底盘中心，x 向前，y 向左，逆时针转向为正。车身速度 $V_b=(\\omega,v_x,v_y)^T$ 中 $\\omega=\\dot\\phi$，平移项为 $R(-\\phi)(\\dot x,\\dot y)^T$。角度和角速度用 rad、rad/s，长度和线速度用 m、m/s。\n\n第 $i$ 只轮的轮心车身坐标为 $(x_i,y_i)$，半径 $r_i>0$。驱动方向相对车头转过 $\\beta_i$。滚子使轮心能沿轮系 $(-\\sin\\gamma_i,\\cos\\gamma_i)^T$ 自由运动。约定驱动角速度 $u_i$ 的正向对应沿驱动方向前进。",
+     "answer": null
+    },
+    {
+     "label": "推导 · 图 13.3 到式 13.8 的四次换算",
+     "kind": "proof",
+     "anchor": "proof",
+     "html": "<p><strong>先转到车身系。</strong> 若输入的是地图速度，将平移部分旋转 <span data-tex=\"inline\">-\\phi</span> 得到车身速度。若已收到 <span data-tex=\"inline\">V_b</span>，跳过这一步。</p>\n<p><strong>再算轮心速度。</strong> 将车身转动贡献 <span data-tex=\"inline\">\\omega(-y_i,x_i)^T</span> 加到车身原点速度上，得到 <span data-tex=\"inline\">w_i=(v_x-\\omega y_i,v_y+\\omega x_i)^T</span>。不同轮子离旋转中心的位置不同，这一项不能省。</p>\n<p><strong>转到轮系。</strong> 令 <span data-tex=\"inline\">(a_i,b_i)^T=R(-\\beta_i)w_i</span>，分别表示沿驱动方向和其左侧的轮心速度。</p>\n<p><strong>消去自由滚动速度。</strong> 记滚子允许的自由速度为 <span data-tex=\"inline\">s_i</span>。由 <span data-tex=\"inline\">a_i=r_i u_i-s_i\\sin\\gamma_i</span>、<span data-tex=\"inline\">b_i=s_i\\cos\\gamma_i</span>，在 <span data-tex=\"inline\">\\cos\\gamma_i\\ne0</span> 时得到 <span data-tex=\"inline\">u_i=(a_i+b_i\\tan\\gamma_i)/r_i</span>。</p>\n<p>令 <span data-tex=\"inline\">\\delta_i=\\beta_i+\\gamma_i</span>，把上述关系合并。若输入地图速度，则 <span data-tex=\"inline\">u_i=h_i(\\phi)\\dot q</span>，其中</p>\n<p><span data-tex=\"block\">h_i(\\phi)=\\frac{1}{r_i\\cos\\gamma_i}\n\\begin{bmatrix}x_i\\sin\\delta_i-y_i\\cos\\delta_i&amp;\n\\cos(\\delta_i+\\phi)&amp;\\sin(\\delta_i+\\phi)\\end{bmatrix}.</span></p>\n<p>角速度项只与车上几何有关。将所有行叠放就有 <span data-tex=\"inline\">u=H(\\phi)\\dot q=H(0)V_b</span>。<span data-tex=\"inline\">m</span> 只轮组成 <span data-tex=\"inline\">m\\times3</span> 矩阵，主动控制三个底盘速度分量需要列秩为 3。三只全向轮相隔 120° 的反解见 §13.2，以下详细算四轮。</p>\n",
+     "text": "**先转到车身系。** 若输入的是地图速度，将平移部分旋转 $-\\phi$ 得到车身速度。若已收到 $V_b$，跳过这一步。\n\n**再算轮心速度。** 将车身转动贡献 $\\omega(-y_i,x_i)^T$ 加到车身原点速度上，得到 $w_i=(v_x-\\omega y_i,v_y+\\omega x_i)^T$。不同轮子离旋转中心的位置不同，这一项不能省。\n\n**转到轮系。** 令 $(a_i,b_i)^T=R(-\\beta_i)w_i$，分别表示沿驱动方向和其左侧的轮心速度。\n\n**消去自由滚动速度。** 记滚子允许的自由速度为 $s_i$。由 $a_i=r_i u_i-s_i\\sin\\gamma_i$、$b_i=s_i\\cos\\gamma_i$，在 $\\cos\\gamma_i\\ne0$ 时得到 $u_i=(a_i+b_i\\tan\\gamma_i)/r_i$。\n\n令 $\\delta_i=\\beta_i+\\gamma_i$，把上述关系合并。若输入地图速度，则 $u_i=h_i(\\phi)\\dot q$，其中\n\n$$h_i(\\phi)=\\frac{1}{r_i\\cos\\gamma_i}\n\\begin{bmatrix}x_i\\sin\\delta_i-y_i\\cos\\delta_i&\n\\cos(\\delta_i+\\phi)&\\sin(\\delta_i+\\phi)\\end{bmatrix}.$$\n\n角速度项只与车上几何有关。将所有行叠放就有 $u=H(\\phi)\\dot q=H(0)V_b$。$m$ 只轮组成 $m\\times3$ 矩阵，主动控制三个底盘速度分量需要列秩为 3。三只全向轮相隔 120° 的反解见 §13.2，以下详细算四轮。",
+     "answer": null
+    },
+    {
+     "label": "把左前轮单独算一遍",
+     "kind": "read",
+     "anchor": "part2",
+     "html": "<p>图 13.5 右图的轮序为左前、右前、右后、左后，驱动方向均朝车头。设半径 <span data-tex=\"inline\">r=0.05</span> m，前后半距 <span data-tex=\"inline\">\\ell=0.25</span> m，左右半距 <span data-tex=\"inline\">w=0.15</span> m，记 <span data-tex=\"inline\">L=\\ell+w=0.40</span> m。按顺序滚子角为 <span data-tex=\"inline\">-45^\\circ,+45^\\circ,-45^\\circ,+45^\\circ</span>。</p>\n<p>给出 <span data-tex=\"inline\">V_b=(0.5,0.30,0.20)^T</span>。左前轮位置为 <span data-tex=\"inline\">(\\ell,w)</span>，轮心速度为 <span data-tex=\"inline\">(0.30-0.5\\times0.15,0.20+0.5\\times0.25)=(0.225,0.325)</span> m/s。因 <span data-tex=\"inline\">\\tan\\gamma_1=-1</span>，驱动速度为 <span data-tex=\"inline\">0.225-0.325=-0.10</span> m/s，故第一轮要反转 2 rad/s。</p>\n<p>对其余三轮代入各自坐标，得到式 13.10 的形式</p>\n<p><span data-tex=\"block\">ru=\\begin{bmatrix}\n-L&amp;1&amp;-1\\\\\nL&amp;1&amp;1\\\\\nL&amp;1&amp;-1\\\\\n-L&amp;1&amp;1\n\\end{bmatrix}V_b\n=\\begin{bmatrix}-0.10\\\\0.70\\\\0.30\\\\0.30\\end{bmatrix}\\mathrm{m/s}.</span></p>\n<p>除以半径得到 <span data-tex=\"inline\">u=(-2,14,6,6)^T</span> rad/s。查符号有三个简单动作。只前进时四轮同号，只向左时一、三轮反转，只逆时针旋转时一、四轮反转。</p>\n",
+     "text": "图 13.5 右图的轮序为左前、右前、右后、左后，驱动方向均朝车头。设半径 $r=0.05$ m，前后半距 $\\ell=0.25$ m，左右半距 $w=0.15$ m，记 $L=\\ell+w=0.40$ m。按顺序滚子角为 $-45^\\circ,+45^\\circ,-45^\\circ,+45^\\circ$。\n\n给出 $V_b=(0.5,0.30,0.20)^T$。左前轮位置为 $(\\ell,w)$，轮心速度为 $(0.30-0.5\\times0.15,0.20+0.5\\times0.25)=(0.225,0.325)$ m/s。因 $\\tan\\gamma_1=-1$，驱动速度为 $0.225-0.325=-0.10$ m/s，故第一轮要反转 2 rad/s。\n\n对其余三轮代入各自坐标，得到式 13.10 的形式\n\n$$ru=\\begin{bmatrix}\n-L&1&-1\\\\\nL&1&1\\\\\nL&1&-1\\\\\n-L&1&1\n\\end{bmatrix}V_b\n=\\begin{bmatrix}-0.10\\\\0.70\\\\0.30\\\\0.30\\end{bmatrix}\\mathrm{m/s}.$$\n\n除以半径得到 $u=(-2,14,6,6)^T$ rad/s。查符号有三个简单动作。只前进时四轮同号，只向左时一、三轮反转，只逆时针旋转时一、四轮反转。",
+     "answer": null
+    },
+    {
+     "label": "为什么限速区域是一个多面体",
+     "kind": "read",
+     "anchor": "part3",
+     "html": "<p>每个电机要求 <span data-tex=\"inline\">-U_i\\le h_i(0)V_b\\le U_i</span>，即两个平行平面之间的一层。所有层的交集才可用。对称限速时原点居中，<span data-tex=\"inline\">m</span> 只轮给出 <span data-tex=\"inline\">2m</span> 条边界条件，若部分条件重复或冗余，实际面数可更少。</p>\n<p>在固定的数值坐标尺度下，每个平面的法向为 <span data-tex=\"inline\">h_i^T</span>，离原点最近的点沿该法向。令 <span data-tex=\"inline\">V_b=\\lambda h_i^T</span>，代回求得 <span data-tex=\"inline\">V_b=\\pm U_i h_i^T/\\|h_i\\|^2</span>。角速度与线速度单位不同，图中的欧氏距离依赖坐标缩放。</p>\n<p>四轮上限同为 <span data-tex=\"inline\">U=10</span> rad/s 时，四行和各自反号恰好给出三个分量的全部符号组合，因此</p>\n<p><span data-tex=\"block\">L|\\omega|+|v_x|+|v_y|\\le rU=0.50\\ \\mathrm{m/s}.</span></p>\n<p>零转速截面是菱形，原书三全向轮同限速的截面则是六边形。当前命令左侧为 <span data-tex=\"inline\">0.20+0.30+0.20=0.70</span> m/s。统一乘 <span data-tex=\"inline\">\\lambda=0.50/0.70=5/7</span> 后，轮速变成 <span data-tex=\"inline\">(-10/7,10,30/7,30/7)^T</span> rad/s，三个车身分量也同乘 <span data-tex=\"inline\">5/7</span>。</p>\n",
+     "text": "每个电机要求 $-U_i\\le h_i(0)V_b\\le U_i$，即两个平行平面之间的一层。所有层的交集才可用。对称限速时原点居中，$m$ 只轮给出 $2m$ 条边界条件，若部分条件重复或冗余，实际面数可更少。\n\n在固定的数值坐标尺度下，每个平面的法向为 $h_i^T$，离原点最近的点沿该法向。令 $V_b=\\lambda h_i^T$，代回求得 $V_b=\\pm U_i h_i^T/\\|h_i\\|^2$。角速度与线速度单位不同，图中的欧氏距离依赖坐标缩放。\n\n四轮上限同为 $U=10$ rad/s 时，四行和各自反号恰好给出三个分量的全部符号组合，因此\n\n$$L|\\omega|+|v_x|+|v_y|\\le rU=0.50\\ \\mathrm{m/s}.$$\n\n零转速截面是菱形，原书三全向轮同限速的截面则是六边形。当前命令左侧为 $0.20+0.30+0.20=0.70$ m/s。统一乘 $\\lambda=0.50/0.70=5/7$ 后，轮速变成 $(-10/7,10,30/7,30/7)^T$ rad/s，三个车身分量也同乘 $5/7$。",
+     "answer": null
+    },
+    {
+     "label": "反查一组轮速到底相不相容",
+     "kind": "read",
+     "anchor": "part4",
+     "html": "<p>这台车的三列互相正交。对四个读数分别按列的符号加减，再除以对应比例，就得到等权最小二乘估计</p>\n<p><span data-tex=\"block\">\\begin{aligned}\n\\hat\\omega&amp;=\\frac r{4L}(-u_1+u_2+u_3-u_4),\\\\\n\\hat v_x&amp;=\\frac r4(u_1+u_2+u_3+u_4),\\\\\n\\hat v_y&amp;=\\frac r4(-u_1+u_2-u_3+u_4).\n\\end{aligned}</span></p>\n<p>将估计再算回轮速，定义残差 <span data-tex=\"inline\">e_u=u-H(0)\\hat V_b</span>。理想相容时为零。独立截断给 <span data-tex=\"inline\">(-2,10,6,6)^T</span> rad/s，代入得 <span data-tex=\"inline\">\\hat V_b=(0.375,0.25,0.15)^T</span>，重建轮速为 <span data-tex=\"inline\">(-1,11,5,5)^T</span>，残差 <span data-tex=\"inline\">(-1,-1,1,1)^T</span> rad/s，长度 2 rad/s。重建的第二轮甚至再次超限。这个估计仅表示最接近输入的理想刚体运动，真实打滑后的车速还取决于接触和驱动动力学。</p>\n",
+     "text": "这台车的三列互相正交。对四个读数分别按列的符号加减，再除以对应比例，就得到等权最小二乘估计\n\n$$\\begin{aligned}\n\\hat\\omega&=\\frac r{4L}(-u_1+u_2+u_3-u_4),\\\\\n\\hat v_x&=\\frac r4(u_1+u_2+u_3+u_4),\\\\\n\\hat v_y&=\\frac r4(-u_1+u_2-u_3+u_4).\n\\end{aligned}$$\n\n将估计再算回轮速，定义残差 $e_u=u-H(0)\\hat V_b$。理想相容时为零。独立截断给 $(-2,10,6,6)^T$ rad/s，代入得 $\\hat V_b=(0.375,0.25,0.15)^T$，重建轮速为 $(-1,11,5,5)^T$，残差 $(-1,-1,1,1)^T$ rad/s，长度 2 rad/s。重建的第二轮甚至再次超限。这个估计仅表示最接近输入的理想刚体运动，真实打滑后的车速还取决于接触和驱动动力学。",
+     "answer": null
+    },
+    {
+     "label": "自检 · 单独修正一只轮",
+     "kind": "quiz",
+     "anchor": "quiz",
+     "html": "<p>若只准改第二轮，其他轮速仍为 <span data-tex=\"inline\">-2,6,6</span> rad/s，有没有一个不超过 10 rad/s 的选择同时满足刚性无滑动？</p>\n",
+     "text": "若只准改第二轮，其他轮速仍为 $-2,6,6$ rad/s，有没有一个不超过 10 rad/s 的选择同时满足刚性无滑动？\n",
+     "answer": "<p>相容条件为 <span data-tex=\"inline\">u_1+u_2=u_3+u_4</span>，因此 <span data-tex=\"inline\">u_2=6+6-(-2)=14</span> rad/s，唯一相容值已经超限。只改第二轮无解。若允许改变整个运动方向，还可以重新选择满足全部速度不等式的底盘命令。</p>\n"
+    },
+    {
+     "label": "原书定位",
+     "kind": "source",
+     "anchor": "source",
+     "html": "<p>§13.2.1 起于书 517 / PDF 537。单轮分解和坐标转换见书 517–520 / PDF 537–540，图 13.2–13.4、式 13.3–13.8。三轮与四轮映射和速度边界见书 521–523 / PDF 541–543，图 13.5–13.6、式 13.9–13.10。尺寸、指令、统一缩放和残差为本站独立推导。</p>\n",
+     "text": "§13.2.1 起于书 517 / PDF 537。单轮分解和坐标转换见书 517–520 / PDF 537–540，图 13.2–13.4、式 13.3–13.8。三轮与四轮映射和速度边界见书 521–523 / PDF 541–543，图 13.5–13.6、式 13.9–13.10。尺寸、指令、统一缩放和残差为本站独立推导。",
+     "answer": null
+    }
+   ]
+  },
+  "13.2.2": {
+   "id": "13.2.2",
+   "links": [
+    [
+     "13.2.1",
+     "算出每只轮子的转速"
+    ],
+    [
+     "9.4",
+     "沿给定路径检查速度预算"
+    ]
+   ],
+   "shortcuts": [
+    [
+     "13.2.1/demo",
+     "比较两种轮速处理"
+    ],
+    [
+     "13.2.1/code",
+     "三语言四轮算例"
+    ],
+    [
+     "13.4/demo",
+     "里程计积分"
+    ]
+   ],
+   "k": "13",
+   "title": "全向车能斜走，为什么还要检查整条路径",
+   "question": "从起点到终点的直线穿过一根立柱。全向车可以先横移再前进，但只要两段直线不碰柱子，就能按指定时间开完吗？",
+   "intro": "<p>避碰解决的是车身能从哪里通过。时间安排还要检查每只轮子的速度。即使两段路径都很宽敞，若要求在拐角处不停顿地瞬间改变速度方向，或把行程时间压得太短，得到的轨迹仍可能无法执行。</p>\n",
+   "plain": "避碰解决的是车身能从哪里通过。时间安排还要检查每只轮子的速度。即使两段路径都很宽敞，若要求在拐角处不停顿地瞬间改变速度方向，或把行程时间压得太短，得到的轨迹仍可能无法执行。\n",
+   "parts": [
+    {
+     "label": "预备 · 先把有尺寸的车身放进地图",
+     "kind": "basic",
+     "anchor": "basic",
+     "html": "<p>沿用图 13.5 的四轮麦克纳姆布置。设车身前后半轮距为 0.25 m，左右半轮距为 0.15 m，车轮半径 <span data-tex=\"inline\">r=0.05</span> m，每轮上限 <span data-tex=\"inline\">U=10</span> rad/s。另设车体连同突出部件都在以底盘中心为圆心、半径 0.32 m 的圆内。轮心的几何尺寸并不自动给出这个外廓，实际要按车体和载荷另查。</p>\n<p>地图单位为 m。车从 <span data-tex=\"inline\">(0,0)</span> 去 <span data-tex=\"inline\">(1,1)</span>，航向始终为零。柱心在 <span data-tex=\"inline\">(0.5,0.5)</span>，半径 0.10 m。按第 10 章的几何思路，把柱子的半径增到 <span data-tex=\"inline\">0.32+0.10=0.42</span> m，再用底盘中心检查。直连经过柱心，肯定不行。改走 <span data-tex=\"inline\">(0,0)\\to(0,1)\\to(1,1)</span>，两段到柱心的最短距离都为 0.50 m，所以包络圆还剩 0.08 m 的间隙。这是保守估计。</p>\n",
+     "text": "沿用图 13.5 的四轮麦克纳姆布置。设车身前后半轮距为 0.25 m，左右半轮距为 0.15 m，车轮半径 $r=0.05$ m，每轮上限 $U=10$ rad/s。另设车体连同突出部件都在以底盘中心为圆心、半径 0.32 m 的圆内。轮心的几何尺寸并不自动给出这个外廓，实际要按车体和载荷另查。\n\n地图单位为 m。车从 $(0,0)$ 去 $(1,1)$，航向始终为零。柱心在 $(0.5,0.5)$，半径 0.10 m。按第 10 章的几何思路，把柱子的半径增到 $0.32+0.10=0.42$ m，再用底盘中心检查。直连经过柱心，肯定不行。改走 $(0,0)\\to(0,1)\\to(1,1)$，两段到柱心的最短距离都为 0.50 m，所以包络圆还剩 0.08 m 的间隙。这是保守估计。",
+     "answer": null
+    },
+    {
+     "label": "推导 · 一条可行路径至少该分配多久",
+     "kind": "proof",
+     "anchor": "proof",
+     "html": "<p>按第 9 章把每段写为 <span data-tex=\"inline\">p(t)=p_0+s(t)(p_1-p_0)</span>。令 <span data-tex=\"inline\">\\sigma=t/T</span>，每段都取五次时标</p>\n<p><span data-tex=\"block\">s=10\\sigma^3-15\\sigma^4+6\\sigma^5,\\qquad\n\\dot s=\\frac{30}{T}\\sigma^2(1-\\sigma)^2.</span></p>\n<p>在 <span data-tex=\"inline\">\\sigma=0,1</span> 时速度和加速度都为零，故可以在拐角停下再换方向。因 <span data-tex=\"inline\">\\sigma(1-\\sigma)\\le1/4</span>，最大 <span data-tex=\"inline\">\\dot s</span> 在半程，为 <span data-tex=\"inline\">30/(16T)=1.875/T</span>。</p>\n<p>本车零转速时，式 13.10 的四轮限速等价于 <span data-tex=\"inline\">|v_x|+|v_y|\\le rU=0.50</span> m/s。航向为零，车身速度就是地图速度。代入路径导数，得到本时标的条件</p>\n<p><span data-tex=\"block\">T\\ge \\frac{1.875(|\\Delta x|+|\\Delta y|)}{0.50}.</span></p>\n<p>每段只沿一个轴走 1 m，都需至少 3.75 s，两段共 7.50 s。第一段峰值为向左 0.50 m/s，轮速依次为 <span data-tex=\"inline\">(-10,10,-10,10)</span> rad/s。第二段峰值为向前 0.50 m/s，四轮全为正 10 rad/s。</p>\n",
+     "text": "按第 9 章把每段写为 $p(t)=p_0+s(t)(p_1-p_0)$。令 $\\sigma=t/T$，每段都取五次时标\n\n$$s=10\\sigma^3-15\\sigma^4+6\\sigma^5,\\qquad\n\\dot s=\\frac{30}{T}\\sigma^2(1-\\sigma)^2.$$\n\n在 $\\sigma=0,1$ 时速度和加速度都为零，故可以在拐角停下再换方向。因 $\\sigma(1-\\sigma)\\le1/4$，最大 $\\dot s$ 在半程，为 $30/(16T)=1.875/T$。\n\n本车零转速时，式 13.10 的四轮限速等价于 $|v_x|+|v_y|\\le rU=0.50$ m/s。航向为零，车身速度就是地图速度。代入路径导数，得到本时标的条件\n\n$$T\\ge \\frac{1.875(|\\Delta x|+|\\Delta y|)}{0.50}.$$\n\n每段只沿一个轴走 1 m，都需至少 3.75 s，两段共 7.50 s。第一段峰值为向左 0.50 m/s，轮速依次为 $(-10,10,-10,10)$ rad/s。第二段峰值为向前 0.50 m/s，四轮全为正 10 rad/s。",
+     "answer": null
+    },
+    {
+     "label": "平均速度为什么会误导",
+     "kind": "read",
+     "anchor": "part2",
+     "html": "<p>若每段只给 3 s，平均速率 <span data-tex=\"inline\">1/3\\approx0.333</span> m/s，看起来还有余地。但半程速度是 <span data-tex=\"inline\">1.875/3=0.625</span> m/s，至少一轮会要求 12.5 rad/s。应当延长时长，或重新设计时标后再查峰值。7.50 s 是这两段路径配合指定五次时标所得的下界，并不证明所有轨迹都不可能更快。</p>\n",
+     "text": "若每段只给 3 s，平均速率 $1/3\\approx0.333$ m/s，看起来还有余地。但半程速度是 $1.875/3=0.625$ m/s，至少一轮会要求 12.5 rad/s。应当延长时长，或重新设计时标后再查峰值。7.50 s 是这两段路径配合指定五次时标所得的下界，并不证明所有轨迹都不可能更快。",
+     "answer": null
+    },
+    {
+     "label": "边界 · 允许转向或平滑拐角时",
+     "kind": "read",
+     "anchor": "part3",
+     "html": "<p>改变航向后，先将地图速度转到车身系，再查 <span data-tex=\"inline\">0.40|\\omega|+|v_x|+|v_y|\\le0.50</span>，各长度用 m 代入。转动会占用一部分轮速。若将直角替换为圆弧，要复查整段圆弧到障碍的距离。轮子加速度、牵引力和跟踪误差也未计入以上时间下界。</p>\n",
+     "text": "改变航向后，先将地图速度转到车身系，再查 $0.40|\\omega|+|v_x|+|v_y|\\le0.50$，各长度用 m 代入。转动会占用一部分轮速。若将直角替换为圆弧，要复查整段圆弧到障碍的距离。轮子加速度、牵引力和跟踪误差也未计入以上时间下界。",
+     "answer": null
+    },
+    {
+     "label": "自检 · 撤掉立柱后改走对角线",
+     "kind": "quiz",
+     "anchor": "quiz",
+     "html": "<p>仍保持航向为零，从 <span data-tex=\"inline\">(0,0)</span> 直达 <span data-tex=\"inline\">(1,1)</span>，使用同一五次时标。为什么路程从 2 m 缩短到约 1.414 m，最低时长却没有减少？</p>\n",
+     "text": "仍保持航向为零，从 $(0,0)$ 直达 $(1,1)$，使用同一五次时标。为什么路程从 2 m 缩短到约 1.414 m，最低时长却没有减少？\n",
+     "answer": "<p>沿直线两分量同时变化，<span data-tex=\"inline\">|\\Delta x|+|\\Delta y|=2</span> m。所需时间仍为 <span data-tex=\"inline\">1.875\\times2/0.50=7.50</span> s。半程两分量各为 0.25 m/s，第二、四轮已到 10 rad/s。轮速可行域是菱形，斜向允许的合速度大小低于轴向。</p>\n"
+    },
+    {
+     "label": "原书定位",
+     "kind": "source",
+     "anchor": "source",
+     "html": "<p>§13.2.2 起于书 522 / PDF 542，原书在该页指向第 9、10 章的轨迹与运动规划方法。四轮矩阵和限速截面见书 521–523 / PDF 541–543，式 13.10、图 13.6。立柱、外廓、分段路径与五次时标的峰值核算为本站自编。</p>\n",
+     "text": "§13.2.2 起于书 522 / PDF 542，原书在该页指向第 9、10 章的轨迹与运动规划方法。四轮矩阵和限速截面见书 521–523 / PDF 541–543，式 13.10、图 13.6。立柱、外廓、分段路径与五次时标的峰值核算为本站自编。",
+     "answer": null
+    }
+   ]
+  },
+  "13.2.3": {
+   "id": "13.2.3",
+   "links": [
+    [
+     "13.2.1",
+     "先算可用的车身速度"
+    ],
+    [
+     "11.3.1.3",
+     "分开前馈项和误差修正项"
+    ]
+   ],
+   "fig": "baseTracking",
+   "shortcuts": [
+    [
+     "13.2.1/demo",
+     "比较两种轮速处理"
+    ],
+    [
+     "13.2.1/code",
+     "三语言四轮算例"
+    ],
+    [
+     "13.4/demo",
+     "里程计积分"
+    ]
+   ],
+   "k": "13",
+   "title": "目标还在前进，底盘要多快才能追上",
+   "question": "参考点以每秒 0.30 米向前走，车身落后 0.10 米。把比例增益从每秒 2 提到每秒 4，开始追赶的速度能加倍吗？",
+   "intro": "<p>本例车轮限速对应的最大前进速度是 0.50 m/s。较小的增益已经要求底盘以这个速度前进，留给追赶的只有 0.20 m/s。把增益加倍会让指令超过上限，起步时能缩小的差距没有变。要预测多久能追上，需要把受限和未受限两段分别算清楚。</p>\n",
+   "plain": "本例车轮限速对应的最大前进速度是 0.50 m/s。较小的增益已经要求底盘以这个速度前进，留给追赶的只有 0.20 m/s。把增益加倍会让指令超过上限，起步时能缩小的差距没有变。要预测多久能追上，需要把受限和未受限两段分别算清楚。\n",
+   "parts": [
+    {
+     "label": "预备 · 先在地图中算误差，再交给轮子",
+     "kind": "basic",
+     "anchor": "basic",
+     "html": "<p>参考位姿 <span data-tex=\"inline\">q_d=(\\phi_d,x_d,y_d)^T</span> 来自轨迹规划，<span data-tex=\"inline\">q</span> 为根据传感器得到的位姿估计。用同一个地图系和同一个时间戳，取 <span data-tex=\"inline\">e=q_d-q</span>。积分量 <span data-tex=\"inline\">z(t)=\\int_0^t e(\\xi)\\,d\\xi</span>，角度分量以 rad·s 计，位置分量以 m·s 计。原书式 13.11 是速度前馈加比例积分反馈</p>\n<p><span data-tex=\"block\">\\dot q_{\\rm cmd}=\\dot q_d+K_pe+K_i z,\\qquad K_p=k_pI_3,\\quad K_i=k_iI_3.</span></p>\n<p><span data-tex=\"inline\">k_p</span> 用 s⁻¹，<span data-tex=\"inline\">k_i</span> 用 s⁻²。前馈让车在误差为零时仍能随目标前进，比例项修正眼前偏差，积分项补偿持续存在的偏差。所得为地图坐标变化率，应由当前航向构造 <span data-tex=\"inline\">u=H(\\phi)\\dot q_{\\rm cmd}</span>。若先换成车身速度，就用 <span data-tex=\"inline\">H(0)</span>，不可重复旋转。</p>\n",
+     "text": "参考位姿 $q_d=(\\phi_d,x_d,y_d)^T$ 来自轨迹规划，$q$ 为根据传感器得到的位姿估计。用同一个地图系和同一个时间戳，取 $e=q_d-q$。积分量 $z(t)=\\int_0^t e(\\xi)\\,d\\xi$，角度分量以 rad·s 计，位置分量以 m·s 计。原书式 13.11 是速度前馈加比例积分反馈\n\n$$\\dot q_{\\rm cmd}=\\dot q_d+K_pe+K_i z,\\qquad K_p=k_pI_3,\\quad K_i=k_iI_3.$$\n\n$k_p$ 用 s⁻¹，$k_i$ 用 s⁻²。前馈让车在误差为零时仍能随目标前进，比例项修正眼前偏差，积分项补偿持续存在的偏差。所得为地图坐标变化率，应由当前航向构造 $u=H(\\phi)\\dot q_{\\rm cmd}$。若先换成车身速度，就用 $H(0)$，不可重复旋转。",
+     "answer": null
+    },
+    {
+     "label": "推导 · 什么情况下误差按指数衰减",
+     "kind": "proof",
+     "anchor": "proof",
+     "html": "<p>若位姿估计准确、轮子不打滑、指令可完全实现，则实际 <span data-tex=\"inline\">\\dot q=\\dot q_{\\rm cmd}</span>。代入 <span data-tex=\"inline\">\\dot e=\\dot q_d-\\dot q</span>，前馈消去参考速度，得到</p>\n<p><span data-tex=\"block\">\\dot e=-K_pe-K_i z,\\qquad \\dot z=e.</span></p>\n<p>保留积分时，对第一式求导有 <span data-tex=\"inline\">\\ddot e+K_p\\dot e+K_i e=0</span>，两个标量增益都为正时各轴误差在此模型下衰减。若先关闭积分来观察限速，<span data-tex=\"inline\">k_i=0</span>，直接求解第一式得 <span data-tex=\"inline\">e(t)=e(0)\\exp(-k_p t)</span>。</p>\n<p>只看世界 x 轴，航向为零。取参考 <span data-tex=\"inline\">x_d=0.30t</span> m，初始位置 <span data-tex=\"inline\">x(0)=-0.10</span> m，时间按 s 计。车轮半径 0.05 m，限速 10 rad/s，四轮直行同速，故前进上限为 0.50 m/s。取 <span data-tex=\"inline\">k_p=2</span> s⁻¹，初始命令 <span data-tex=\"inline\">0.30+2\\times0.10=0.50</span> m/s，随后只会降低。0.50 s 后落后 <span data-tex=\"inline\">0.10\\exp(-1)\\approx0.0368</span> m。</p>\n",
+     "text": "若位姿估计准确、轮子不打滑、指令可完全实现，则实际 $\\dot q=\\dot q_{\\rm cmd}$。代入 $\\dot e=\\dot q_d-\\dot q$，前馈消去参考速度，得到\n\n$$\\dot e=-K_pe-K_i z,\\qquad \\dot z=e.$$\n\n保留积分时，对第一式求导有 $\\ddot e+K_p\\dot e+K_i e=0$，两个标量增益都为正时各轴误差在此模型下衰减。若先关闭积分来观察限速，$k_i=0$，直接求解第一式得 $e(t)=e(0)\\exp(-k_p t)$。\n\n只看世界 x 轴，航向为零。取参考 $x_d=0.30t$ m，初始位置 $x(0)=-0.10$ m，时间按 s 计。车轮半径 0.05 m，限速 10 rad/s，四轮直行同速，故前进上限为 0.50 m/s。取 $k_p=2$ s⁻¹，初始命令 $0.30+2\\times0.10=0.50$ m/s，随后只会降低。0.50 s 后落后 $0.10\\exp(-1)\\approx0.0368$ m。",
+     "answer": null
+    },
+    {
+     "label": "加倍增益后从哪一刻开始脱离限速",
+     "kind": "read",
+     "anchor": "part2",
+     "html": "<p>取 <span data-tex=\"inline\">k_p=4</span> s⁻¹，初始命令 0.70 m/s，要求每轮 14 rad/s。假设下层将纯前进速度限制到 0.50 m/s，限速时误差变化率固定为 <span data-tex=\"inline\">0.30-0.50=-0.20</span> m/s。</p>\n<p>解 <span data-tex=\"inline\">0.30+4e=0.50</span> 得切换误差 <span data-tex=\"inline\">e_s=0.05</span> m。消去前 0.05 m 的落后要 <span data-tex=\"inline\">t_s=0.05/0.20=0.25</span> s。之后接回指数段。</p>\n<p><span data-tex=\"block\">e(t)=\\begin{cases}\n0.10-0.20t,&amp;0\\le t\\le0.25,\\\\\n0.05\\exp[-4(t-0.25)],&amp;t&gt;0.25.\n\\end{cases}</span></p>\n<p>两边在切换时同为 0.05 m，斜率也都是 <span data-tex=\"inline\">-0.20</span> m/s。到 0.50 s 仍差 0.0184 m。若忽略限速直接用 <span data-tex=\"inline\">0.10\\exp(-2)</span>，只得到 0.0135 m，对追赶效果过于乐观。</p>\n",
+     "text": "取 $k_p=4$ s⁻¹，初始命令 0.70 m/s，要求每轮 14 rad/s。假设下层将纯前进速度限制到 0.50 m/s，限速时误差变化率固定为 $0.30-0.50=-0.20$ m/s。\n\n解 $0.30+4e=0.50$ 得切换误差 $e_s=0.05$ m。消去前 0.05 m 的落后要 $t_s=0.05/0.20=0.25$ s。之后接回指数段。\n\n$$e(t)=\\begin{cases}\n0.10-0.20t,&0\\le t\\le0.25,\\\\\n0.05\\exp[-4(t-0.25)],&t>0.25.\n\\end{cases}$$\n\n两边在切换时同为 0.05 m，斜率也都是 $-0.20$ m/s。到 0.50 s 仍差 0.0184 m。若忽略限速直接用 $0.10\\exp(-2)$，只得到 0.0135 m，对追赶效果过于乐观。",
+     "answer": null
+    },
+    {
+     "label": "实际追踪还要处理两个边界",
+     "kind": "read",
+     "anchor": "part3",
+     "html": "<p>航向从 179° 到 −179°，若任务允许取最短角差，应修正正 2°。若任务本来要求整圈旋转，应跟踪连续展开的参考角度。位置分量则直接用地图差值。</p>\n<p>长时间饱和时，积分若照常累积，解除限制后可能继续要求过大的速度。应检查积分限制或回算补偿。若目标本身持续快于车速上限，应重设参考轨迹，增加增益无法创造追赶余量。</p>\n",
+     "text": "航向从 179° 到 −179°，若任务允许取最短角差，应修正正 2°。若任务本来要求整圈旋转，应跟踪连续展开的参考角度。位置分量则直接用地图差值。\n\n长时间饱和时，积分若照常累积，解除限制后可能继续要求过大的速度。应检查积分限制或回算补偿。若目标本身持续快于车速上限，应重设参考轨迹，增加增益无法创造追赶余量。",
+     "answer": null
+    },
+    {
+     "label": "自检 · 何时落后不到一厘米",
+     "kind": "quiz",
+     "anchor": "quiz",
+     "html": "<p>沿用增益 4 s⁻¹、无积分、前进受限的例子，误差首次降到 0.01 m 需要多久？如果目标从开始就以 0.50 m/s 前进呢？</p>\n",
+     "text": "沿用增益 4 s⁻¹、无积分、前进受限的例子，误差首次降到 0.01 m 需要多久？如果目标从开始就以 0.50 m/s 前进呢？\n",
+     "answer": "<p>目标误差小于切换值，故 <span data-tex=\"inline\">0.05\\exp[-4(t-0.25)]=0.01</span>。解得 <span data-tex=\"inline\">t=0.25+\\ln5/4\\approx0.6524</span> s。若目标本身已是 0.50 m/s，只要仍落后，车辆即使全速也只能保持距离，无法消除原有的 0.10 m 偏差。</p>\n"
+    },
+    {
+     "label": "原书定位",
+     "kind": "source",
+     "anchor": "source",
+     "html": "<p>§13.2.3 起于书 522 / PDF 542。速度前馈、对角比例积分增益和轮速转换见该页式 13.11，原型见书 420–421 / PDF 440–441，式 11.15、图 11.9。纯比例对照、分段饱和、角度接缝与误差时间为本站推导。</p>\n",
+     "text": "§13.2.3 起于书 522 / PDF 542。速度前馈、对角比例积分增益和轮速转换见该页式 13.11，原型见书 420–421 / PDF 440–441，式 11.15、图 11.9。纯比例对照、分段饱和、角度接缝与误差时间为本站推导。",
+     "answer": null
+    }
+   ]
+  },
+  "13.3": {
+   "id": "13.3",
+   "links": [
+    [
+     "13.1",
+     "找出不能直接滚动的方向"
+    ],
+    [
+     "2.4",
+     "理解瞬时约束对可达性的影响"
+    ]
+   ],
+   "k": "13",
+   "title": "不能横着滚的车，能否停到旁边",
+   "question": "差速小车车头向东时，为什么不能立刻向北平移，却能把整辆车停到北边并保持原来的朝向？",
+   "intro": "<p>固定轮限制的是当前这一刻的运动方向。朝东时轮轴中点不能产生向北的速度。小车可以先原地左转 90°，向前开一段，再原地右转 90°。每一步都遵守滚动约束，最后的净位移仍然向北。判断每一刻能做什么和判断经过一段时间能到哪儿，需要用不同的方法。</p>\n",
+   "plain": "固定轮限制的是当前这一刻的运动方向。朝东时轮轴中点不能产生向北的速度。小车可以先原地左转 90°，向前开一段，再原地右转 90°。每一步都遵守滚动约束，最后的净位移仍然向北。判断每一刻能做什么和判断经过一段时间能到哪儿，需要用不同的方法。\n",
+   "parts": [
+    {
+     "label": "预备 · 确定哪个点不能侧滑",
+     "kind": "basic",
+     "anchor": "basic",
+     "html": "<p>固定地面坐标系取 x 向东、y 向北。车体系 x 轴向前，y 轴向左。航向 <span data-tex=\"inline\">\\phi</span> 从世界 x 轴起逆时针量，以 rad 计算。差速车选两驱动轮轴的中点，汽车选后轴中点。原书把姿态放在位置前，<span data-tex=\"inline\">q=(\\phi,x,y)^T</span>。<span data-tex=\"inline\">\\dot q</span> 第一项单位 rad/s，后两项 m/s。</p>\n<p>令轴心沿车头方向的有符号速度为 <span data-tex=\"inline\">v</span>，车身角速度为 <span data-tex=\"inline\">\\omega</span>。正 <span data-tex=\"inline\">v</span> 前进，负 <span data-tex=\"inline\">v</span> 后退。下面先假设硬地、车轮持续接触、无侧滑、轮速能跟随指令。装在车头的相机不在轴心，转向时它可以有侧向速度。</p>\n",
+     "text": "固定地面坐标系取 x 向东、y 向北。车体系 x 轴向前，y 轴向左。航向 $\\phi$ 从世界 x 轴起逆时针量，以 rad 计算。差速车选两驱动轮轴的中点，汽车选后轴中点。原书把姿态放在位置前，$q=(\\phi,x,y)^T$。$\\dot q$ 第一项单位 rad/s，后两项 m/s。\n\n令轴心沿车头方向的有符号速度为 $v$，车身角速度为 $\\omega$。正 $v$ 前进，负 $v$ 后退。下面先假设硬地、车轮持续接触、无侧滑、轮速能跟随指令。装在车头的相机不在轴心，转向时它可以有侧向速度。",
+     "answer": null
+    },
+    {
+     "label": "推导 · 从禁止一个方向到允许两个方向",
+     "kind": "proof",
+     "anchor": "proof",
+     "html": "<p>车身向前的单位向量为 <span data-tex=\"inline\">t=(\\cos\\phi,\\sin\\phi)^T</span>，向左的为 <span data-tex=\"inline\">n=(-\\sin\\phi,\\cos\\phi)^T</span>。令 <span data-tex=\"inline\">p=(x,y)^T</span>。无侧滑要求 <span data-tex=\"inline\">n^T\\dot p=0</span>。整体乘以负号，得到书中常用的写法</p>\n<p><span data-tex=\"block\">A(q)\\dot q=\n\\begin{bmatrix}0&amp;\\sin\\phi&amp;-\\cos\\phi\\end{bmatrix}\\dot q=0.</span></p>\n<p>直接剔除侧向分量，纵向速度 <span data-tex=\"inline\">v=t^T\\dot p</span>，故</p>\n<p><span data-tex=\"block\">\\dot q=\n\\begin{bmatrix}0\\\\\\cos\\phi\\\\\\sin\\phi\\end{bmatrix}v+\n\\begin{bmatrix}1\\\\0\\\\0\\end{bmatrix}\\omega.</span></p>\n<p>把这两列分别左乘 <span data-tex=\"inline\">A(q)</span>，第一列得到 <span data-tex=\"inline\">\\sin\\phi\\cos\\phi-\\cos\\phi\\sin\\phi=0</span>，第二列也得到零。它们相互独立，正好张成约束矩阵的零空间。整个过程无需除以 <span data-tex=\"inline\">\\sin\\phi</span> 或 <span data-tex=\"inline\">\\cos\\phi</span>，航向等于 0° 或 90° 时同样成立。</p>\n<p>一般地，<span data-tex=\"inline\">n</span> 维构型有 <span data-tex=\"inline\">k</span> 条独立的齐次速度约束，若矩阵秩在邻域内保持为 <span data-tex=\"inline\">k</span>，可以用 <span data-tex=\"inline\">n-k</span> 个独立方向描述允许速度。实际驱动器能取的系数还要受限速、转向范围及能否倒车的限制。</p>\n",
+     "text": "车身向前的单位向量为 $t=(\\cos\\phi,\\sin\\phi)^T$，向左的为 $n=(-\\sin\\phi,\\cos\\phi)^T$。令 $p=(x,y)^T$。无侧滑要求 $n^T\\dot p=0$。整体乘以负号，得到书中常用的写法\n\n$$A(q)\\dot q=\n\\begin{bmatrix}0&\\sin\\phi&-\\cos\\phi\\end{bmatrix}\\dot q=0.$$\n\n直接剔除侧向分量，纵向速度 $v=t^T\\dot p$，故\n\n$$\\dot q=\n\\begin{bmatrix}0\\\\\\cos\\phi\\\\\\sin\\phi\\end{bmatrix}v+\n\\begin{bmatrix}1\\\\0\\\\0\\end{bmatrix}\\omega.$$\n\n把这两列分别左乘 $A(q)$，第一列得到 $\\sin\\phi\\cos\\phi-\\cos\\phi\\sin\\phi=0$，第二列也得到零。它们相互独立，正好张成约束矩阵的零空间。整个过程无需除以 $\\sin\\phi$ 或 $\\cos\\phi$，航向等于 0° 或 90° 时同样成立。\n\n一般地，$n$ 维构型有 $k$ 条独立的齐次速度约束，若矩阵秩在邻域内保持为 $k$，可以用 $n-k$ 个独立方向描述允许速度。实际驱动器能取的系数还要受限速、转向范围及能否倒车的限制。",
+     "answer": null
+    },
+    {
+     "label": "一次可以用秒表核对的侧移",
+     "kind": "read",
+     "anchor": "part2",
+     "html": "<p>从 <span data-tex=\"inline\">(0,0,0)</span> 出发，目标为 <span data-tex=\"inline\">(0,0,0.3)</span>，即向北平移 0.3 m 并恢复航向。取轮半径 0.1 m、半轮距 0.2 m。理想差速车的左右轮速按 <span data-tex=\"inline\">(u_L,u_R)</span> 排列，正值表示该轮向前。</p>\n<table>\n<thead>\n<tr>\n<th>阶段</th>\n<th>左右轮速 rad/s</th>\n<th>轴心运动</th>\n<th align=\"right\">用时</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>左转</td>\n<td><span data-tex=\"inline\">(-2,2)</span></td>\n<td><span data-tex=\"inline\">\\omega=1</span> rad/s</td>\n<td align=\"right\"><span data-tex=\"inline\">\\pi/2</span> s</td>\n</tr>\n<tr>\n<td>前进</td>\n<td><span data-tex=\"inline\">(3,3)</span></td>\n<td><span data-tex=\"inline\">v=0.3</span> m/s</td>\n<td align=\"right\">1 s</td>\n</tr>\n<tr>\n<td>右转</td>\n<td><span data-tex=\"inline\">(2,-2)</span></td>\n<td><span data-tex=\"inline\">\\omega=-1</span> rad/s</td>\n<td align=\"right\"><span data-tex=\"inline\">\\pi/2</span> s</td>\n</tr>\n</tbody></table>\n<p>前后两段轴心不动，中间一段轴心沿世界 y 正向。总时长 <span data-tex=\"inline\">1+\\pi\\approx4.142</span> s，忽略换速时间。若把前进挪到最开始，轮子按同样时长完成同样三种动作，终点却变为东边 0.3 m。动作顺序会改变结果。</p>\n",
+     "text": "从 $(0,0,0)$ 出发，目标为 $(0,0,0.3)$，即向北平移 0.3 m 并恢复航向。取轮半径 0.1 m、半轮距 0.2 m。理想差速车的左右轮速按 $(u_L,u_R)$ 排列，正值表示该轮向前。\n\n| 阶段 | 左右轮速 rad/s | 轴心运动 | 用时 |\n|---|---|---|---:|\n| 左转 | $(-2,2)$ | $\\omega=1$ rad/s | $\\pi/2$ s |\n| 前进 | $(3,3)$ | $v=0.3$ m/s | 1 s |\n| 右转 | $(2,-2)$ | $\\omega=-1$ rad/s | $\\pi/2$ s |\n\n前后两段轴心不动，中间一段轴心沿世界 y 正向。总时长 $1+\\pi\\approx4.142$ s，忽略换速时间。若把前进挪到最开始，轮子按同样时长完成同样三种动作，终点却变为东边 0.3 m。动作顺序会改变结果。",
+     "answer": null
+    },
+    {
+     "label": "什么叫非完整约束",
+     "kind": "read",
+     "anchor": "part3",
+     "html": "<p>若某个速度等式是位置关系 <span data-tex=\"inline\">h(q)=0</span> 的微分，那么运动始终留在相应的构型曲面上。本例中无侧滑的方向随车头转动，不能把 <span data-tex=\"inline\">\\dot y=0</span> 在初始时刻成立误写成 <span data-tex=\"inline\">y</span> 永远不变。对允许原地转的车辆，还可以分别实现前后位移、上述左右位移和转动，构型并未被限制在一张二维曲面上。§13.3.2 用局部可达集和李括号给出更严格的判别。</p>\n<p>三段演示需要允许原地转和足够的回转空间。前轮转角有限的汽车不能照搬这张指令表，换成车身有长度的模型还要检查旋转时车头和车尾扫过的区域。</p>\n",
+     "text": "若某个速度等式是位置关系 $h(q)=0$ 的微分，那么运动始终留在相应的构型曲面上。本例中无侧滑的方向随车头转动，不能把 $\\dot y=0$ 在初始时刻成立误写成 $y$ 永远不变。对允许原地转的车辆，还可以分别实现前后位移、上述左右位移和转动，构型并未被限制在一张二维曲面上。§13.3.2 用局部可达集和李括号给出更严格的判别。\n\n三段演示需要允许原地转和足够的回转空间。前轮转角有限的汽车不能照搬这张指令表，换成车身有长度的模型还要检查旋转时车头和车尾扫过的区域。",
+     "answer": null
+    },
+    {
+     "label": "自检 · 怎样判断一条瞬时速度指令",
+     "kind": "quiz",
+     "anchor": "quiz",
+     "html": "<p>航向为 90°，要求世界速度 <span data-tex=\"inline\">(0.1,0.3)</span> m/s，能否只靠同时转向来满足？若仅保留沿车头的分量呢？</p>\n",
+     "text": "航向为 90°，要求世界速度 $(0.1,0.3)$ m/s，能否只靠同时转向来满足？若仅保留沿车头的分量呢？\n",
+     "answer": "<p>代入约束式得到 <span data-tex=\"inline\">0.1\\times1-0.3\\times0=0.1</span> m/s，指令不满足无侧滑。角速度项的系数为零，瞬时改变转向速度不能补回这 0.1。保留纵向投影得 <span data-tex=\"inline\">v=0.3</span> m/s，世界速度变成 <span data-tex=\"inline\">(0,0.3)</span> m/s。</p>\n"
+    },
+    {
+     "label": "原书定位",
+     "kind": "source",
+     "anchor": "source",
+     "html": "<p>§13.3 起于书 522 / PDF 542，约束与控制方向的两种写法见书 522–523 / PDF 542–543。标准模型与无侧滑方程见书 528 / PDF 548 的式 13.18 及下文。差速小车的三段指令和投影试算为本站自编。</p>\n",
+     "text": "§13.3 起于书 522 / PDF 542，约束与控制方向的两种写法见书 522–523 / PDF 542–543。标准模型与无侧滑方程见书 528 / PDF 548 的式 13.18 及下文。差速小车的三段指令和投影试算为本站自编。",
+     "answer": null
+    }
+   ]
+  },
+  "13.3.1": {
+   "id": "13.3.1",
+   "links": [
+    [
+     "13.3",
+     "把横向速度置零"
+    ],
+    [
+     "13",
+     "区分航向和位置"
+    ]
+   ],
+   "k": "13",
+   "title": "给移动底盘建模时要保留哪些状态",
+   "question": "三辆车都能沿半径 0.6 m 的圆转弯吗？只知道它们都不能侧滑，为什么还答不出来？",
+   "intro": "<p>无侧滑给出了共同的运动方程，能实现的前进速度和转向速度还得由驱动机构决定。一个圆弧在理想独轮和差速车上都能执行，放到前轮转角有限的汽车上却可能要求轮子转得过多。建模时要同时保留状态、输入和输入限制。</p>\n",
+   "plain": "无侧滑给出了共同的运动方程，能实现的前进速度和转向速度还得由驱动机构决定。一个圆弧在理想独轮和差速车上都能执行，放到前轮转角有限的汽车上却可能要求轮子转得过多。建模时要同时保留状态、输入和输入限制。\n",
+   "parts": [
+    {
+     "label": "预备 · 从任务选最小状态",
+     "kind": "basic",
+     "anchor": "basic",
+     "html": "<p>假设平坦地面、刚性车身、普通轮纯滚动。车头朝向为 <span data-tex=\"inline\">\\phi</span>，参考点为 <span data-tex=\"inline\">(x,y)</span>。对车身定位，常只需 <span data-tex=\"inline\">q=(\\phi,x,y)^T</span>。若关心某个轮胎标记何时回到地面，必须保留该轮滚角。若转向器从左打到右需要时间，当前转角也会决定下一刻能走哪条弧。</p>\n<table>\n<thead>\n<tr>\n<th>模型</th>\n<th>保留的完整变量示例</th>\n<th>可直接给的输入</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>直立独轮</td>\n<td>航向、位置、滚角 <span data-tex=\"inline\">\\theta</span></td>\n<td>滚动角速度和航向角速度</td>\n</tr>\n<tr>\n<td>差速底盘</td>\n<td>航向、轴中点、左右滚角</td>\n<td>左右轮各自的角速度</td>\n</tr>\n<tr>\n<td>汽车</td>\n<td>航向、后轴中点、虚拟前轮转角 <span data-tex=\"inline\">\\psi</span></td>\n<td>后轴纵向速度和转角变化率</td>\n</tr>\n</tbody></table>\n<p>滚角、转角、航向单位都是 rad，各自描述的轴和物理动作却不同。车刚停下时滚角不变，汽车仍可能在调整转角，车身航向则保持不变。</p>\n",
+     "text": "假设平坦地面、刚性车身、普通轮纯滚动。车头朝向为 $\\phi$，参考点为 $(x,y)$。对车身定位，常只需 $q=(\\phi,x,y)^T$。若关心某个轮胎标记何时回到地面，必须保留该轮滚角。若转向器从左打到右需要时间，当前转角也会决定下一刻能走哪条弧。\n\n| 模型 | 保留的完整变量示例 | 可直接给的输入 |\n|---|---|---|\n| 直立独轮 | 航向、位置、滚角 $\\theta$ | 滚动角速度和航向角速度 |\n| 差速底盘 | 航向、轴中点、左右滚角 | 左右轮各自的角速度 |\n| 汽车 | 航向、后轴中点、虚拟前轮转角 $\\psi$ | 后轴纵向速度和转角变化率 |\n\n滚角、转角、航向单位都是 rad，各自描述的轴和物理动作却不同。车刚停下时滚角不变，汽车仍可能在调整转角，车身航向则保持不变。",
+     "answer": null
+    },
+    {
+     "label": "推导 · 同一条弧依次送给三种车",
+     "kind": "proof",
+     "anchor": "proof",
+     "html": "<p>设参考点以 <span data-tex=\"inline\">v=0.3</span> m/s 前进，车身以 <span data-tex=\"inline\">\\omega=0.5</span> rad/s 逆时针转动。恒定速度下，转动一小角 <span data-tex=\"inline\">d\\phi</span> 的弧长为 <span data-tex=\"inline\">R\\,d\\phi</span>，所以 <span data-tex=\"inline\">v=R\\omega</span>，得到半径 <span data-tex=\"inline\">R=0.6</span> m。若从世界原点向东出发，保持 <span data-tex=\"inline\">\\pi</span> s，航向增加 <span data-tex=\"inline\">\\pi/2</span>，终点在 <span data-tex=\"inline\">(0.6,0.6)</span> m。</p>\n<ul>\n<li>独轮半径 <span data-tex=\"inline\">r=0.1</span> m，需滚速 <span data-tex=\"inline\">v/r=3</span> rad/s 和转向速率 0.5 rad/s。检查两个限值是否各自足够。</li>\n<li>差速车半轮距 <span data-tex=\"inline\">d=0.2</span> m，左右轮中心的路径半径为 0.4 和 0.8 m。分别乘 <span data-tex=\"inline\">\\omega</span> 得轮缘线速度 0.2、0.4 m/s，再除以相同轮半径得 2、4 rad/s。若两轮上限都是 4 rad/s，恰好可行。</li>\n<li>汽车轴距 <span data-tex=\"inline\">\\ell=0.6</span> m，需要 <span data-tex=\"inline\">\\tan\\psi=\\ell/R=1</span>，故 <span data-tex=\"inline\">\\psi=45^\\circ</span>。若虚拟前轮最多打到 30°，即使电机转速足够，也走不出这条弧。</li>\n</ul>\n<p>第三辆车若把 <span data-tex=\"inline\">v</span> 和 <span data-tex=\"inline\">\\omega</span> 都减半，半径仍为 0.6 m，转向角仍然超限。若只把 <span data-tex=\"inline\">\\omega</span> 降到 0.25 rad/s，半径增到 1.2 m，<span data-tex=\"inline\">\\psi=\\arctan(0.5)\\approx26.565^\\circ</span>，才通过几何检查，原来的轨迹形状已经改变。</p>\n",
+     "text": "设参考点以 $v=0.3$ m/s 前进，车身以 $\\omega=0.5$ rad/s 逆时针转动。恒定速度下，转动一小角 $d\\phi$ 的弧长为 $R\\,d\\phi$，所以 $v=R\\omega$，得到半径 $R=0.6$ m。若从世界原点向东出发，保持 $\\pi$ s，航向增加 $\\pi/2$，终点在 $(0.6,0.6)$ m。\n\n- 独轮半径 $r=0.1$ m，需滚速 $v/r=3$ rad/s 和转向速率 0.5 rad/s。检查两个限值是否各自足够。\n- 差速车半轮距 $d=0.2$ m，左右轮中心的路径半径为 0.4 和 0.8 m。分别乘 $\\omega$ 得轮缘线速度 0.2、0.4 m/s，再除以相同轮半径得 2、4 rad/s。若两轮上限都是 4 rad/s，恰好可行。\n- 汽车轴距 $\\ell=0.6$ m，需要 $\\tan\\psi=\\ell/R=1$，故 $\\psi=45^\\circ$。若虚拟前轮最多打到 30°，即使电机转速足够，也走不出这条弧。\n\n第三辆车若把 $v$ 和 $\\omega$ 都减半，半径仍为 0.6 m，转向角仍然超限。若只把 $\\omega$ 降到 0.25 rad/s，半径增到 1.2 m，$\\psi=\\arctan(0.5)\\approx26.565^\\circ$，才通过几何检查，原来的轨迹形状已经改变。",
+     "answer": null
+    },
+    {
+     "label": "怎样读一列控制向量场",
+     "kind": "read",
+     "anchor": "part2",
+     "html": "<p>本章运动学模型多写成 <span data-tex=\"inline\">\\dot q=G(q)u</span>。第 i 列 <span data-tex=\"inline\">g_i(q)</span> 表示在当前构型下把第 i 个输入取为一个单位、其他输入取零时的速度方向。沿不同构型画出这一列，就得到控制向量场。若实际输入限值不允许单位输入，列仍可作为数学基向量，再按可行幅值缩放。</p>\n<p>这个形式有三个要点。零输入时无漂移，速度为零。固定构型时速度对输入线性。换了构型，列向量可以改变，因此连续执行一段指令通常要积分。这里假定内环已经能跟随速度，不包含真实车辆松开驱动后继续滑行的惯性。若把汽车转角直接作为输入，<span data-tex=\"inline\">\\tan\\psi</span> 对转角本身并不线性，应另说明输入变换。</p>\n",
+     "text": "本章运动学模型多写成 $\\dot q=G(q)u$。第 i 列 $g_i(q)$ 表示在当前构型下把第 i 个输入取为一个单位、其他输入取零时的速度方向。沿不同构型画出这一列，就得到控制向量场。若实际输入限值不允许单位输入，列仍可作为数学基向量，再按可行幅值缩放。\n\n这个形式有三个要点。零输入时无漂移，速度为零。固定构型时速度对输入线性。换了构型，列向量可以改变，因此连续执行一段指令通常要积分。这里假定内环已经能跟随速度，不包含真实车辆松开驱动后继续滑行的惯性。若把汽车转角直接作为输入，$\\tan\\psi$ 对转角本身并不线性，应另说明输入变换。",
+     "answer": null
+    },
+    {
+     "label": "建模结果怎样验收",
+     "kind": "read",
+     "anchor": "part3",
+     "html": "<p>先给正向直行，再给左转，检查世界坐标与轮速符号。再把目标动作反算回输入，逐个核对速度、转角和变化率。最后用这些输入正向复算。若计算得到同样的末端点，还要检查中间路径和车身扫掠。只核对终点不能发现半径错误。</p>\n",
+     "text": "先给正向直行，再给左转，检查世界坐标与轮速符号。再把目标动作反算回输入，逐个核对速度、转角和变化率。最后用这些输入正向复算。若计算得到同样的末端点，还要检查中间路径和车身扫掠。只核对终点不能发现半径错误。",
+     "answer": null
+    },
+    {
+     "label": "自检 · 轮速不够与转角不够有什么区别",
+     "kind": "quiz",
+     "anchor": "quiz",
+     "html": "<p>若差速车的轮速上限只有 3 rad/s，保持上例的 0.6 m 圆弧和 90° 转向，有什么等比例调整能通过检查？能把同样方法用于转角上限 30° 的汽车吗？</p>\n",
+     "text": "若差速车的轮速上限只有 3 rad/s，保持上例的 0.6 m 圆弧和 90° 转向，有什么等比例调整能通过检查？能把同样方法用于转角上限 30° 的汽车吗？\n",
+     "answer": "<p>两轮同时乘 <span data-tex=\"inline\">3/4</span> 得 1.5、3 rad/s，车速和角速度变成 0.225 m/s 和 0.375 rad/s。时间放大到 <span data-tex=\"inline\">4\\pi/3</span> s，路径不变。汽车需要的转角仍为 45°，必须改路径或车辆几何条件。</p>\n"
+    },
+    {
+     "label": "原书定位",
+     "kind": "source",
+     "anchor": "source",
+     "html": "<p>§13.3.1 起于书 523 / PDF 543。无漂移和控制向量场说明见书 524 / PDF 544。三类模型分别见式 13.12–18，书 524–528 / PDF 544–548。共用圆弧、车辆尺寸、限值及时间调整为本站自编。</p>\n",
+     "text": "§13.3.1 起于书 523 / PDF 543。无漂移和控制向量场说明见书 524 / PDF 544。三类模型分别见式 13.12–18，书 524–528 / PDF 544–548。共用圆弧、车辆尺寸、限值及时间调整为本站自编。",
+     "answer": null
+    }
+   ]
+  },
+  "13.3.1.1": {
+   "id": "13.3.1.1",
+   "links": [
+    [
+     "13.3.1",
+     "列出独立的状态和输入"
+    ],
+    [
+     "13.1",
+     "辨认轮轴和轮面"
+    ]
+   ],
+   "k": "13",
+   "title": "独轮的滚角和航向各管什么",
+   "question": "车轮转了半圈，车头也一定转了半圈吗？",
+   "intro": "<p>轮子绕轮轴滚动时，滚角决定走过多少有符号路程。车头绕竖直轴转向时，航向决定下一小段路通往哪里。一只直立轮完全可以沿直线滚半圈，车头一度也不转。理想模型还允许轮子停止滚动，只改变朝向。</p>\n",
+   "plain": "轮子绕轮轴滚动时，滚角决定走过多少有符号路程。车头绕竖直轴转向时，航向决定下一小段路通往哪里。一只直立轮完全可以沿直线滚半圈，车头一度也不转。理想模型还允许轮子停止滚动，只改变朝向。\n",
+   "parts": [
+    {
+     "label": "预备 · 轮子上的标记和地面的接触位置",
+     "kind": "basic",
+     "anchor": "basic",
+     "html": "<p>用 <span data-tex=\"inline\">q=(\\phi,x,y,\\theta)^T</span> 描述一只保持直立的薄轮。<span data-tex=\"inline\">\\phi</span> 为车头相对世界 x 正轴的逆时针航向，<span data-tex=\"inline\">(x,y)</span> 为轮心在地面上的投影，也是几何接触位置。<span data-tex=\"inline\">\\theta</span> 为轮子滚角，以向前滚动为正。半径 <span data-tex=\"inline\">r</span> 以 m 计，角度以 rad 计。</p>\n<p>纯滚动要求轮缘当前接触材料点相对地面速度为零。这个材料点不断更换，所以几何接触位置仍可随轮心向前移动。把“接触材料点静止”理解成 <span data-tex=\"inline\">\\dot x=\\dot y=0</span>，就会错误地禁止滚动。</p>\n",
+     "text": "用 $q=(\\phi,x,y,\\theta)^T$ 描述一只保持直立的薄轮。$\\phi$ 为车头相对世界 x 正轴的逆时针航向，$(x,y)$ 为轮心在地面上的投影，也是几何接触位置。$\\theta$ 为轮子滚角，以向前滚动为正。半径 $r$ 以 m 计，角度以 rad 计。\n\n纯滚动要求轮缘当前接触材料点相对地面速度为零。这个材料点不断更换，所以几何接触位置仍可随轮心向前移动。把“接触材料点静止”理解成 $\\dot x=\\dot y=0$，就会错误地禁止滚动。",
+     "answer": null
+    },
+    {
+     "label": "推导 · 用两个滚动条件得到四行方程",
+     "kind": "proof",
+     "anchor": "proof",
+     "html": "<p>无侧滑要求运动垂直分量为零，纵向纯滚动要求轮心前进速度恰等于轮缘速率。于是</p>\n<p><span data-tex=\"block\">-\\sin\\phi\\,\\dot x+\\cos\\phi\\,\\dot y=0,\\qquad\n\\cos\\phi\\,\\dot x+\\sin\\phi\\,\\dot y=r\\dot\\theta.</span></p>\n<p>两行左侧是把世界速度旋转到车身坐标的两个分量。用相反的旋转换回世界坐标，令 <span data-tex=\"inline\">u_1=\\dot\\theta</span>、<span data-tex=\"inline\">u_2=\\dot\\phi</span>，得</p>\n<p><span data-tex=\"block\">\\dot q=\n\\begin{bmatrix}\n0&amp;1\\\\r\\cos\\phi&amp;0\\\\r\\sin\\phi&amp;0\\\\1&amp;0\n\\end{bmatrix}\n\\begin{bmatrix}u_1\\\\u_2\\end{bmatrix}.</span></p>\n<p>两个输入都以 rad/s 计。第一列同时改变轮心位置和滚角，第二列只改变航向。若只关心车身，可删除第四行，保留前三行。只要仍知道输入历史，滚角增量还能通过 <span data-tex=\"inline\">\\int u_1\\,dt</span> 恢复。</p>\n",
+     "text": "无侧滑要求运动垂直分量为零，纵向纯滚动要求轮心前进速度恰等于轮缘速率。于是\n\n$$-\\sin\\phi\\,\\dot x+\\cos\\phi\\,\\dot y=0,\\qquad\n\\cos\\phi\\,\\dot x+\\sin\\phi\\,\\dot y=r\\dot\\theta.$$\n\n两行左侧是把世界速度旋转到车身坐标的两个分量。用相反的旋转换回世界坐标，令 $u_1=\\dot\\theta$、$u_2=\\dot\\phi$，得\n\n$$\\dot q=\n\\begin{bmatrix}\n0&1\\\\r\\cos\\phi&0\\\\r\\sin\\phi&0\\\\1&0\n\\end{bmatrix}\n\\begin{bmatrix}u_1\\\\u_2\\end{bmatrix}.$$\n\n两个输入都以 rad/s 计。第一列同时改变轮心位置和滚角，第二列只改变航向。若只关心车身，可删除第四行，保留前三行。只要仍知道输入历史，滚角增量还能通过 $\\int u_1\\,dt$ 恢复。",
+     "answer": null
+    },
+    {
+     "label": "一段恒定指令为什么走成圆",
+     "kind": "read",
+     "anchor": "part2",
+     "html": "<p>取 <span data-tex=\"inline\">r=0.1</span> m，<span data-tex=\"inline\">u_1=3</span> rad/s，<span data-tex=\"inline\">u_2=0.5</span> rad/s。从 <span data-tex=\"inline\">\\phi_0=0</span>、地面原点出发，速度大小为 0.3 m/s，航向为 <span data-tex=\"inline\">0.5t</span>。对世界速度积分，</p>\n<p><span data-tex=\"block\">x(t)=\\int_0^t0.3\\cos(0.5s)\\,ds=0.6\\sin(0.5t),</span>\n<span data-tex=\"block\">y(t)=\\int_0^t0.3\\sin(0.5s)\\,ds=0.6[1-\\cos(0.5t)].</span></p>\n<p>消去时间得 <span data-tex=\"inline\">x^2+(y-0.6)^2=0.6^2</span>，圆心在起点左侧。经过 <span data-tex=\"inline\">\\pi</span> s，轮子滚了 <span data-tex=\"inline\">3\\pi</span> rad，也就是一圈半。车头只转了 <span data-tex=\"inline\">\\pi/2</span> rad，轮心在 <span data-tex=\"inline\">(0.6,0.6)</span> m。路程 <span data-tex=\"inline\">0.3\\pi</span> m 大于直线距离 <span data-tex=\"inline\">0.6\\sqrt2</span> m，符合弧长与弦长的关系。</p>\n<p>若 <span data-tex=\"inline\">u_2=0</span>，不要再计算 <span data-tex=\"inline\">ru_1/u_2</span>。此时航向恒定，直接用 <span data-tex=\"inline\">ru_1t(\\cos\\phi_0,\\sin\\phi_0)</span> 求位移。若 <span data-tex=\"inline\">u_1=0</span>，则不发生平移。真实厚轮原地扭转会受到接触斑摩擦影响，薄轮模型没有描述这笔阻力。</p>\n",
+     "text": "取 $r=0.1$ m，$u_1=3$ rad/s，$u_2=0.5$ rad/s。从 $\\phi_0=0$、地面原点出发，速度大小为 0.3 m/s，航向为 $0.5t$。对世界速度积分，\n\n$$x(t)=\\int_0^t0.3\\cos(0.5s)\\,ds=0.6\\sin(0.5t),$$\n$$y(t)=\\int_0^t0.3\\sin(0.5s)\\,ds=0.6[1-\\cos(0.5t)].$$\n\n消去时间得 $x^2+(y-0.6)^2=0.6^2$，圆心在起点左侧。经过 $\\pi$ s，轮子滚了 $3\\pi$ rad，也就是一圈半。车头只转了 $\\pi/2$ rad，轮心在 $(0.6,0.6)$ m。路程 $0.3\\pi$ m 大于直线距离 $0.6\\sqrt2$ m，符合弧长与弦长的关系。\n\n若 $u_2=0$，不要再计算 $ru_1/u_2$。此时航向恒定，直接用 $ru_1t(\\cos\\phi_0,\\sin\\phi_0)$ 求位移。若 $u_1=0$，则不发生平移。真实厚轮原地扭转会受到接触斑摩擦影响，薄轮模型没有描述这笔阻力。",
+     "answer": null
+    },
+    {
+     "label": "图 13.8 的箭头怎样读",
+     "kind": "read",
+     "anchor": "part3",
+     "html": "<p>书中另举平面向量场 <span data-tex=\"inline\">(\\dot x,\\dot y)=(-y,x)</span>。在 <span data-tex=\"inline\">(1,0)</span> 处箭头向上，在 <span data-tex=\"inline\">(0,1)</span> 处箭头向左。由于 <span data-tex=\"inline\">d(x^2+y^2)/dt=2x(-y)+2yx=0</span>，运动沿圆周进行。图示说明每个点对应一个瞬时速度。独轮则在每个构型对应两列可组合的速度方向，箭头本身只告诉当前怎样动，整条路径仍要沿状态变化积分。</p>\n",
+     "text": "书中另举平面向量场 $(\\dot x,\\dot y)=(-y,x)$。在 $(1,0)$ 处箭头向上，在 $(0,1)$ 处箭头向左。由于 $d(x^2+y^2)/dt=2x(-y)+2yx=0$，运动沿圆周进行。图示说明每个点对应一个瞬时速度。独轮则在每个构型对应两列可组合的速度方向，箭头本身只告诉当前怎样动，整条路径仍要沿状态变化积分。",
+     "answer": null
+    },
+    {
+     "label": "自检 · 同样的滚角能否回到起点",
+     "kind": "quiz",
+     "anchor": "quiz",
+     "html": "<p>从原点朝东，沿直线向前滚半圈，再原地左转半圈，再向前滚半圈。取 <span data-tex=\"inline\">r=0.1</span> m。终点位置、航向和滚角累计增量分别是多少？</p>\n",
+     "text": "从原点朝东，沿直线向前滚半圈，再原地左转半圈，再向前滚半圈。取 $r=0.1$ m。终点位置、航向和滚角累计增量分别是多少？\n",
+     "answer": "<p>第一次沿东走 <span data-tex=\"inline\">0.1\\pi</span> m，转向后沿西走同样距离，位置回到原点。航向变化为 <span data-tex=\"inline\">\\pi</span> rad，轮子的滚角累计增加 <span data-tex=\"inline\">2\\pi</span> rad。滚角累计量与世界 x 方向净位移不同，轮上标记则已转回原来的周期位置。</p>\n"
+    },
+    {
+     "label": "原书定位",
+     "kind": "source",
+     "anchor": "source",
+     "html": "<p>§13.3.1.1 书 523–525 / PDF 543–545。图 13.7、式 13.12 和控制向量场见书 524，图 13.8 和式 13.13 见书 525。滚动条件、圆弧积分和半圈往返均为本站推导。</p>\n",
+     "text": "§13.3.1.1 书 523–525 / PDF 543–545。图 13.7、式 13.12 和控制向量场见书 524，图 13.8 和式 13.13 见书 525。滚动条件、圆弧积分和半圈往返均为本站推导。",
+     "answer": null
+    }
+   ]
+  },
+  "13.3.1.2": {
+   "id": "13.3.1.2",
+   "links": [
+    [
+     "13.3.1.1",
+     "先写出单轮滚动速度"
+    ],
+    [
+     "13",
+     "把线速度转入世界系"
+    ]
+   ],
+   "fig": "diffArc",
+   "k": "13",
+   "title": "差速车怎样用两只轮子决定转弯半径",
+   "question": "左轮每秒转 2 rad，右轮每秒转 4 rad，车到底朝哪边转？半径是从哪个点量的？",
+   "intro": "<p>两轮都向前滚，右轮走得更远，车头朝左转。若两轮半径都是 0.1 m，轮距 0.4 m，轮轴中点的速度为 0.3 m/s，车头角速度为 0.5 rad/s。轴心沿半径 0.6 m 的圆走，左轮和右轮各走自己的同心圆，半径分别为 0.4 m 和 0.8 m。</p>\n",
+   "plain": "两轮都向前滚，右轮走得更远，车头朝左转。若两轮半径都是 0.1 m，轮距 0.4 m，轮轴中点的速度为 0.3 m/s，车头角速度为 0.5 rad/s。轴心沿半径 0.6 m 的圆走，左轮和右轮各走自己的同心圆，半径分别为 0.4 m 和 0.8 m。\n",
+   "parts": [
+    {
+     "label": "预备 · 左右两边怎样取正",
+     "kind": "basic",
+     "anchor": "basic",
+     "html": "<p>左右以坐在车上朝前看为准。车体系 x 朝前，y 朝左，参考点在驱动轮轴中点。左轮中心的车身坐标为 <span data-tex=\"inline\">(0,d)</span>，右轮为 <span data-tex=\"inline\">(0,-d)</span>，两轮间全距为 <span data-tex=\"inline\">2d</span>。两轮角速度 <span data-tex=\"inline\">u_L,u_R</span> 都规定为向前滚取正。若两电机镜像安装，原始编码器读数可能需要先统一符号。</p>\n<p>假定轮半径相同、刚性地面、纯滚动，万向脚轮或球形支承不施加额外的侧向几何约束。脚轮转向阻力、坡面和打滑会影响真实响应。</p>\n",
+     "text": "左右以坐在车上朝前看为准。车体系 x 朝前，y 朝左，参考点在驱动轮轴中点。左轮中心的车身坐标为 $(0,d)$，右轮为 $(0,-d)$，两轮间全距为 $2d$。两轮角速度 $u_L,u_R$ 都规定为向前滚取正。若两电机镜像安装，原始编码器读数可能需要先统一符号。\n\n假定轮半径相同、刚性地面、纯滚动，万向脚轮或球形支承不施加额外的侧向几何约束。脚轮转向阻力、坡面和打滑会影响真实响应。",
+     "answer": null
+    },
+    {
+     "label": "推导 · 从轮速之和与之差求车身速度",
+     "kind": "proof",
+     "anchor": "proof",
+     "html": "<p>轴心的车身速度为 <span data-tex=\"inline\">(v,0)</span>，逆时针角速度为 <span data-tex=\"inline\">\\omega</span>。平面刚体上相对位置 <span data-tex=\"inline\">(x_r,y_r)</span> 的点，转动带来的附加速度为 <span data-tex=\"inline\">(-\\omega y_r,\\omega x_r)</span>。代入两只驱动轮的位置，左轮的纵向速度减少 <span data-tex=\"inline\">d\\omega</span>，右轮增加 <span data-tex=\"inline\">d\\omega</span>。纯滚动给出</p>\n<p><span data-tex=\"block\">ru_L=v-d\\omega,\\qquad ru_R=v+d\\omega.</span></p>\n<p>相加除以 2 得轴心速度。右式减左式再除以全轮距 <span data-tex=\"inline\">2d</span> 得角速度，</p>\n<p><span data-tex=\"block\">v=\\frac r2(u_L+u_R),\\qquad\n\\omega=\\frac{r}{2d}(u_R-u_L).</span></p>\n<p>轮缘线速度以 m/s 计，两侧速度差除以 m 得 rad/s。若误用半轮距作分母，算出的转向角速度就会翻倍。</p>\n<p>完整状态按 <span data-tex=\"inline\">(\\phi,x,y,\\theta_L,\\theta_R)</span> 排列。先算 <span data-tex=\"inline\">\\dot\\phi=\\omega</span>，再转回世界速度 <span data-tex=\"inline\">\\dot x=v\\cos\\phi,\\ \\dot y=v\\sin\\phi</span>，最后两行是 <span data-tex=\"inline\">\\dot\\theta_L=u_L,\\dot\\theta_R=u_R</span>。只规划车身时可省去滚角两行。</p>\n",
+     "text": "轴心的车身速度为 $(v,0)$，逆时针角速度为 $\\omega$。平面刚体上相对位置 $(x_r,y_r)$ 的点，转动带来的附加速度为 $(-\\omega y_r,\\omega x_r)$。代入两只驱动轮的位置，左轮的纵向速度减少 $d\\omega$，右轮增加 $d\\omega$。纯滚动给出\n\n$$ru_L=v-d\\omega,\\qquad ru_R=v+d\\omega.$$\n\n相加除以 2 得轴心速度。右式减左式再除以全轮距 $2d$ 得角速度，\n\n$$v=\\frac r2(u_L+u_R),\\qquad\n\\omega=\\frac{r}{2d}(u_R-u_L).$$\n\n轮缘线速度以 m/s 计，两侧速度差除以 m 得 rad/s。若误用半轮距作分母，算出的转向角速度就会翻倍。\n\n完整状态按 $(\\phi,x,y,\\theta_L,\\theta_R)$ 排列。先算 $\\dot\\phi=\\omega$，再转回世界速度 $\\dot x=v\\cos\\phi,\\ \\dot y=v\\sin\\phi$，最后两行是 $\\dot\\theta_L=u_L,\\dot\\theta_R=u_R$。只规划车身时可省去滚角两行。",
+     "answer": null
+    },
+    {
+     "label": "同一辆车，四种轮速组合",
+     "kind": "read",
+     "anchor": "part2",
+     "html": "<p>设 <span data-tex=\"inline\">r=0.1</span> m，<span data-tex=\"inline\">d=0.2</span> m。<span data-tex=\"inline\">\\omega\\ne0</span> 时，瞬心位于车体系 <span data-tex=\"inline\">(0,R)</span>，其中 <span data-tex=\"inline\">R=v/\\omega</span>。这个带符号的 R 表示瞬心在轴心左侧还是右侧，实际圆半径取绝对值。</p>\n<table>\n<thead>\n<tr>\n<th>左、右轮速 rad/s</th>\n<th align=\"right\">纵向速度 m/s</th>\n<th align=\"right\">航向角速度 rad/s</th>\n<th>怎样运动</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>2，4</td>\n<td align=\"right\">0.3</td>\n<td align=\"right\">0.5</td>\n<td>左转，<span data-tex=\"inline\">R=0.6</span> m</td>\n</tr>\n<tr>\n<td>3，3</td>\n<td align=\"right\">0.3</td>\n<td align=\"right\">0</td>\n<td>直行，瞬心在无穷远</td>\n</tr>\n<tr>\n<td>−2，2</td>\n<td align=\"right\">0</td>\n<td align=\"right\">1</td>\n<td>轴心不动，车身原地左转</td>\n</tr>\n<tr>\n<td>0，4</td>\n<td align=\"right\">0.2</td>\n<td align=\"right\">1</td>\n<td>绕左轮转，<span data-tex=\"inline\">R=d</span></td>\n</tr>\n</tbody></table>\n<p>第一行若维持 <span data-tex=\"inline\">\\pi</span> s，左右轮分别走 <span data-tex=\"inline\">0.2\\pi</span> 和 <span data-tex=\"inline\">0.4\\pi</span> m。差为 <span data-tex=\"inline\">0.2\\pi</span> m，除以 0.4 m 得 <span data-tex=\"inline\">\\pi/2</span> rad。轴心走 <span data-tex=\"inline\">0.3\\pi</span> m，除以 <span data-tex=\"inline\">\\pi/2</span> 得半径 0.6 m。倒车时要分开看 <span data-tex=\"inline\">v</span> 和 <span data-tex=\"inline\">\\omega</span>。例如两轮都改为负 2、负 4，瞬心仍在左侧，车头却按顺时针转，沿原弧反向走。</p>\n",
+     "text": "设 $r=0.1$ m，$d=0.2$ m。$\\omega\\ne0$ 时，瞬心位于车体系 $(0,R)$，其中 $R=v/\\omega$。这个带符号的 R 表示瞬心在轴心左侧还是右侧，实际圆半径取绝对值。\n\n| 左、右轮速 rad/s | 纵向速度 m/s | 航向角速度 rad/s | 怎样运动 |\n|---|---:|---:|---|\n| 2，4 | 0.3 | 0.5 | 左转，$R=0.6$ m |\n| 3，3 | 0.3 | 0 | 直行，瞬心在无穷远 |\n| −2，2 | 0 | 1 | 轴心不动，车身原地左转 |\n| 0，4 | 0.2 | 1 | 绕左轮转，$R=d$ |\n\n第一行若维持 $\\pi$ s，左右轮分别走 $0.2\\pi$ 和 $0.4\\pi$ m。差为 $0.2\\pi$ m，除以 0.4 m 得 $\\pi/2$ rad。轴心走 $0.3\\pi$ m，除以 $\\pi/2$ 得半径 0.6 m。倒车时要分开看 $v$ 和 $\\omega$。例如两轮都改为负 2、负 4，瞬心仍在左侧，车头却按顺时针转，沿原弧反向走。",
+     "answer": null
+    },
+    {
+     "label": "两个限速怎样变成一个菱形",
+     "kind": "read",
+     "anchor": "part3",
+     "html": "<p>若 <span data-tex=\"inline\">|u_L|,|u_R|\\le U</span>，两轮分别要求 <span data-tex=\"inline\">|v-d\\omega|\\le rU</span> 和 <span data-tex=\"inline\">|v+d\\omega|\\le rU</span>。两式左边较大者恰为 <span data-tex=\"inline\">|v|+d|\\omega|</span>，故</p>\n<p><span data-tex=\"block\">|v|+d|\\omega|\\le rU.</span></p>\n<p>取 <span data-tex=\"inline\">U=4</span> rad/s。直行最高 0.4 m/s，原地转最高 2 rad/s。若正以 0.3 m/s 前进，只剩 <span data-tex=\"inline\">(0.4-0.3)/0.2=0.5</span> rad/s 的转向能力。把直行最大值和原地转最大值同时下发会超限。</p>\n<p>若保留轮角状态，角速度差还可直接积分，得到 <span data-tex=\"inline\">\\phi-r(\\theta_R-\\theta_L)/(2d)</span> 沿运动保持常数。连续计数时这个关系可用来交叉核对左右符号，但若航向也完全来自同一对轮编码器，它不能用来独立发现打滑。</p>\n",
+     "text": "若 $|u_L|,|u_R|\\le U$，两轮分别要求 $|v-d\\omega|\\le rU$ 和 $|v+d\\omega|\\le rU$。两式左边较大者恰为 $|v|+d|\\omega|$，故\n\n$$|v|+d|\\omega|\\le rU.$$\n\n取 $U=4$ rad/s。直行最高 0.4 m/s，原地转最高 2 rad/s。若正以 0.3 m/s 前进，只剩 $(0.4-0.3)/0.2=0.5$ rad/s 的转向能力。把直行最大值和原地转最大值同时下发会超限。\n\n若保留轮角状态，角速度差还可直接积分，得到 $\\phi-r(\\theta_R-\\theta_L)/(2d)$ 沿运动保持常数。连续计数时这个关系可用来交叉核对左右符号，但若航向也完全来自同一对轮编码器，它不能用来独立发现打滑。",
+     "answer": null
+    },
+    {
+     "label": "自检 · 只剪掉超速的轮子有什么后果",
+     "kind": "quiz",
+     "anchor": "quiz",
+     "html": "<p>目标 <span data-tex=\"inline\">v=0.3</span> m/s、<span data-tex=\"inline\">\\omega=1</span> rad/s，仍取轮速上限 4 rad/s。直接截断超速轮和两轮等比例降速，分别会走出什么半径？</p>\n",
+     "text": "目标 $v=0.3$ m/s、$\\omega=1$ rad/s，仍取轮速上限 4 rad/s。直接截断超速轮和两轮等比例降速，分别会走出什么半径？\n",
+     "answer": "<p>需要左右轮速 1 和 5 rad/s，目标半径 0.3 m。只把右轮截成 4，得到 <span data-tex=\"inline\">v=0.25</span> m/s、<span data-tex=\"inline\">\\omega=0.75</span> rad/s，半径变为约 0.333 m。两轮同乘 0.8 得 0.8 和 4 rad/s，速度为 0.24 m/s、角速度为 0.8 rad/s，半径仍是 0.3 m，但走完同一弧段需要更久。</p>\n"
+    },
+    {
+     "label": "原书定位",
+     "kind": "source",
+     "anchor": "source",
+     "html": "<p>§13.3.1.2 书 525–526 / PDF 545–546。完整模型见式 13.14，图 13.9 与简化式 13.15 在书 526。轮速反解与控制集合续见书 528–529 / PDF 548–549。具体轮距、轮速、倒车和限幅比较为本站自编。</p>\n",
+     "text": "§13.3.1.2 书 525–526 / PDF 545–546。完整模型见式 13.14，图 13.9 与简化式 13.15 在书 526。轮速反解与控制集合续见书 528–529 / PDF 548–549。具体轮距、轮速、倒车和限幅比较为本站自编。",
+     "answer": null
+    }
+   ]
+  },
+  "13.3.1.3": {
+   "id": "13.3.1.3",
+   "links": [
+    [
+     "13.3.1.2",
+     "从车轮速度找到瞬心"
+    ],
+    [
+     "12.1.6",
+     "由平面转动求各点切向方向"
+    ]
+   ],
+   "fig": "ackermann",
+   "k": "13",
+   "title": "汽车转弯时两只前轮为什么要打不同角度",
+   "question": "方向盘向左打，内侧前轮和外侧前轮若始终平行，为什么轮胎就可能擦地？",
+   "intro": "<p>车身绕同一个瞬心转动，靠内的前轮离瞬心更近，需要转得更斜。若两个前轮都照着车身中线上的虚拟前轮转，它们的轮轴延长线通常不会交在同一个点。带有轮距的汽车要靠阿克曼转向几何协调这两个角度。</p>\n",
+   "plain": "车身绕同一个瞬心转动，靠内的前轮离瞬心更近，需要转得更斜。若两个前轮都照着车身中线上的虚拟前轮转，它们的轮轴延长线通常不会交在同一个点。带有轮距的汽车要靠阿克曼转向几何协调这两个角度。\n",
+   "parts": [
+    {
+     "label": "预备 · 航向、前轮转角和转角速率",
+     "kind": "basic",
+     "anchor": "basic",
+     "html": "<p>取后轮轴中点为参考点，后轴到前轴的距离为轴距 <span data-tex=\"inline\">\\ell</span>。前轮中心左右相距 <span data-tex=\"inline\">2d</span>。车身航向 <span data-tex=\"inline\">\\phi</span> 从世界 x 轴逆时针量起，虚拟前轮位于前轴中心，它相对车身朝前方向的转角为 <span data-tex=\"inline\">\\psi</span>，左转为正。<span data-tex=\"inline\">v</span> 是后轴中点纵向速度，<span data-tex=\"inline\">w=\\dot\\psi</span> 是转向机构的角速度，<span data-tex=\"inline\">\\omega=\\dot\\phi</span> 是车身转动速度。</p>\n<p><span data-tex=\"inline\">\\psi</span> 用 rad，<span data-tex=\"inline\">w,\\omega</span> 用 rad/s。车辆在匀速绕圆时，前轮保持一个固定角度，所以 <span data-tex=\"inline\">w=0</span>，车身航向却一直变化，<span data-tex=\"inline\">\\omega</span> 不为零。</p>\n",
+     "text": "取后轮轴中点为参考点，后轴到前轴的距离为轴距 $\\ell$。前轮中心左右相距 $2d$。车身航向 $\\phi$ 从世界 x 轴逆时针量起，虚拟前轮位于前轴中心，它相对车身朝前方向的转角为 $\\psi$，左转为正。$v$ 是后轴中点纵向速度，$w=\\dot\\psi$ 是转向机构的角速度，$\\omega=\\dot\\phi$ 是车身转动速度。\n\n$\\psi$ 用 rad，$w,\\omega$ 用 rad/s。车辆在匀速绕圆时，前轮保持一个固定角度，所以 $w=0$，车身航向却一直变化，$\\omega$ 不为零。",
+     "answer": null
+    },
+    {
+     "label": "推导 · 用虚拟前轮的侧滑条件求曲率",
+     "kind": "proof",
+     "anchor": "proof",
+     "html": "<p>后轴中点在车身系的速度为 <span data-tex=\"inline\">(v,0)</span>。虚拟前轮比后轴向前偏 <span data-tex=\"inline\">\\ell</span>，转动给它额外的横向速度 <span data-tex=\"inline\">\\ell\\omega</span>，故它的速度为 <span data-tex=\"inline\">(v,\\ell\\omega)</span>。该速度必须沿轮的滚动方向，投影到侧向单位向量 <span data-tex=\"inline\">(-\\sin\\psi,\\cos\\psi)</span> 上应为零，</p>\n<p><span data-tex=\"block\">-v\\sin\\psi+\\ell\\omega\\cos\\psi=0.</span></p>\n<p>在 <span data-tex=\"inline\">|\\psi|&lt;\\pi/2</span> 下得到</p>\n<p><span data-tex=\"block\">\\omega=\\frac{v\\tan\\psi}{\\ell},\\qquad\n\\dot x=v\\cos\\phi,\\quad\\dot y=v\\sin\\phi,\\quad\\dot\\psi=w.</span></p>\n<p>当 <span data-tex=\"inline\">v\\ne0</span> 时，按有符号纵向路程定义的曲率为 <span data-tex=\"inline\">\\omega/v=\\tan\\psi/\\ell</span>。左转且前进时，瞬心在后轴中点左侧，距离 <span data-tex=\"inline\">R=\\ell/\\tan\\psi</span>。若前轮转角限为 <span data-tex=\"inline\">\\psi_{\\max}</span>，后轴中点的最小转弯半径为 <span data-tex=\"inline\">\\ell/\\tan\\psi_{\\max}</span>。车头外角扫过的半径通常还要更大。</p>\n",
+     "text": "后轴中点在车身系的速度为 $(v,0)$。虚拟前轮比后轴向前偏 $\\ell$，转动给它额外的横向速度 $\\ell\\omega$，故它的速度为 $(v,\\ell\\omega)$。该速度必须沿轮的滚动方向，投影到侧向单位向量 $(-\\sin\\psi,\\cos\\psi)$ 上应为零，\n\n$$-v\\sin\\psi+\\ell\\omega\\cos\\psi=0.$$\n\n在 $|\\psi|<\\pi/2$ 下得到\n\n$$\\omega=\\frac{v\\tan\\psi}{\\ell},\\qquad\n\\dot x=v\\cos\\phi,\\quad\\dot y=v\\sin\\phi,\\quad\\dot\\psi=w.$$\n\n当 $v\\ne0$ 时，按有符号纵向路程定义的曲率为 $\\omega/v=\\tan\\psi/\\ell$。左转且前进时，瞬心在后轴中点左侧，距离 $R=\\ell/\\tan\\psi$。若前轮转角限为 $\\psi_{\\max}$，后轴中点的最小转弯半径为 $\\ell/\\tan\\psi_{\\max}$。车头外角扫过的半径通常还要更大。",
+     "answer": null
+    },
+    {
+     "label": "让两只真前轮指向同一圆心对应的切线",
+     "kind": "read",
+     "anchor": "part2",
+     "html": "<p>取 <span data-tex=\"inline\">\\ell=0.6</span> m、<span data-tex=\"inline\">d=0.2</span> m，虚拟转角上限为 30°，后轴以 0.3 m/s 前进。转至左极限时</p>\n<p><span data-tex=\"block\">R=\\frac{0.6}{\\tan30^\\circ}\\approx1.0392\\ \\mathrm m,\\qquad\n\\omega=\\frac{0.3}{R}\\approx0.2887\\ \\mathrm{rad/s}.</span></p>\n<p>车体系下瞬心为 <span data-tex=\"inline\">(0,R)</span>，前轮中心分别为 <span data-tex=\"inline\">(\\ell,d)</span> 和 <span data-tex=\"inline\">(\\ell,-d)</span>。两轮的滚动方向都要垂直于从瞬心连到轮心的半径。以 <span data-tex=\"inline\">R&gt;d</span> 的普通左转为例，</p>\n<p><span data-tex=\"block\">\\psi_{\\rm in}=\\arctan\\frac{\\ell}{R-d},\\qquad\n\\psi_{\\rm out}=\\arctan\\frac{\\ell}{R+d}.</span></p>\n<p>代入得内轮约 35.56°，外轮约 25.83°。检验 <span data-tex=\"inline\">d+\\ell/\\tan\\psi_{\\rm in}=R</span>、<span data-tex=\"inline\">-d+\\ell/\\tan\\psi_{\\rm out}=R</span>，两条轮轴确实交于同一点。若两轮都打 30°，两个推算的瞬心相差 <span data-tex=\"inline\">2d=0.4</span> m。此处 30° 是<strong>虚拟轮</strong>的限制，若真实内轮也有独立转角上限，必须再次核查。</p>\n<p>右转时内外轮互换，角度取负。保持同一转角倒车，<span data-tex=\"inline\">v</span> 变负，故 <span data-tex=\"inline\">\\omega</span> 也变号。直行 <span data-tex=\"inline\">\\psi=0</span> 时用 <span data-tex=\"inline\">\\omega=0</span> 就能计算，无需除以零去求一个有限半径。</p>\n",
+     "text": "取 $\\ell=0.6$ m、$d=0.2$ m，虚拟转角上限为 30°，后轴以 0.3 m/s 前进。转至左极限时\n\n$$R=\\frac{0.6}{\\tan30^\\circ}\\approx1.0392\\ \\mathrm m,\\qquad\n\\omega=\\frac{0.3}{R}\\approx0.2887\\ \\mathrm{rad/s}.$$\n\n车体系下瞬心为 $(0,R)$，前轮中心分别为 $(\\ell,d)$ 和 $(\\ell,-d)$。两轮的滚动方向都要垂直于从瞬心连到轮心的半径。以 $R>d$ 的普通左转为例，\n\n$$\\psi_{\\rm in}=\\arctan\\frac{\\ell}{R-d},\\qquad\n\\psi_{\\rm out}=\\arctan\\frac{\\ell}{R+d}.$$\n\n代入得内轮约 35.56°，外轮约 25.83°。检验 $d+\\ell/\\tan\\psi_{\\rm in}=R$、$-d+\\ell/\\tan\\psi_{\\rm out}=R$，两条轮轴确实交于同一点。若两轮都打 30°，两个推算的瞬心相差 $2d=0.4$ m。此处 30° 是**虚拟轮**的限制，若真实内轮也有独立转角上限，必须再次核查。\n\n右转时内外轮互换，角度取负。保持同一转角倒车，$v$ 变负，故 $\\omega$ 也变号。直行 $\\psi=0$ 时用 $\\omega=0$ 就能计算，无需除以零去求一个有限半径。",
+     "answer": null
+    },
+    {
+     "label": "简化模型省掉了哪段时间",
+     "kind": "read",
+     "anchor": "part3",
+     "html": "<p>若转向执行器相对任务足够快，可暂把 <span data-tex=\"inline\">\\psi</span> 当作直接可指定的量，保留三维车身状态，用 <span data-tex=\"inline\">(v,\\omega)</span> 规划，再按 <span data-tex=\"inline\">\\psi=\\arctan(\\ell\\omega/v)</span> 反算。这一步要求 <span data-tex=\"inline\">v\\ne0</span>。若 <span data-tex=\"inline\">v=0</span>，有限转角只能产生 <span data-tex=\"inline\">\\omega=0</span>，车辆可以原地调整转角，却不能原地改变航向。</p>\n<p>若 <span data-tex=\"inline\">|w|\\le20^\\circ/\\mathrm{s}</span>，从左 30° 切换到右 30° 至少需要 3 s。若其间继续以 0.3 m/s 前进，后轴走过的弧长为 0.9 m。两段最小半径的圆弧在纸面相切，实际仍需要安排曲率过渡、检查车身扫掠或停车调整转向。</p>\n",
+     "text": "若转向执行器相对任务足够快，可暂把 $\\psi$ 当作直接可指定的量，保留三维车身状态，用 $(v,\\omega)$ 规划，再按 $\\psi=\\arctan(\\ell\\omega/v)$ 反算。这一步要求 $v\\ne0$。若 $v=0$，有限转角只能产生 $\\omega=0$，车辆可以原地调整转角，却不能原地改变航向。\n\n若 $|w|\\le20^\\circ/\\mathrm{s}$，从左 30° 切换到右 30° 至少需要 3 s。若其间继续以 0.3 m/s 前进，后轴走过的弧长为 0.9 m。两段最小半径的圆弧在纸面相切，实际仍需要安排曲率过渡、检查车身扫掠或停车调整转向。",
+     "answer": null
+    },
+    {
+     "label": "自检 · 内轮只能打到 30° 怎么办",
+     "kind": "quiz",
+     "anchor": "quiz",
+     "html": "<p>沿用同一辆车，若转向机构实际限制的是左转时的内轮，最大 30°，后轴中点还能达到 1.0392 m 半径吗？</p>\n",
+     "text": "沿用同一辆车，若转向机构实际限制的是左转时的内轮，最大 30°，后轴中点还能达到 1.0392 m 半径吗？\n",
+     "answer": "<p>由 <span data-tex=\"inline\">R=d+\\ell/\\tan\\psi_{\\rm in}</span> 得最小 <span data-tex=\"inline\">R\\approx1.2392</span> m。对应的虚拟角约为 <span data-tex=\"inline\">\\arctan(0.6/1.2392)=25.83^\\circ</span>。虚拟前轮和内轮的角度限制若混用，会把最小半径低估 0.2 m。</p>\n"
+    },
+    {
+     "label": "原书定位",
+     "kind": "source",
+     "anchor": "source",
+     "html": "<p>§13.3.1.3 起于书 526 / PDF 546，图 13.10 与式 13.16–17 在书 527 / PDF 547，简化式 13.18 及侧向约束见书 528 / PDF 548。真实内外前轮转角、转向时间和限位试算为本站推导。</p>\n",
+     "text": "§13.3.1.3 起于书 526 / PDF 546，图 13.10 与式 13.16–17 在书 527 / PDF 547，简化式 13.18 及侧向约束见书 528 / PDF 548。真实内外前轮转角、转向时间和限位试算为本站推导。",
+     "answer": null
+    }
+   ]
+  },
+  "13.3.1.4": {
+   "id": "13.3.1.4",
+   "links": [
+    [
+     "13.3.1.2",
+     "用车体中心描述速度"
+    ],
+    [
+     "13.3.1.3",
+     "区分给定速度和可用曲率"
+    ]
+   ],
+   "fig": "cameraSpeed",
+   "k": "13",
+   "title": "统一底盘模型与前置相机的侧移",
+   "question": "轮轴中点不能横移，装在前方 20 cm 的相机为什么能在这一刻向左移动？",
+   "intro": "<p>车身转动时，离转轴越远的点，切向速度越大。让差速车以 0.5 rad/s 原地左转，轴心不动，前方 0.2 m 的相机就有向左 0.1 m/s 的速度。把它移到轮轴线上，这个侧移能力立即消失。</p>\n",
+   "plain": "车身转动时，离转轴越远的点，切向速度越大。让差速车以 0.5 rad/s 原地左转，轴心不动，前方 0.2 m 的相机就有向左 0.1 m/s 的速度。把它移到轮轴线上，这个侧移能力立即消失。\n",
+   "parts": [
+    {
+     "label": "预备 · 三类车共用同一套速度方程",
+     "kind": "basic",
+     "anchor": "basic",
+     "html": "<p>以车身参考点位置 <span data-tex=\"inline\">p=(x,y)^T</span>、航向 <span data-tex=\"inline\">\\phi</span> 为状态，<span data-tex=\"inline\">v</span> 为车头方向的有符号速度，<span data-tex=\"inline\">\\omega</span> 为车身逆时针角速度。本节的简化模型为</p>\n<p><span data-tex=\"block\">\\dot\\phi=\\omega,\\qquad \\dot x=v\\cos\\phi,\\qquad \\dot y=v\\sin\\phi.</span></p>\n<p>式子相同，可取的输入集合不同。图 13.11 将纵向速度放在横轴，角速度放在纵轴。</p>\n<table>\n<thead>\n<tr>\n<th>机构</th>\n<th>从车身指令换到驱动输入</th>\n<th>允许区域</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>理想独轮</td>\n<td><span data-tex=\"inline\">u_1=v/r,\\ u_2=\\omega</span></td>\n<td>两输入分别限速，形成矩形</td>\n</tr>\n<tr>\n<td>差速车</td>\n<td><span data-tex=\"inline\">u_{L,R}=(v\\mp d\\omega)/r</span></td>\n<td><span data-tex=\"inline\">\\lvert v\\rvert+d\\lvert\\omega\\rvert\\le rU</span> 的菱形</td>\n</tr>\n<tr>\n<td>可倒车汽车</td>\n<td><span data-tex=\"inline\">\\psi=\\arctan(\\ell\\omega/v)</span>，要求 <span data-tex=\"inline\">v\\ne0</span></td>\n<td>除纵向限速外还要 <span data-tex=\"inline\">\\lvert\\omega\\rvert\\le\\lvert v\\rvert/R_{\\min}</span></td>\n</tr>\n<tr>\n<td>只前进汽车</td>\n<td>还需 <span data-tex=\"inline\">v\\ge0</span></td>\n<td>只保留汽车区域的右半边</td>\n</tr>\n</tbody></table>\n<p>汽车在 <span data-tex=\"inline\">v=0</span> 时只能取 <span data-tex=\"inline\">\\omega=0</span>。简化模型还假定虚拟前轮转角能及时跟上指令。差速车没有这个转角状态，但前进和转弯要共用轮速额度。</p>\n",
+     "text": "以车身参考点位置 $p=(x,y)^T$、航向 $\\phi$ 为状态，$v$ 为车头方向的有符号速度，$\\omega$ 为车身逆时针角速度。本节的简化模型为\n\n$$\\dot\\phi=\\omega,\\qquad \\dot x=v\\cos\\phi,\\qquad \\dot y=v\\sin\\phi.$$\n\n式子相同，可取的输入集合不同。图 13.11 将纵向速度放在横轴，角速度放在纵轴。\n\n| 机构 | 从车身指令换到驱动输入 | 允许区域 |\n|---|---|---|\n| 理想独轮 | $u_1=v/r,\\ u_2=\\omega$ | 两输入分别限速，形成矩形 |\n| 差速车 | $u_{L,R}=(v\\mp d\\omega)/r$ | $\\lvert v\\rvert+d\\lvert\\omega\\rvert\\le rU$ 的菱形 |\n| 可倒车汽车 | $\\psi=\\arctan(\\ell\\omega/v)$，要求 $v\\ne0$ | 除纵向限速外还要 $\\lvert\\omega\\rvert\\le\\lvert v\\rvert/R_{\\min}$ |\n| 只前进汽车 | 还需 $v\\ge0$ | 只保留汽车区域的右半边 |\n\n汽车在 $v=0$ 时只能取 $\\omega=0$。简化模型还假定虚拟前轮转角能及时跟上指令。差速车没有这个转角状态，但前进和转弯要共用轮速额度。",
+     "answer": null
+    },
+    {
+     "label": "推导 · 先换坐标，再解两个标量方程",
+     "kind": "proof",
+     "anchor": "proof",
+     "html": "<p>令相机参考点 P 在车身坐标中固定为 <span data-tex=\"inline\">\\rho=(x_r,y_r)^T</span>。世界系位置 <span data-tex=\"inline\">p_P=p+R(\\phi)\\rho</span>。<span data-tex=\"inline\">\\rho</span> 不变，<span data-tex=\"inline\">R</span> 随航向变化，求导得到</p>\n<p><span data-tex=\"block\">\\dot p_P=R(\\phi)\n\\begin{bmatrix}v-y_r\\omega\\\\x_r\\omega\\end{bmatrix}.</span></p>\n<p>把期望的相机世界速度先转回当前车身系，记</p>\n<p><span data-tex=\"block\">\\begin{bmatrix}a\\\\b\\end{bmatrix}=R(-\\phi)\\dot p_P,\\qquad\n\\begin{bmatrix}a\\\\b\\end{bmatrix}\n=\\begin{bmatrix}1&amp;-y_r\\\\0&amp;x_r\\end{bmatrix}\n\\begin{bmatrix}v\\\\\\omega\\end{bmatrix}.</span></p>\n<p>矩阵的行列式为 <span data-tex=\"inline\">x_r</span>。若 <span data-tex=\"inline\">x_r\\ne0</span>，由第二行先求 <span data-tex=\"inline\">\\omega=b/x_r</span>，再用第一行求 <span data-tex=\"inline\">v=a+y_r b/x_r</span>。这就是式 13.21 的两步解法。<span data-tex=\"inline\">b</span> 的单位 m/s，除以 m 得 rad/s。前伸改成后伸时 <span data-tex=\"inline\">x_r</span> 变号，产生同一横向速度需要反向转动。</p>\n",
+     "text": "令相机参考点 P 在车身坐标中固定为 $\\rho=(x_r,y_r)^T$。世界系位置 $p_P=p+R(\\phi)\\rho$。$\\rho$ 不变，$R$ 随航向变化，求导得到\n\n$$\\dot p_P=R(\\phi)\n\\begin{bmatrix}v-y_r\\omega\\\\x_r\\omega\\end{bmatrix}.$$\n\n把期望的相机世界速度先转回当前车身系，记\n\n$$\\begin{bmatrix}a\\\\b\\end{bmatrix}=R(-\\phi)\\dot p_P,\\qquad\n\\begin{bmatrix}a\\\\b\\end{bmatrix}\n=\\begin{bmatrix}1&-y_r\\\\0&x_r\\end{bmatrix}\n\\begin{bmatrix}v\\\\\\omega\\end{bmatrix}.$$\n\n矩阵的行列式为 $x_r$。若 $x_r\\ne0$，由第二行先求 $\\omega=b/x_r$，再用第一行求 $v=a+y_r b/x_r$。这就是式 13.21 的两步解法。$b$ 的单位 m/s，除以 m 得 rad/s。前伸改成后伸时 $x_r$ 变号，产生同一横向速度需要反向转动。",
+     "answer": null
+    },
+    {
+     "label": "相机越靠近轴，车轮越吃力",
+     "kind": "read",
+     "anchor": "part2",
+     "html": "<p>取 <span data-tex=\"inline\">a=0,\\ b=0.1</span> m/s，<span data-tex=\"inline\">y_r=0</span>，差速车 <span data-tex=\"inline\">r=0.1</span> m、<span data-tex=\"inline\">d=0.2</span> m，轮速上限 4 rad/s。由于 <span data-tex=\"inline\">v=0</span>，两轮必须等速反转。</p>\n<table>\n<thead>\n<tr>\n<th>相机前伸量</th>\n<th align=\"right\">所需角速度 rad/s</th>\n<th>左右轮速 rad/s</th>\n<th>结果</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>0.20 m</td>\n<td align=\"right\">0.5</td>\n<td>−1，1</td>\n<td>可行</td>\n</tr>\n<tr>\n<td>0.05 m</td>\n<td align=\"right\">2</td>\n<td>−4，4</td>\n<td>刚好达到限速</td>\n</tr>\n<tr>\n<td>0.02 m</td>\n<td align=\"right\">5</td>\n<td>−10，10</td>\n<td>轮速不足</td>\n</tr>\n<tr>\n<td>0</td>\n<td align=\"right\">无有限解</td>\n<td>无</td>\n<td>所选点不能侧移</td>\n</tr>\n</tbody></table>\n<p>若 <span data-tex=\"inline\">x_r=0</span> 且 <span data-tex=\"inline\">b=0</span>，方程变成 <span data-tex=\"inline\">v-y_r\\omega=a</span>，存在多组候选速度，再由驱动条件筛选。奇异时要先判目标是否落在可达方向内，不能一概返回零速度。</p>\n",
+     "text": "取 $a=0,\\ b=0.1$ m/s，$y_r=0$，差速车 $r=0.1$ m、$d=0.2$ m，轮速上限 4 rad/s。由于 $v=0$，两轮必须等速反转。\n\n| 相机前伸量 | 所需角速度 rad/s | 左右轮速 rad/s | 结果 |\n|---|---:|---|---|\n| 0.20 m | 0.5 | −1，1 | 可行 |\n| 0.05 m | 2 | −4，4 | 刚好达到限速 |\n| 0.02 m | 5 | −10，10 | 轮速不足 |\n| 0 | 无有限解 | 无 | 所选点不能侧移 |\n\n若 $x_r=0$ 且 $b=0$，方程变成 $v-y_r\\omega=a$，存在多组候选速度，再由驱动条件筛选。奇异时要先判目标是否落在可达方向内，不能一概返回零速度。",
+     "answer": null
+    },
+    {
+     "label": "让点沿直线运动不等于车也走直线",
+     "kind": "read",
+     "anchor": "part3",
+     "html": "<p>相机前伸 0.2 m，车头朝东时向北的世界速度相当于车身左移。若保持 <span data-tex=\"inline\">v=0,\\omega=0.5</span> 不变，相机将沿圆弧运动。想让它持续沿世界 y 方向走直线，必须随航向重新计算 <span data-tex=\"inline\">a,b</span>。车头转至 90° 时，同一世界速度已对应 <span data-tex=\"inline\">a=0.1,b=0</span>，此刻需要前进而非继续转向。</p>\n<p>两个输入已用于指定点的两个速度分量，剩余的航向演化由当前位姿和这些输入决定。若再要求相机在向北平移的同时始终面向东，就与本例的第一拍指令冲突。汽车连第一拍的原地转向也无法完成。</p>\n",
+     "text": "相机前伸 0.2 m，车头朝东时向北的世界速度相当于车身左移。若保持 $v=0,\\omega=0.5$ 不变，相机将沿圆弧运动。想让它持续沿世界 y 方向走直线，必须随航向重新计算 $a,b$。车头转至 90° 时，同一世界速度已对应 $a=0.1,b=0$，此刻需要前进而非继续转向。\n\n两个输入已用于指定点的两个速度分量，剩余的航向演化由当前位姿和这些输入决定。若再要求相机在向北平移的同时始终面向东，就与本例的第一拍指令冲突。汽车连第一拍的原地转向也无法完成。",
+     "answer": null
+    },
+    {
+     "label": "自检 · 相机同时向左偏了 5 cm",
+     "kind": "quiz",
+     "anchor": "quiz",
+     "html": "<p>取 <span data-tex=\"inline\">x_r=0.2</span> m、<span data-tex=\"inline\">y_r=0.05</span> m，仍要在车身系得到 <span data-tex=\"inline\">(0,0.1)</span> m/s。轴心需要前进吗？差速轮速为多少？</p>\n",
+     "text": "取 $x_r=0.2$ m、$y_r=0.05$ m，仍要在车身系得到 $(0,0.1)$ m/s。轴心需要前进吗？差速轮速为多少？\n",
+     "answer": "<p><span data-tex=\"inline\">\\omega=0.1/0.2=0.5</span> rad/s。转动本身给相机 <span data-tex=\"inline\">-0.05\\times0.5=-0.025</span> m/s 的纵向速度，需轴心以 <span data-tex=\"inline\">v=0.025</span> m/s 前进抵消。左右轮速为 <span data-tex=\"inline\">-0.75</span> 与 <span data-tex=\"inline\">1.25</span> rad/s，均在限值内。</p>\n"
+    },
+    {
+     "label": "原书定位",
+     "kind": "source",
+     "anchor": "source",
+     "html": "<p>§13.3.1.4 书 528–529 / PDF 548–549。输入变换与式 13.19 在书 528，图 13.11–12、式 13.20–21 和奇异条件见书 529。偏置相机、轮速限值和世界直线跟踪对照为本站自编。</p>\n",
+     "text": "§13.3.1.4 书 528–529 / PDF 548–549。输入变换与式 13.19 在书 528，图 13.11–12、式 13.20–21 和奇异条件见书 529。偏置相机、轮速限值和世界直线跟踪对照为本站自编。",
+     "answer": null
+    }
+   ]
+  },
+  "13.3.2": {
+   "id": "13.3.2",
+   "links": [
+    [
+     "13.3.1.4",
+     "对照不同车的输入集合"
+    ],
+    [
+     "13.3",
+     "区分此刻的速度与一段时间后的位姿"
+    ]
+   ],
+   "k": "13",
+   "title": "能开到目标，为什么定点反馈仍会失败",
+   "question": "差速车明明可以先转、再走、再转回去，为什么不能像全向车那样，把完整位姿误差乘一个常数矩阵就停准？",
+   "intro": "<p>三段动作利用了车头朝向随时间变化这一点。定点反馈却要在每个当前位姿上立刻给出可执行的速度。差速车的轴心不能横移，直接朝目标拉的速度常常无法实现。即使采用更复杂的连续、时不变状态反馈，本节的标准无侧滑模型也不能据此把完整位姿渐近稳定到一个指定点。</p>\n",
+   "plain": "三段动作利用了车头朝向随时间变化这一点。定点反馈却要在每个当前位姿上立刻给出可执行的速度。差速车的轴心不能横移，直接朝目标拉的速度常常无法实现。即使采用更复杂的连续、时不变状态反馈，本节的标准无侧滑模型也不能据此把完整位姿渐近稳定到一个指定点。\n",
+   "parts": [
+    {
+     "label": "预备 · 先分清控制的是哪个输出",
+     "kind": "basic",
+     "anchor": "basic",
+     "html": "<p>给全向车一个位置和一个朝向，忽略限速，若轮速映射允许任意车身速度，可把所需的 <span data-tex=\"inline\">\\dot q</span> 当作虚拟输入，再换算到车轮。若只需差速车前方相机的二维位置，而且前伸量非零，§13.3.1.4 也给出了类似的输入变换。</p>\n<p>将待控制的量写作 <span data-tex=\"inline\">x</span>，目标平移到坐标原点，以上两类理想问题都可写成 <span data-tex=\"inline\">\\dot x=\\nu</span>。取 <span data-tex=\"inline\">\\nu=-kx</span>，<span data-tex=\"inline\">k&gt;0</span>、单位 s⁻¹，有 <span data-tex=\"inline\">x(t)=e^{-kt}x(0)</span>。但相机位置的两个分量收敛不等于底盘三个构型分量收敛。处理角度时还需要选定局部连续的角坐标。</p>\n",
+     "text": "给全向车一个位置和一个朝向，忽略限速，若轮速映射允许任意车身速度，可把所需的 $\\dot q$ 当作虚拟输入，再换算到车轮。若只需差速车前方相机的二维位置，而且前伸量非零，§13.3.1.4 也给出了类似的输入变换。\n\n将待控制的量写作 $x$，目标平移到坐标原点，以上两类理想问题都可写成 $\\dot x=\\nu$。取 $\\nu=-kx$，$k>0$、单位 s⁻¹，有 $x(t)=e^{-kt}x(0)$。但相机位置的两个分量收敛不等于底盘三个构型分量收敛。处理角度时还需要选定局部连续的角坐标。",
+     "answer": null
+    },
+    {
+     "label": "推导 · 把差速车在静止目标处线性化",
+     "kind": "proof",
+     "anchor": "proof",
+     "html": "<p>线性系统 <span data-tex=\"inline\">\\dot x=Ax+B\\nu</span> 的 Kalman 可控性矩阵为</p>\n<p><span data-tex=\"block\">\\mathcal C=[B\\ AB\\ A^2B\\ \\cdots\\ A^{n-1}B].</span></p>\n<p>若它的秩等于状态维数 <span data-tex=\"inline\">n</span>，可通过状态反馈配置闭环极点。单积分器有 <span data-tex=\"inline\">A=0</span>、<span data-tex=\"inline\">B=I</span>，光看第一块就已经满秩。输入数少于状态数并不自动意味着线性系统不可控，例如位置与速度组成的二阶积分器能用一个加速度输入控制两项状态。</p>\n<p>现在考察 <span data-tex=\"inline\">q=(\\phi,x,y)^T</span>，<span data-tex=\"inline\">u=(v,\\omega)^T</span>。无侧滑模型的右端是 <span data-tex=\"inline\">(\\omega,v\\cos\\phi,v\\sin\\phi)^T</span>。在原点静止时 <span data-tex=\"inline\">v=\\omega=0</span>，对状态求偏导的项都含 <span data-tex=\"inline\">v</span>，所以</p>\n<p><span data-tex=\"block\">A=0,\\qquad B=\n\\begin{bmatrix}0&amp;1\\\\1&amp;0\\\\0&amp;0\\end{bmatrix}.</span></p>\n<p>此时 <span data-tex=\"inline\">\\mathcal C=[B\\ 0\\ 0]</span> 只有秩 2。原模型中 <span data-tex=\"inline\">\\dot y=v\\sin\\phi\\approx v\\phi</span>，这个由前进和转向共同产生的二阶效应，在线性化中被舍去了。这解释了为什么一阶计算看不到侧移，也提醒我们不能从线性化秩不足直接推出非线性系统到不了侧方。</p>\n",
+     "text": "线性系统 $\\dot x=Ax+B\\nu$ 的 Kalman 可控性矩阵为\n\n$$\\mathcal C=[B\\ AB\\ A^2B\\ \\cdots\\ A^{n-1}B].$$\n\n若它的秩等于状态维数 $n$，可通过状态反馈配置闭环极点。单积分器有 $A=0$、$B=I$，光看第一块就已经满秩。输入数少于状态数并不自动意味着线性系统不可控，例如位置与速度组成的二阶积分器能用一个加速度输入控制两项状态。\n\n现在考察 $q=(\\phi,x,y)^T$，$u=(v,\\omega)^T$。无侧滑模型的右端是 $(\\omega,v\\cos\\phi,v\\sin\\phi)^T$。在原点静止时 $v=\\omega=0$，对状态求偏导的项都含 $v$，所以\n\n$$A=0,\\qquad B=\n\\begin{bmatrix}0&1\\\\1&0\\\\0&0\\end{bmatrix}.$$\n\n此时 $\\mathcal C=[B\\ 0\\ 0]$ 只有秩 2。原模型中 $\\dot y=v\\sin\\phi\\approx v\\phi$，这个由前进和转向共同产生的二阶效应，在线性化中被舍去了。这解释了为什么一阶计算看不到侧移，也提醒我们不能从线性化秩不足直接推出非线性系统到不了侧方。",
+     "answer": null
+    },
+    {
+     "label": "一个会原地停错的反馈",
+     "kind": "read",
+     "anchor": "part2",
+     "html": "<p>车头朝东，当前位置 <span data-tex=\"inline\">(0,0.1)</span> m，目标为原点、朝向仍为东。取比例系数 2 s⁻¹，理想全向反馈请求世界速度 <span data-tex=\"inline\">(0,-0.2)</span> m/s。若将它投到差速车可用的纵向，只得到 <span data-tex=\"inline\">v=0</span>。朝向误差也为零，独立的航向反馈给 <span data-tex=\"inline\">\\omega=0</span>。反复执行这条律，小车会一直停错 0.1 m。</p>\n<p>改为只控制前伸 0.2 m 的相机，让相机瞬时向南走 0.2 m/s。由 <span data-tex=\"inline\">\\omega=-0.2/0.2=-1</span> rad/s、<span data-tex=\"inline\">v=0</span> 可完成第一拍。相机开始接近目标时，车头已在转动。把输出改成一个点解决了不同的问题。</p>\n",
+     "text": "车头朝东，当前位置 $(0,0.1)$ m，目标为原点、朝向仍为东。取比例系数 2 s⁻¹，理想全向反馈请求世界速度 $(0,-0.2)$ m/s。若将它投到差速车可用的纵向，只得到 $v=0$。朝向误差也为零，独立的航向反馈给 $\\omega=0$。反复执行这条律，小车会一直停错 0.1 m。\n\n改为只控制前伸 0.2 m 的相机，让相机瞬时向南走 0.2 m/s。由 $\\omega=-0.2/0.2=-1$ rad/s、$v=0$ 可完成第一拍。相机开始接近目标时，车头已在转动。把输出改成一个点解决了不同的问题。",
+     "answer": null
+    },
+    {
+     "label": "定理 13.1 的结论该用到哪里",
+     "kind": "read",
+     "anchor": "part3",
+     "html": "<p>上面的失败例只排除了那一条简单控制律。书 531 页的定理对本章标准模型给出更强的限制。该模型无漂移，输入矩阵在目标附近恒为秩 2，状态维数为 3。不存在连续、时不变、只按当前构型给出指令的反馈，使完整位姿原点成为渐近稳定平衡点。</p>\n<p>一个直观检查是把车头限制在正东方向附近。若车身在此邻域的瞬时世界 x 速度为零，因 <span data-tex=\"inline\">\\cos\\phi</span> 不为零，必有 <span data-tex=\"inline\">v=0</span>，世界 y 速度也只能为零。所以任意小的纯侧向速度都缺失。这个观察说明本车型受限的几何原因，不能代替对一般非线性系统的证明。</p>\n<p>规划一串开环动作、采用随时间变化的反馈、引入分阶段切换、跟踪非静止参考，均改变了上述问题的条件。它们仍应各自检查收敛性、切换条件和输入限制。§13.3.2.1 与 §13.3.2.2 将讨论给定时间和空间范围时能否到达附近构型。</p>\n",
+     "text": "上面的失败例只排除了那一条简单控制律。书 531 页的定理对本章标准模型给出更强的限制。该模型无漂移，输入矩阵在目标附近恒为秩 2，状态维数为 3。不存在连续、时不变、只按当前构型给出指令的反馈，使完整位姿原点成为渐近稳定平衡点。\n\n一个直观检查是把车头限制在正东方向附近。若车身在此邻域的瞬时世界 x 速度为零，因 $\\cos\\phi$ 不为零，必有 $v=0$，世界 y 速度也只能为零。所以任意小的纯侧向速度都缺失。这个观察说明本车型受限的几何原因，不能代替对一般非线性系统的证明。\n\n规划一串开环动作、采用随时间变化的反馈、引入分阶段切换、跟踪非静止参考，均改变了上述问题的条件。它们仍应各自检查收敛性、切换条件和输入限制。§13.3.2.1 与 §13.3.2.2 将讨论给定时间和空间范围时能否到达附近构型。",
+     "answer": null
+    },
+    {
+     "label": "自检 · 车在前进时漏掉的那项还在吗",
+     "kind": "quiz",
+     "anchor": "quiz",
+     "html": "<p>以常值 <span data-tex=\"inline\">v_d=0.3</span> m/s 沿世界 x 直线前进，参考航向为零。若 <span data-tex=\"inline\">\\delta\\phi=0.1</span> rad 且速度未变，横向速度误差约是多少？能直接套用静止定点的线性化矩阵吗？</p>\n",
+     "text": "以常值 $v_d=0.3$ m/s 沿世界 x 直线前进，参考航向为零。若 $\\delta\\phi=0.1$ rad 且速度未变，横向速度误差约是多少？能直接套用静止定点的线性化矩阵吗？\n",
+     "answer": "<p><span data-tex=\"inline\">\\delta\\dot y\\approx v_d\\delta\\phi=0.03</span> m/s。精确值为 <span data-tex=\"inline\">0.3\\sin0.1\\approx0.02995</span> m/s。这时前进速度本身非零，角度偏差对横向速度已有一阶影响，静止状态的 <span data-tex=\"inline\">A=0</span> 不再适用。</p>\n"
+    },
+    {
+     "label": "原书定位",
+     "kind": "source",
+     "anchor": "source",
+     "html": "<p>§13.3.2 书 530–531 / PDF 550–551。式 13.22–24、Kalman 秩与虚拟输入在书 530，定理 13.1 和适用车型在书 531。静止线性化、投影失败与运动中一阶效应为本站推导。</p>\n",
+     "text": "§13.3.2 书 530–531 / PDF 550–551。式 13.22–24、Kalman 秩与虚拟输入在书 530，定理 13.1 和适用车型在书 531。静止线性化、投影失败与运动中一阶效应为本站推导。",
+     "answer": null
+    }
+   ]
+  },
+  "13.3.2.1": {
+   "id": "13.3.2.1",
+   "links": [
+    [
+     "13.3.2",
+     "给定时限与起点邻域"
+    ],
+    [
+     "13.3.1.3",
+     "辨认能否倒车"
+    ]
+   ],
+   "fig": "localReach",
+   "k": "13",
+   "title": "短时间能动起来，和能向四周挪开有何不同",
+   "question": "一台只能向正方向走的滑台，在任意短的时间内都能到达一小段区间，为什么还不能叫小时间局部可控？",
+   "intro": "<p>因为起点始终在这段区间的左端。区间有长度，说明确实能到达一批新位置。可是起点左侧再近的位置也无法到达。小时间局部可控还要求可达集合把起点包在内部，这个额外条件排除了只有单向运动的滑台。</p>\n",
+   "plain": "因为起点始终在这段区间的左端。区间有长度，说明确实能到达一批新位置。可是起点左侧再近的位置也无法到达。小时间局部可控还要求可达集合把起点包在内部，这个额外条件排除了只有单向运动的滑台。\n",
+   "parts": [
+    {
+     "label": "预备 · 两道限制都要写出来",
+     "kind": "basic",
+     "anchor": "basic",
+     "html": "<p>初始构型为 <span data-tex=\"inline\">q</span>，给一段时间 <span data-tex=\"inline\">T&gt;0</span>，再选包含起点为内点的邻域 <span data-tex=\"inline\">W</span>。记 <span data-tex=\"inline\">\\mathcal R^W(q,T)</span> 为恰好在 T 时刻能到达、且从头到尾没有离开 W 的终点集合。若允许提前抵达，就取</p>\n<p><span data-tex=\"block\">\\mathcal R^W(q,\\le T)=\\bigcup_{0\\le t\\le T}\\mathcal R^W(q,t).</span></p>\n<p>若车能在任意位置停下等待，这两种集合可相同。若设备必须保持非零前进速度，就不能把早到自动视为在 T 时刻仍停在那里。W 约束整条轨迹，驶出边界转一圈再回来也不合要求。</p>\n",
+     "text": "初始构型为 $q$，给一段时间 $T>0$，再选包含起点为内点的邻域 $W$。记 $\\mathcal R^W(q,T)$ 为恰好在 T 时刻能到达、且从头到尾没有离开 W 的终点集合。若允许提前抵达，就取\n\n$$\\mathcal R^W(q,\\le T)=\\bigcup_{0\\le t\\le T}\\mathcal R^W(q,t).$$\n\n若车能在任意位置停下等待，这两种集合可相同。若设备必须保持非零前进速度，就不能把早到自动视为在 T 时刻仍停在那里。W 约束整条轨迹，驶出边界转一圈再回来也不合要求。",
+     "answer": null
+    },
+    {
+     "label": "推导 · 把两个滑台的可达区间画出来",
+     "kind": "proof",
+     "anchor": "proof",
+     "html": "<p>令初始位置为 0，窗口 <span data-tex=\"inline\">W=[-0.4,0.4]</span> m，速度上限为 1 m/s。单向滑台满足 <span data-tex=\"inline\">\\dot x=u,\\ 0\\le u\\le1</span>。积分得到 <span data-tex=\"inline\">0\\le x(t)\\le t</span>，其中时间以 s、位置以 m 取数值。对任何不超出这些界限的位置，都可选相应的常速度直达，运动中也不会离开窗口。因此</p>\n<p><span data-tex=\"block\">\\mathcal R_+^W(0,\\le T)=[0,h],\\qquad h=\\min(T,0.4)</span></p>\n<p>按上述单位计算。若滑台能反向，控制区间改成 <span data-tex=\"inline\">[-1,1]</span> m/s，则有 <span data-tex=\"inline\">\\mathcal R_\\pm^W(0,\\le T)=[-h,h]</span>。</p>\n<table>\n<thead>\n<tr>\n<th>时间</th>\n<th>单向可达 m</th>\n<th>双向可达 m</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>0.05 s</td>\n<td><span data-tex=\"inline\">[0,0.05]</span></td>\n<td><span data-tex=\"inline\">[-0.05,0.05]</span></td>\n</tr>\n<tr>\n<td>0.25 s</td>\n<td><span data-tex=\"inline\">[0,0.25]</span></td>\n<td><span data-tex=\"inline\">[-0.25,0.25]</span></td>\n</tr>\n<tr>\n<td>1 s</td>\n<td><span data-tex=\"inline\">[0,0.4]</span></td>\n<td><span data-tex=\"inline\">[-0.4,0.4]</span></td>\n</tr>\n</tbody></table>\n<p>两个集合在每个正时间都有非空内部。只有第二个含有围绕零点的一整段小区间。即便换成任意更小的邻域，它也总包含某个围绕零点的短区间，可用同样的证明。</p>\n",
+     "text": "令初始位置为 0，窗口 $W=[-0.4,0.4]$ m，速度上限为 1 m/s。单向滑台满足 $\\dot x=u,\\ 0\\le u\\le1$。积分得到 $0\\le x(t)\\le t$，其中时间以 s、位置以 m 取数值。对任何不超出这些界限的位置，都可选相应的常速度直达，运动中也不会离开窗口。因此\n\n$$\\mathcal R_+^W(0,\\le T)=[0,h],\\qquad h=\\min(T,0.4)$$\n\n按上述单位计算。若滑台能反向，控制区间改成 $[-1,1]$ m/s，则有 $\\mathcal R_\\pm^W(0,\\le T)=[-h,h]$。\n\n| 时间 | 单向可达 m | 双向可达 m |\n|---|---|---|\n| 0.05 s | $[0,0.05]$ | $[-0.05,0.05]$ |\n| 0.25 s | $[0,0.25]$ | $[-0.25,0.25]$ |\n| 1 s | $[0,0.4]$ | $[-0.4,0.4]$ |\n\n两个集合在每个正时间都有非空内部。只有第二个含有围绕零点的一整段小区间。即便换成任意更小的邻域，它也总包含某个围绕零点的短区间，可用同样的证明。",
+     "answer": null
+    },
+    {
+     "label": "三种可达性问题",
+     "kind": "read",
+     "anchor": "part2",
+     "html": "<ul>\n<li><strong>从 q 可控。</strong> 每个目标构型都有一段有限时间的可行控制将系统送到那里，所需时间和绕行空间可随目标而变。</li>\n<li><strong>小时间局部可达 STLA。</strong> 对任意正时间上限和任意起点邻域，受限可达集合在构型空间中有非空内部。一维需要有长度，二维需要有面积的内部，三维则不能只铺在一张曲面上。</li>\n<li><strong>小时间局部可控 STLC。</strong> 在同样的任意时间和空间限制下，可达集合还必须包含起点的一个邻域。这个邻域可以随着时间缩短而迅速缩小。</li>\n</ul>\n<p>STLC 蕴含 STLA。只按终点距离画一个圆、在一个固定时长下找到几条成功路径，都不足以证明带有“任意”量词的性质。</p>\n",
+     "text": "- **从 q 可控。** 每个目标构型都有一段有限时间的可行控制将系统送到那里，所需时间和绕行空间可随目标而变。\n- **小时间局部可达 STLA。** 对任意正时间上限和任意起点邻域，受限可达集合在构型空间中有非空内部。一维需要有长度，二维需要有面积的内部，三维则不能只铺在一张曲面上。\n- **小时间局部可控 STLC。** 在同样的任意时间和空间限制下，可达集合还必须包含起点的一个邻域。这个邻域可以随着时间缩短而迅速缩小。\n\nSTLC 蕴含 STLA。只按终点距离画一个圆、在一个固定时长下找到几条成功路径，都不足以证明带有“任意”量词的性质。",
+     "answer": null
+    },
+    {
+     "label": "汽车能绕到身后，为何还缺 STLC",
+     "kind": "read",
+     "anchor": "part3",
+     "html": "<p>在无障碍平面，前进型汽车和可倒车汽车都能通过不同组合的弧线与直线到达任意车身位姿。现在把起始航向取为零，选 W 使 <span data-tex=\"inline\">|\\phi|&lt;\\pi/4</span>。只准前进时 <span data-tex=\"inline\">\\dot x=v\\cos\\phi\\ge0</span>，连起点后方 1 mm 都到不了。缺少的是围绕起点的完整邻域。</p>\n<p>该车仍有 STLA，满维性由下一节的控制方向与李括号检验给出。可倒车的简化汽车则有 STLC。在障碍及其边界均视为禁区、自由构型空间开放时，若一条路径上各点都具有这种局部机动能力，就可以沿路径连接小邻域。结论限于同一自由空间连通分支，还要在构型空间中考虑车身形状与航向。</p>\n",
+     "text": "在无障碍平面，前进型汽车和可倒车汽车都能通过不同组合的弧线与直线到达任意车身位姿。现在把起始航向取为零，选 W 使 $|\\phi|<\\pi/4$。只准前进时 $\\dot x=v\\cos\\phi\\ge0$，连起点后方 1 mm 都到不了。缺少的是围绕起点的完整邻域。\n\n该车仍有 STLA，满维性由下一节的控制方向与李括号检验给出。可倒车的简化汽车则有 STLC。在障碍及其边界均视为禁区、自由构型空间开放时，若一条路径上各点都具有这种局部机动能力，就可以沿路径连接小邻域。结论限于同一自由空间连通分支，还要在构型空间中考虑车身形状与航向。",
+     "answer": null
+    },
+    {
+     "label": "自检 · 两个单向电机是否能补足双向能力",
+     "kind": "quiz",
+     "anchor": "quiz",
+     "html": "<p>平面滑台满足 <span data-tex=\"inline\">\\dot x=u,\\ \\dot y=v</span>，两输入分别落在 <span data-tex=\"inline\">[0,1]</span> m/s。从原点开始，在足够大的窗口里给 0.1 s。它是 STLA 还是 STLC？</p>\n",
+     "text": "平面滑台满足 $\\dot x=u,\\ \\dot y=v$，两输入分别落在 $[0,1]$ m/s。从原点开始，在足够大的窗口里给 0.1 s。它是 STLA 还是 STLC？\n",
+     "answer": "<p>可达集合是 <span data-tex=\"inline\">[0,0.1]\\times[0,0.1]</span> m 的方块，两轴可独立取常速度。缩短时间或缩小邻域后仍可得到更小的正面积方块，所以是 STLA。原点始终位于角上，任意含负 x 或负 y 的目标都无法到达，故没有 STLC。</p>\n"
+    },
+    {
+     "label": "原书定位",
+     "kind": "source",
+     "anchor": "source",
+     "html": "<p>§13.3.2.1 书 531–532 / PDF 551–552。定义 13.2–3 在书 531，图 13.13 及汽车、障碍讨论在书 532。一维和二维滑台、时间窗及航向不等式为本站自编。</p>\n",
+     "text": "§13.3.2.1 书 531–532 / PDF 551–552。定义 13.2–3 在书 531，图 13.13 及汽车、障碍讨论在书 532。一维和二维滑台、时间窗及航向不等式为本站自编。",
+     "answer": null
+    }
+   ]
+  },
+  "13.3.2.2": {
+   "id": "13.3.2.2",
+   "links": [
+    [
+     "13.3.2.1",
+     "比较可达集和小时间可控性"
+    ],
+    [
+     "3.3.2",
+     "识别平移与转动的次序效应"
+    ]
+   ],
+   "fig": "bracketLoop",
+   "k": "13",
+   "title": "李括号怎样找出车的侧移方向",
+   "question": "前进、左转、倒退、转回，看上去两两抵消，为什么车最后会向右挪近 1 cm？",
+   "intro": "<p>前进和倒退时车头指向不同。先前进 0.1 m，再原地左转 0.1 rad，然后倒退 0.1 m 并恢复朝向，最后向右约 9.983 mm，向前只剩约 0.500 mm。李括号提取的就是动作次序改变带来的最低阶净位移方向。</p>\n",
+   "plain": "前进和倒退时车头指向不同。先前进 0.1 m，再原地左转 0.1 rad，然后倒退 0.1 m 并恢复朝向，最后向右约 9.983 mm，向前只剩约 0.500 mm。李括号提取的就是动作次序改变带来的最低阶净位移方向。\n",
+   "parts": [
+    {
+     "label": "预备 · 先用几何证明这次侧移",
+     "kind": "basic",
+     "anchor": "basic",
+     "html": "<p>取车头初始沿世界 x 正向，y 正向在左。用可原地转向且可倒车的理想底盘，设前进量为 <span data-tex=\"inline\">h</span> m，左转角为 <span data-tex=\"inline\">\\epsilon</span> rad。倒行时世界位移为 <span data-tex=\"inline\">(-h\\cos\\epsilon,-h\\sin\\epsilon)</span>，原地转动不改变轴心位置。四步合成后</p>\n<p><span data-tex=\"block\">\\Delta\\phi=0,\\qquad\n\\Delta x=h(1-\\cos\\epsilon),\\qquad\n\\Delta y=-h\\sin\\epsilon.</span></p>\n<p>对 <span data-tex=\"inline\">h=0.1</span>、<span data-tex=\"inline\">\\epsilon=0.1</span>，得 <span data-tex=\"inline\">(0.00049958,-0.00998334)</span> m。小角近似为 <span data-tex=\"inline\">\\Delta x\\approx h\\epsilon^2/2</span>、<span data-tex=\"inline\">\\Delta y\\approx-h\\epsilon</span>。若长度和角度都减半，前向残差降到约 0.0625 mm，侧移约为 2.499 mm。两者分别约为原来的八分之一、四分之一。该动作每个时刻都没有侧滑。</p>\n",
+     "text": "取车头初始沿世界 x 正向，y 正向在左。用可原地转向且可倒车的理想底盘，设前进量为 $h$ m，左转角为 $\\epsilon$ rad。倒行时世界位移为 $(-h\\cos\\epsilon,-h\\sin\\epsilon)$，原地转动不改变轴心位置。四步合成后\n\n$$\\Delta\\phi=0,\\qquad\n\\Delta x=h(1-\\cos\\epsilon),\\qquad\n\\Delta y=-h\\sin\\epsilon.$$\n\n对 $h=0.1$、$\\epsilon=0.1$，得 $(0.00049958,-0.00998334)$ m。小角近似为 $\\Delta x\\approx h\\epsilon^2/2$、$\\Delta y\\approx-h\\epsilon$。若长度和角度都减半，前向残差降到约 0.0625 mm，侧移约为 2.499 mm。两者分别约为原来的八分之一、四分之一。该动作每个时刻都没有侧滑。",
+     "answer": null
+    },
+    {
+     "label": "推导 · 换序后只剩哪一个二阶项",
+     "kind": "proof",
+     "anchor": "proof",
+     "html": "<p>对无漂移控制系统 <span data-tex=\"inline\">\\dot q=\\sum_i g_i(q)u_i</span>，让第 i 列以单位输入工作一小段时间 <span data-tex=\"inline\">\\delta</span>，其余输入置零。记得到的状态为 <span data-tex=\"inline\">\\Phi_i^\\delta(q)</span>。沿向量场求导，<span data-tex=\"inline\">\\dot q=g_i(q)</span>，<span data-tex=\"inline\">\\ddot q=Dg_i(q)g_i(q)</span>。用二阶展开得</p>\n<p><span data-tex=\"block\">\\Phi_i^\\delta(q)=q+\\delta g_i+\\tfrac12\\delta^2Dg_i g_i+O(\\delta^3).</span></p>\n<p>接着走第 j 列，第二步所见的起点已改变。于是 <span data-tex=\"inline\">g_j(\\Phi_i^\\delta(q))=g_j(q)+\\delta Dg_j g_i+O(\\delta^2)</span>。代回前式，</p>\n<p><span data-tex=\"block\">\\begin{aligned}\n\\Phi_j^\\delta(\\Phi_i^\\delta(q))={}&amp;q+\\delta(g_i+g_j)\\\\\n&amp;+\\delta^2\\left(\\tfrac12Dg_i g_i+Dg_j g_i+\\tfrac12Dg_j g_j\\right)+O(\\delta^3).\n\\end{aligned}</span></p>\n<p>把 i、j 顺序交换再相减，一阶项和两项自身导数抵消。按定义 13.4，</p>\n<p><span data-tex=\"block\">[g_i,g_j]=Dg_j g_i-Dg_i g_j.</span></p>\n<p>两种顺序的终点差为 <span data-tex=\"inline\">\\delta^2[g_i,g_j]+O(\\delta^3)</span>。若反向控制可用，依次执行 <span data-tex=\"inline\">g_i,g_j,-g_i,-g_j</span> 也产生同样的二阶主项。这里的 <span data-tex=\"inline\">\\delta</span> 是短时间，物理位移和角度还要分别乘各段的速度幅值。前面的 <span data-tex=\"inline\">h</span> 和 <span data-tex=\"inline\">\\epsilon</span> 不必数值相同。</p>\n",
+     "text": "对无漂移控制系统 $\\dot q=\\sum_i g_i(q)u_i$，让第 i 列以单位输入工作一小段时间 $\\delta$，其余输入置零。记得到的状态为 $\\Phi_i^\\delta(q)$。沿向量场求导，$\\dot q=g_i(q)$，$\\ddot q=Dg_i(q)g_i(q)$。用二阶展开得\n\n$$\\Phi_i^\\delta(q)=q+\\delta g_i+\\tfrac12\\delta^2Dg_i g_i+O(\\delta^3).$$\n\n接着走第 j 列，第二步所见的起点已改变。于是 $g_j(\\Phi_i^\\delta(q))=g_j(q)+\\delta Dg_j g_i+O(\\delta^2)$。代回前式，\n\n$$\\begin{aligned}\n\\Phi_j^\\delta(\\Phi_i^\\delta(q))={}&q+\\delta(g_i+g_j)\\\\\n&+\\delta^2\\left(\\tfrac12Dg_i g_i+Dg_j g_i+\\tfrac12Dg_j g_j\\right)+O(\\delta^3).\n\\end{aligned}$$\n\n把 i、j 顺序交换再相减，一阶项和两项自身导数抵消。按定义 13.4，\n\n$$[g_i,g_j]=Dg_j g_i-Dg_i g_j.$$\n\n两种顺序的终点差为 $\\delta^2[g_i,g_j]+O(\\delta^3)$。若反向控制可用，依次执行 $g_i,g_j,-g_i,-g_j$ 也产生同样的二阶主项。这里的 $\\delta$ 是短时间，物理位移和角度还要分别乘各段的速度幅值。前面的 $h$ 和 $\\epsilon$ 不必数值相同。",
+     "answer": null
+    },
+    {
+     "label": "在车身构型上逐列算出方向",
+     "kind": "read",
+     "anchor": "part2",
+     "html": "<p>按 <span data-tex=\"inline\">q=(\\phi,x,y)^T</span> 排序，单位前进与单位转向的向量场分别为</p>\n<p><span data-tex=\"block\">g_1=(0,\\cos\\phi,\\sin\\phi)^T,\\qquad g_2=(1,0,0)^T.</span></p>\n<p><span data-tex=\"inline\">g_2</span> 是常向量，故 <span data-tex=\"inline\">Dg_2g_1=0</span>。<span data-tex=\"inline\">Dg_1g_2</span> 取出 <span data-tex=\"inline\">g_1</span> 对第一坐标的导数，等于 <span data-tex=\"inline\">(0,-\\sin\\phi,\\cos\\phi)^T</span>。因此</p>\n<p><span data-tex=\"block\">g_3=[g_1,g_2]=(0,\\sin\\phi,-\\cos\\phi)^T.</span></p>\n<p>航向为零时，<span data-tex=\"inline\">g_3</span> 指向负 y，与四步几何验算一致。换成先转、再前进、再反向转、再倒退，二阶方向会反号。把三列排在一起，</p>\n<p><span data-tex=\"block\">\\det\\begin{bmatrix}\n0&amp;1&amp;0\\\\\n\\cos\\phi&amp;0&amp;\\sin\\phi\\\\\n\\sin\\phi&amp;0&amp;-\\cos\\phi\n\\end{bmatrix}=\\cos^2\\phi+\\sin^2\\phi=1.</span></p>\n<p>这三列在所有构型都独立。第三列来自一串动作，不能当作瞬时新增的侧移电机。</p>\n",
+     "text": "按 $q=(\\phi,x,y)^T$ 排序，单位前进与单位转向的向量场分别为\n\n$$g_1=(0,\\cos\\phi,\\sin\\phi)^T,\\qquad g_2=(1,0,0)^T.$$\n\n$g_2$ 是常向量，故 $Dg_2g_1=0$。$Dg_1g_2$ 取出 $g_1$ 对第一坐标的导数，等于 $(0,-\\sin\\phi,\\cos\\phi)^T$。因此\n\n$$g_3=[g_1,g_2]=(0,\\sin\\phi,-\\cos\\phi)^T.$$\n\n航向为零时，$g_3$ 指向负 y，与四步几何验算一致。换成先转、再前进、再反向转、再倒退，二阶方向会反号。把三列排在一起，\n\n$$\\det\\begin{bmatrix}\n0&1&0\\\\\n\\cos\\phi&0&\\sin\\phi\\\\\n\\sin\\phi&0&-\\cos\\phi\n\\end{bmatrix}=\\cos^2\\phi+\\sin^2\\phi=1.$$\n\n这三列在所有构型都独立。第三列来自一串动作，不能当作瞬时新增的侧移电机。",
+     "answer": null
+    },
+    {
+     "label": "从满秩到 STLA、STLC 还差输入集合",
+     "kind": "read",
+     "anchor": "part3",
+     "html": "<p>把原始向量场和各阶嵌套括号的线性张成称为它们生成的李代数。控制集记作 U。按定理 13.7，在本章的光滑无漂移模型中，若这些方向在当前构型张成整个状态空间，并且 U 的普通线性张成覆盖全部输入方向，就能推出小时间局部可达。若 U 的<strong>非负组合</strong>也覆盖整个输入空间，还能推出小时间局部可控。</p>\n<p>独轮和差速车的控制区域包含原点附近的输入。可倒车汽车不能直接原地转，但它允许一对相反速度、不同曲率的短弧。例如取可行的 <span data-tex=\"inline\">(v_0,\\omega_0)</span> 和 <span data-tex=\"inline\">(-v_0,\\omega_0)</span>，相加得到 <span data-tex=\"inline\">(0,2\\omega_0)</span>，反向转动也能同样组合。这里相加说明正张成，实际执行仍要按时间切换可行输入。只前进汽车的控制集普通张成满维，非负组合的第一项却不能为负。结合 §13.3.2.1 的后方反例，可判它有 STLA 而没有 STLC。</p>\n<p>若二阶还不满秩，可以继续计算 <span data-tex=\"inline\">[g_i,[g_j,g_k]]</span> 等。自括号为零，交换顺序变号，三个循环嵌套项之和为零，即 Jacobi 恒等式。可用这些关系减少重复计算。达到满秩可以结束，某一构型上某一阶暂未发现新方向，一般还不足以断言永远不会增加。原书脚注另讨论正则情形。</p>\n",
+     "text": "把原始向量场和各阶嵌套括号的线性张成称为它们生成的李代数。控制集记作 U。按定理 13.7，在本章的光滑无漂移模型中，若这些方向在当前构型张成整个状态空间，并且 U 的普通线性张成覆盖全部输入方向，就能推出小时间局部可达。若 U 的**非负组合**也覆盖整个输入空间，还能推出小时间局部可控。\n\n独轮和差速车的控制区域包含原点附近的输入。可倒车汽车不能直接原地转，但它允许一对相反速度、不同曲率的短弧。例如取可行的 $(v_0,\\omega_0)$ 和 $(-v_0,\\omega_0)$，相加得到 $(0,2\\omega_0)$，反向转动也能同样组合。这里相加说明正张成，实际执行仍要按时间切换可行输入。只前进汽车的控制集普通张成满维，非负组合的第一项却不能为负。结合 §13.3.2.1 的后方反例，可判它有 STLA 而没有 STLC。\n\n若二阶还不满秩，可以继续计算 $[g_i,[g_j,g_k]]$ 等。自括号为零，交换顺序变号，三个循环嵌套项之和为零，即 Jacobi 恒等式。可用这些关系减少重复计算。达到满秩可以结束，某一构型上某一阶暂未发现新方向，一般还不足以断言永远不会增加。原书脚注另讨论正则情形。",
+     "answer": null
+    },
+    {
+     "label": "保留车轮滚角后，答案怎样改变",
+     "kind": "read",
+     "anchor": "part4",
+     "html": "<p>独轮状态扩成 <span data-tex=\"inline\">(\\phi,x,y,\\theta)^T</span>。取 <span data-tex=\"inline\">g_1=(0,r\\cos\\phi,r\\sin\\phi,1)^T</span>、<span data-tex=\"inline\">g_2=(1,0,0,0)^T</span>，则</p>\n<p><span data-tex=\"block\">g_3=[g_1,g_2]=(0,r\\sin\\phi,-r\\cos\\phi,0)^T,</span>\n<span data-tex=\"block\">g_4=[g_2,g_3]=(0,r\\cos\\phi,r\\sin\\phi,0)^T.</span></p>\n<p>第四列代表可合成的纵向净运动，滚角净变化为零。它与第一列之差提供独立的滚角方向。四列行列式为 <span data-tex=\"inline\">-r^2</span>，<span data-tex=\"inline\">r&gt;0</span> 时完整四维状态仍可局部操纵。</p>\n<p>差速车若保留左右滚角，连续角坐标中却有</p>\n<p><span data-tex=\"block\">\\frac{d}{dt}\\left(\\phi-\\frac{r}{2d}(\\theta_R-\\theta_L)\\right)=0.</span></p>\n<p>所以五维状态中有一个不可越过的等值条件。取单位前进和转向的两列，它们的滚角分量分别为 <span data-tex=\"inline\">(1,1)/r</span> 和 <span data-tex=\"inline\">(-d,d)/r</span>，都是常数。二阶括号给出纯侧移，再与转向场取括号得到不改变滚角的纯纵移，合计四个独立方向。完整五维状态没有满维可达集，三维车身却仍可侧方停车。是否保留轮角，直接改变了所问的可控性。</p>\n",
+     "text": "独轮状态扩成 $(\\phi,x,y,\\theta)^T$。取 $g_1=(0,r\\cos\\phi,r\\sin\\phi,1)^T$、$g_2=(1,0,0,0)^T$，则\n\n$$g_3=[g_1,g_2]=(0,r\\sin\\phi,-r\\cos\\phi,0)^T,$$\n$$g_4=[g_2,g_3]=(0,r\\cos\\phi,r\\sin\\phi,0)^T.$$\n\n第四列代表可合成的纵向净运动，滚角净变化为零。它与第一列之差提供独立的滚角方向。四列行列式为 $-r^2$，$r>0$ 时完整四维状态仍可局部操纵。\n\n差速车若保留左右滚角，连续角坐标中却有\n\n$$\\frac{d}{dt}\\left(\\phi-\\frac{r}{2d}(\\theta_R-\\theta_L)\\right)=0.$$\n\n所以五维状态中有一个不可越过的等值条件。取单位前进和转向的两列，它们的滚角分量分别为 $(1,1)/r$ 和 $(-d,d)/r$，都是常数。二阶括号给出纯侧移，再与转向场取括号得到不改变滚角的纯纵移，合计四个独立方向。完整五维状态没有满维可达集，三维车身却仍可侧方停车。是否保留轮角，直接改变了所问的可控性。",
+     "answer": null
+    },
+    {
+     "label": "自检 · 交换先后次序",
+     "kind": "quiz",
+     "anchor": "quiz",
+     "html": "<p>从朝东开始，先原地左转 0.1 rad，再前进 0.1 m，右转恢复初始朝向，再倒退 0.1 m。与开头四步的终点有何关系？普通汽车能直接执行吗？</p>\n",
+     "text": "从朝东开始，先原地左转 0.1 rad，再前进 0.1 m，右转恢复初始朝向，再倒退 0.1 m。与开头四步的终点有何关系？普通汽车能直接执行吗？\n",
+     "answer": "<p>前进位移为 <span data-tex=\"inline\">(h\\cos\\epsilon,h\\sin\\epsilon)</span>，最后倒退 <span data-tex=\"inline\">(-h,0)</span>，合成 <span data-tex=\"inline\">(-0.500,9.983)</span> mm，按显示精度恰与开头相反。普通汽车有限转角时不能原地转向，需要改用受曲率限制的弧段来合成局部动作。</p>\n"
+    },
+    {
+     "label": "原书定位",
+     "kind": "source",
+     "anchor": "source",
+     "html": "<p>§13.3.2.2 书 533–539 / PDF 553–559。式 13.25–28 与定义 13.4 见书 533–534。例 13.5、图 13.14、定义 13.6 和定理 13.7 在书 535–537。例 13.8–10 在书 537–539。四步精确位移、控制组合和完整滚角复核为本站推导。</p>\n",
+     "text": "§13.3.2.2 书 533–539 / PDF 553–559。式 13.25–28 与定义 13.4 见书 533–534。例 13.5、图 13.14、定义 13.6 和定理 13.7 在书 535–537。例 13.8–10 在书 537–539。四步精确位移、控制组合和完整滚角复核为本站推导。",
+     "answer": null
+    }
+   ]
+  },
+  "13.3.3": {
+   "id": "13.3.3",
+   "links": [
+    [
+     "13.3.1.4",
+     "先检查连接曲线是否可执行"
+    ],
+    [
+     "10.1",
+     "理解自由空间的构造"
+    ]
+   ],
+   "k": "13",
+   "title": "车走的路最短，为什么到达却更慢",
+   "question": "差速车可以原地转身。若让它先朝向目标、走直线、再转到要求的朝向，这一定是最快的方案吗？",
+   "intro": "<p>轴心走过的路程已经最短，因为两次原地转向都没有移动轴心。但转向需要时间。若倒车可以省掉一大段转角，多走一点路也可能更快到达。规划前必须决定比较的是轴心路程、完成时间，还是含换向代价的任务成本。</p>\n",
+   "plain": "轴心走过的路程已经最短，因为两次原地转向都没有移动轴心。但转向需要时间。若倒车可以省掉一大段转角，多走一点路也可能更快到达。规划前必须决定比较的是轴心路程、完成时间，还是含换向代价的任务成本。\n",
+   "parts": [
+    {
+     "label": "预备 · 起点与终点都带有航向",
+     "kind": "basic",
+     "anchor": "basic",
+     "html": "<p>记车身构型 <span data-tex=\"inline\">q=(\\phi,x,y)^T</span>。起点与终点各有一个位置和一个规定的航向。运动学为 <span data-tex=\"inline\">\\dot x=v\\cos\\phi,\\dot y=v\\sin\\phi,\\dot\\phi=\\omega</span>。纵向速度 <span data-tex=\"inline\">v</span> 的正负表示前进或后退。用 m、s、rad 作为单位。</p>\n<p>非完整约束说明一条几何连线未必直接可走。差速车可以原地转，汽车转向要有行进距离。只准前进的汽车还不能直接沿原路倒回。为了有可比性，每个候选动作都应满足同一个输入集合和同一对端点位姿。</p>\n",
+     "text": "记车身构型 $q=(\\phi,x,y)^T$。起点与终点各有一个位置和一个规定的航向。运动学为 $\\dot x=v\\cos\\phi,\\dot y=v\\sin\\phi,\\dot\\phi=\\omega$。纵向速度 $v$ 的正负表示前进或后退。用 m、s、rad 作为单位。\n\n非完整约束说明一条几何连线未必直接可走。差速车可以原地转，汽车转向要有行进距离。只准前进的汽车还不能直接沿原路倒回。为了有可比性，每个候选动作都应满足同一个输入集合和同一对端点位姿。",
+     "answer": null
+    },
+    {
+     "label": "推导 · 用一段倒车省掉两次转向",
+     "kind": "proof",
+     "anchor": "proof",
+     "html": "<p>设起点朝东位于原点，终点位于正后方 1 m，要求仍朝东。取差速车 <span data-tex=\"inline\">r=0.1</span> m、<span data-tex=\"inline\">d=0.2</span> m、<span data-tex=\"inline\">U=4</span> rad/s，所以最大直行速度 <span data-tex=\"inline\">v_{\\max}=0.4</span> m/s，最大原地角速度 <span data-tex=\"inline\">\\omega_{\\max}=2</span> rad/s。</p>\n<p>若先左转 180°，前进 1 m，再右转 180°，轴心路程为 1 m，时间为</p>\n<p><span data-tex=\"block\">T_1=\\frac{\\pi}{2}+\\frac1{0.4}+\\frac{\\pi}{2}\n=2.5+\\pi\\approx5.642\\ \\mathrm s.</span></p>\n<p>若直接两轮都以 <span data-tex=\"inline\">-4</span> rad/s 反转，航向不变，轴心路程仍为 1 m，用时只有 <span data-tex=\"inline\">T_2=1/0.4=2.5</span> s。任何连接两点的几何路径长度至少为 1 m，且纵向速度绝对值不超过 0.4 m/s，第二个方案同时达到路程下界和时间下界。</p>\n",
+     "text": "设起点朝东位于原点，终点位于正后方 1 m，要求仍朝东。取差速车 $r=0.1$ m、$d=0.2$ m、$U=4$ rad/s，所以最大直行速度 $v_{\\max}=0.4$ m/s，最大原地角速度 $\\omega_{\\max}=2$ rad/s。\n\n若先左转 180°，前进 1 m，再右转 180°，轴心路程为 1 m，时间为\n\n$$T_1=\\frac{\\pi}{2}+\\frac1{0.4}+\\frac{\\pi}{2}\n=2.5+\\pi\\approx5.642\\ \\mathrm s.$$\n\n若直接两轮都以 $-4$ rad/s 反转，航向不变，轴心路程仍为 1 m，用时只有 $T_2=1/0.4=2.5$ s。任何连接两点的几何路径长度至少为 1 m，且纵向速度绝对值不超过 0.4 m/s，第二个方案同时达到路程下界和时间下界。",
+     "answer": null
+    },
+    {
+     "label": "把路程和时间分别写成可算的式子",
+     "kind": "read",
+     "anchor": "part2",
+     "html": "<p>轴心路程为 <span data-tex=\"inline\">L=\\int_0^T |v(t)|\\,dt</span>，倒车也要累计正路程。若把绝对值去掉，去程和回程可能互相抵消。差速车的对称轮速限制等价于</p>\n<p><span data-tex=\"block\">\\frac{|v|}{v_{\\max}}+\\frac{|\\omega|}{\\omega_{\\max}}\\le1.</span></p>\n<p>在全程积分得 <span data-tex=\"inline\">T\\ge L/v_{\\max}+\\Theta/\\omega_{\\max}</span>，其中 <span data-tex=\"inline\">\\Theta=\\int_0^T|\\omega|\\,dt</span> 是累计转角，不是首尾角度之差。由最快的直行段和最快的原地转动段拼接时，这个时间预算取等号。即使所有候选都达到各自的等号，也要比较它们各自的 <span data-tex=\"inline\">L</span> 和 <span data-tex=\"inline\">\\Theta</span>。</p>\n<p>图 13.17 的两个方案能更清楚地看出这种取舍。以 1 m/s、1 rad/s 为上限，一个方案走约 1.962 m、累计转 <span data-tex=\"inline\">\\pi</span> rad，另一个走 2 m、只转 <span data-tex=\"inline\">7\\pi/8</span> rad。第二个省下约 0.393 s 转向时间，抵掉多走的约 0.038 s 后仍快约 0.354 s。下一节逐段复算终点。</p>\n",
+     "text": "轴心路程为 $L=\\int_0^T |v(t)|\\,dt$，倒车也要累计正路程。若把绝对值去掉，去程和回程可能互相抵消。差速车的对称轮速限制等价于\n\n$$\\frac{|v|}{v_{\\max}}+\\frac{|\\omega|}{\\omega_{\\max}}\\le1.$$\n\n在全程积分得 $T\\ge L/v_{\\max}+\\Theta/\\omega_{\\max}$，其中 $\\Theta=\\int_0^T|\\omega|\\,dt$ 是累计转角，不是首尾角度之差。由最快的直行段和最快的原地转动段拼接时，这个时间预算取等号。即使所有候选都达到各自的等号，也要比较它们各自的 $L$ 和 $\\Theta$。\n\n图 13.17 的两个方案能更清楚地看出这种取舍。以 1 m/s、1 rad/s 为上限，一个方案走约 1.962 m、累计转 $\\pi$ rad，另一个走 2 m、只转 $7\\pi/8$ rad。第二个省下约 0.393 s 转向时间，抵掉多走的约 0.038 s 后仍快约 0.354 s。下一节逐段复算终点。",
+     "answer": null
+    },
+    {
+     "label": "无障碍结果怎样用于有障碍规划",
+     "kind": "read",
+     "anchor": "part3",
+     "html": "<p>空旷平面上的最短或最快连接可以提供候选轨迹、成本下界或采样树中的局部连接器。加上墙壁后，必须对每个候选检查整段车身扫过的范围。若最优直连碰墙，终点仍可能经其他构型到达。将无障碍代价用作搜索下界时，要确保它与问题的车型、方向限制、费用单位一致。</p>\n<p>实际还要核对加减速时间、轮速反转、最小转向时间和控制余量。直接把满速折线交给速度控制器，往往会把理想规划里的瞬时切换变成跟踪误差。</p>\n",
+     "text": "空旷平面上的最短或最快连接可以提供候选轨迹、成本下界或采样树中的局部连接器。加上墙壁后，必须对每个候选检查整段车身扫过的范围。若最优直连碰墙，终点仍可能经其他构型到达。将无障碍代价用作搜索下界时，要确保它与问题的车型、方向限制、费用单位一致。\n\n实际还要核对加减速时间、轮速反转、最小转向时间和控制余量。直接把满速折线交给速度控制器，往往会把理想规划里的瞬时切换变成跟踪误差。",
+     "answer": null
+    },
+    {
+     "label": "自检 · 原地转动的距离为零吗",
+     "kind": "quiz",
+     "anchor": "quiz",
+     "html": "<p>仍用第一辆车，只做原地左转 90°。轴心、左右轮中心分别走多远？最少用多少时间？</p>\n",
+     "text": "仍用第一辆车，只做原地左转 90°。轴心、左右轮中心分别走多远？最少用多少时间？\n",
+     "answer": "<p>轴心路程为零，轮中心绕轴心走半径 0.2 m 的四分之一圆。左右轮两边路程均为 <span data-tex=\"inline\">0.2\\pi/2\\approx0.314</span> m，有符号路程分别为负和正。最大角速度为 2 rad/s，理想最短时间为 <span data-tex=\"inline\">\\pi/4\\approx0.785</span> s。参考点选在哪里，决定了“路长”衡量的对象。</p>\n"
+    },
+    {
+     "label": "原书定位",
+     "kind": "source",
+     "anchor": "source",
+     "html": "<p>§13.3.3 书 539 / PDF 559，目标比较见该页和 §13.3.3.1，差速车两条路线见书 542–543 / PDF 562–563 的图 13.17。倒车算例、积分下界和车轮路程为本站推导。</p>\n",
+     "text": "§13.3.3 书 539 / PDF 559，目标比较见该页和 §13.3.3.1，差速车两条路线见书 542–543 / PDF 562–563 的图 13.17。倒车算例、积分下界和车轮路程为本站推导。",
+     "answer": null
+    }
+   ]
+  },
+  "13.3.3.1": {
+   "id": "13.3.3.1",
+   "links": [
+    [
+     "13.3.3",
+     "分清优化时间和优化路长"
+    ],
+    [
+     "13.3.1.3",
+     "检查转弯半径限制"
+    ]
+   ],
+   "fig": "routeClock",
+   "k": "13",
+   "title": "无障碍平面怎样筛选最短或最快连接",
+   "question": "起终点的位置和朝向都规定好，为什么不用在所有曲线中逐条试？",
+   "intro": "<p>在本节的理想车型和输入约束下，最优控制结果把候选缩小到有限种动作顺序。只前进的汽车可以枚举六种直线与圆弧组合。允许倒车后要处理换向点。差速车若追求最短时间，则比较满速直行与原地旋转的序列。有限的是类型，每一段的具体长度和角度仍要由端点算出。</p>\n",
+   "plain": "在本节的理想车型和输入约束下，最优控制结果把候选缩小到有限种动作顺序。只前进的汽车可以枚举六种直线与圆弧组合。允许倒车后要处理换向点。差速车若追求最短时间，则比较满速直行与原地旋转的序列。有限的是类型，每一段的具体长度和角度仍要由端点算出。\n",
+   "parts": [
+    {
+     "label": "预备 · 哪个点走过的路，哪些动作花时间",
+     "kind": "basic",
+     "anchor": "basic",
+     "html": "<p>原书把构型写为 <span data-tex=\"inline\">q=(\\phi,x,y)</span>。汽车的位置取后轴中点，差速车取轮轴中点。轴心路径长度为 <span data-tex=\"inline\">\\int|v|\\,dt</span>。无障碍、理想运动学、允许输入瞬时切换是本节的前提。加入轮加速度限制、换挡等待或转向角速率上限后，下面的最优类型不能直接充当新问题的最优性证明。</p>\n<p>先把起点平移到原点，再把坐标旋转 <span data-tex=\"inline\">-\\phi_0</span>，终点方向改用 <span data-tex=\"inline\">\\phi_g-\\phi_0</span>。刚体变换保持长度和转角。若用最小转弯半径 <span data-tex=\"inline\">\\rho</span> 作单位把位置除以 <span data-tex=\"inline\">\\rho</span>，可先在单位圆上解几何，最后把无量纲长度乘回 <span data-tex=\"inline\">\\rho</span>。</p>\n",
+     "text": "原书把构型写为 $q=(\\phi,x,y)$。汽车的位置取后轴中点，差速车取轮轴中点。轴心路径长度为 $\\int|v|\\,dt$。无障碍、理想运动学、允许输入瞬时切换是本节的前提。加入轮加速度限制、换挡等待或转向角速率上限后，下面的最优类型不能直接充当新问题的最优性证明。\n\n先把起点平移到原点，再把坐标旋转 $-\\phi_0$，终点方向改用 $\\phi_g-\\phi_0$。刚体变换保持长度和转角。若用最小转弯半径 $\\rho$ 作单位把位置除以 $\\rho$，可先在单位圆上解几何，最后把无量纲长度乘回 $\\rho$。",
+     "answer": null
+    },
+    {
+     "label": "推导 · 从两个有向端点构造汽车候选",
+     "kind": "proof",
+     "anchor": "proof",
+     "html": "<p>对只能前进的 Dubins 车，转向半径不小于 <span data-tex=\"inline\">\\rho</span>。每个端点 <span data-tex=\"inline\">p=(x,y)</span> 有左、右两个极限圆心。左向单位法线为 <span data-tex=\"inline\">n=(-\\sin\\phi,\\cos\\phi)</span>，圆心为 <span data-tex=\"inline\">c_L=p+\\rho n</span>、<span data-tex=\"inline\">c_R=p-\\rho n</span>。L、R 表示左转、右转圆弧，S 表示直线。</p>\n<p><strong>两弧夹一直线。</strong> 从起点和终点各挑一个圆。相同转向用外公切线，异向用内公切线，得到 LSL、RSR、LSR、RSL 四类。圆心距为 D，外公切段长为 D，内公切段长由勾股定理得 <span data-tex=\"inline\">\\sqrt{D^2-4\\rho^2}</span>，所以 <span data-tex=\"inline\">D&lt;2\\rho</span> 时该内切分支不存在。还须按行进方向检查切点处的航向，不能为了省距离逆向走弧。</p>\n<p><strong>三段圆弧。</strong> 对 LRL 或 RLR，首尾同向，两端圆心到中间反向圆心的距离都是 <span data-tex=\"inline\">2\\rho</span>。中间圆心位于两个半径 <span data-tex=\"inline\">2\\rho</span> 圆的交点，因此 <span data-tex=\"inline\">D&gt;4\\rho</span> 时无此解。非退化最短三弧型的中间弧角大于 <span data-tex=\"inline\">\\pi</span>。求出交点后还要按正确的转向拼接。首尾圆心重合、相切或零长度段应单独处理。</p>\n<p>按各弧转向计算非负扫角，不能无条件取两角的最小差。每个候选的长度为所有直线段长度加 <span data-tex=\"inline\">\\rho</span> 乘所有扫角之和。再正向积分回代目标位姿，保留可行者中最短的。不同候选可以并列。</p>\n",
+     "text": "对只能前进的 Dubins 车，转向半径不小于 $\\rho$。每个端点 $p=(x,y)$ 有左、右两个极限圆心。左向单位法线为 $n=(-\\sin\\phi,\\cos\\phi)$，圆心为 $c_L=p+\\rho n$、$c_R=p-\\rho n$。L、R 表示左转、右转圆弧，S 表示直线。\n\n**两弧夹一直线。** 从起点和终点各挑一个圆。相同转向用外公切线，异向用内公切线，得到 LSL、RSR、LSR、RSL 四类。圆心距为 D，外公切段长为 D，内公切段长由勾股定理得 $\\sqrt{D^2-4\\rho^2}$，所以 $D4\\rho$ 时无此解。非退化最短三弧型的中间弧角大于 $\\pi$。求出交点后还要按正确的转向拼接。首尾圆心重合、相切或零长度段应单独处理。\n\n按各弧转向计算非负扫角，不能无条件取两角的最小差。每个候选的长度为所有直线段长度加 $\\rho$ 乘所有扫角之和。再正向积分回代目标位姿，保留可行者中最短的。不同候选可以并列。",
+     "answer": null
+    },
+    {
+     "label": "一条可以在方格纸上核对的 LSL",
+     "kind": "read",
+     "anchor": "part2",
+     "html": "<p>令 <span data-tex=\"inline\">\\rho=1</span> m，起点 <span data-tex=\"inline\">(0,0,0)</span>，终点 <span data-tex=\"inline\">(\\pi/2,3,1)</span>。两左转圆心分别为 <span data-tex=\"inline\">(0,1)</span> 和 <span data-tex=\"inline\">(2,1)</span> m。共同的下方切线经过 <span data-tex=\"inline\">(0,0)</span> 和 <span data-tex=\"inline\">(2,0)</span>，速度均向东。第一段左弧为零，直行 2 m，再沿第二个圆逆时针转 <span data-tex=\"inline\">\\pi/2</span>。终点为 <span data-tex=\"inline\">(3,1)</span>，航向为北，总长 <span data-tex=\"inline\">2+\\pi/2\\approx3.571</span> m。</p>\n<p>这一步构造了满足边界的候选。若要宣称某个数值解最短，仍要排查其他存在的类型或提供独立下界。只把直线端点用一段随手画的圆角连起来，可能违反最小半径或结束航向。</p>\n",
+     "text": "令 $\\rho=1$ m，起点 $(0,0,0)$，终点 $(\\pi/2,3,1)$。两左转圆心分别为 $(0,1)$ 和 $(2,1)$ m。共同的下方切线经过 $(0,0)$ 和 $(2,0)$，速度均向东。第一段左弧为零，直行 2 m，再沿第二个圆逆时针转 $\\pi/2$。终点为 $(3,1)$，航向为北，总长 $2+\\pi/2\\approx3.571$ m。\n\n这一步构造了满足边界的候选。若要宣称某个数值解最短，仍要排查其他存在的类型或提供独立下界。只把直线端点用一段随手画的圆角连起来，可能违反最小半径或结束航向。",
+     "answer": null
+    },
+    {
+     "label": "能倒车时要保留哪些换向情况",
+     "kind": "read",
+     "anchor": "part3",
+     "html": "<p>Reeds–Shepp 车允许前后行驶。用 C 表示最小半径弧，下标表示特定扫角，竖线表示速度反向的尖点。书中定理 13.12 的九类可按换向次数整理为</p>\n<ul>\n<li>不换向，<span data-tex=\"inline\">CSC</span>。</li>\n<li>一次换向，<span data-tex=\"inline\">CC\\mid C</span>、<span data-tex=\"inline\">C\\mid CC</span>、<span data-tex=\"inline\">CC_a\\mid C_aC</span>、<span data-tex=\"inline\">C\\mid C_{\\pi/2}SC</span>、<span data-tex=\"inline\">CSC_{\\pi/2}\\mid C</span>。</li>\n<li>两次换向，<span data-tex=\"inline\">C\\mid C\\mid C</span>、<span data-tex=\"inline\">C\\mid C_aC_a\\mid C</span>、<span data-tex=\"inline\">C\\mid C_{\\pi/2}SC_{\\pi/2}\\mid C</span>。</li>\n</ul>\n<p>相同下标 a 表示对应弧段角度相等。初段可取左、右转及前、后挡四种组合，其中三类还要区分直线后的转向。按该书的分类方式共有 <span data-tex=\"inline\">6\\times4+3\\times8=48</span> 种类型，零长度段可以使几种类型退化到同一路径。</p>\n<p>倒车时 L、R 仍指前轮转向。左打方向并后退会让航向减小，积分时要用有符号的行程。若前后最高车速大小相同、各曲率都能满速走且换向无需时间，长度最短也对应时间最短。若倒车限速更低，就要重新计算每一段用时。</p>\n",
+     "text": "Reeds–Shepp 车允许前后行驶。用 C 表示最小半径弧，下标表示特定扫角，竖线表示速度反向的尖点。书中定理 13.12 的九类可按换向次数整理为\n\n- 不换向，$CSC$。\n- 一次换向，$CC\\mid C$、$C\\mid CC$、$CC_a\\mid C_aC$、$C\\mid C_{\\pi/2}SC$、$CSC_{\\pi/2}\\mid C$。\n- 两次换向，$C\\mid C\\mid C$、$C\\mid C_aC_a\\mid C$、$C\\mid C_{\\pi/2}SC_{\\pi/2}\\mid C$。\n\n相同下标 a 表示对应弧段角度相等。初段可取左、右转及前、后挡四种组合，其中三类还要区分直线后的转向。按该书的分类方式共有 $6\\times4+3\\times8=48$ 种类型，零长度段可以使几种类型退化到同一路径。\n\n倒车时 L、R 仍指前轮转向。左打方向并后退会让航向减小，积分时要用有符号的行程。若前后最高车速大小相同、各曲率都能满速走且换向无需时间，长度最短也对应时间最短。若倒车限速更低，就要重新计算每一段用时。",
+     "answer": null
+    },
+    {
+     "label": "差速车的最短时间为何另有一套序列",
+     "kind": "read",
+     "anchor": "part4",
+     "html": "<p>对称轮速上限给出菱形控制集。定理 13.13 中 F、B 分别为满速前进和倒退，L、R 现在表示满速原地左转和右转。表 13.1 按动作段数 1 到 5 给出 4、8、16、8、4 类，共 40 类。特定半圈转向可从左右两边完成，候选未必唯一。三段中的 FRF、FLF 等同向平移夹单次旋转并不在最优类型表中。</p>\n<p>比较图 13.17 的两条三段路线。设 <span data-tex=\"inline\">v_{\\max}=1</span> m/s、<span data-tex=\"inline\">\\omega_{\\max}=1</span> rad/s，起点为原点、车头向东。图示终点写成与整米分段一致的精确几何形式为</p>\n<p><span data-tex=\"block\">q_g=(-7\\pi/8,\\ 1+\\cos(\\pi/8),\\ \\sin(\\pi/8)).</span></p>\n<p>位置约为 <span data-tex=\"inline\">(1.924,0.383)</span> m。连线方向为 <span data-tex=\"inline\">\\pi/16</span>，因为 <span data-tex=\"inline\">\\sin a/(1+\\cos a)=\\tan(a/2)</span>。长度由平方和开根为 <span data-tex=\"inline\">2\\cos(\\pi/16)\\approx1.96157</span> m。</p>\n<p><strong>路线 LFR。</strong> 先左转 <span data-tex=\"inline\">\\pi/16</span>，再沿连线前进，最后右转 <span data-tex=\"inline\">15\\pi/16</span>。终角为 <span data-tex=\"inline\">\\pi/16-15\\pi/16=-7\\pi/8</span>，累计转角为 <span data-tex=\"inline\">\\pi</span>，故</p>\n<p><span data-tex=\"block\">T_{\\rm LFR}=2\\cos(\\pi/16)+\\pi\\approx5.10316\\ \\mathrm s.</span></p>\n<p><strong>路线 FRB。</strong> 先向东前进 1 m，右转 <span data-tex=\"inline\">7\\pi/8</span>，最后倒退 1 m。倒退的世界位移为 <span data-tex=\"inline\">-(\\cos(-7\\pi/8),\\sin(-7\\pi/8))=(\\cos(\\pi/8),\\sin(\\pi/8))</span> m。位置和终角都吻合，耗时</p>\n<p><span data-tex=\"block\">T_{\\rm FRB}=1+7\\pi/8+1\\approx4.74889\\ \\mathrm s.</span></p>\n<p>FRB 多走约 0.03843 m，却少转 <span data-tex=\"inline\">\\pi/8</span> rad，所以快约 0.35427 s。该终点下原图把 FRB 列为时间最优。这里重算两条路线并解释差值，不把两两比较当成遍历 40 类的证明。</p>\n",
+     "text": "对称轮速上限给出菱形控制集。定理 13.13 中 F、B 分别为满速前进和倒退，L、R 现在表示满速原地左转和右转。表 13.1 按动作段数 1 到 5 给出 4、8、16、8、4 类，共 40 类。特定半圈转向可从左右两边完成，候选未必唯一。三段中的 FRF、FLF 等同向平移夹单次旋转并不在最优类型表中。\n\n比较图 13.17 的两条三段路线。设 $v_{\\max}=1$ m/s、$\\omega_{\\max}=1$ rad/s，起点为原点、车头向东。图示终点写成与整米分段一致的精确几何形式为\n\n$$q_g=(-7\\pi/8,\\ 1+\\cos(\\pi/8),\\ \\sin(\\pi/8)).$$\n\n位置约为 $(1.924,0.383)$ m。连线方向为 $\\pi/16$，因为 $\\sin a/(1+\\cos a)=\\tan(a/2)$。长度由平方和开根为 $2\\cos(\\pi/16)\\approx1.96157$ m。\n\n**路线 LFR。** 先左转 $\\pi/16$，再沿连线前进，最后右转 $15\\pi/16$。终角为 $\\pi/16-15\\pi/16=-7\\pi/8$，累计转角为 $\\pi$，故\n\n$$T_{\\rm LFR}=2\\cos(\\pi/16)+\\pi\\approx5.10316\\ \\mathrm s.$$\n\n**路线 FRB。** 先向东前进 1 m，右转 $7\\pi/8$，最后倒退 1 m。倒退的世界位移为 $-(\\cos(-7\\pi/8),\\sin(-7\\pi/8))=(\\cos(\\pi/8),\\sin(\\pi/8))$ m。位置和终角都吻合，耗时\n\n$$T_{\\rm FRB}=1+7\\pi/8+1\\approx4.74889\\ \\mathrm s.$$\n\nFRB 多走约 0.03843 m，却少转 $\\pi/8$ rad，所以快约 0.35427 s。该终点下原图把 FRB 列为时间最优。这里重算两条路线并解释差值，不把两两比较当成遍历 40 类的证明。",
+     "answer": null
+    },
+    {
+     "label": "边界检查 · 旋转变快以后还值得倒车吗",
+     "kind": "read",
+     "anchor": "part5",
+     "html": "<p>保留同一对端点，直行上限固定 1 m/s，将原地角速度上限改成 <span data-tex=\"inline\">\\Omega</span> rad/s。两路线的时间差为</p>\n<p><span data-tex=\"block\">T_{\\rm LFR}-T_{\\rm FRB}\n=2\\cos(\\pi/16)-2+\\frac{\\pi}{8\\Omega}.</span></p>\n<p>取零得 <span data-tex=\"inline\">\\Omega\\approx10.219</span> rad/s。低于这一值，FRB 在两者中更快。高于这一值，转向成本小了，短路程占优。对同一差速车，直行和原地速度上限由轮距与轮速共同决定，这个比较相当于改变能力参数，并未额外开放同时满速转向与直行。</p>\n",
+     "text": "保留同一对端点，直行上限固定 1 m/s，将原地角速度上限改成 $\\Omega$ rad/s。两路线的时间差为\n\n$$T_{\\rm LFR}-T_{\\rm FRB}\n=2\\cos(\\pi/16)-2+\\frac{\\pi}{8\\Omega}.$$\n\n取零得 $\\Omega\\approx10.219$ rad/s。低于这一值，FRB 在两者中更快。高于这一值，转向成本小了，短路程占优。对同一差速车，直行和原地速度上限由轮距与轮速共同决定，这个比较相当于改变能力参数，并未额外开放同时满速转向与直行。",
+     "answer": null
+    },
+    {
+     "label": "自检 · 加一笔换向等待",
+     "kind": "quiz",
+     "anchor": "quiz",
+     "html": "<p>仍取原图两项速度上限均为 1。另假设只要路线由前进改为倒退，就额外等待 0.5 s，其他动作没有附加代价。两条候选如何排序？</p>\n",
+     "text": "仍取原图两项速度上限均为 1。另假设只要路线由前进改为倒退，就额外等待 0.5 s，其他动作没有附加代价。两条候选如何排序？\n",
+     "answer": "<p>FRB 增到约 5.249 s，LFR 仍为约 5.103 s，后者在两条中快约 0.146 s。新的费用改变了原定理的前提，不能由这次排序宣布新问题的全局最优类型。</p>\n"
+    },
+    {
+     "label": "原书定位",
+     "kind": "source",
+     "anchor": "source",
+     "html": "<p>§13.3.3.1 书 539–543 / PDF 559–563。定理 13.11、图 13.15 见书 539–540，定理 13.12、图 13.16 见书 540–541，定理 13.13、表 13.1、图 13.17 见书 542–543。候选结构采用原书结论。切线计算、LSL 算例、图中几何重建和阈值为本站推导。</p>\n",
+     "text": "§13.3.3.1 书 539–543 / PDF 559–563。定理 13.11、图 13.15 见书 539–540，定理 13.12、图 13.16 见书 540–541，定理 13.13、表 13.1、图 13.17 见书 542–543。候选结构采用原书结论。切线计算、LSL 算例、图中几何重建和阈值为本站推导。",
+     "answer": null
+    }
+   ]
+  },
+  "13.3.3.2": {
+   "id": "13.3.3.2",
+   "links": [
+    [
+     "13.3.3.1",
+     "用带朝向的连接器扩展树"
+    ],
+    [
+     "10.5.1",
+     "复习采样和碰撞检查"
+    ]
+   ],
+   "k": "13",
+   "title": "如何让不能侧移的汽车绕过墙角",
+   "question": "几何规划器已经找到一条完全不碰墙的路，为什么汽车沿相邻路标之间的最短连接行驶，反而可能撞墙？",
+   "intro": "<p>几何路径可以让车身朝向不变、直接横移。汽车为取得同样的净位移，必须通过弧线和换向把车头摆过去。中间扫过的空间可能比两个路标附近宽得多。解决办法是按实际输入生成运动，逐段检查扫掠，必要时沿原路径增加中间位姿。</p>\n",
+   "plain": "几何路径可以让车身朝向不变、直接横移。汽车为取得同样的净位移，必须通过弧线和换向把车头摆过去。中间扫过的空间可能比两个路标附近宽得多。解决办法是按实际输入生成运动，逐段检查扫掠，必要时沿原路径增加中间位姿。\n",
+   "parts": [
+    {
+     "label": "预备 · 自由空间要包含车身朝向",
+     "kind": "basic",
+     "anchor": "basic",
+     "html": "<p>把状态写成 <span data-tex=\"inline\">q=(\\phi,x,y)</span>。只有整辆车在该构型下都不与障碍相交，才把 q 放进自由空间。相同的轴心位置，若车头角度不同，车身前角离墙的余量也会不同。障碍边界视为禁区时，严格无碰的构型周围有一个小的无碰邻域。</p>\n<p>先决定是从搜索开始就遵守运动约束，还是先找几何绕行再改成可行驾驶动作。两种方法都不能只检查路标或用圆弧两端的弦代替圆弧。</p>\n",
+     "text": "把状态写成 $q=(\\phi,x,y)$。只有整辆车在该构型下都不与障碍相交，才把 q 放进自由空间。相同的轴心位置，若车头角度不同，车身前角离墙的余量也会不同。障碍边界视为禁区时，严格无碰的构型周围有一个小的无碰邻域。\n\n先决定是从搜索开始就遵守运动约束，还是先找几何绕行再改成可行驾驶动作。两种方法都不能只检查路标或用圆弧两端的弦代替圆弧。",
+     "answer": null
+    },
+    {
+     "label": "推导 · 为什么细分原来的路线有帮助",
+     "kind": "proof",
+     "anchor": "proof",
+     "html": "<p>设可倒车的简化汽车已有一条连续无碰几何路径 <span data-tex=\"inline\">q(s)</span>，<span data-tex=\"inline\">0\\le s\\le1</span>，其中 s 为路径参数，未必等于时间。按图 13.18 的方法，把区间端点交给 §13.3.3.1 的可倒车局部连接器。</p>\n<ol>\n<li>先求从 <span data-tex=\"inline\">q(0)</span> 到 <span data-tex=\"inline\">q(1)</span> 的无障碍最短连接，按整车轮廓检查全部圆弧、直线和换向点。若通过，直接保留。</li>\n<li>若碰撞，取原几何路径上的 <span data-tex=\"inline\">q(1/2)</span>，分别尝试连接左右两半。分点来自原来的无碰路线，不能从已经撞墙的候选轨迹上取。</li>\n<li>只继续细分失败的区间。若前半段仍碰、后半段已通过，下一次只增加 <span data-tex=\"inline\">q(1/4)</span>。最后按原参数顺序拼回经过检查的各段。</li>\n<li>核对连接处的位置、航向、挡位和曲率。理想运动学允许转角瞬时改变，真实转向器还要安排过渡时间。</li>\n</ol>\n<p>这类汽车在无障碍邻域内有 STLC，足够近的车身位姿可在很小范围内连接。局部最短路长度也能随端点接近而趋小，所以车身不会被迫绕一个固定大小的圈。原路径在开放自由空间中，连续路径段可以分得足够短以留在这些邻域内。这是理想化细分能终止的理由。只前进的车没有同样的局部性质，极近的后方点也可能需要一次大绕行。</p>\n",
+     "text": "设可倒车的简化汽车已有一条连续无碰几何路径 $q(s)$，$0\\le s\\le1$，其中 s 为路径参数，未必等于时间。按图 13.18 的方法，把区间端点交给 §13.3.3.1 的可倒车局部连接器。\n\n1. 先求从 $q(0)$ 到 $q(1)$ 的无障碍最短连接，按整车轮廓检查全部圆弧、直线和换向点。若通过，直接保留。\n2. 若碰撞，取原几何路径上的 $q(1/2)$，分别尝试连接左右两半。分点来自原来的无碰路线，不能从已经撞墙的候选轨迹上取。\n3. 只继续细分失败的区间。若前半段仍碰、后半段已通过，下一次只增加 $q(1/4)$。最后按原参数顺序拼回经过检查的各段。\n4. 核对连接处的位置、航向、挡位和曲率。理想运动学允许转角瞬时改变，真实转向器还要安排过渡时间。\n\n这类汽车在无障碍邻域内有 STLC，足够近的车身位姿可在很小范围内连接。局部最短路长度也能随端点接近而趋小，所以车身不会被迫绕一个固定大小的圈。原路径在开放自由空间中，连续路径段可以分得足够短以留在这些邻域内。这是理想化细分能终止的理由。只前进的车没有同样的局部性质，极近的后方点也可能需要一次大绕行。",
+     "answer": null
+    },
+    {
+     "label": "一次漏碰怎样用数字发现",
+     "kind": "read",
+     "anchor": "part2",
+     "html": "<p>用一个自编检查例，把车身保守包络成半径 0.2 m 的圆，圆柱障碍半径 0.1 m。两圆中心距必须严格大于 0.3 m。令车辆参考点走半径 1 m 的左转四分之一圆，</p>\n<p><span data-tex=\"block\">p(\\theta)=(\\sin\\theta,\\ 1-\\cos\\theta)\\ \\mathrm m,\\qquad 0\\le\\theta\\le\\pi/2.</span></p>\n<p>圆柱中心取 <span data-tex=\"inline\">(0.75,0.25)</span> m。起终点分别为 <span data-tex=\"inline\">(0,0)</span>、<span data-tex=\"inline\">(1,1)</span>，到柱心的距离都为 <span data-tex=\"inline\">\\sqrt{0.625}\\approx0.791</span> m，均通过。弦为直线 <span data-tex=\"inline\">x=y</span>，垂距 <span data-tex=\"inline\">0.5/\\sqrt2\\approx0.354</span> m，若查弦也通过。</p>\n<p>在 <span data-tex=\"inline\">\\theta=\\pi/4</span> 处，真实弧上的点为 <span data-tex=\"inline\">(0.7071,0.2929)</span> m，到柱心约 <span data-tex=\"inline\">0.0607</span> m，已明显小于 0.3 m。两个端点和整条弦都没有揭示真实碰撞。此例另取最小半径不超过 1 m 的车辆，圆包络作为简化碰撞模型。</p>\n",
+     "text": "用一个自编检查例，把车身保守包络成半径 0.2 m 的圆，圆柱障碍半径 0.1 m。两圆中心距必须严格大于 0.3 m。令车辆参考点走半径 1 m 的左转四分之一圆，\n\n$$p(\\theta)=(\\sin\\theta,\\ 1-\\cos\\theta)\\ \\mathrm m,\\qquad 0\\le\\theta\\le\\pi/2.$$\n\n圆柱中心取 $(0.75,0.25)$ m。起终点分别为 $(0,0)$、$(1,1)$，到柱心的距离都为 $\\sqrt{0.625}\\approx0.791$ m，均通过。弦为直线 $x=y$，垂距 $0.5/\\sqrt2\\approx0.354$ m，若查弦也通过。\n\n在 $\\theta=\\pi/4$ 处，真实弧上的点为 $(0.7071,0.2929)$ m，到柱心约 $0.0607$ m，已明显小于 0.3 m。两个端点和整条弦都没有揭示真实碰撞。此例另取最小半径不超过 1 m 的车辆，圆包络作为简化碰撞模型。",
+     "answer": null
+    },
+    {
+     "label": "带约束搜索的另外两种做法",
+     "kind": "read",
+     "anchor": "part3",
+     "html": "<p>网格法可离散航向和位置，对每个节点选一些可用的 <span data-tex=\"inline\">(v,\\omega)</span>，从当前构型积分出后继。差速车可先试满速直行与原地转，汽车可先试直行与极限转角。格点合并时注意 ±π 周期，若额外收取换挡费，还应保留入射挡位。网格过粗会丢掉窄通道。</p>\n<p>在 RRT 中可以短时积分可行控制扩展树，也可在 RRT 或 PRM 中使用无障碍的最短或最快连接作局部规划器。只前进的车通常不能把同一段反着走，路网连接方向必须单独检查。树或路网暂时没有找到连接，不能直接断定实际自由空间断开。</p>\n",
+     "text": "网格法可离散航向和位置，对每个节点选一些可用的 $(v,\\omega)$，从当前构型积分出后继。差速车可先试满速直行与原地转，汽车可先试直行与极限转角。格点合并时注意 ±π 周期，若额外收取换挡费，还应保留入射挡位。网格过粗会丢掉窄通道。\n\n在 RRT 中可以短时积分可行控制扩展树，也可在 RRT 或 PRM 中使用无障碍的最短或最快连接作局部规划器。只前进的车通常不能把同一段反着走，路网连接方向必须单独检查。树或路网暂时没有找到连接，不能直接断定实际自由空间断开。",
+     "answer": null
+    },
+    {
+     "label": "离散碰撞检查怎样留出余量",
+     "kind": "read",
+     "anchor": "part4",
+     "html": "<p>若车身所有点距离参考点不超过 <span data-tex=\"inline\">r_b</span>，从一次检查到下次检查，参考点弧长为 <span data-tex=\"inline\">s</span>，累计绝对转角为 <span data-tex=\"inline\">\\Theta</span> rad。由任一点速度不超过 <span data-tex=\"inline\">|v|+r_b|\\omega|</span>，该点在整段内的移动距离不超过 <span data-tex=\"inline\">s+r_b\\Theta</span>。若起始构型整车离静止障碍的最小距离大于该上界，整段就有正余量。若不够，只说明这个保守判据无法放行，需要继续细分或做精确检查。</p>\n",
+     "text": "若车身所有点距离参考点不超过 $r_b$，从一次检查到下次检查，参考点弧长为 $s$，累计绝对转角为 $\\Theta$ rad。由任一点速度不超过 $|v|+r_b|\\omega|$，该点在整段内的移动距离不超过 $s+r_b\\Theta$。若起始构型整车离静止障碍的最小距离大于该上界，整段就有正余量。若不够，只说明这个保守判据无法放行，需要继续细分或做精确检查。",
+     "answer": null
+    },
+    {
+     "label": "自检 · 是否可直接放行下一段",
+     "kind": "quiz",
+     "anchor": "quiz",
+     "html": "<p>起点净空 30 mm，参考点将走 10 mm，车最远角距参考点 0.4 m，期间累计转角 0.06 rad。按上面的界能证明无碰吗？若只转 0.03 rad 呢？</p>\n",
+     "text": "起点净空 30 mm，参考点将走 10 mm，车最远角距参考点 0.4 m，期间累计转角 0.06 rad。按上面的界能证明无碰吗？若只转 0.03 rad 呢？\n",
+     "answer": "<p>第一次上界为 <span data-tex=\"inline\">10+400\\times0.06=34</span> mm，大于净空，不能证明无碰，也不能据此断言已经相撞。第二次上界为 22 mm，小于 30 mm，按静态刚体模型可保证至少还有 8 mm 余量。</p>\n"
+    },
+    {
+     "label": "原书定位",
+     "kind": "source",
+     "anchor": "source",
+     "html": "<p>§13.3.3.2 书 543–544 / PDF 563–564。网格和采样连接见书 543–544，递归细分和图 13.18 在书 544。圆弧漏碰、车身点运动上界及净空复算为本站自编。</p>\n",
+     "text": "§13.3.3.2 书 543–544 / PDF 563–564。网格和采样连接见书 543–544，递归细分和图 13.18 在书 544。圆弧漏碰、车身点运动上界及净空复算为本站自编。",
+     "answer": null
+    }
+   ]
+  },
+  "13.3.4": {
+   "id": "13.3.4",
+   "links": [
+    [
+     "13.3.1.4",
+     "计算车身参考点的速度"
+    ],
+    [
+     "11.3.1.3",
+     "区分前馈和闭环修正"
+    ]
+   ],
+   "k": "13",
+   "title": "跟上车头的点，为什么整辆车仍可能朝反方向",
+   "question": "相机已经沿着要求的路线移动，为什么车还会倒着开？",
+   "intro": "<p>一个点只给出两个位置条件，无法唯一指定车身朝向。同一条世界方向的位移，可能由朝前开实现，也可能由反向朝向下的倒车实现。若任务还规定车头怎样转、每个时刻应在哪里，就要把航向偏差和带时间的参考速度都纳入反馈。</p>\n",
+   "plain": "一个点只给出两个位置条件，无法唯一指定车身朝向。同一条世界方向的位移，可能由朝前开实现，也可能由反向朝向下的倒车实现。若任务还规定车头怎样转、每个时刻应在哪里，就要把航向偏差和带时间的参考速度都纳入反馈。\n",
+   "parts": [
+    {
+     "label": "预备 · 先分清要跟踪的是点、路径还是轨迹",
+     "kind": "basic",
+     "anchor": "basic",
+     "html": "<p>定点稳定要求最终停在指定位置和朝向。轨迹跟踪要求追随每个时刻的参考位姿 <span data-tex=\"inline\">q_d(t)</span>。几何路径跟踪只要求沿 <span data-tex=\"inline\">q(s)</span> 运动，可以调整推进参数 s 的速度。放慢参考以减少误差，在路径任务中允许，在有明确节拍的轨迹任务中会改变要求。</p>\n<p>图 13.19 选取轮轴线外的参考点 P，按式 13.29 给它世界系速度 <span data-tex=\"inline\">\\dot p_P=k_p(p_{Pd}-p_P)</span>，再用式 13.21 反解车速。若目标以恒速 <span data-tex=\"inline\">c</span> 前进，误差 <span data-tex=\"inline\">e_P=p_{Pd}-p_P</span> 满足 <span data-tex=\"inline\">\\dot e_P=c-k_p e_P</span>，稳态为 <span data-tex=\"inline\">c/k_p</span>。取 <span data-tex=\"inline\">c=0.2</span> m/s、<span data-tex=\"inline\">k_p=2</span> s⁻¹，就要落后 0.1 m 才能靠比例项产生所需速度。方向没有显式进入这个点的误差，图中还会出现车身反向的情况。</p>\n",
+     "text": "定点稳定要求最终停在指定位置和朝向。轨迹跟踪要求追随每个时刻的参考位姿 $q_d(t)$。几何路径跟踪只要求沿 $q(s)$ 运动，可以调整推进参数 s 的速度。放慢参考以减少误差，在路径任务中允许，在有明确节拍的轨迹任务中会改变要求。\n\n图 13.19 选取轮轴线外的参考点 P，按式 13.29 给它世界系速度 $\\dot p_P=k_p(p_{Pd}-p_P)$，再用式 13.21 反解车速。若目标以恒速 $c$ 前进，误差 $e_P=p_{Pd}-p_P$ 满足 $\\dot e_P=c-k_p e_P$，稳态为 $c/k_p$。取 $c=0.2$ m/s、$k_p=2$ s⁻¹，就要落后 0.1 m 才能靠比例项产生所需速度。方向没有显式进入这个点的误差，图中还会出现车身反向的情况。",
+     "answer": null
+    },
+    {
+     "label": "推导 · 把实际减参考的误差转到期望坐标系",
+     "kind": "proof",
+     "anchor": "proof",
+     "html": "<p>固定系为 s，当前车身系为 b，参考位姿的坐标系为 d。式 13.30 采用的符号与上一段点位控制不同，务必先写下</p>\n<p><span data-tex=\"block\">\\phi_e=\\phi-\\phi_d,\\qquad\n\\begin{bmatrix}x_e\\\\y_e\\end{bmatrix}\n=R(-\\phi_d)\\begin{bmatrix}x-x_d\\\\y-y_d\\end{bmatrix}.</span></p>\n<p><span data-tex=\"inline\">x_e&gt;0</span> 表示车身参考点在期望系的前方，<span data-tex=\"inline\">y_e&gt;0</span> 表示偏到期望方向的左侧。取连续一致的航向差，工作区要求 <span data-tex=\"inline\">|\\phi_e|&lt;\\pi/2</span>。若参考朝北，实际位置比目标向东偏 0.1 m，则在 d 系中为 <span data-tex=\"inline\">(0,-0.1)</span> m，表示在右侧。</p>\n<p>设计划输入为 <span data-tex=\"inline\">v_d,\\omega_d</span>。对上式求导，既要减参考速度，也要计入期望坐标系自身的转动，</p>\n<p><span data-tex=\"block\">\\begin{aligned}\n\\dot x_e&amp;=v\\cos\\phi_e-v_d+\\omega_d y_e,\\\\\n\\dot y_e&amp;=v\\sin\\phi_e-\\omega_d x_e,\\\\\n\\dot\\phi_e&amp;=\\omega-\\omega_d.\n\\end{aligned}</span></p>\n<p>例如两车航向相同、参考直行时，直接加大 <span data-tex=\"inline\">v</span> 只能改变纵向误差。横向偏差要先靠改变航向，随后由前进速度产生修正。这解释了完整控制律为什么要把 <span data-tex=\"inline\">y_e</span> 放进角速度命令。</p>\n",
+     "text": "固定系为 s，当前车身系为 b，参考位姿的坐标系为 d。式 13.30 采用的符号与上一段点位控制不同，务必先写下\n\n$$\\phi_e=\\phi-\\phi_d,\\qquad\n\\begin{bmatrix}x_e\\\\y_e\\end{bmatrix}\n=R(-\\phi_d)\\begin{bmatrix}x-x_d\\\\y-y_d\\end{bmatrix}.$$\n\n$x_e>0$ 表示车身参考点在期望系的前方，$y_e>0$ 表示偏到期望方向的左侧。取连续一致的航向差，工作区要求 $|\\phi_e|<\\pi/2$。若参考朝北，实际位置比目标向东偏 0.1 m，则在 d 系中为 $(0,-0.1)$ m，表示在右侧。\n\n设计划输入为 $v_d,\\omega_d$。对上式求导，既要减参考速度，也要计入期望坐标系自身的转动，\n\n$$\\begin{aligned}\n\\dot x_e&=v\\cos\\phi_e-v_d+\\omega_d y_e,\\\\\n\\dot y_e&=v\\sin\\phi_e-\\omega_d x_e,\\\\\n\\dot\\phi_e&=\\omega-\\omega_d.\n\\end{aligned}$$\n\n例如两车航向相同、参考直行时，直接加大 $v$ 只能改变纵向误差。横向偏差要先靠改变航向，随后由前进速度产生修正。这解释了完整控制律为什么要把 $y_e$ 放进角速度命令。",
+     "answer": null
+    },
+    {
+     "label": "拆开式 13.31",
+     "kind": "read",
+     "anchor": "part2",
+     "html": "<p>令 <span data-tex=\"inline\">c_e=\\cos\\phi_e</span>、<span data-tex=\"inline\">t_e=\\tan\\phi_e</span>，原书给出的前馈加反馈为</p>\n<p><span data-tex=\"block\">v=\\frac{v_d-k_1|v_d|(x_e+y_e t_e)}{c_e},</span>\n<span data-tex=\"block\">\\omega=\\omega_d-(k_2 v_d y_e+k_3|v_d|t_e)c_e^2.</span></p>\n<p>按 rad 视为无量纲，<span data-tex=\"inline\">k_1,k_3</span> 单位 m⁻¹，<span data-tex=\"inline\">k_2</span> 单位 m⁻²。无误差时恢复计划输入。纵向反馈减小超前、补偿落后。<span data-tex=\"inline\">y_e t_e</span> 反映改变车速会怎样影响侧向位置。角速度中 <span data-tex=\"inline\">v_d y_e</span> 随前进与倒车变号，扭转车头以便后续速度带来正确的横向修正。航向项用 <span data-tex=\"inline\">|v_d|</span>，在倒车时也要让角误差趋小。</p>\n",
+     "text": "令 $c_e=\\cos\\phi_e$、$t_e=\\tan\\phi_e$，原书给出的前馈加反馈为\n\n$$v=\\frac{v_d-k_1|v_d|(x_e+y_e t_e)}{c_e},$$\n$$\\omega=\\omega_d-(k_2 v_d y_e+k_3|v_d|t_e)c_e^2.$$\n\n按 rad 视为无量纲，$k_1,k_3$ 单位 m⁻¹，$k_2$ 单位 m⁻²。无误差时恢复计划输入。纵向反馈减小超前、补偿落后。$y_e t_e$ 反映改变车速会怎样影响侧向位置。角速度中 $v_d y_e$ 随前进与倒车变号，扭转车头以便后续速度带来正确的横向修正。航向项用 $|v_d|$，在倒车时也要让角误差趋小。",
+     "answer": null
+    },
+    {
+     "label": "一拍数值与轮速复核",
+     "kind": "read",
+     "anchor": "part3",
+     "html": "<p>目标沿世界 x 轴以 <span data-tex=\"inline\">v_d=0.2</span> m/s 直行，<span data-tex=\"inline\">\\omega_d=0</span>，实际车落后 0.1 m、向左偏 0.05 m、航向偏差为零。取 <span data-tex=\"inline\">k_1=2,k_2=4,k_3=2</span>，按上述单位代入。</p>\n<ol>\n<li><span data-tex=\"inline\">x_e=-0.1,\\ y_e=0.05,\\ c_e=1,\\ t_e=0</span>。</li>\n<li><span data-tex=\"inline\">v=0.2-2(0.2)(-0.1)=0.24</span> m/s，<span data-tex=\"inline\">\\omega=-4(0.2)(0.05)=-0.04</span> rad/s。车会提速并轻微右转。</li>\n<li>轮半径 0.1 m、半轮距 0.2 m，左右轮速为 <span data-tex=\"inline\">(0.24+0.008)/0.1=2.48</span>、<span data-tex=\"inline\">(0.24-0.008)/0.1=2.32</span> rad/s。均低于 4 rad/s。</li>\n<li>代回误差方程，<span data-tex=\"inline\">\\dot x_e=0.04</span> m/s，<span data-tex=\"inline\">\\dot y_e=0</span>，<span data-tex=\"inline\">\\dot\\phi_e=-0.04</span> rad/s。横向误差没有在第一瞬间减小，但右转已经开始建立横向修正。</li>\n</ol>\n",
+     "text": "目标沿世界 x 轴以 $v_d=0.2$ m/s 直行，$\\omega_d=0$，实际车落后 0.1 m、向左偏 0.05 m、航向偏差为零。取 $k_1=2,k_2=4,k_3=2$，按上述单位代入。\n\n1. $x_e=-0.1,\\ y_e=0.05,\\ c_e=1,\\ t_e=0$。\n2. $v=0.2-2(0.2)(-0.1)=0.24$ m/s，$\\omega=-4(0.2)(0.05)=-0.04$ rad/s。车会提速并轻微右转。\n3. 轮半径 0.1 m、半轮距 0.2 m，左右轮速为 $(0.24+0.008)/0.1=2.48$、$(0.24-0.008)/0.1=2.32$ rad/s。均低于 4 rad/s。\n4. 代回误差方程，$\\dot x_e=0.04$ m/s，$\\dot y_e=0$，$\\dot\\phi_e=-0.04$ rad/s。横向误差没有在第一瞬间减小，但右转已经开始建立横向修正。",
+     "answer": null
+    },
+    {
+     "label": "直角、停车和饱和三道边界",
+     "kind": "read",
+     "anchor": "part4",
+     "html": "<p>线速度中含 <span data-tex=\"inline\">1/\\cos\\phi_e</span>，角差接近直角时一般会急剧放大。例如位置误差为零、<span data-tex=\"inline\">v_d=0.2</span> m/s、角差 80°，需要约 1.152 m/s，超过本车 0.4 m/s 的直行极限。角速度项却可以改写为</p>\n<p><span data-tex=\"block\">\\omega=\\omega_d-k_2v_dy_e\\cos^2\\phi_e\n-k_3|v_d|\\sin\\phi_e\\cos\\phi_e.</span></p>\n<p>因此在有界参考和误差下，角速度这一行趋近 <span data-tex=\"inline\">\\omega_d</span>，不能笼统说两个通道都会发散。即使此项极限存在，也不代表整条控制律能跨过直角。</p>\n<p>当 <span data-tex=\"inline\">v_d=0</span> 且角误差在定义域内，两项反馈同时失去纠偏能力。原地转向的参考只会得到 <span data-tex=\"inline\">\\omega=\\omega_d</span>，不能靠这条律消除原有误差。计划时应让参考输入在可行集合内部，给修正留出余量。满速最短时间解不能自动当成有余量的跟踪参考。超过限值或进入停车阶段，应另行设计过渡和末端定位策略。</p>\n",
+     "text": "线速度中含 $1/\\cos\\phi_e$，角差接近直角时一般会急剧放大。例如位置误差为零、$v_d=0.2$ m/s、角差 80°，需要约 1.152 m/s，超过本车 0.4 m/s 的直行极限。角速度项却可以改写为\n\n$$\\omega=\\omega_d-k_2v_dy_e\\cos^2\\phi_e\n-k_3|v_d|\\sin\\phi_e\\cos\\phi_e.$$\n\n因此在有界参考和误差下，角速度这一行趋近 $\\omega_d$，不能笼统说两个通道都会发散。即使此项极限存在，也不代表整条控制律能跨过直角。\n\n当 $v_d=0$ 且角误差在定义域内，两项反馈同时失去纠偏能力。原地转向的参考只会得到 $\\omega=\\omega_d$，不能靠这条律消除原有误差。计划时应让参考输入在可行集合内部，给修正留出余量。满速最短时间解不能自动当成有余量的跟踪参考。超过限值或进入停车阶段，应另行设计过渡和末端定位策略。",
+     "answer": null
+    },
+    {
+     "label": "自检 · 倒车时怎样修正偏左",
+     "kind": "quiz",
+     "anchor": "quiz",
+     "html": "<p>仍有 <span data-tex=\"inline\">y_e=0.05</span> m，令 <span data-tex=\"inline\">x_e=\\phi_e=0</span>，参考改为 <span data-tex=\"inline\">v_d=-0.2</span> m/s，<span data-tex=\"inline\">\\omega_d=0</span>，保持上述增益。该左转还是右转？</p>\n",
+     "text": "仍有 $y_e=0.05$ m，令 $x_e=\\phi_e=0$，参考改为 $v_d=-0.2$ m/s，$\\omega_d=0$，保持上述增益。该左转还是右转？\n",
+     "answer": "<p><span data-tex=\"inline\">v=-0.2</span> m/s，<span data-tex=\"inline\">\\omega=-4(-0.2)(0.05)=+0.04</span> rad/s，车头应向左转。航向略为正后，倒车速度乘 <span data-tex=\"inline\">\\sin\\phi_e</span> 得负横向速度，推动正的 <span data-tex=\"inline\">y_e</span> 回落。把这一项的 <span data-tex=\"inline\">v_d</span> 误换为绝对值会使修正方向相反。</p>\n"
+    },
+    {
+     "label": "原书定位",
+     "kind": "source",
+     "anchor": "source",
+     "html": "<p>§13.3.4 书 544–547 / PDF 564–567。三种任务和式 13.29 见书 544–545，图 13.19、式 13.30–31 在书 546，图 13.20–21 和非零参考速度要求在书 547。坐标导数、单拍轮速与直角极限为本站独立推导，未声称完成原控制律的稳定性证明。</p>\n",
+     "text": "§13.3.4 书 544–547 / PDF 564–567。三种任务和式 13.29 见书 544–545，图 13.19、式 13.30–31 在书 546，图 13.20–21 和非零参考速度要求在书 547。坐标导数、单拍轮速与直角极限为本站独立推导，未声称完成原控制律的稳定性证明。",
+     "answer": null
+    }
+   ]
+  },
+  "13.4": {
+   "id": "13.4",
+   "links": [
+    [
+     "13.3.1.2",
+     "从左右轮转角求中心增量"
+    ],
+    [
+     "3.3.3",
+     "理解有限转动下的位姿积分"
+    ]
+   ],
+   "fig": "odomArc",
+   "k": "13",
+   "title": "轮式里程计与一步圆弧积分",
+   "question": "左右轮平均走了 1 m，车头又正好左转 90°。为什么不能把世界坐标 x 直接加 1 m？",
+   "intro": "<p>两轮的平均路程沿着不断改变的车头方向积累。若车从原点朝东匀速转弯，中心走出长 1 m 的四分之一圆，终点向东、向北各约 0.637 m。若先直走再原地转向，同样的轮角总增量可以让车停在正东 1 m 处。用编码器估计位置，必须交代两次读数之间怎样运动。</p>\n",
+   "plain": "两轮的平均路程沿着不断改变的车头方向积累。若车从原点朝东匀速转弯，中心走出长 1 m 的四分之一圆，终点向东、向北各约 0.637 m。若先直走再原地转向，同样的轮角总增量可以让车停在正东 1 m 处。用编码器估计位置，必须交代两次读数之间怎样运动。\n",
+   "parts": [
+    {
+     "label": "预备 · 读到的是轮角，要求的是车身位姿",
+     "kind": "basic",
+     "anchor": "basic",
+     "html": "<p>以车头为车身 x 正向，左为 y 正向，逆时针为正。车身在世界系中的状态为 <span data-tex=\"inline\">q=(\\phi,x,y)^T</span>，角度用 rad，长度用 m。在同一段时间 <span data-tex=\"inline\">\\Delta t</span> 里，各轮沿驱动方向的转角增量组成列向量 <span data-tex=\"inline\">\\Delta\\theta</span>。先消除编码器回绕、换算减速比并统一正号。若拿到每秒轮速，则先在本段积分。只知道电机的步进指令时，所用轮角还依赖电机未丢步这一假设。</p>\n<p>先假设轮地按模型滚动，区间内各轮速度恒定。底盘体速度 <span data-tex=\"inline\">V_b=(\\omega,v_x,v_y)^T</span> 在随车转动的轴上不变。定义</p>\n<p><span data-tex=\"block\">\\begin{bmatrix}a\\\\b\\\\c\\end{bmatrix}\n=\\Delta t\\,V_b=F\\,\\Delta\\theta.</span></p>\n<p><span data-tex=\"inline\">a</span> 是航向增量，<span data-tex=\"inline\">b,c</span> 是在各时刻车身轴上累计的纵、横向分量，单位分别为 rad、m、m。原书把这段时间归一化成 1。若直接输入轮角增量，后面不再乘采样时间。特别要小心，<span data-tex=\"inline\">c=0</span> 只表示每一刻无横向滚动，车仍可能落在起点左方。</p>\n",
+     "text": "以车头为车身 x 正向，左为 y 正向，逆时针为正。车身在世界系中的状态为 $q=(\\phi,x,y)^T$，角度用 rad，长度用 m。在同一段时间 $\\Delta t$ 里，各轮沿驱动方向的转角增量组成列向量 $\\Delta\\theta$。先消除编码器回绕、换算减速比并统一正号。若拿到每秒轮速，则先在本段积分。只知道电机的步进指令时，所用轮角还依赖电机未丢步这一假设。\n\n先假设轮地按模型滚动，区间内各轮速度恒定。底盘体速度 $V_b=(\\omega,v_x,v_y)^T$ 在随车转动的轴上不变。定义\n\n$$\\begin{bmatrix}a\\\\b\\\\c\\end{bmatrix}\n=\\Delta t\\,V_b=F\\,\\Delta\\theta.$$\n\n$a$ 是航向增量，$b,c$ 是在各时刻车身轴上累计的纵、横向分量，单位分别为 rad、m、m。原书把这段时间归一化成 1。若直接输入轮角增量，后面不再乘采样时间。特别要小心，$c=0$ 只表示每一刻无横向滚动，车仍可能落在起点左方。",
+     "answer": null
+    },
+    {
+     "label": "从两种轮距量出旋转",
+     "kind": "read",
+     "anchor": "part1",
+     "html": "<p>差速车的两轮中心相距 <span data-tex=\"inline\">2d</span>，半径同为 <span data-tex=\"inline\">r</span>，记实际轮缘滚动路程 <span data-tex=\"inline\">s_L=r\\Delta\\theta_L,\\ s_R=r\\Delta\\theta_R</span>。左转时左轮在内侧，路程比中点少 <span data-tex=\"inline\">da</span>，右轮多 <span data-tex=\"inline\">da</span>。因此</p>\n<p><span data-tex=\"block\">s_L=b-da,\\quad s_R=b+da,\\qquad\na=\\frac{s_R-s_L}{2d},\\quad b=\\frac{s_L+s_R}{2},\\quad c=0.</span></p>\n<p>汽车可取两只不转向的后轮，参考点选后轴中点。两轮等量同向给直行，等量反向给差速车原地转向。把全轮距误当作 <span data-tex=\"inline\">d</span> 会让估计的角度减半。</p>\n<p>换成全向车，用 §13.2 的轮速矩阵 <span data-tex=\"inline\">H(0)</span>。因为各轮沿自身驱动方向测量同一个运动，归一化后有 <span data-tex=\"inline\">\\Delta\\theta=H(0)(a,b,c)^T</span>。矩阵满列秩时，最小二乘求 <span data-tex=\"inline\">F=H(0)^\\dagger</span>。记 <span data-tex=\"inline\">\\delta_i=\\Delta\\theta_i</span>，轮序和滚子方向遵循原书图 13.4、13.5。</p>\n<ul>\n<li>三全向轮取 <span data-tex=\"inline\">d</span> 为车心到轮的半径。公共驱动分量对应旋转，<span data-tex=\"inline\">a=-r(\\delta_1+\\delta_2+\\delta_3)/(3d)</span>。两平移分量为 <span data-tex=\"inline\">b=r(2\\delta_1-\\delta_2-\\delta_3)/3,\\ c=r(\\delta_3-\\delta_2)/\\sqrt3</span>。</li>\n<li>四麦克纳姆轮的前后、左右半间距分别为 <span data-tex=\"inline\">\\ell,w</span>。转向取 <span data-tex=\"inline\">a=r(-\\delta_1+\\delta_2+\\delta_3-\\delta_4)/(4(\\ell+w))</span>。前进取 <span data-tex=\"inline\">b=r(\\delta_1+\\delta_2+\\delta_3+\\delta_4)/4</span>，横移取 <span data-tex=\"inline\">c=r(-\\delta_1+\\delta_2-\\delta_3+\\delta_4)/4</span>。</li>\n</ul>\n<p>四个读数拟合三个分量后，可把解乘回 <span data-tex=\"inline\">H(0)</span> 与读数相减。残差大时应检查不同步、轮序与打滑。残差为零仍可能所有轮一起空转。三轮可逆方阵更会把任意三项读数都解释成某个体运动，无法靠这一项残差独自诊断故障。</p>\n",
+     "text": "差速车的两轮中心相距 $2d$，半径同为 $r$，记实际轮缘滚动路程 $s_L=r\\Delta\\theta_L,\\ s_R=r\\Delta\\theta_R$。左转时左轮在内侧，路程比中点少 $da$，右轮多 $da$。因此\n\n$$s_L=b-da,\\quad s_R=b+da,\\qquad\na=\\frac{s_R-s_L}{2d},\\quad b=\\frac{s_L+s_R}{2},\\quad c=0.$$\n\n汽车可取两只不转向的后轮，参考点选后轴中点。两轮等量同向给直行，等量反向给差速车原地转向。把全轮距误当作 $d$ 会让估计的角度减半。\n\n换成全向车，用 §13.2 的轮速矩阵 $H(0)$。因为各轮沿自身驱动方向测量同一个运动，归一化后有 $\\Delta\\theta=H(0)(a,b,c)^T$。矩阵满列秩时，最小二乘求 $F=H(0)^\\dagger$。记 $\\delta_i=\\Delta\\theta_i$，轮序和滚子方向遵循原书图 13.4、13.5。\n\n- 三全向轮取 $d$ 为车心到轮的半径。公共驱动分量对应旋转，$a=-r(\\delta_1+\\delta_2+\\delta_3)/(3d)$。两平移分量为 $b=r(2\\delta_1-\\delta_2-\\delta_3)/3,\\ c=r(\\delta_3-\\delta_2)/\\sqrt3$。\n- 四麦克纳姆轮的前后、左右半间距分别为 $\\ell,w$。转向取 $a=r(-\\delta_1+\\delta_2+\\delta_3-\\delta_4)/(4(\\ell+w))$。前进取 $b=r(\\delta_1+\\delta_2+\\delta_3+\\delta_4)/4$，横移取 $c=r(-\\delta_1+\\delta_2-\\delta_3+\\delta_4)/4$。\n\n四个读数拟合三个分量后，可把解乘回 $H(0)$ 与读数相减。残差大时应检查不同步、轮序与打滑。残差为零仍可能所有轮一起空转。三轮可逆方阵更会把任意三项读数都解释成某个体运动，无法靠这一项残差独自诊断故障。",
+     "answer": null
+    },
+    {
+     "label": "推导 · 把每一小段路投影到旧车身轴",
+     "kind": "proof",
+     "anchor": "proof",
+     "html": "<p>设归一化时间 <span data-tex=\"inline\">\\lambda\\in[0,1]</span>。走到 <span data-tex=\"inline\">\\lambda</span> 时车头相对起点已转过 <span data-tex=\"inline\">a\\lambda</span>，下一小段在旧车身系的投影为 <span data-tex=\"inline\">R(a\\lambda)(b,c)^T\\,d\\lambda</span>。积分时，旋转矩阵第一行给出向前的贡献，第二行给出向左的贡献。</p>\n<p><span data-tex=\"block\">\\begin{aligned}\n\\Delta x_b&amp;=\\int_0^1 (b\\cos(a\\lambda)-c\\sin(a\\lambda))\\,d\\lambda,\\\\\n\\Delta y_b&amp;=\\int_0^1 (b\\sin(a\\lambda)+c\\cos(a\\lambda))\\,d\\lambda.\n\\end{aligned}</span></p>\n<p>当 <span data-tex=\"inline\">a\\ne0</span>，余弦和正弦积分分别为 <span data-tex=\"inline\">A=\\sin a/a</span> 和 <span data-tex=\"inline\">B=(1-\\cos a)/a</span>。于是</p>\n<p><span data-tex=\"block\">\\begin{bmatrix}\\Delta x_b\\\\\\Delta y_b\\end{bmatrix}\n=\\begin{bmatrix}A&amp;-B\\\\B&amp;A\\end{bmatrix}\\begin{bmatrix}b\\\\c\\end{bmatrix}.</span></p>\n<p>这也就是对六维增量 <span data-tex=\"inline\">(0,0,a,b,c,0)^T</span> 作刚体指数映射得到的平移。<span data-tex=\"inline\">a=0</span> 时直接取 <span data-tex=\"inline\">A=1,B=0</span>。很小的非零角可用 <span data-tex=\"inline\">B=2\\sin^2(a/2)/a</span> 避免两近数相减，或以 <span data-tex=\"inline\">A\\approx1-a^2/6,\\ B\\approx a/2-a^3/24</span> 复核。向右转时 <span data-tex=\"inline\">B</span> 变负，前进造成的侧向偏移应随之改向。</p>\n",
+     "text": "设归一化时间 $\\lambda\\in[0,1]$。走到 $\\lambda$ 时车头相对起点已转过 $a\\lambda$，下一小段在旧车身系的投影为 $R(a\\lambda)(b,c)^T\\,d\\lambda$。积分时，旋转矩阵第一行给出向前的贡献，第二行给出向左的贡献。\n\n$$\\begin{aligned}\n\\Delta x_b&=\\int_0^1 (b\\cos(a\\lambda)-c\\sin(a\\lambda))\\,d\\lambda,\\\\\n\\Delta y_b&=\\int_0^1 (b\\sin(a\\lambda)+c\\cos(a\\lambda))\\,d\\lambda.\n\\end{aligned}$$\n\n当 $a\\ne0$，余弦和正弦积分分别为 $A=\\sin a/a$ 和 $B=(1-\\cos a)/a$。于是\n\n$$\\begin{bmatrix}\\Delta x_b\\\\\\Delta y_b\\end{bmatrix}\n=\\begin{bmatrix}A&-B\\\\B&A\\end{bmatrix}\\begin{bmatrix}b\\\\c\\end{bmatrix}.$$\n\n这也就是对六维增量 $(0,0,a,b,c,0)^T$ 作刚体指数映射得到的平移。$a=0$ 时直接取 $A=1,B=0$。很小的非零角可用 $B=2\\sin^2(a/2)/a$ 避免两近数相减，或以 $A\\approx1-a^2/6,\\ B\\approx a/2-a^3/24$ 复核。向右转时 $B$ 变负，前进造成的侧向偏移应随之改向。",
+     "answer": null
+    },
+    {
+     "label": "为什么最后还要转一次",
+     "kind": "read",
+     "anchor": "part3",
+     "html": "<p>刚算出的位移沿着<strong>采样起点</strong>的车身轴。旧航向是 <span data-tex=\"inline\">\\phi_k</span>，世界系更新为</p>\n<p><span data-tex=\"block\">\\begin{aligned}\np_{k+1}&amp;=p_k+R(\\phi_k)(\\Delta x_b,\\Delta y_b)^T,\\\\\n\\phi_{k+1}&amp;=\\phi_k+a,\\qquad p_k=(x_k,y_k)^T .\n\\end{aligned}</span></p>\n<p>本步转动已包含在积分里。若旋转平移增量时先把航向加上 <span data-tex=\"inline\">a</span>，就会把整条弧再转一遍。也不要在积分前把整圈转角折成零。恒速转满一圈时若 <span data-tex=\"inline\">b\\ne0,c=0</span>，应回到原位，按零转角积分却会得到一段直线。</p>\n",
+     "text": "刚算出的位移沿着**采样起点**的车身轴。旧航向是 $\\phi_k$，世界系更新为\n\n$$\\begin{aligned}\np_{k+1}&=p_k+R(\\phi_k)(\\Delta x_b,\\Delta y_b)^T,\\\\\n\\phi_{k+1}&=\\phi_k+a,\\qquad p_k=(x_k,y_k)^T .\n\\end{aligned}$$\n\n本步转动已包含在积分里。若旋转平移增量时先把航向加上 $a$，就会把整条弧再转一遍。也不要在积分前把整圈转角折成零。恒速转满一圈时若 $b\\ne0,c=0$，应回到原位，按零转角积分却会得到一段直线。",
+     "answer": null
+    },
+    {
+     "label": "用轮角算出四分之一圆",
+     "kind": "read",
+     "anchor": "part4",
+     "html": "<p>取 <span data-tex=\"inline\">r=0.1</span> m、<span data-tex=\"inline\">d=0.2</span> m，左右轮增量分别为 <span data-tex=\"inline\">10-\\pi</span>、<span data-tex=\"inline\">10+\\pi</span> rad。两轮走 <span data-tex=\"inline\">1-0.1\\pi</span>、<span data-tex=\"inline\">1+0.1\\pi</span> m，差为 <span data-tex=\"inline\">0.2\\pi</span> m。因此</p>\n<p><span data-tex=\"block\">a=\\frac{0.2\\pi}{0.4}=\\frac{\\pi}{2},\\qquad b=1,\\quad c=0,\\qquad\nA=B=\\frac2\\pi.</span></p>\n<p>从原点朝东出发，终点 <span data-tex=\"inline\">(2/\\pi,2/\\pi)</span> m，航向 90°。独立验算可取圆弧半径 <span data-tex=\"inline\">b/a=2/\\pi</span> m，弧长为半径乘 <span data-tex=\"inline\">\\pi/2</span>，正好 1 m。从朝北出发，旧坐标轴整体左转 90°，落点变为 <span data-tex=\"inline\">(-2/\\pi,2/\\pi)</span> m。把同一段恒速运动细分成十次更新应落在同一处。</p>\n",
+     "text": "取 $r=0.1$ m、$d=0.2$ m，左右轮增量分别为 $10-\\pi$、$10+\\pi$ rad。两轮走 $1-0.1\\pi$、$1+0.1\\pi$ m，差为 $0.2\\pi$ m。因此\n\n$$a=\\frac{0.2\\pi}{0.4}=\\frac{\\pi}{2},\\qquad b=1,\\quad c=0,\\qquad\nA=B=\\frac2\\pi.$$\n\n从原点朝东出发，终点 $(2/\\pi,2/\\pi)$ m，航向 90°。独立验算可取圆弧半径 $b/a=2/\\pi$ m，弧长为半径乘 $\\pi/2$，正好 1 m。从朝北出发，旧坐标轴整体左转 90°，落点变为 $(-2/\\pi,2/\\pi)$ m。把同一段恒速运动细分成十次更新应落在同一处。",
+     "answer": null
+    },
+    {
+     "label": "同一组读数容许哪些误差",
+     "kind": "read",
+     "anchor": "part5",
+     "html": "<p>若先让两轮各走 1 m，再让左轮后退、右轮前进各 <span data-tex=\"inline\">0.1\\pi</span> m，轮角总量完全相同，实际终点却是 <span data-tex=\"inline\">(1,0)</span> m。提高采样频率有助于分清两段。另一类误差来自轮径偏差和侧滑，即使积分很细也会累积。例如直走 10 m 时两侧路程估计相差 1 cm，用 0.4 m 轮距会积出 <span data-tex=\"inline\">0.01/0.4=0.025</span> rad 的虚假转向。</p>\n<p>短时可用惯性角速度与轮差交叉检查，空转时尤其有用。惯性测量也有零偏，去掉重力后仍有的常值加速度误差 <span data-tex=\"inline\">\\delta a</span> 会积出 <span data-tex=\"inline\">\\delta a\\,t^2/2</span> 的位置偏差。长期需用地标、测距或卫星定位等独立位置观测定期校正，或按观测不确定度作滤波融合。融合前先检查时间戳、安装方向和测量参考点。</p>\n",
+     "text": "若先让两轮各走 1 m，再让左轮后退、右轮前进各 $0.1\\pi$ m，轮角总量完全相同，实际终点却是 $(1,0)$ m。提高采样频率有助于分清两段。另一类误差来自轮径偏差和侧滑，即使积分很细也会累积。例如直走 10 m 时两侧路程估计相差 1 cm，用 0.4 m 轮距会积出 $0.01/0.4=0.025$ rad 的虚假转向。\n\n短时可用惯性角速度与轮差交叉检查，空转时尤其有用。惯性测量也有零偏，去掉重力后仍有的常值加速度误差 $\\delta a$ 会积出 $\\delta a\\,t^2/2$ 的位置偏差。长期需用地标、测距或卫星定位等独立位置观测定期校正，或按观测不确定度作滤波融合。融合前先检查时间戳、安装方向和测量参考点。",
+     "answer": null
+    },
+    {
+     "label": "自检 · 右转与分段顺序",
+     "kind": "quiz",
+     "anchor": "quiz",
+     "html": "<p>仍从原点朝东出发，交换算例的左右轮增量。恒速模型给什么终点？若先执行原地转向，再直行 1 m，答案怎样改变？</p>\n",
+     "text": "仍从原点朝东出发，交换算例的左右轮增量。恒速模型给什么终点？若先执行原地转向，再直行 1 m，答案怎样改变？\n",
+     "answer": "<p>交换轮子使 <span data-tex=\"inline\">a=-\\pi/2</span>，<span data-tex=\"inline\">b=1</span> 不变。<span data-tex=\"inline\">A=2/\\pi,\\ B=-2/\\pi</span>，故圆弧终点为 <span data-tex=\"inline\">(2/\\pi,-2/\\pi)</span> m。先转后走会朝南直走到 <span data-tex=\"inline\">(0,-1)</span> m。两种末航向都为 −90°，仅核对航向不能发现错误的路程积分。</p>\n"
+    },
+    {
+     "label": "原书定位",
+     "kind": "source",
+     "anchor": "source",
+     "html": "<p>§13.4 起于书 548 / PDF 568。采样与估计假设见书 548 / PDF 568，轮序、图 13.22 与式 13.32–34 在书 549 / PDF 569，积分及换轴式 13.35–36 在书 550 / PDF 570。惯性比较对应练习 13.32，书 562 / PDF 582。逐项积分、四分之一圆、先后次序反例和误差估算为本站推导与自编，未作实测。</p>\n",
+     "text": "§13.4 起于书 548 / PDF 568。采样与估计假设见书 548 / PDF 568，轮序、图 13.22 与式 13.32–34 在书 549 / PDF 569，积分及换轴式 13.35–36 在书 550 / PDF 570。惯性比较对应练习 13.32，书 562 / PDF 582。逐项积分、四分之一圆、先后次序反例和误差估算为本站推导与自编，未作实测。",
+     "answer": null
+    }
+   ]
+  },
+  "13.5": {
+   "id": "13.5",
+   "links": [
+    [
+     "13.4",
+     "先估计底盘相对地图的位姿"
+    ],
+    [
+     "5.1",
+     "把多个关节的运动表达在同一标架"
+    ]
+   ],
+   "fig": "mobileTip",
+   "k": "13",
+   "title": "让底盘和手臂一起搬动工具",
+   "question": "差速车不能横移，加一根能转的机械臂，就能让夹具朝向不变地向左平移吗？",
+   "intro": "<p>要看关节装在哪里。若关节位于轮轴中点前方 0.2 m，让底盘每秒左转 0.5 rad，让关节相对底盘每秒反转 0.5 rad，夹具朝向不变，此刻向车身左侧移动 0.1 m/s。把关节移回轴心，两种转动连同它们带来的平移会完全抵消，换更长的臂也没有用。</p>\n",
+   "plain": "要看关节装在哪里。若关节位于轮轴中点前方 0.2 m，让底盘每秒左转 0.5 rad，让关节相对底盘每秒反转 0.5 rad，夹具朝向不变，此刻向车身左侧移动 0.1 m/s。把关节移回轴心，两种转动连同它们带来的平移会完全抵消，换更长的臂也没有用。\n",
+   "parts": [
+    {
+     "label": "预备 · 从四个坐标系找到同一把尺",
+     "kind": "basic",
+     "anchor": "basic",
+     "html": "<p>若作业范围允许，底盘停稳后再操作，通常更容易保证精度。若工具要沿长工件连续移动，底盘和臂要同时工作。设世界、底盘、臂座、末端系为 <span data-tex=\"inline\">\\{s\\},\\{b\\},\\{0\\},\\{e\\}</span>。<span data-tex=\"inline\">T_{ab}</span> 把在 b 系表示的列坐标变为 a 系坐标。末端位姿依次相乘</p>\n<p><span data-tex=\"block\">X=T_{se}=T_{sb}(q)\\,T_{b0}\\,T_{0e}(\\theta),\\qquad\nT_{sb}=\\begin{bmatrix}R_z(\\phi)&amp;(x,y,z)^T\\\\0&amp;1\\end{bmatrix}.</span></p>\n<p><span data-tex=\"inline\">q=(\\phi,x,y)^T</span>，<span data-tex=\"inline\">z</span> 是车身系原点离地的固定高度，<span data-tex=\"inline\">T_{b0}</span> 是固定安装变换，<span data-tex=\"inline\">\\theta</span> 是臂的关节位置。给轮速 <span data-tex=\"inline\">u\\in\\mathbb R^m</span> 与关节速率 <span data-tex=\"inline\">\\dot\\theta\\in\\mathbb R^n</span>，目标是得到<strong>同一末端原点、同一组轴</strong>下的体速度 <span data-tex=\"inline\">[V_e]=X^{-1}\\dot X</span>。六个分量按角在前、线在后排列，通常分别用 rad/s 与 m/s。</p>\n",
+     "text": "若作业范围允许，底盘停稳后再操作，通常更容易保证精度。若工具要沿长工件连续移动，底盘和臂要同时工作。设世界、底盘、臂座、末端系为 $\\{s\\},\\{b\\},\\{0\\},\\{e\\}$。$T_{ab}$ 把在 b 系表示的列坐标变为 a 系坐标。末端位姿依次相乘\n\n$$X=T_{se}=T_{sb}(q)\\,T_{b0}\\,T_{0e}(\\theta),\\qquad\nT_{sb}=\\begin{bmatrix}R_z(\\phi)&(x,y,z)^T\\\\0&1\\end{bmatrix}.$$\n\n$q=(\\phi,x,y)^T$，$z$ 是车身系原点离地的固定高度，$T_{b0}$ 是固定安装变换，$\\theta$ 是臂的关节位置。给轮速 $u\\in\\mathbb R^m$ 与关节速率 $\\dot\\theta\\in\\mathbb R^n$，目标是得到**同一末端原点、同一组轴**下的体速度 $[V_e]=X^{-1}\\dot X$。六个分量按角在前、线在后排列，通常分别用 rad/s 与 m/s。",
+     "answer": null
+    },
+    {
+     "label": "推导 · 底盘转动为什么也会贡献平移",
+     "kind": "proof",
+     "anchor": "proof",
+     "html": "<p>记 <span data-tex=\"inline\">C=T_{b0}T_{0e}=T_{be}</span>。给 <span data-tex=\"inline\">X=T_{sb}C</span> 求导，左乘 <span data-tex=\"inline\">X^{-1}=C^{-1}T_{sb}^{-1}</span>，得到</p>\n<p><span data-tex=\"block\">X^{-1}\\dot X=C^{-1}(T_{sb}^{-1}\\dot T_{sb})C+C^{-1}\\dot C.</span></p>\n<p>第二项中的固定安装变换消掉，得到 <span data-tex=\"inline\">T_{0e}^{-1}\\dot T_{0e}</span>，对应 §5 的臂体雅可比 <span data-tex=\"inline\">J_{\\rm arm}\\dot\\theta</span>。第一项中的括号表示底盘体速度。由 §13.4 得 <span data-tex=\"inline\">(\\omega_z,v_x,v_y)^T=Fu</span>。把 <span data-tex=\"inline\">F</span> 上面补两行零、下面补一行零，得到 <span data-tex=\"inline\">6\\times m</span> 矩阵 <span data-tex=\"inline\">F_6</span>，使 <span data-tex=\"inline\">F_6u=(0,0,\\omega_z,v_x,v_y,0)^T</span>。</p>\n<p>夹在 <span data-tex=\"inline\">C^{-1}</span> 与 <span data-tex=\"inline\">C</span> 之间的速度矩阵换成列向量，正是伴随变换。于是</p>\n<p><span data-tex=\"block\">J_e=\\left[\\operatorname{Ad}_{T_{0e}^{-1}T_{b0}^{-1}} F_6\\quad J_{\\rm arm}\\right],\\qquad\nV_e=J_e\\begin{bmatrix}u\\\\\\dot\\theta\\end{bmatrix}.</span></p>\n<p>若 <span data-tex=\"inline\">C=(R,p)</span>，底盘贡献的线速度为 <span data-tex=\"inline\">R^T(v_b+\\omega_b\\times p)</span>，其中 <span data-tex=\"inline\">p</span> 是从车身原点指向末端的向量，在车身轴上表示。只旋转 <span data-tex=\"inline\">v_b</span> 会漏掉这项随力臂增加的速度。即使轴心原地不动，前方工具仍能沿圆的切线移动。</p>\n<p><span data-tex=\"inline\">J_e</span> 有 6 行、<span data-tex=\"inline\">m+n</span> 列。世界位姿 <span data-tex=\"inline\">q</span> 在上述乘法中消掉，局部速度能力只与臂姿态及安装几何有关。但要把世界系目标换成当前的误差，仍要知道实际 <span data-tex=\"inline\">X</span>，底盘定位误差会进入控制。</p>\n",
+     "text": "记 $C=T_{b0}T_{0e}=T_{be}$。给 $X=T_{sb}C$ 求导，左乘 $X^{-1}=C^{-1}T_{sb}^{-1}$，得到\n\n$$X^{-1}\\dot X=C^{-1}(T_{sb}^{-1}\\dot T_{sb})C+C^{-1}\\dot C.$$\n\n第二项中的固定安装变换消掉，得到 $T_{0e}^{-1}\\dot T_{0e}$，对应 §5 的臂体雅可比 $J_{\\rm arm}\\dot\\theta$。第一项中的括号表示底盘体速度。由 §13.4 得 $(\\omega_z,v_x,v_y)^T=Fu$。把 $F$ 上面补两行零、下面补一行零，得到 $6\\times m$ 矩阵 $F_6$，使 $F_6u=(0,0,\\omega_z,v_x,v_y,0)^T$。\n\n夹在 $C^{-1}$ 与 $C$ 之间的速度矩阵换成列向量，正是伴随变换。于是\n\n$$J_e=\\left[\\operatorname{Ad}_{T_{0e}^{-1}T_{b0}^{-1}} F_6\\quad J_{\\rm arm}\\right],\\qquad\nV_e=J_e\\begin{bmatrix}u\\\\\\dot\\theta\\end{bmatrix}.$$\n\n若 $C=(R,p)$，底盘贡献的线速度为 $R^T(v_b+\\omega_b\\times p)$，其中 $p$ 是从车身原点指向末端的向量，在车身轴上表示。只旋转 $v_b$ 会漏掉这项随力臂增加的速度。即使轴心原地不动，前方工具仍能沿圆的切线移动。\n\n$J_e$ 有 6 行、$m+n$ 列。世界位姿 $q$ 在上述乘法中消掉，局部速度能力只与臂姿态及安装几何有关。但要把世界系目标换成当前的误差，仍要知道实际 $X$，底盘定位误差会进入控制。",
+     "answer": null
+    },
+    {
+     "label": "从一根转臂看秩为何会丢失",
+     "kind": "read",
+     "anchor": "part2",
+     "html": "<p>按图 13.24 取轴心为车身原点，关节沿车头前伸 <span data-tex=\"inline\">x_r</span>，杆长 <span data-tex=\"inline\">L_1</span>，关节角 <span data-tex=\"inline\">\\theta_1</span> 从车头向左为正。末端 x 轴沿杆。记 <span data-tex=\"inline\">a=L_1\\cos\\theta_1,\\ b=L_1\\sin\\theta_1</span>，末端在车身系的位置是 <span data-tex=\"inline\">(x_r+a,b)</span>。先沿车身轴表示末端角速度和末端原点的实际线速度。</p>\n<ol>\n<li>底盘自转 <span data-tex=\"inline\">\\omega</span> 给末端 <span data-tex=\"inline\">(-b\\omega,(x_r+a)\\omega)</span>，前进 <span data-tex=\"inline\">v</span> 再贡献 <span data-tex=\"inline\">(v,0)</span>。</li>\n<li>臂只绕关节转，切向速度为 <span data-tex=\"inline\">(-b\\dot\\theta_1,a\\dot\\theta_1)</span>。夹具绝对角速度为 <span data-tex=\"inline\">\\omega+\\dot\\theta_1</span>。</li>\n<li>把三列收集起来，再把线速度转到末端轴，最后用左右轮速替换底盘输入。</li>\n</ol>\n<p><span data-tex=\"block\">\\begin{aligned}\nM&amp;=\\begin{bmatrix}1&amp;0&amp;1\\\\-b&amp;1&amp;-b\\\\x_r+a&amp;0&amp;a\\end{bmatrix},\\\\\nW&amp;=\\begin{bmatrix}-r/(2d)&amp;r/(2d)&amp;0\\\\r/2&amp;r/2&amp;0\\\\0&amp;0&amp;1\\end{bmatrix},\\\\\nJ_{e,\\rm plane}&amp;=\\operatorname{diag}(1,R(-\\theta_1))\\,M\\,W .\n\\end{aligned}</span></p>\n<p>这里 <span data-tex=\"inline\">M</span> 乘 <span data-tex=\"inline\">(\\omega,v,\\dot\\theta_1)^T</span>，<span data-tex=\"inline\">W</span> 乘 <span data-tex=\"inline\">(u_L,u_R,\\dot\\theta_1)^T</span>。<span data-tex=\"inline\">M</span> 的第一列减第三列只剩第三行 <span data-tex=\"inline\">x_r</span>，按这一列展开得 <span data-tex=\"inline\">\\det M=-x_r</span>。旋转的行列式是 1，<span data-tex=\"inline\">\\det W=-r^2/(2d)</span>，故</p>\n<p><span data-tex=\"block\">\\det J_{e,\\rm plane}=\\frac{x_r r^2}{2d}.</span></p>\n<p>给定正常的 <span data-tex=\"inline\">r,d&gt;0</span>，非零前伸量使平面三维任务满秩，与杆长和当下臂角无关。<span data-tex=\"inline\">x_r=0</span> 时 <span data-tex=\"inline\">M</span> 的两根转动列完全重复。再加长杆，这两列也会一起变长。此时仍能向前移动和改变朝向，只失去了独立指定第三个分量的能力。</p>\n",
+     "text": "按图 13.24 取轴心为车身原点，关节沿车头前伸 $x_r$，杆长 $L_1$，关节角 $\\theta_1$ 从车头向左为正。末端 x 轴沿杆。记 $a=L_1\\cos\\theta_1,\\ b=L_1\\sin\\theta_1$，末端在车身系的位置是 $(x_r+a,b)$。先沿车身轴表示末端角速度和末端原点的实际线速度。\n\n1. 底盘自转 $\\omega$ 给末端 $(-b\\omega,(x_r+a)\\omega)$，前进 $v$ 再贡献 $(v,0)$。\n2. 臂只绕关节转，切向速度为 $(-b\\dot\\theta_1,a\\dot\\theta_1)$。夹具绝对角速度为 $\\omega+\\dot\\theta_1$。\n3. 把三列收集起来，再把线速度转到末端轴，最后用左右轮速替换底盘输入。\n\n$$\\begin{aligned}\nM&=\\begin{bmatrix}1&0&1\\\\-b&1&-b\\\\x_r+a&0&a\\end{bmatrix},\\\\\nW&=\\begin{bmatrix}-r/(2d)&r/(2d)&0\\\\r/2&r/2&0\\\\0&0&1\\end{bmatrix},\\\\\nJ_{e,\\rm plane}&=\\operatorname{diag}(1,R(-\\theta_1))\\,M\\,W .\n\\end{aligned}$$\n\n这里 $M$ 乘 $(\\omega,v,\\dot\\theta_1)^T$，$W$ 乘 $(u_L,u_R,\\dot\\theta_1)^T$。$M$ 的第一列减第三列只剩第三行 $x_r$，按这一列展开得 $\\det M=-x_r$。旋转的行列式是 1，$\\det W=-r^2/(2d)$，故\n\n$$\\det J_{e,\\rm plane}=\\frac{x_r r^2}{2d}.$$\n\n给定正常的 $r,d>0$，非零前伸量使平面三维任务满秩，与杆长和当下臂角无关。$x_r=0$ 时 $M$ 的两根转动列完全重复。再加长杆，这两列也会一起变长。此时仍能向前移动和改变朝向，只失去了独立指定第三个分量的能力。",
+     "answer": null
+    },
+    {
+     "label": "代入 20 cm 前伸量",
+     "kind": "read",
+     "anchor": "part3",
+     "html": "<p>令 <span data-tex=\"inline\">r=0.1</span> m、<span data-tex=\"inline\">d=0.2</span> m、<span data-tex=\"inline\">L_1=0.5</span> m、<span data-tex=\"inline\">x_r=0.2</span> m，行列式为 0.005，采用 m 和 rad 数值单位。要求夹具绝对角速度为零，且沿此刻车身轴的速度为 <span data-tex=\"inline\">(0,0.1)</span> m/s。先用角速度方程消去关节速率，再用两个线速度方程。</p>\n<p><span data-tex=\"block\">\\dot\\theta_1=-\\omega,\\qquad v=0,\\qquad x_r\\omega=0.1.</span></p>\n<p>求得 <span data-tex=\"inline\">\\omega=0.5</span> rad/s、<span data-tex=\"inline\">\\dot\\theta_1=-0.5</span> rad/s。由 <span data-tex=\"inline\">u_{L,R}=(v\\mp d\\omega)/r</span>，左右轮速为 <span data-tex=\"inline\">-1,1</span> rad/s。取 <span data-tex=\"inline\">\\theta_1=0</span>，底盘使末端向左 <span data-tex=\"inline\">0.7\\times0.5=0.35</span> m/s，手臂相对运动向右 <span data-tex=\"inline\">0.5\\times0.5=0.25</span> m/s，差值 0.1 m/s。臂转到 90° 时，车身左向恰为末端 x 正向，此时目标在末端轴上的分量为 <span data-tex=\"inline\">(0.1,0)</span> m/s，仍用同一组轮速。</p>\n<p>这一步只满足瞬时速度。若要求工具沿世界固定直线运动，必须持续更新车身方向、末端姿态与对应的目标分量。目标不随车头一起转。</p>\n",
+     "text": "令 $r=0.1$ m、$d=0.2$ m、$L_1=0.5$ m、$x_r=0.2$ m，行列式为 0.005，采用 m 和 rad 数值单位。要求夹具绝对角速度为零，且沿此刻车身轴的速度为 $(0,0.1)$ m/s。先用角速度方程消去关节速率，再用两个线速度方程。\n\n$$\\dot\\theta_1=-\\omega,\\qquad v=0,\\qquad x_r\\omega=0.1.$$\n\n求得 $\\omega=0.5$ rad/s、$\\dot\\theta_1=-0.5$ rad/s。由 $u_{L,R}=(v\\mp d\\omega)/r$，左右轮速为 $-1,1$ rad/s。取 $\\theta_1=0$，底盘使末端向左 $0.7\\times0.5=0.35$ m/s，手臂相对运动向右 $0.5\\times0.5=0.25$ m/s，差值 0.1 m/s。臂转到 90° 时，车身左向恰为末端 x 正向，此时目标在末端轴上的分量为 $(0.1,0)$ m/s，仍用同一组轮速。\n\n这一步只满足瞬时速度。若要求工具沿世界固定直线运动，必须持续更新车身方向、末端姿态与对应的目标分量。目标不随车头一起转。",
+     "answer": null
+    },
+    {
+     "label": "从期望轨迹到轮速和关节速率",
+     "kind": "read",
+     "anchor": "part4",
+     "html": "<p>给定期望轨迹 <span data-tex=\"inline\">X_d(t)</span>，由 <span data-tex=\"inline\">[V_d]=X_d^{-1}\\dot X_d</span> 求期望体速度，令 <span data-tex=\"inline\">E=X^{-1}X_d</span>，误差向量 <span data-tex=\"inline\">e=(\\log E)^\\vee</span>。式 13.37 先用伴随变换把前馈速度写在实际末端系，再用位姿误差及其积分修正</p>\n<p><span data-tex=\"block\">V=\\operatorname{Ad}_{E}V_d+K_p e+K_i\\int_0^t e(\\tau)\\,d\\tau,\\qquad\n\\begin{bmatrix}u\\\\\\dot\\theta\\end{bmatrix}=J_e^\\dagger V.</span></p>\n<p>若 <span data-tex=\"inline\">X=X_d</span> 且累计误差为零，前馈直接给出 <span data-tex=\"inline\">V_d</span>。若只在同一轴上差 1 cm，目标静止，取比例增益 <span data-tex=\"inline\">2\\ \\mathrm{s}^{-1}</span> 且积分项为零，则校正速度为 0.02 m/s，方向指向目标。角量和线量量纲不同，比较误差和使用伪逆时应先明确任务尺度。输入冗余时可用加权伪逆提高某些轮速或关节速率的代价。给速度加权不自动保证限速，必须核对每个输入及实现后的末端残差。</p>\n<p>原图以 <span data-tex=\"inline\">t</span> 从 0 到 1、<span data-tex=\"inline\">\\alpha=-\\pi t,\\ x_d=-3\\cos(\\pi t),\\ y_d=3\\sin(\\pi t)</span> 为例。起点在左，半程到顶，终点在右，朝向同时顺时针转半圈。图中初期越过目标弧线。可比较减小积分增益或在执行器允许时提高比例增益，但单看图不能唯一倒推出控制器参数。工程上还需检查初始误差、饱和及积分是否持续积累。</p>\n",
+     "text": "给定期望轨迹 $X_d(t)$，由 $[V_d]=X_d^{-1}\\dot X_d$ 求期望体速度，令 $E=X^{-1}X_d$，误差向量 $e=(\\log E)^\\vee$。式 13.37 先用伴随变换把前馈速度写在实际末端系，再用位姿误差及其积分修正\n\n$$V=\\operatorname{Ad}_{E}V_d+K_p e+K_i\\int_0^t e(\\tau)\\,d\\tau,\\qquad\n\\begin{bmatrix}u\\\\\\dot\\theta\\end{bmatrix}=J_e^\\dagger V.$$\n\n若 $X=X_d$ 且累计误差为零，前馈直接给出 $V_d$。若只在同一轴上差 1 cm，目标静止，取比例增益 $2\\ \\mathrm{s}^{-1}$ 且积分项为零，则校正速度为 0.02 m/s，方向指向目标。角量和线量量纲不同，比较误差和使用伪逆时应先明确任务尺度。输入冗余时可用加权伪逆提高某些轮速或关节速率的代价。给速度加权不自动保证限速，必须核对每个输入及实现后的末端残差。\n\n原图以 $t$ 从 0 到 1、$\\alpha=-\\pi t,\\ x_d=-3\\cos(\\pi t),\\ y_d=3\\sin(\\pi t)$ 为例。起点在左，半程到顶，终点在右，朝向同时顺时针转半圈。图中初期越过目标弧线。可比较减小积分增益或在执行器允许时提高比例增益，但单看图不能唯一倒推出控制器参数。工程上还需检查初始误差、饱和及积分是否持续积累。",
+     "answer": null
+    },
+    {
+     "label": "自检 · 满秩能保证足够快吗",
+     "kind": "quiz",
+     "anchor": "quiz",
+     "html": "<p>把前伸量改成 0.02 m，轮速上限仍为每轮 4 rad/s，关节暂不限速。保持工具朝向时，还能以 0.1 m/s 向车身左侧平移吗？能达到多快？</p>\n",
+     "text": "把前伸量改成 0.02 m，轮速上限仍为每轮 4 rad/s，关节暂不限速。保持工具朝向时，还能以 0.1 m/s 向车身左侧平移吗？能达到多快？\n",
+     "answer": "<p>行列式仍非零，但要求 <span data-tex=\"inline\">\\omega=0.1/0.02=5</span> rad/s、两轮各达 10 rad/s，超过上限。原地转动可用的最大角速度为 <span data-tex=\"inline\">rU/d=2</span> rad/s，夹具最大左向速度仅 <span data-tex=\"inline\">0.02\\times2=0.04</span> m/s，此时关节需反转 2 rad/s。若关节也限速，还要取两项中更严格的限制。</p>\n"
+    },
+    {
+     "label": "原书定位",
+     "kind": "source",
+     "anchor": "source",
+     "html": "<p>§13.5 起于书 550 / PDF 570。图 13.23、坐标链与速度分块见书 550–551 / PDF 570–571，底盘伴随映射与式 13.37 在书 552 / PDF 572。图 13.24 半圆轨迹与满秩提示见书 553–554 / PDF 573–574，练习 13.30–31 在书 562 / PDF 582。平面矩阵分解、前伸量与轮速算例为本站推导，未复建原图仿真。</p>\n",
+     "text": "§13.5 起于书 550 / PDF 570。图 13.23、坐标链与速度分块见书 550–551 / PDF 570–571，底盘伴随映射与式 13.37 在书 552 / PDF 572。图 13.24 半圆轨迹与满秩提示见书 553–554 / PDF 573–574，练习 13.30–31 在书 562 / PDF 582。平面矩阵分解、前伸量与轮速算例为本站推导，未复建原图仿真。",
+     "answer": null
+    }
+   ]
+  },
+  "13.6": {
+   "id": "13.6",
+   "links": [
+    [
+     "13.2.1",
+     "用轮速残差检查指令"
+    ],
+    [
+     "13.5",
+     "把任务速度分给轮子和机械臂"
+    ]
+   ],
+   "shortcuts": [
+    [
+     "13.2.1/demo",
+     "比较两种轮速处理"
+    ],
+    [
+     "13.2.1/code",
+     "三语言四轮算例"
+    ],
+    [
+     "13.4/demo",
+     "里程计积分"
+    ]
+   ],
+   "k": "13",
+   "title": "轮式移动机器人复盘 · 从末端要去哪里一直算到轮子转多少",
+   "question": "四只轮子都不超速，为什么还是不能把任意四个轮速同时发给全向车？",
+   "intro": "<p>刚性平面底盘只有转向、向前、向左三个瞬时速度分量。第四只轮子也必须服从同一个刚体运动。按本章的四轮麦克纳姆布置，前两轮转速之和必须等于后两轮之和。即使只让第一轮慢慢转，其余三轮都停住，也找不到完全符合这些指令的无滑移底盘运动。</p>\n",
+   "plain": "刚性平面底盘只有转向、向前、向左三个瞬时速度分量。第四只轮子也必须服从同一个刚体运动。按本章的四轮麦克纳姆布置，前两轮转速之和必须等于后两轮之和。即使只让第一轮慢慢转，其余三轮都停住，也找不到完全符合这些指令的无滑移底盘运动。\n",
+   "parts": [
+    {
+     "label": "预备 · 位姿、体速度和轮速是三组不同的数据",
+     "kind": "basic",
+     "anchor": "basic",
+     "html": "<p>世界系中的底盘位姿记作 <span data-tex=\"inline\">q=(\\phi,x,y)^T</span>。航向 <span data-tex=\"inline\">\\phi</span> 从世界正 <span data-tex=\"inline\">x</span> 轴逆时针量，单位 rad，位置单位 m。车身正 <span data-tex=\"inline\">x_b</span> 朝前、正 <span data-tex=\"inline\">y_b</span> 朝左。车体系速度 <span data-tex=\"inline\">V_b=(\\omega,v_x,v_y)^T</span> 中，<span data-tex=\"inline\">\\omega=\\dot\\phi</span>，其余两项为 <span data-tex=\"inline\">R(-\\phi)(\\dot x,\\dot y)^T</span>。例如航向为 <span data-tex=\"inline\">\\pi/2</span> 时，世界系向上 0.3 m/s 对应车身前进 0.3 m/s。</p>\n<p>本页车轮转速 <span data-tex=\"inline\">u_i</span> 用 rad/s。普通轮沿驱动方向无打滑且无侧滑。全向轮和麦克纳姆轮可以通过被动滚子释放一个方向，但驱动方向仍须满足滚动模型。以下忽略轮胎形变、轮子离地及牵引力不足。</p>\n",
+     "text": "世界系中的底盘位姿记作 $q=(\\phi,x,y)^T$。航向 $\\phi$ 从世界正 $x$ 轴逆时针量，单位 rad，位置单位 m。车身正 $x_b$ 朝前、正 $y_b$ 朝左。车体系速度 $V_b=(\\omega,v_x,v_y)^T$ 中，$\\omega=\\dot\\phi$，其余两项为 $R(-\\phi)(\\dot x,\\dot y)^T$。例如航向为 $\\pi/2$ 时，世界系向上 0.3 m/s 对应车身前进 0.3 m/s。\n\n本页车轮转速 $u_i$ 用 rad/s。普通轮沿驱动方向无打滑且无侧滑。全向轮和麦克纳姆轮可以通过被动滚子释放一个方向，但驱动方向仍须满足滚动模型。以下忽略轮胎形变、轮子离地及牵引力不足。",
+     "answer": null
+    },
+    {
+     "label": "推导 · 用一条轮速等式和一条限幅不等式筛指令",
+     "kind": "proof",
+     "anchor": "proof",
+     "html": "<p>轮心在车身系的坐标为 <span data-tex=\"inline\">(x_i,y_i)</span>。刚体点速度是 <span data-tex=\"inline\">(v_x-y_i\\omega,v_y+x_i\\omega)</span>。若各轮都沿车头方向驱动，滚子自由方向为 <span data-tex=\"inline\">(-\\sin\\gamma_i,\\cos\\gamma_i)</span>，将轮心速度分成驱动与自由两部分，再消去后者得</p>\n<p><span data-tex=\"block\">ru_i=v_x-y_i\\omega+\\tan\\gamma_i(v_y+x_i\\omega).</span></p>\n<p>取轮序为左前、右前、右后、左后，<span data-tex=\"inline\">\\gamma_i</span> 依次为 <span data-tex=\"inline\">-45^\\circ,+45^\\circ,-45^\\circ,+45^\\circ</span>。前后半距 <span data-tex=\"inline\">\\ell=0.25</span> m，左右半距 <span data-tex=\"inline\">w=0.15</span> m，<span data-tex=\"inline\">L=\\ell+w=0.40</span> m，轮半径 <span data-tex=\"inline\">r=0.05</span> m。四行合起来是</p>\n<p><span data-tex=\"block\">ru=\\begin{bmatrix}-L&amp;1&amp;-1\\\\L&amp;1&amp;1\\\\L&amp;1&amp;-1\\\\-L&amp;1&amp;1\\end{bmatrix}V_b.</span></p>\n<p>前两行相加与后两行相加都只剩 <span data-tex=\"inline\">2v_x</span>，故 <span data-tex=\"inline\">u_1+u_2=u_3+u_4</span>。若每轮还有 <span data-tex=\"inline\">|u_i|\\le U</span>，把四行及其相反数放在一起，恰好覆盖三个分量的全部符号组合。于是底盘速度必须满足</p>\n<p><span data-tex=\"block\">L|\\omega|+|v_x|+|v_y|\\le rU.</span></p>\n<p>正向分配时，第一条相容等式自动满足，仍需查上限。若从编码器反推，先查相容残差，再求最小二乘解。全向底盘的轮速映射 <span data-tex=\"inline\">H(0)</span> 还需列秩为 3，才能唯一辨认三个车身速度。</p>\n",
+     "text": "轮心在车身系的坐标为 $(x_i,y_i)$。刚体点速度是 $(v_x-y_i\\omega,v_y+x_i\\omega)$。若各轮都沿车头方向驱动，滚子自由方向为 $(-\\sin\\gamma_i,\\cos\\gamma_i)$，将轮心速度分成驱动与自由两部分，再消去后者得\n\n$$ru_i=v_x-y_i\\omega+\\tan\\gamma_i(v_y+x_i\\omega).$$\n\n取轮序为左前、右前、右后、左后，$\\gamma_i$ 依次为 $-45^\\circ,+45^\\circ,-45^\\circ,+45^\\circ$。前后半距 $\\ell=0.25$ m，左右半距 $w=0.15$ m，$L=\\ell+w=0.40$ m，轮半径 $r=0.05$ m。四行合起来是\n\n$$ru=\\begin{bmatrix}-L&1&-1\\\\L&1&1\\\\L&1&-1\\\\-L&1&1\\end{bmatrix}V_b.$$\n\n前两行相加与后两行相加都只剩 $2v_x$，故 $u_1+u_2=u_3+u_4$。若每轮还有 $|u_i|\\le U$，把四行及其相反数放在一起，恰好覆盖三个分量的全部符号组合。于是底盘速度必须满足\n\n$$L|\\omega|+|v_x|+|v_y|\\le rU.$$\n\n正向分配时，第一条相容等式自动满足，仍需查上限。若从编码器反推，先查相容残差，再求最小二乘解。全向底盘的轮速映射 $H(0)$ 还需列秩为 3，才能唯一辨认三个车身速度。",
+     "answer": null
+    },
+    {
+     "label": "算例 · 只截掉超限的一只轮子会发生什么",
+     "kind": "read",
+     "anchor": "part2",
+     "html": "<p>要求车身以 <span data-tex=\"inline\">(0.5,0.30,0.20)^T</span> 运动，限速 <span data-tex=\"inline\">U=10</span> rad/s。代入得到 <span data-tex=\"inline\">ru=(-0.10,0.70,0.30,0.30)^T</span> m/s，即 <span data-tex=\"inline\">u=(-2,14,6,6)^T</span> rad/s。前后两组和均为 12，但最大值 14 超限。若只把 14 降到 10，前两轮和变成 8，后两轮仍为 12，指令不再相容。</p>\n<p>若允许整体放慢，所有轮速同乘 <span data-tex=\"inline\">5/7</span>，得到 <span data-tex=\"inline\">(-10/7,10,30/7,30/7)</span> rad/s。对应车身速度 <span data-tex=\"inline\">(5/14,3/14,1/7)</span>，回代限幅式左端恰为 0.5 m/s。瞬时运动方向保留，沿给定时标到达的目标可能落后。若末端还要跟踪一条定时轨迹，应重新分配手臂和底盘速度或调整时标。</p>\n",
+     "text": "要求车身以 $(0.5,0.30,0.20)^T$ 运动，限速 $U=10$ rad/s。代入得到 $ru=(-0.10,0.70,0.30,0.30)^T$ m/s，即 $u=(-2,14,6,6)^T$ rad/s。前后两组和均为 12，但最大值 14 超限。若只把 14 降到 10，前两轮和变成 8，后两轮仍为 12，指令不再相容。\n\n若允许整体放慢，所有轮速同乘 $5/7$，得到 $(-10/7,10,30/7,30/7)$ rad/s。对应车身速度 $(5/14,3/14,1/7)$，回代限幅式左端恰为 0.5 m/s。瞬时运动方向保留，沿给定时标到达的目标可能落后。若末端还要跟踪一条定时轨迹，应重新分配手臂和底盘速度或调整时标。",
+     "answer": null
+    },
+    {
+     "label": "换成普通车轮 · 瞬间做不到与最终去不了有何区别",
+     "kind": "read",
+     "anchor": "part3",
+     "html": "<p>独轮、差速和简化汽车共有</p>\n<p><span data-tex=\"block\">\\dot q=g_1(q)v+g_2(q)\\omega,\\quad g_1=(0,\\cos\\phi,\\sin\\phi)^T,\\quad g_2=(1,0,0)^T.</span></p>\n<p>消去前进速度得到 <span data-tex=\"inline\">\\dot x\\sin\\phi-\\dot y\\cos\\phi=0</span>。这是一条对底盘的不可积速度约束。差速车可由左右轮反转原地掉头，汽车还受 <span data-tex=\"inline\">\\omega=v\\tan\\psi/\\ell</span> 限制，有限转角下不能原地转向。若把滚角或转向角作为状态，还要补充相应的滚动约束。</p>\n<p>用本章顺序求李括号，<span data-tex=\"inline\">[g_1,g_2]=Dg_2g_1-Dg_1g_2=(0,\\sin\\phi,-\\cos\\phi)^T</span>，给出缺少的侧向。对本章无漂移系统，控制场及其各阶括号在该点张成全维，加上控制集线性张成整个输入空间，给出小时间局部可达 STLA 的充分条件。若控制集还正张成整个输入空间，则可得小时间局部可控 STLC。前者只要求短时可达集有内部，后者要求它包含起点的邻域。只能前进的汽车在窄小邻域内到不了正后方。</p>\n<p>空旷场地中，前进汽车的最短路径由最小半径转弯与直线组合，候选为两弧夹直线或三段交替圆弧。可倒车时还要计入换向。对称轮速限制下差速车的最短时间运动则由直行、倒行和原地转组成。连续时不变反馈不能稳定标准非完整车的完整定点位姿，却可以跟踪满足条件的运动参考。设计前应明确目标是几何路径、定时轨迹还是停稳后的整个位姿。</p>\n",
+     "text": "独轮、差速和简化汽车共有\n\n$$\\dot q=g_1(q)v+g_2(q)\\omega,\\quad g_1=(0,\\cos\\phi,\\sin\\phi)^T,\\quad g_2=(1,0,0)^T.$$\n\n消去前进速度得到 $\\dot x\\sin\\phi-\\dot y\\cos\\phi=0$。这是一条对底盘的不可积速度约束。差速车可由左右轮反转原地掉头，汽车还受 $\\omega=v\\tan\\psi/\\ell$ 限制，有限转角下不能原地转向。若把滚角或转向角作为状态，还要补充相应的滚动约束。\n\n用本章顺序求李括号，$[g_1,g_2]=Dg_2g_1-Dg_1g_2=(0,\\sin\\phi,-\\cos\\phi)^T$，给出缺少的侧向。对本章无漂移系统，控制场及其各阶括号在该点张成全维，加上控制集线性张成整个输入空间，给出小时间局部可达 STLA 的充分条件。若控制集还正张成整个输入空间，则可得小时间局部可控 STLC。前者只要求短时可达集有内部，后者要求它包含起点的邻域。只能前进的汽车在窄小邻域内到不了正后方。\n\n空旷场地中，前进汽车的最短路径由最小半径转弯与直线组合，候选为两弧夹直线或三段交替圆弧。可倒车时还要计入换向。对称轮速限制下差速车的最短时间运动则由直行、倒行和原地转组成。连续时不变反馈不能稳定标准非完整车的完整定点位姿，却可以跟踪满足条件的运动参考。设计前应明确目标是几何路径、定时轨迹还是停稳后的整个位姿。",
+     "answer": null
+    },
+    {
+     "label": "执行之后 · 里程计和手臂如何接回同一条链",
+     "kind": "read",
+     "anchor": "part4",
+     "html": "<p>把本拍轮角增量换成底盘转角 <span data-tex=\"inline\">a</span> 和车身累计平移量 <span data-tex=\"inline\">(b,c)</span>。若本拍体速度恒定，旧车身系实际位移为 <span data-tex=\"inline\">(Ab-Bc,Bb+Ac)</span>，其中 <span data-tex=\"inline\">A=\\sin a/a,\\ B=(1-\\cos a)/a</span>。再用旧航向旋回世界系，最后更新航向。<span data-tex=\"inline\">a=0</span> 取 <span data-tex=\"inline\">A=1,B=0</span>。若 <span data-tex=\"inline\">a=\\pi/2,b=1</span> m、<span data-tex=\"inline\">c=0</span>，位移为 <span data-tex=\"inline\">(2/\\pi,2/\\pi)</span> m。轮滑、半径偏差和采样间未记录的速度变化都会积累定位误差。</p>\n<p>移动机械臂的位姿为 <span data-tex=\"inline\">T_{se}=T_{sb}T_{b0}T_{0e}</span>，<span data-tex=\"inline\">T_{ab}</span> 把 b 系坐标换到 a 系。设 <span data-tex=\"inline\">F_6</span> 将轮速变成六维车身扭量，变换到末端体坐标后才可相加，</p>\n<p><span data-tex=\"block\">V_e=\\big[\\operatorname{Ad}_{T_{0e}^{-1}T_{b0}^{-1}}F_6\\quad J_{\\rm arm}\\big]\\begin{bmatrix}u\\\\\\dot\\theta\\end{bmatrix}.</span></p>\n<p>给定任意六维瞬时请求，需要六个独立方向。列数足够仍可能失秩。接近奇异位形时，还要检查轮速峰值及关节速度，不能只看末端速度方程的残差。</p>\n",
+     "text": "把本拍轮角增量换成底盘转角 $a$ 和车身累计平移量 $(b,c)$。若本拍体速度恒定，旧车身系实际位移为 $(Ab-Bc,Bb+Ac)$，其中 $A=\\sin a/a,\\ B=(1-\\cos a)/a$。再用旧航向旋回世界系，最后更新航向。$a=0$ 取 $A=1,B=0$。若 $a=\\pi/2,b=1$ m、$c=0$，位移为 $(2/\\pi,2/\\pi)$ m。轮滑、半径偏差和采样间未记录的速度变化都会积累定位误差。\n\n移动机械臂的位姿为 $T_{se}=T_{sb}T_{b0}T_{0e}$，$T_{ab}$ 把 b 系坐标换到 a 系。设 $F_6$ 将轮速变成六维车身扭量，变换到末端体坐标后才可相加，\n\n$$V_e=\\big[\\operatorname{Ad}_{T_{0e}^{-1}T_{b0}^{-1}}F_6\\quad J_{\\rm arm}\\big]\\begin{bmatrix}u\\\\\\dot\\theta\\end{bmatrix}.$$\n\n给定任意六维瞬时请求，需要六个独立方向。列数足够仍可能失秩。接近奇异位形时，还要检查轮速峰值及关节速度，不能只看末端速度方程的残差。",
+     "answer": null
+    },
+    {
+     "label": "自检 · 合法轮速是否一定代表向前走",
+     "kind": "quiz",
+     "anchor": "quiz",
+     "html": "<p>同一四轮车收到 <span data-tex=\"inline\">(-6,6,-6,6)</span> rad/s。限速仍为 10 rad/s，车头指向世界正 <span data-tex=\"inline\">y</span>，无滑移。求车身速度和世界速度。</p>\n",
+     "text": "同一四轮车收到 $(-6,6,-6,6)$ rad/s。限速仍为 10 rad/s，车头指向世界正 $y$，无滑移。求车身速度和世界速度。\n",
+     "answer": "<p>前后两组轮速和均为零，相容且未超限。四轮平均给 <span data-tex=\"inline\">v_x=0</span>，第 2、3 轮之和减第 1、4 轮之和也为零，故 <span data-tex=\"inline\">\\omega=0</span>。横移量 <span data-tex=\"inline\">v_y=r(-u_1+u_2-u_3+u_4)/4=0.30</span> m/s。车身向左就是世界负 <span data-tex=\"inline\">x</span>，因此 <span data-tex=\"inline\">\\dot q=(0,-0.30,0)^T</span>。把车身横移直接加到世界 <span data-tex=\"inline\">y</span> 会把方向算错 90°。</p>\n"
+    },
+    {
+     "label": "原书定位",
+     "kind": "source",
+     "anchor": "source",
+     "html": "<p>§13.6 起始书 554 / PDF 574。书 554–556 / PDF 574–576 汇总轮速映射、非完整约束、可控性、最优运动、里程计和移动操作。轮序回看书 521 / PDF 541 图 13.5 及式 13.9–13.10，里程计与末端映射回看书 548–554 / PDF 568–574 式 13.32–13.37。轮速限幅与方向核对为本站复算。</p>\n",
+     "text": "§13.6 起始书 554 / PDF 574。书 554–556 / PDF 574–576 汇总轮速映射、非完整约束、可控性、最优运动、里程计和移动操作。轮序回看书 521 / PDF 541 图 13.5 及式 13.9–13.10，里程计与末端映射回看书 548–554 / PDF 568–574 式 13.32–13.37。轮速限幅与方向核对为本站复算。",
+     "answer": null
+    }
+   ]
+  },
+  "13.7": {
+   "id": "13.7",
+   "links": [
+    [
+     "13.3.2.2",
+     "理解可控性定理依赖的条件"
+    ],
+    [
+     "13.3.3.1",
+     "比较不同车型的最优性"
+    ]
+   ],
+   "k": "13",
+   "title": "轮式机器人文献导读 · 同一台车的最短路为什么不一定最快",
+   "question": "两条路线起终位姿相同，少走了几厘米的一条，为什么反而多花了三分之一秒？",
+   "intro": "<p>若底盘能原地转向，行驶距离不会计入原地转动，计时器却一直在走。比较路线前，先看文献优化的是长度还是总时间，是否允许倒车，转向和换挡有没有代价。沿本章一组差速车数据计算，少走约 3.84 cm 的走法反而多转了 22.5°，总时间增加约 0.354 s。</p>\n",
+   "plain": "若底盘能原地转向，行驶距离不会计入原地转动，计时器却一直在走。比较路线前，先看文献优化的是长度还是总时间，是否允许倒车，转向和换挡有没有代价。沿本章一组差速车数据计算，少走约 3.84 cm 的走法反而多转了 22.5°，总时间增加约 0.354 s。\n",
+   "parts": [
+    {
+     "label": "预备 · 按车型、目标与定理前提找文献",
+     "kind": "basic",
+     "anchor": "basic",
+     "html": "<p>本页方括号沿用原书的参考编号，供回查论据。车位姿均按 <span data-tex=\"inline\">(\\phi,x,y)</span>，角度用 rad，位置用 m。控制量 <span data-tex=\"inline\">v</span> 为车头方向有符号线速度，<span data-tex=\"inline\">\\omega</span> 为逆时针角速度。</p>\n<table>\n<thead>\n<tr>\n<th>研究问题</th>\n<th>本章指向的编号</th>\n<th>转用前先检查</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>轮子怎样滚、底盘怎样规划与跟踪</td>\n<td>[33, 81, 171, 121, 157, 128]</td>\n<td>是否允许被动横滚，轮距取全距还是半距</td>\n</tr>\n<tr>\n<td>非完整、欠驱动和局部可控</td>\n<td>[14, 21, 27, 63, 64, 122, 126, 158, 101, 100]</td>\n<td>状态是否含轮角，输入能否取反</td>\n</tr>\n<tr>\n<td>连续定点反馈的限制</td>\n<td>Brockett [19] 与本章定理 13.1</td>\n<td>是完整位姿定点，还是随时间运动的参考</td>\n</tr>\n<tr>\n<td>用括号检查可达方向</td>\n<td>Chow [28]、Sussmann [182] 与定理 13.7</td>\n<td>检查秩之外，还要检查控制集合</td>\n</tr>\n<tr>\n<td>空旷平面汽车最短路</td>\n<td>Dubins [41]，Reeds 与 Shepp [146]</td>\n<td>只前进或可倒车，允许的最大曲率</td>\n</tr>\n<tr>\n<td>差速车最短时间</td>\n<td>Balkcom 与 Mason [5]</td>\n<td>轮速界是否对称，能否原地转动</td>\n</tr>\n<tr>\n<td>障碍环境与轨迹跟踪</td>\n<td>[16, 175, 183, 82]，跟踪律见 [121, 157]</td>\n<td>局部连接是否无碰，参考是否留了反馈余量</td>\n</tr>\n</tbody></table>\n",
+     "text": "本页方括号沿用原书的参考编号，供回查论据。车位姿均按 $(\\phi,x,y)$，角度用 rad，位置用 m。控制量 $v$ 为车头方向有符号线速度，$\\omega$ 为逆时针角速度。\n\n| 研究问题 | 本章指向的编号 | 转用前先检查 |\n|---|---|---|\n| 轮子怎样滚、底盘怎样规划与跟踪 | [33, 81, 171, 121, 157, 128] | 是否允许被动横滚，轮距取全距还是半距 |\n| 非完整、欠驱动和局部可控 | [14, 21, 27, 63, 64, 122, 126, 158, 101, 100] | 状态是否含轮角，输入能否取反 |\n| 连续定点反馈的限制 | Brockett [19] 与本章定理 13.1 | 是完整位姿定点，还是随时间运动的参考 |\n| 用括号检查可达方向 | Chow [28]、Sussmann [182] 与定理 13.7 | 检查秩之外，还要检查控制集合 |\n| 空旷平面汽车最短路 | Dubins [41]，Reeds 与 Shepp [146] | 只前进或可倒车，允许的最大曲率 |\n| 差速车最短时间 | Balkcom 与 Mason [5] | 轮速界是否对称，能否原地转动 |\n| 障碍环境与轨迹跟踪 | [16, 175, 183, 82]，跟踪律见 [121, 157] | 局部连接是否无碰，参考是否留了反馈余量 |",
+     "answer": null
+    },
+    {
+     "label": "推导 · 用两条都走得通的路线检验代价函数",
+     "kind": "proof",
+     "anchor": "proof",
+     "html": "<p>取差速底盘的理想速度域 <span data-tex=\"inline\">|v|/v_{\\max}+|\\omega|/\\omega_{\\max}\\le1</span>，其中 <span data-tex=\"inline\">v_{\\max}=1</span> m/s，<span data-tex=\"inline\">\\omega_{\\max}=1</span> rad/s。允许倒车和瞬时切换。初态在原点朝正 <span data-tex=\"inline\">x</span>，目标为</p>\n<p><span data-tex=\"block\">\\phi_f=-7\\pi/8,\\qquad (x_f,y_f)=(1+\\cos(\\pi/8),\\sin(\\pi/8)).</span></p>\n<p><strong>走法甲。</strong> 先原地左转到目标连线的方向。半角恒等式给出</p>\n<p><span data-tex=\"block\">(1+\\cos a,\\sin a)=2\\cos(a/2)(\\cos(a/2),\\sin(a/2)).</span></p>\n<p>取 <span data-tex=\"inline\">a=\\pi/8</span>，因此先左转 <span data-tex=\"inline\">\\pi/16</span>，沿直线前进 <span data-tex=\"inline\">2\\cos(\\pi/16)\\approx1.96157</span> m，再右转 <span data-tex=\"inline\">15\\pi/16</span>，朝向恰为 <span data-tex=\"inline\">-14\\pi/16</span>。总时间 <span data-tex=\"inline\">T_A=\\pi+2\\cos(\\pi/16)\\approx5.10316</span> s。</p>\n<p><strong>走法乙。</strong> 先沿正 <span data-tex=\"inline\">x</span> 前进 1 m，原地右转 <span data-tex=\"inline\">7\\pi/8</span>，再倒退 1 m。最后一段的世界位移为 <span data-tex=\"inline\">-(\\cos(-7\\pi/8),\\sin(-7\\pi/8))=(\\cos(\\pi/8),\\sin(\\pi/8))</span>，终点和朝向与甲一致。总时间 <span data-tex=\"inline\">T_B=2+7\\pi/8\\approx4.74889</span> s。</p>\n<p>甲少走 <span data-tex=\"inline\">2-2\\cos(\\pi/16)\\approx0.03843</span> m，却多转 <span data-tex=\"inline\">\\pi/8\\approx0.39270</span> rad。换成秒再相减，<span data-tex=\"inline\">T_A-T_B\\approx0.35427</span> s。这证明乙优于甲。若要证明全局时间最优，还要检查其余允许的候选序列。</p>\n",
+     "text": "取差速底盘的理想速度域 $|v|/v_{\\max}+|\\omega|/\\omega_{\\max}\\le1$，其中 $v_{\\max}=1$ m/s，$\\omega_{\\max}=1$ rad/s。允许倒车和瞬时切换。初态在原点朝正 $x$，目标为\n\n$$\\phi_f=-7\\pi/8,\\qquad (x_f,y_f)=(1+\\cos(\\pi/8),\\sin(\\pi/8)).$$\n\n**走法甲。** 先原地左转到目标连线的方向。半角恒等式给出\n\n$$(1+\\cos a,\\sin a)=2\\cos(a/2)(\\cos(a/2),\\sin(a/2)).$$\n\n取 $a=\\pi/8$，因此先左转 $\\pi/16$，沿直线前进 $2\\cos(\\pi/16)\\approx1.96157$ m，再右转 $15\\pi/16$，朝向恰为 $-14\\pi/16$。总时间 $T_A=\\pi+2\\cos(\\pi/16)\\approx5.10316$ s。\n\n**走法乙。** 先沿正 $x$ 前进 1 m，原地右转 $7\\pi/8$，再倒退 1 m。最后一段的世界位移为 $-(\\cos(-7\\pi/8),\\sin(-7\\pi/8))=(\\cos(\\pi/8),\\sin(\\pi/8))$，终点和朝向与甲一致。总时间 $T_B=2+7\\pi/8\\approx4.74889$ s。\n\n甲少走 $2-2\\cos(\\pi/16)\\approx0.03843$ m，却多转 $\\pi/8\\approx0.39270$ rad。换成秒再相减，$T_A-T_B\\approx0.35427$ s。这证明乙优于甲。若要证明全局时间最优，还要检查其余允许的候选序列。",
+     "answer": null
+    },
+    {
+     "label": "换一项假设 · 原来的排序什么时候翻转",
+     "kind": "read",
+     "anchor": "part2",
+     "html": "<p>若走法乙从前进切到倒退需要额外等待 <span data-tex=\"inline\">t_g</span>，甲无此等待，且其余条件保持不变，则乙更快当且仅当 <span data-tex=\"inline\">t_g&lt;0.35427</span> s。等于时打平。若只有倒车最高速度变成 0.5 m/s，乙的末段耗时由 1 s 变为 2 s，甲反而更快。若改成普通汽车，两条路线里的原地转动都违反有限转角约束，应重新生成候选路径。</p>\n<p>按本章的整理，前进汽车在空旷平面考查 CSC 与交替 CCC，C 表示最小半径圆弧，S 表示直线，三弧非退化候选的中段转角大于 <span data-tex=\"inline\">\\pi</span>。允许倒车后还要处理换向，书中按九类整理。无碰约束又是另一层条件。文献 [82] 所对应的思路是用车辆可行的短连接替换已有几何路线的局部区段，连接穿障时再细分。其可行性理由依赖正间隙和局部机动能力，不能把“空旷场地最终能到”代替“狭小邻域内也能接上”。</p>\n",
+     "text": "若走法乙从前进切到倒退需要额外等待 $t_g$，甲无此等待，且其余条件保持不变，则乙更快当且仅当 $t_g<0.35427$ s。等于时打平。若只有倒车最高速度变成 0.5 m/s，乙的末段耗时由 1 s 变为 2 s，甲反而更快。若改成普通汽车，两条路线里的原地转动都违反有限转角约束，应重新生成候选路径。\n\n按本章的整理，前进汽车在空旷平面考查 CSC 与交替 CCC，C 表示最小半径圆弧，S 表示直线，三弧非退化候选的中段转角大于 $\\pi$。允许倒车后还要处理换向，书中按九类整理。无碰约束又是另一层条件。文献 [82] 所对应的思路是用车辆可行的短连接替换已有几何路线的局部区段，连接穿障时再细分。其可行性理由依赖正间隙和局部机动能力，不能把“空旷场地最终能到”代替“狭小邻域内也能接上”。",
+     "answer": null
+    },
+    {
+     "label": "读控制定理 · 先写出结论的量词",
+     "kind": "read",
+     "anchor": "part3",
+     "html": "<p>沿标准非完整车模型，前进与转向两个向量场及其括号可提供三个独立方向。若只允许前进，取足够小的姿态邻域 <span data-tex=\"inline\">|\\phi|&lt;\\pi/3</span>，就有 <span data-tex=\"inline\">\\dot x=v\\cos\\phi\\ge0</span>。即使可达点集有内部，起点正后方的点仍不可达。若控制集允许双向动作并满足正张成条件，才可用本章的充分条件进一步得到小时间局部可控。</p>\n<p>局部可控也不能直接推出存在连续时不变的完整位姿定点稳定律。式 13.31 针对的是运动轨迹。若把期望前进速度 <span data-tex=\"inline\">v_d</span> 和期望角速度都设成零，且朝向误差在正常定义域内，公式中的纠偏项也会一起消失。把它当停车控制器使用，恰好抹去了跟踪律所依赖的运动。</p>\n",
+     "text": "沿标准非完整车模型，前进与转向两个向量场及其括号可提供三个独立方向。若只允许前进，取足够小的姿态邻域 $|\\phi|<\\pi/3$，就有 $\\dot x=v\\cos\\phi\\ge0$。即使可达点集有内部，起点正后方的点仍不可达。若控制集允许双向动作并满足正张成条件，才可用本章的充分条件进一步得到小时间局部可控。\n\n局部可控也不能直接推出存在连续时不变的完整位姿定点稳定律。式 13.31 针对的是运动轨迹。若把期望前进速度 $v_d$ 和期望角速度都设成零，且朝向误差在正常定义域内，公式中的纠偏项也会一起消失。把它当停车控制器使用，恰好抹去了跟踪律所依赖的运动。",
+     "answer": null
+    },
+    {
+     "label": "自检 · 倒车慢到什么速度会打平",
+     "kind": "quiz",
+     "anchor": "quiz",
+     "html": "<p>仍按上例，取消换挡等待，前进和转向上限保持原值。倒车速度上限为 <span data-tex=\"inline\">v_R&gt;0</span>。求两条走法用时相等的临界值。</p>\n",
+     "text": "仍按上例，取消换挡等待，前进和转向上限保持原值。倒车速度上限为 $v_R>0$。求两条走法用时相等的临界值。\n",
+     "answer": "<p>乙用时变成 <span data-tex=\"inline\">1+7\\pi/8+1/v_R</span>。令它等于甲，得 <span data-tex=\"inline\">1/v_R=2\\cos(\\pi/16)-1+\\pi/8\\approx1.35427</span> s，所以 <span data-tex=\"inline\">v_R\\approx0.7384</span> m/s。倒车更快时乙占优，更慢时甲占优。这里比较指定的两条可行路线，未重新求解修改后速度域的全局最优问题。</p>\n"
+    },
+    {
+     "label": "原书定位",
+     "kind": "source",
+     "anchor": "source",
+     "html": "<p>§13.7 起始书 556 / PDF 576。书 556–557 / PDF 576–577 给出非完整控制、最短路径、时间最优和跟踪律的参考编号。两条走法依书 542–543 / PDF 562–563 图 13.17 独立复算。等待时间和倒车速度临界值为本站推导。未逐篇核查外部论文。</p>\n",
+     "text": "§13.7 起始书 556 / PDF 576。书 556–557 / PDF 576–577 给出非完整控制、最短路径、时间最优和跟踪律的参考编号。两条走法依书 542–543 / PDF 562–563 图 13.17 独立复算。等待时间和倒车速度临界值为本站推导。未逐篇核查外部论文。",
+     "answer": null
+    }
+   ]
+  },
+  "13.8": {
+   "id": "13.8",
+   "links": [
+    [
+     "13.2.1",
+     "用秩和残差检查轮组"
+    ],
+    [
+     "13.5",
+     "从末端误差回算轮速和关节速度"
+    ]
+   ],
+   "shortcuts": [
+    [
+     "13.2.1/demo",
+     "比较两种轮速处理"
+    ],
+    [
+     "13.2.1/code",
+     "三语言四轮算例"
+    ],
+    [
+     "13.4/demo",
+     "里程计积分"
+    ]
+   ],
+   "k": "13",
+   "title": "轮式移动章末三十四题 · 把轮速、路径、反馈与移动手臂接在一起",
+   "question": "规划器说能到，轮子也都能转，为什么手臂末端仍可能突然偏离目标？",
+   "intro": "<p>一段可执行的移动操作至少要通过四道检查。轮速要对应同一刚体速度，路径要符合车型与障碍约束，里程计要按实际轮角更新位姿，底盘与手臂还要在当前姿态提供末端所需的速度。第 13.33 题会看到，即使每一步的速度方程都有解，临近奇异位形时放大的轮速与离散误差仍可能使末端偏离。</p>\n",
+   "plain": "一段可执行的移动操作至少要通过四道检查。轮速要对应同一刚体速度，路径要符合车型与障碍约束，里程计要按实际轮角更新位姿，底盘与手臂还要在当前姿态提供末端所需的速度。第 13.33 题会看到，即使每一步的速度方程都有解，临近奇异位形时放大的轮速与离散误差仍可能使末端偏离。\n",
+   "parts": [
+    {
+     "label": "预备 · 统一轮序、坐标和检查方法",
+     "kind": "basic",
+     "anchor": "basic",
+     "html": "<p>位姿列向量 <span data-tex=\"inline\">q=(\\phi,x,y)^T</span>，世界系正 <span data-tex=\"inline\">x</span> 向右、正 <span data-tex=\"inline\">y</span> 向上，航向逆时针为正。车身正 <span data-tex=\"inline\">x_b</span> 向前、正 <span data-tex=\"inline\">y_b</span> 向左，<span data-tex=\"inline\">V_b=(\\omega,v_x,v_y)^T</span>。先把世界线速度乘 <span data-tex=\"inline\">R(-\\phi)</span> 再用车身轮速矩阵。长度、角度、时间用 m、rad、s。轮角速度 <span data-tex=\"inline\">u_i</span> 乘轮半径 <span data-tex=\"inline\">r</span> 才是线速度。</p>\n<p>原图 13.5 的三轮按上、右下、左下编号，<span data-tex=\"inline\">d</span> 为中心到轮的距离。四轮按左前、右前、右后、左后编号，前后半距 <span data-tex=\"inline\">\\ell</span>、左右半距 <span data-tex=\"inline\">w</span>，<span data-tex=\"inline\">L=\\ell+w</span>。差速与汽车后轮按左、右排序，<span data-tex=\"inline\">d</span> 在这两类车中表示半轮距。题 13.1–13.13 讨论全向车，13.14–13.26 讨论非完整车，13.27–13.34 讨论估计与移动操作。本页程序题给出可复现步骤与核对数据。标明数值试算的图表来自本站独立 JavaScript 复算，未运行 Python、MATLAB 或 C++ 教学示例。</p>\n",
+     "text": "位姿列向量 $q=(\\phi,x,y)^T$，世界系正 $x$ 向右、正 $y$ 向上，航向逆时针为正。车身正 $x_b$ 向前、正 $y_b$ 向左，$V_b=(\\omega,v_x,v_y)^T$。先把世界线速度乘 $R(-\\phi)$ 再用车身轮速矩阵。长度、角度、时间用 m、rad、s。轮角速度 $u_i$ 乘轮半径 $r$ 才是线速度。\n\n原图 13.5 的三轮按上、右下、左下编号，$d$ 为中心到轮的距离。四轮按左前、右前、右后、左后编号，前后半距 $\\ell$、左右半距 $w$，$L=\\ell+w$。差速与汽车后轮按左、右排序，$d$ 在这两类车中表示半轮距。题 13.1–13.13 讨论全向车，13.14–13.26 讨论非完整车，13.27–13.34 讨论估计与移动操作。本页程序题给出可复现步骤与核对数据。标明数值试算的图表来自本站独立 JavaScript 复算，未运行 Python、MATLAB 或 C++ 教学示例。",
+     "answer": null
+    },
+    {
+     "label": "练习 13.1 · 为什么先指定车身运动，再计算每个轮速",
+     "kind": "read",
+     "anchor": "part1",
+     "html": "<p>书 557 / PDF 577。把运动学约束看成相容方程，区分沿哪个方向求解与能量从哪里输入。</p>\n<details><summary>答案与检查 · 一轮先解两个未知量</summary>\n\n<p>轮心在车身系的位置为 <span data-tex=\"inline\">(x_i,y_i)</span>，其速度为 <span data-tex=\"inline\">(v_x-\\omega y_i,v_y+\\omega x_i)</span>。转入驱动方向为第一轴的轮系，记分量为 <span data-tex=\"inline\">(a_i,b_i)</span>。若被动滚动速度是 <span data-tex=\"inline\">\\sigma_i</span>，则</p>\n<p><span data-tex=\"block\">a_i=r_i u_i-\\sigma_i\\sin\\gamma_i,\\qquad b_i=\\sigma_i\\cos\\gamma_i.</span></p>\n<p>系数矩阵的行列式为 <span data-tex=\"inline\">r_i\\cos\\gamma_i</span>。只要非零，给出车身速度就能逐轮唯一算出 <span data-tex=\"inline\">u_i=(a_i+b_i\\tan\\gamma_i)/r_i</span>。例如 <span data-tex=\"inline\">a=0.3,b=0.1</span> m/s、<span data-tex=\"inline\">\\gamma=45^\\circ,r=0.05</span> m，得到 <span data-tex=\"inline\">u=8</span> rad/s，回代驱动速度 0.4 减去自由分量 0.1 正好为 0.3 m/s。</p>\n<p>若自由方向与驱动方向平行，无法分解一般的二维速度。普通轮没有独立自由滚子，还要另加侧向约束。把所有行堆成 <span data-tex=\"inline\">u=H(0)V_b</span> 后，反方向求解要求 <span data-tex=\"inline\">u</span> 位于列空间，且只有列秩为 3 时底盘速度才唯一。多轮输入通常有相容条件，这就是先给底盘速度的好处。</p>\n</details>",
+     "text": "书 557 / PDF 577。把运动学约束看成相容方程，区分沿哪个方向求解与能量从哪里输入。\n\n答案与检查 · 一轮先解两个未知量\n\n轮心在车身系的位置为 $(x_i,y_i)$，其速度为 $(v_x-\\omega y_i,v_y+\\omega x_i)$。转入驱动方向为第一轴的轮系，记分量为 $(a_i,b_i)$。若被动滚动速度是 $\\sigma_i$，则\n\n$$a_i=r_i u_i-\\sigma_i\\sin\\gamma_i,\\qquad b_i=\\sigma_i\\cos\\gamma_i.$$\n\n系数矩阵的行列式为 $r_i\\cos\\gamma_i$。只要非零，给出车身速度就能逐轮唯一算出 $u_i=(a_i+b_i\\tan\\gamma_i)/r_i$。例如 $a=0.3,b=0.1$ m/s、$\\gamma=45^\\circ,r=0.05$ m，得到 $u=8$ rad/s，回代驱动速度 0.4 减去自由分量 0.1 正好为 0.3 m/s。\n\n若自由方向与驱动方向平行，无法分解一般的二维速度。普通轮没有独立自由滚子，还要另加侧向约束。把所有行堆成 $u=H(0)V_b$ 后，反方向求解要求 $u$ 位于列空间，且只有列秩为 3 时底盘速度才唯一。多轮输入通常有相容条件，这就是先给底盘速度的好处。\n\n",
+     "answer": null
+    },
+    {
+     "label": "练习 13.2 · 多一个电机为什么多出两条速度限制",
+     "kind": "read",
+     "anchor": "part2",
+     "html": "<p>书 557 / PDF 577。先区分单轮的两条分量方程与轮速上下限形成的两个半空间。</p>\n<details><summary>答案与检查</summary>\n\n<p>消去被动速度后，每轮只留下一个有符号驱动速度 <span data-tex=\"inline\">u_i=h_iV_b</span>。若电机转速限制为 <span data-tex=\"inline\">|u_i|\\le U_i</span>，便得到 <span data-tex=\"inline\">h_iV_b\\le U_i</span> 和 <span data-tex=\"inline\">-h_iV_b\\le U_i</span>。底盘必须同时满足所有限制，因此新增一只限速轮只能缩小或保持该几何可行集。若新轮的约束与旧轮重复且限值更宽，甚至不增加有效边界。</p>\n<p>例如已有多个轮子允许纯前进 1 m/s，再装一只正向驱动、半径 0.05 m、限速 12 rad/s 的全向轮，它在纯前进时要求 <span data-tex=\"inline\">v_x\\le0.6</span> m/s。电机多了可能增加牵引和承载能力，那是动力学问题。这里假设各轮都保持接触、地面刚平、驱动方向无打滑、自由滚子运动无阻、各轮转速能被理想实现。真实系统会有弹性、载荷转移、摩擦上限与速度相关转矩。</p>\n</details>",
+     "text": "书 557 / PDF 577。先区分单轮的两条分量方程与轮速上下限形成的两个半空间。\n\n答案与检查\n\n消去被动速度后，每轮只留下一个有符号驱动速度 $u_i=h_iV_b$。若电机转速限制为 $|u_i|\\le U_i$，便得到 $h_iV_b\\le U_i$ 和 $-h_iV_b\\le U_i$。底盘必须同时满足所有限制，因此新增一只限速轮只能缩小或保持该几何可行集。若新轮的约束与旧轮重复且限值更宽，甚至不增加有效边界。\n\n例如已有多个轮子允许纯前进 1 m/s，再装一只正向驱动、半径 0.05 m、限速 12 rad/s 的全向轮，它在纯前进时要求 $v_x\\le0.6$ m/s。电机多了可能增加牵引和承载能力，那是动力学问题。这里假设各轮都保持接触、地面刚平、驱动方向无打滑、自由滚子运动无阻、各轮转速能被理想实现。真实系统会有弹性、载荷转移、摩擦上限与速度相关转矩。\n\n",
+     "answer": null
+    },
+    {
+     "label": "练习 13.3 · 三个全向轮能否被彼此矛盾的速度逼到打滑",
+     "kind": "read",
+     "anchor": "part3",
+     "html": "<p>书 557 / PDF 577，图 13.5 在书 521 / PDF 541。按式 13.9 保留轮序和顺时针驱动布局。</p>\n<details><summary>答案与检查</summary>\n\n<p>令 <span data-tex=\"inline\">H_3</span> 为三轮车在车身系的矩阵，</p>\n<p><span data-tex=\"block\">rH_3=\\begin{bmatrix}-d&amp;1&amp;0\\\\-d&amp;-1/2&amp;-\\sqrt3/2\\\\-d&amp;-1/2&amp;\\sqrt3/2\\end{bmatrix}.</span></p>\n<p>后两行减第一行，按第一列展开，得到 <span data-tex=\"inline\">\\det H_3=3\\sqrt3d/(2r^3)</span>。当 <span data-tex=\"inline\">r,d&gt;0</span>，任意三元轮速都存在唯一的刚体无滑移解。不能只靠指定三只轮子的转速迫使方程矛盾。</p>\n<p>看似极端的输入 <span data-tex=\"inline\">(1,0,0)</span> rad/s 也可实现。解得 <span data-tex=\"inline\">\\omega=-r/(3d),v_x=2r/3,v_y=0</span>。第 2、3 轮的转动项 <span data-tex=\"inline\">r/3</span> 恰被前进项 <span data-tex=\"inline\">-r/3</span> 抵消。若突然加速所需牵引超过地面能力，仍可能实际打滑，此处仅排除了速度相容性引起的强制打滑。</p>\n</details>",
+     "text": "书 557 / PDF 577，图 13.5 在书 521 / PDF 541。按式 13.9 保留轮序和顺时针驱动布局。\n\n答案与检查\n\n令 $H_3$ 为三轮车在车身系的矩阵，\n\n$$rH_3=\\begin{bmatrix}-d&1&0\\\\-d&-1/2&-\\sqrt3/2\\\\-d&-1/2&\\sqrt3/2\\end{bmatrix}.$$\n\n后两行减第一行，按第一列展开，得到 $\\det H_3=3\\sqrt3d/(2r^3)$。当 $r,d>0$，任意三元轮速都存在唯一的刚体无滑移解。不能只靠指定三只轮子的转速迫使方程矛盾。\n\n看似极端的输入 $(1,0,0)$ rad/s 也可实现。解得 $\\omega=-r/(3d),v_x=2r/3,v_y=0$。第 2、3 轮的转动项 $r/3$ 恰被前进项 $-r/3$ 抵消。若突然加速所需牵引超过地面能力，仍可能实际打滑，此处仅排除了速度相容性引起的强制打滑。\n\n",
+     "answer": null
+    },
+    {
+     "label": "练习 13.4 · 四个麦克纳姆轮怎样构造一个不相容指令",
+     "kind": "read",
+     "anchor": "part4",
+     "html": "<p>书 557 / PDF 577，续书 558 / PDF 578，图 13.5 在书 521 / PDF 541。沿用式 13.10，正转为逆时针。</p>\n<details><summary>答案与检查</summary>\n\n<p>四轮满足</p>\n<p><span data-tex=\"block\">ru=\\begin{bmatrix}-L&amp;1&amp;-1\\\\L&amp;1&amp;1\\\\L&amp;1&amp;-1\\\\-L&amp;1&amp;1\\end{bmatrix}V_b.</span></p>\n<p>第一、二行之和与第三、四行之和都等于 <span data-tex=\"inline\">2v_x</span>。给 <span data-tex=\"inline\">u=(1,0,0,0)^T</span> rad/s，左边两组和分别为 1 和 0，故没有共同的无滑移运动。若四轮维持接触且刚性执行这些转速，至少一轮必须偏离滚动条件。</p>\n<p>令 <span data-tex=\"inline\">n=(1,1,-1,-1)^T</span>，则 <span data-tex=\"inline\">n^TH=0</span>。最近的相容轮速为 <span data-tex=\"inline\">u-n(n^Tu)/(n^Tn)=(0.75,-0.25,0.25,0.25)^T</span>，投影后的两组和都是 0.5。这个投影是最小二乘意义下的修正，不能当成真实打滑过程的预测。</p>\n</details>",
+     "text": "书 557 / PDF 577，续书 558 / PDF 578，图 13.5 在书 521 / PDF 541。沿用式 13.10，正转为逆时针。\n\n答案与检查\n\n四轮满足\n\n$$ru=\\begin{bmatrix}-L&1&-1\\\\L&1&1\\\\L&1&-1\\\\-L&1&1\\end{bmatrix}V_b.$$\n\n第一、二行之和与第三、四行之和都等于 $2v_x$。给 $u=(1,0,0,0)^T$ rad/s，左边两组和分别为 1 和 0，故没有共同的无滑移运动。若四轮维持接触且刚性执行这些转速，至少一轮必须偏离滚动条件。\n\n令 $n=(1,1,-1,-1)^T$，则 $n^TH=0$。最近的相容轮速为 $u-n(n^Tu)/(n^Tn)=(0.75,-0.25,0.25,0.25)^T$，投影后的两组和都是 0.5。这个投影是最小二乘意义下的修正，不能当成真实打滑过程的预测。\n\n",
+     "answer": null
+    },
+    {
+     "label": "练习 13.5 · 将四轮滚子改成正负 60 度",
+     "kind": "read",
+     "anchor": "part5",
+     "html": "<p>书 558 / PDF 578，图 13.5 在书 521 / PDF 541。保留原轮序与正负交替，只增大角度绝对值。</p>\n<details><summary>答案与检查</summary>\n\n<p>各轮驱动方向沿正 <span data-tex=\"inline\">x_b</span>，所以 <span data-tex=\"inline\">ru_i=v_x-y_i\\omega+\\tan\\gamma_i(v_y+x_i\\omega)</span>。轮 1 位于 <span data-tex=\"inline\">(\\ell,w)</span>，取 <span data-tex=\"inline\">\\tan\\gamma_1=-\\sqrt3</span>，转向系数为 <span data-tex=\"inline\">-w-\\sqrt3\\ell</span>。对另外三轮依次代入，令 <span data-tex=\"inline\">D=w+\\sqrt3\\ell</span>，得</p>\n<p><span data-tex=\"block\">H(0)=\\frac1r\\begin{bmatrix}\n-D&amp;1&amp;-\\sqrt3\\\\D&amp;1&amp;\\sqrt3\\\\D&amp;1&amp;-\\sqrt3\\\\-D&amp;1&amp;\\sqrt3\n\\end{bmatrix}.</span></p>\n<p>三列互相正交，<span data-tex=\"inline\">H^TH=\\operatorname{diag}(4D^2,4,12)/r^2</span>，正常正尺寸下秩为 3。相容条件仍为 <span data-tex=\"inline\">u_1+u_2=u_3+u_4</span>。若 <span data-tex=\"inline\">r=0.05</span> m、<span data-tex=\"inline\">U=10</span> rad/s，纯横移最高速度由 <span data-tex=\"inline\">rU</span> 降至 <span data-tex=\"inline\">rU/\\sqrt3\\approx0.289</span> m/s。满秩说明方向齐全，并不保证同样的最大速度。</p>\n</details>",
+     "text": "书 558 / PDF 578，图 13.5 在书 521 / PDF 541。保留原轮序与正负交替，只增大角度绝对值。\n\n答案与检查\n\n各轮驱动方向沿正 $x_b$，所以 $ru_i=v_x-y_i\\omega+\\tan\\gamma_i(v_y+x_i\\omega)$。轮 1 位于 $(\\ell,w)$，取 $\\tan\\gamma_1=-\\sqrt3$，转向系数为 $-w-\\sqrt3\\ell$。对另外三轮依次代入，令 $D=w+\\sqrt3\\ell$，得\n\n$$H(0)=\\frac1r\\begin{bmatrix}\n-D&1&-\\sqrt3\\\\D&1&\\sqrt3\\\\D&1&-\\sqrt3\\\\-D&1&\\sqrt3\n\\end{bmatrix}.$$\n\n三列互相正交，$H^TH=\\operatorname{diag}(4D^2,4,12)/r^2$，正常正尺寸下秩为 3。相容条件仍为 $u_1+u_2=u_3+u_4$。若 $r=0.05$ m、$U=10$ rad/s，纯横移最高速度由 $rU$ 降至 $rU/\\sqrt3\\approx0.289$ m/s。满秩说明方向齐全，并不保证同样的最大速度。\n\n",
+     "answer": null
+    },
+    {
+     "label": "练习 13.6 · 三只切向轮都换成正 45 度滚子",
+     "kind": "read",
+     "anchor": "part6",
+     "html": "<p>书 558 / PDF 578，图 13.5 在书 521 / PDF 541。三只轮的驱动方向角为 <span data-tex=\"inline\">0,-2\\pi/3,2\\pi/3</span>。</p>\n<details><summary>答案与检查</summary>\n\n<p>令方向角为 <span data-tex=\"inline\">\\beta</span>，驱动单位向量 <span data-tex=\"inline\">e=(\\cos\\beta,\\sin\\beta)</span>，径向单位向量 <span data-tex=\"inline\">n=(-\\sin\\beta,\\cos\\beta)</span>。轮心为 <span data-tex=\"inline\">dn</span>。底盘旋转使轮心沿 <span data-tex=\"inline\">-e</span> 运动，故车身角速度的系数仍为 <span data-tex=\"inline\">-d</span>。滚子改后，驱动线速度等于轮心速度在 <span data-tex=\"inline\">e,n</span> 两方向的投影之和。代入三组角度，</p>\n<p><span data-tex=\"block\">rH=\\begin{bmatrix}\n-d&amp;1&amp;1\\\\\n-d&amp;(\\sqrt3-1)/2&amp;-(1+\\sqrt3)/2\\\\\n-d&amp;-(1+\\sqrt3)/2&amp;(\\sqrt3-1)/2\n\\end{bmatrix}.</span></p>\n<p>平移两列等于原两列右乘 <span data-tex=\"inline\">\\begin{bmatrix}1&amp;1\\\\-1&amp;1\\end{bmatrix}</span>，其行列式为 2。因此 <span data-tex=\"inline\">\\det H=3\\sqrt3d/r^3</span>，仍满秩。自检纯旋转时三个轮速均为 <span data-tex=\"inline\">-d\\omega/r</span>。若把角度误读成左右交替，便得不到这组平移列。</p>\n</details>",
+     "text": "书 558 / PDF 578，图 13.5 在书 521 / PDF 541。三只轮的驱动方向角为 $0,-2\\pi/3,2\\pi/3$。\n\n答案与检查\n\n令方向角为 $\\beta$，驱动单位向量 $e=(\\cos\\beta,\\sin\\beta)$，径向单位向量 $n=(-\\sin\\beta,\\cos\\beta)$。轮心为 $dn$。底盘旋转使轮心沿 $-e$ 运动，故车身角速度的系数仍为 $-d$。滚子改后，驱动线速度等于轮心速度在 $e,n$ 两方向的投影之和。代入三组角度，\n\n$$rH=\\begin{bmatrix}\n-d&1&1\\\\\n-d&(\\sqrt3-1)/2&-(1+\\sqrt3)/2\\\\\n-d&-(1+\\sqrt3)/2&(\\sqrt3-1)/2\n\\end{bmatrix}.$$\n\n平移两列等于原两列右乘 $\\begin{bmatrix}1&1\\\\-1&1\\end{bmatrix}$，其行列式为 2。因此 $\\det H=3\\sqrt3d/r^3$，仍满秩。自检纯旋转时三个轮速均为 $-d\\omega/r$。若把角度误读成左右交替，便得不到这组平移列。\n\n",
+     "answer": null
+    },
+    {
+     "label": "练习 13.7 · 三只轮子都平行时，正三角形还够不够",
+     "kind": "read",
+     "anchor": "part7",
+     "html": "<p>书 558 / PDF 578。题面给出两只正 45 度与一只负 45 度，但没有固定正三角形相对驱动轴的朝向。</p>\n<details><summary>条件判定与两种布置</summary>\n\n<p>令 <span data-tex=\"inline\">s_i=\\tan\\gamma_i</span>，同号的两轮排在前面。每行 <span data-tex=\"inline\">rh_i=(s_ix_i-y_i,1,s_i)</span>。当 <span data-tex=\"inline\">s_1=s_2=1,s_3=-1</span>，第二行减去第一行，只剩角速度列的差。因此满秩当且仅当</p>\n<p><span data-tex=\"block\">x_1-y_1\\ne x_2-y_2.</span></p>\n<p>若两只同号轮的连线与 <span data-tex=\"inline\">(1,1)</span> 平行，两行重合，秩只有 2。反过来，只要差非零，第三轮符号不同就能补出第二个平移方向。</p>\n<p>例如边长 2，前两轮在 <span data-tex=\"inline\">(-1,-1/\\sqrt3),(1,-1/\\sqrt3)</span>，第三轮在 <span data-tex=\"inline\">(0,2/\\sqrt3)</span>，中心在原点。两轮角速度系数相差 2，满秩。保持所有驱动方向不变，只把三个安装点绕中心转 <span data-tex=\"inline\">45^\\circ</span>，同号两轮的坐标差变成 <span data-tex=\"inline\">(\\sqrt2,\\sqrt2)</span>，两行完全相同。若同号两轮均为负，则检查 <span data-tex=\"inline\">x_1+y_1</span> 与 <span data-tex=\"inline\">x_2+y_2</span> 是否相等。</p>\n</details>",
+     "text": "书 558 / PDF 578。题面给出两只正 45 度与一只负 45 度，但没有固定正三角形相对驱动轴的朝向。\n\n条件判定与两种布置\n\n令 $s_i=\\tan\\gamma_i$，同号的两轮排在前面。每行 $rh_i=(s_ix_i-y_i,1,s_i)$。当 $s_1=s_2=1,s_3=-1$，第二行减去第一行，只剩角速度列的差。因此满秩当且仅当\n\n$$x_1-y_1\\ne x_2-y_2.$$\n\n若两只同号轮的连线与 $(1,1)$ 平行，两行重合，秩只有 2。反过来，只要差非零，第三轮符号不同就能补出第二个平移方向。\n\n例如边长 2，前两轮在 $(-1,-1/\\sqrt3),(1,-1/\\sqrt3)$，第三轮在 $(0,2/\\sqrt3)$，中心在原点。两轮角速度系数相差 2，满秩。保持所有驱动方向不变，只把三个安装点绕中心转 $45^\\circ$，同号两轮的坐标差变成 $(\\sqrt2,\\sqrt2)$，两行完全相同。若同号两轮均为负，则检查 $x_1+y_1$ 与 $x_2+y_2$ 是否相等。\n\n",
+     "answer": null
+    },
+    {
+     "label": "练习 13.8 · 三轮车第 2 轮的两个速度界面",
+     "kind": "read",
+     "anchor": "part8",
+     "html": "<p>书 558 / PDF 578，图 13.5 在书 521 / PDF 541，限速半空间说明在书 522 / PDF 542。取单轮角速上限 <span data-tex=\"inline\">U&gt;0</span>。</p>\n<details><summary>平面方程、绘图与截距</summary>\n\n<p>式 13.9 第二行为 <span data-tex=\"inline\">ru_2=-d\\omega-v_x/2-\\sqrt3v_y/2</span>。等于 <span data-tex=\"inline\">\\pm rU</span> 即为两张平行平面。为使三轴可比较，作图时取 <span data-tex=\"inline\">\\Omega=d\\omega/(rU),X=v_x/(rU),Y=v_y/(rU)</span>。在 <span data-tex=\"inline\">X,Y</span> 上取网格，两张曲面高度分别为</p>\n<p><span data-tex=\"block\">\\Omega=-X/2-\\sqrt3Y/2\\mp1.</span></p>\n<p><svg xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"轮速正负上限对应两个平行平面和零转速切片\" width=\"100%\" viewBox=\"0 0 550 279\" style=\"max-width:650px;height:auto;display:block;margin:10px auto;font-family:sans-serif\"><rect width=\"550\" height=\"279\" fill=\"#f7f9fc\" rx=\"10\"/><text x=\"144\" y=\"20\" fill=\"#1b3445\" font-size=\"13\" text-anchor=\"middle\">轮速上限的两张平面</text><text x=\"412\" y=\"20\" fill=\"#1b3445\" font-size=\"13\" text-anchor=\"middle\">Ω = 0 的截面</text><polyline points=\"198.2,121.2 105.3,161.6\" stroke=\"#8799ac\" stroke-width=\"1.3\" fill=\"none\" fill-opacity=\".14\"/><text x=\"87.1\" y=\"173.6\" fill=\"#1b3445\" font-size=\"13\" text-anchor=\"middle\">Ω</text><polyline points=\"81.7,119.3 239.2,163.8\" stroke=\"#8799ac\" stroke-width=\"1.3\" fill=\"none\" fill-opacity=\".14\"/><text x=\"254.8\" y=\"168.2\" fill=\"#1b3445\" font-size=\"13\" text-anchor=\"middle\">X</text><polyline points=\"155,215.2 155,53.6\" stroke=\"#8799ac\" stroke-width=\"1.3\" fill=\"none\" fill-opacity=\".14\"/><text x=\"155\" y=\"37.6\" fill=\"#1b3445\" font-size=\"13\" text-anchor=\"middle\">Y</text><polyline points=\"61.6,192.7 162.6,204.7 202.4,107.3 101.4,95.3 61.6,192.7\" stroke=\"#b65709\" stroke-width=\"1.3\" fill=\"#b65709\" fill-opacity=\".14\"/><polyline points=\"71.5,168.3 172.5,180.3\" stroke=\"#b65709\" stroke-width=\"0.55\" fill=\"none\" fill-opacity=\".14\"/><polyline points=\"86.8,195.7 126.7,98.3\" stroke=\"#b65709\" stroke-width=\"0.55\" fill=\"none\" fill-opacity=\".14\"/><polyline points=\"81.5,144 182.5,156\" stroke=\"#b65709\" stroke-width=\"0.55\" fill=\"none\" fill-opacity=\".14\"/><polyline points=\"112.1,198.7 151.9,101.3\" stroke=\"#b65709\" stroke-width=\"0.55\" fill=\"none\" fill-opacity=\".14\"/><polyline points=\"91.5,119.7 192.5,131.7\" stroke=\"#b65709\" stroke-width=\"0.55\" fill=\"none\" fill-opacity=\".14\"/><polyline points=\"137.3,201.7 177.2,104.3\" stroke=\"#b65709\" stroke-width=\"0.55\" fill=\"none\" fill-opacity=\".14\"/><text x=\"39.6\" y=\"197.7\" fill=\"#b65709\" font-size=\"13\" text-anchor=\"middle\">−U</text><polyline points=\"107.6,172.7 208.6,184.7 248.4,87.3 147.4,75.3 107.6,172.7\" stroke=\"#08746b\" stroke-width=\"1.3\" fill=\"#08746b\" fill-opacity=\".14\"/><polyline points=\"117.5,148.3 218.5,160.3\" stroke=\"#08746b\" stroke-width=\"0.55\" fill=\"none\" fill-opacity=\".14\"/><polyline points=\"132.8,175.7 172.7,78.3\" stroke=\"#08746b\" stroke-width=\"0.55\" fill=\"none\" fill-opacity=\".14\"/><polyline points=\"127.5,124 228.5,136\" stroke=\"#08746b\" stroke-width=\"0.55\" fill=\"none\" fill-opacity=\".14\"/><polyline points=\"158.1,178.7 197.9,81.3\" stroke=\"#08746b\" stroke-width=\"0.55\" fill=\"none\" fill-opacity=\".14\"/><polyline points=\"137.5,99.7 238.5,111.7\" stroke=\"#08746b\" stroke-width=\"0.55\" fill=\"none\" fill-opacity=\".14\"/><polyline points=\"183.3,181.7 223.2,84.3\" stroke=\"#08746b\" stroke-width=\"0.55\" fill=\"none\" fill-opacity=\".14\"/><text x=\"270.4\" y=\"92.3\" fill=\"#08746b\" font-size=\"13\" text-anchor=\"middle\">+U</text><polyline points=\"313.8,136 518.2,136\" stroke=\"#8293ae\" stroke-width=\"1.3\" fill=\"none\" fill-opacity=\".14\"/><polyline points=\"416,238.2 416,33.8\" stroke=\"#8293ae\" stroke-width=\"1.3\" fill=\"none\" fill-opacity=\".14\"/><text x=\"532\" y=\"140\" fill=\"#1b3445\" font-size=\"13\" text-anchor=\"middle\">X</text><text x=\"430\" y=\"39\" fill=\"#1b3445\" font-size=\"13\" text-anchor=\"middle\">Y</text><polyline points=\"333.8,144 450.2,211.2 498.2,128 381.8,60.8 333.8,144\" stroke=\"#87bfd1\" stroke-width=\"0\" fill=\"#87bfd1\" fill-opacity=\".14\"/><polyline points=\"381.8,60.8 498.2,128\" stroke=\"#b65709\" stroke-width=\"2.4\" fill=\"none\" fill-opacity=\".14\"/><polyline points=\"333.8,144 450.2,211.2\" stroke=\"#08746b\" stroke-width=\"2.4\" fill=\"none\" fill-opacity=\".14\"/><text x=\"450.8\" y=\"75.7\" fill=\"#b65709\" font-size=\"13\" text-anchor=\"middle\">−U</text><text x=\"381.2\" y=\"196.3\" fill=\"#08746b\" font-size=\"13\" text-anchor=\"middle\">+U</text><text x=\"272\" y=\"266\" fill=\"#1b3445\" font-size=\"13\" text-anchor=\"middle\">青色为 +U，橙色为 −U  ·  两平面之间满足该轮限速</text></svg></p>\n<p>左图只画平面的一部分，右图为 <span data-tex=\"inline\">\\Omega=0</span> 的截线。纯旋转时 <span data-tex=\"inline\">|\\omega|\\le rU/d</span>，纯前进时 <span data-tex=\"inline\">|v_x|\\le2rU</span>，纯横移时 <span data-tex=\"inline\">|v_y|\\le2rU/\\sqrt3</span>。这些都只针对第 2 轮。例如 <span data-tex=\"inline\">r=0.05</span> m、<span data-tex=\"inline\">d=0.2</span> m、<span data-tex=\"inline\">U=10</span> rad/s，纯转边界为 <span data-tex=\"inline\">\\pm2.5</span> rad/s。正角速度上限对应轮速 <span data-tex=\"inline\">-U</span>，符号不能颠倒。</p>\n</details>",
+     "text": "书 558 / PDF 578，图 13.5 在书 521 / PDF 541，限速半空间说明在书 522 / PDF 542。取单轮角速上限 $U>0$。\n\n平面方程、绘图与截距\n\n式 13.9 第二行为 $ru_2=-d\\omega-v_x/2-\\sqrt3v_y/2$。等于 $\\pm rU$ 即为两张平行平面。为使三轴可比较，作图时取 $\\Omega=d\\omega/(rU),X=v_x/(rU),Y=v_y/(rU)$。在 $X,Y$ 上取网格，两张曲面高度分别为\n\n$$\\Omega=-X/2-\\sqrt3Y/2\\mp1.$$\n\n轮速上限的两张平面Ω = 0 的截面ΩXY−U+UXY−U+U青色为 +U，橙色为 −U  ·  两平面之间满足该轮限速\n\n左图只画平面的一部分，右图为 $\\Omega=0$ 的截线。纯旋转时 $|\\omega|\\le rU/d$，纯前进时 $|v_x|\\le2rU$，纯横移时 $|v_y|\\le2rU/\\sqrt3$。这些都只针对第 2 轮。例如 $r=0.05$ m、$d=0.2$ m、$U=10$ rad/s，纯转边界为 $\\pm2.5$ rad/s。正角速度上限对应轮速 $-U$，符号不能颠倒。\n\n",
+     "answer": null
+    },
+    {
+     "label": "练习 13.9 · 四轮车第 1 轮的两张斜平面",
+     "kind": "read",
+     "anchor": "part9",
+     "html": "<p>书 558 / PDF 578，图 13.5 在书 521 / PDF 541。本题将角速度换算的特征长度改为 <span data-tex=\"inline\">L=\\ell+w</span>。</p>\n<details><summary>平面方程、绘图与截距</summary>\n\n<p>第 1 行 <span data-tex=\"inline\">ru_1=-L\\omega+v_x-v_y</span>。正、负速度边界分别为 <span data-tex=\"inline\">-L\\omega+v_x-v_y=\\pm rU</span>。设 <span data-tex=\"inline\">\\Omega=L\\omega/(rU), X=v_x/(rU),Y=v_y/(rU)</span>，在 <span data-tex=\"inline\">X,Y</span> 网格上分别画</p>\n<p><span data-tex=\"block\">\\Omega=X-Y\\mp1.</span></p>\n<p><svg xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"轮速正负上限对应两个平行平面和零转速切片\" width=\"100%\" viewBox=\"0 0 550 279\" style=\"max-width:650px;height:auto;display:block;margin:10px auto;font-family:sans-serif\"><rect width=\"550\" height=\"279\" fill=\"#f7f9fc\" rx=\"10\"/><text x=\"144\" y=\"20\" fill=\"#1b3445\" font-size=\"13\" text-anchor=\"middle\">轮速上限的两张平面</text><text x=\"412\" y=\"20\" fill=\"#1b3445\" font-size=\"13\" text-anchor=\"middle\">Ω = 0 的截面</text><polyline points=\"198.2,121.2 105.3,161.6\" stroke=\"#8799ac\" stroke-width=\"1.3\" fill=\"none\" fill-opacity=\".14\"/><text x=\"87.1\" y=\"173.6\" fill=\"#1b3445\" font-size=\"13\" text-anchor=\"middle\">Ω</text><polyline points=\"81.7,119.3 239.2,163.8\" stroke=\"#8799ac\" stroke-width=\"1.3\" fill=\"none\" fill-opacity=\".14\"/><text x=\"254.8\" y=\"168.2\" fill=\"#1b3445\" font-size=\"13\" text-anchor=\"middle\">X</text><polyline points=\"155,215.2 155,53.6\" stroke=\"#8799ac\" stroke-width=\"1.3\" fill=\"none\" fill-opacity=\".14\"/><text x=\"155\" y=\"37.6\" fill=\"#1b3445\" font-size=\"13\" text-anchor=\"middle\">Y</text><polyline points=\"93,179 125,221 171,121 139,79 93,179\" stroke=\"#b65709\" stroke-width=\"1.3\" fill=\"#b65709\" fill-opacity=\".14\"/><polyline points=\"104.5,154 136.5,196\" stroke=\"#b65709\" stroke-width=\"0.55\" fill=\"none\" fill-opacity=\".14\"/><polyline points=\"101,189.5 147,89.5\" stroke=\"#b65709\" stroke-width=\"0.55\" fill=\"none\" fill-opacity=\".14\"/><polyline points=\"116,129 148,171\" stroke=\"#b65709\" stroke-width=\"0.55\" fill=\"none\" fill-opacity=\".14\"/><polyline points=\"109,200 155,100\" stroke=\"#b65709\" stroke-width=\"0.55\" fill=\"none\" fill-opacity=\".14\"/><polyline points=\"127.5,104 159.5,146\" stroke=\"#b65709\" stroke-width=\"0.55\" fill=\"none\" fill-opacity=\".14\"/><polyline points=\"117,210.5 163,110.5\" stroke=\"#b65709\" stroke-width=\"0.55\" fill=\"none\" fill-opacity=\".14\"/><text x=\"71\" y=\"184\" fill=\"#b65709\" font-size=\"13\" text-anchor=\"middle\">−U</text><polyline points=\"139,159 171,201 217,101 185,59 139,159\" stroke=\"#08746b\" stroke-width=\"1.3\" fill=\"#08746b\" fill-opacity=\".14\"/><polyline points=\"150.5,134 182.5,176\" stroke=\"#08746b\" stroke-width=\"0.55\" fill=\"none\" fill-opacity=\".14\"/><polyline points=\"147,169.5 193,69.5\" stroke=\"#08746b\" stroke-width=\"0.55\" fill=\"none\" fill-opacity=\".14\"/><polyline points=\"162,109 194,151\" stroke=\"#08746b\" stroke-width=\"0.55\" fill=\"none\" fill-opacity=\".14\"/><polyline points=\"155,180 201,80\" stroke=\"#08746b\" stroke-width=\"0.55\" fill=\"none\" fill-opacity=\".14\"/><polyline points=\"173.5,84 205.5,126\" stroke=\"#08746b\" stroke-width=\"0.55\" fill=\"none\" fill-opacity=\".14\"/><polyline points=\"163,190.5 209,90.5\" stroke=\"#08746b\" stroke-width=\"0.55\" fill=\"none\" fill-opacity=\".14\"/><text x=\"239\" y=\"106\" fill=\"#08746b\" font-size=\"13\" text-anchor=\"middle\">+U</text><polyline points=\"313.8,136 518.2,136\" stroke=\"#8293ae\" stroke-width=\"1.3\" fill=\"none\" fill-opacity=\".14\"/><polyline points=\"416,238.2 416,33.8\" stroke=\"#8293ae\" stroke-width=\"1.3\" fill=\"none\" fill-opacity=\".14\"/><text x=\"532\" y=\"140\" fill=\"#1b3445\" font-size=\"13\" text-anchor=\"middle\">X</text><text x=\"430\" y=\"39\" fill=\"#1b3445\" font-size=\"13\" text-anchor=\"middle\">Y</text><polyline points=\"392.5,207.5 487.5,112.5 439.5,64.5 344.5,159.5 392.5,207.5\" stroke=\"#87bfd1\" stroke-width=\"0\" fill=\"#87bfd1\" fill-opacity=\".14\"/><polyline points=\"344.5,159.5 439.5,64.5\" stroke=\"#b65709\" stroke-width=\"2.4\" fill=\"none\" fill-opacity=\".14\"/><polyline points=\"392.5,207.5 487.5,112.5\" stroke=\"#08746b\" stroke-width=\"2.4\" fill=\"none\" fill-opacity=\".14\"/><text x=\"381.2\" y=\"101.2\" fill=\"#b65709\" font-size=\"13\" text-anchor=\"middle\">−U</text><text x=\"450.8\" y=\"170.8\" fill=\"#08746b\" font-size=\"13\" text-anchor=\"middle\">+U</text><text x=\"272\" y=\"266\" fill=\"#1b3445\" font-size=\"13\" text-anchor=\"middle\">青色为 +U，橙色为 −U  ·  两平面之间满足该轮限速</text></svg></p>\n<p>原点位于两面之间。零转速切片为 <span data-tex=\"inline\">|X-Y|\\le1</span>，沿 <span data-tex=\"inline\">X=Y</span> 可任意伸展，说明一只轮单独不能给底盘所有方向限速。四轮合并后零转速切片才变成 <span data-tex=\"inline\">|X|+|Y|\\le1</span>。例如 <span data-tex=\"inline\">L=0.4</span> m、<span data-tex=\"inline\">rU=0.5</span> m/s，单轮纯旋转截距是 <span data-tex=\"inline\">\\pm1.25</span> rad/s。</p>\n</details>",
+     "text": "书 558 / PDF 578，图 13.5 在书 521 / PDF 541。本题将角速度换算的特征长度改为 $L=\\ell+w$。\n\n平面方程、绘图与截距\n\n第 1 行 $ru_1=-L\\omega+v_x-v_y$。正、负速度边界分别为 $-L\\omega+v_x-v_y=\\pm rU$。设 $\\Omega=L\\omega/(rU), X=v_x/(rU),Y=v_y/(rU)$，在 $X,Y$ 网格上分别画\n\n$$\\Omega=X-Y\\mp1.$$\n\n轮速上限的两张平面Ω = 0 的截面ΩXY−U+UXY−U+U青色为 +U，橙色为 −U  ·  两平面之间满足该轮限速\n\n原点位于两面之间。零转速切片为 $|X-Y|\\le1$，沿 $X=Y$ 可任意伸展，说明一只轮单独不能给底盘所有方向限速。四轮合并后零转速切片才变成 $|X|+|Y|\\le1$。例如 $L=0.4$ m、$rU=0.5$ m/s，单轮纯旋转截距是 $\\pm1.25$ rad/s。\n\n",
+     "answer": null
+    },
+    {
+     "label": "练习 13.10 · 正方形四角都沿逆时针切向驱动",
+     "kind": "read",
+     "anchor": "part10",
+     "html": "<p>书 558 / PDF 578。边长取 2，车心为原点。这里的切向与图 13.5 三轮车的转向符号相反。</p>\n<details><summary>答案与检查</summary>\n\n<p>在顶点 <span data-tex=\"inline\">(x_i,y_i)</span>，径向长度为 <span data-tex=\"inline\">\\sqrt2</span>，逆时针切向单位向量为 <span data-tex=\"inline\">(-y_i,x_i)/\\sqrt2</span>。与轮心速度点乘，得 <span data-tex=\"inline\">ru_i=\\sqrt2\\omega-y_iv_x/\\sqrt2+x_iv_y/\\sqrt2</span>。按 <span data-tex=\"inline\">(1,1),(1,-1),(-1,-1),(-1,1)</span> 排列，</p>\n<p><span data-tex=\"block\">H(0)=\\frac1{r\\sqrt2}\n\\begin{bmatrix}2&amp;-1&amp;1\\\\2&amp;1&amp;1\\\\2&amp;1&amp;-1\\\\2&amp;-1&amp;-1\\end{bmatrix}.</span></p>\n<p>三列非零且两两正交，秩为 3。四轮同速时得到纯正转 <span data-tex=\"inline\">\\omega=ru/\\sqrt2</span>。第二、四轮之和等于第一、三轮之和，任意指定四个速度仍可能不相容。</p>\n</details>",
+     "text": "书 558 / PDF 578。边长取 2，车心为原点。这里的切向与图 13.5 三轮车的转向符号相反。\n\n答案与检查\n\n在顶点 $(x_i,y_i)$，径向长度为 $\\sqrt2$，逆时针切向单位向量为 $(-y_i,x_i)/\\sqrt2$。与轮心速度点乘，得 $ru_i=\\sqrt2\\omega-y_iv_x/\\sqrt2+x_iv_y/\\sqrt2$。按 $(1,1),(1,-1),(-1,-1),(-1,1)$ 排列，\n\n$$H(0)=\\frac1{r\\sqrt2}\n\\begin{bmatrix}2&-1&1\\\\2&1&1\\\\2&1&-1\\\\2&-1&-1\\end{bmatrix}.$$\n\n三列非零且两两正交，秩为 3。四轮同速时得到纯正转 $\\omega=ru/\\sqrt2$。第二、四轮之和等于第一、三轮之和，任意指定四个速度仍可能不相容。\n\n",
+     "answer": null
+    },
+    {
+     "label": "练习 13.11 · 圆形底盘的网格路线如何避免切穿圆障碍",
+     "kind": "read",
+     "anchor": "part11",
+     "html": "<p>书 558 / PDF 578，续书 559 / PDF 579。把车体半径并入障碍，再检验整条连边。</p>\n<details><summary>实现步骤与可复算地图</summary>\n\n<ol>\n<li>在有界区域按固定随机种子生成圆心、半径，保存实际地图。若车半径 <span data-tex=\"inline\">R</span>，障碍半径 <span data-tex=\"inline\">a</span>，将该圆扩成半径 <span data-tex=\"inline\">a+R</span>，外墙向内缩 <span data-tex=\"inline\">R</span>。检查起终点，碰边按碰撞处理。</li>\n<li>网格步长 <span data-tex=\"inline\">\\Delta</span>，允许八邻接，横竖代价 <span data-tex=\"inline\">\\Delta</span>、对角 <span data-tex=\"inline\">\\sqrt2\\Delta</span>。边 <span data-tex=\"inline\">A\\to B</span> 令 <span data-tex=\"inline\">v=B-A</span>，圆心 <span data-tex=\"inline\">C</span> 的最近点参数 <span data-tex=\"inline\">s=\\operatorname{clip}((C-A)^Tv/(v^Tv),0,1)</span>。仅当每个圆都满足 <span data-tex=\"inline\">\\|A+sv-C\\|&gt;a+R</span> 才接边。零长度边直接测点。</li>\n<li>用优先队列维护 A*，累计长度加到终点的欧氏距离为优先级。发现更小代价时更新前驱，终点以最小值出队后回溯。若队列耗尽，报告该网格无路。起终点若非网格点，应补经连续碰撞检查的连接边。</li>\n<li>路径输出后逐段重新计算最小净间隙，另给朝向和时标，使 <span data-tex=\"inline\">H(0)V_b</span> 满足各轮限速。圆形车身只让碰撞与朝向无关。</li>\n</ol>\n<p>自编检查设 <span data-tex=\"inline\">R=0.2</span> m，原点处圆障碍半径 0.3 m。<span data-tex=\"inline\">(-1,0)\\to(1,0)</span> 两端均安全，最近点却是圆心。网格间距 1 m 时，经 <span data-tex=\"inline\">(0,1)</span> 的两段最近距离均为 <span data-tex=\"inline\">1/\\sqrt2</span> m，净间隙约 0.207 m，路径长 <span data-tex=\"inline\">2\\sqrt2</span> m。无其他障碍时这是八邻接的一条最短路线。</p>\n</details>",
+     "text": "书 558 / PDF 578，续书 559 / PDF 579。把车体半径并入障碍，再检验整条连边。\n\n实现步骤与可复算地图\n\n1. 在有界区域按固定随机种子生成圆心、半径，保存实际地图。若车半径 $R$，障碍半径 $a$，将该圆扩成半径 $a+R$，外墙向内缩 $R$。检查起终点，碰边按碰撞处理。\n2. 网格步长 $\\Delta$，允许八邻接，横竖代价 $\\Delta$、对角 $\\sqrt2\\Delta$。边 $A\\to B$ 令 $v=B-A$，圆心 $C$ 的最近点参数 $s=\\operatorname{clip}((C-A)^Tv/(v^Tv),0,1)$。仅当每个圆都满足 $\\|A+sv-C\\|>a+R$ 才接边。零长度边直接测点。\n3. 用优先队列维护 A*，累计长度加到终点的欧氏距离为优先级。发现更小代价时更新前驱，终点以最小值出队后回溯。若队列耗尽，报告该网格无路。起终点若非网格点，应补经连续碰撞检查的连接边。\n4. 路径输出后逐段重新计算最小净间隙，另给朝向和时标，使 $H(0)V_b$ 满足各轮限速。圆形车身只让碰撞与朝向无关。\n\n自编检查设 $R=0.2$ m，原点处圆障碍半径 0.3 m。$(-1,0)\\to(1,0)$ 两端均安全，最近点却是圆心。网格间距 1 m 时，经 $(0,1)$ 的两段最近距离均为 $1/\\sqrt2$ m，净间隙约 0.207 m，路径长 $2\\sqrt2$ m。无其他障碍时这是八邻接的一条最短路线。\n\n",
+     "answer": null
+    },
+    {
+     "label": "练习 13.12 · 同一地图换成 RRT，何时才算接到了终点",
+     "kind": "read",
+     "anchor": "part12",
+     "html": "<p>书 559 / PDF 579。树上的节点仍是圆心位置，局部连接仍应覆盖整条线段。</p>\n<details><summary>实现步骤与对照样例</summary>\n\n<p>在上一题的膨胀地图中，把起点作为根。每轮以小概率取目标作样本，其余在可行区域均匀抽样。找最近节点 <span data-tex=\"inline\">p</span>，样本为 <span data-tex=\"inline\">s</span>。若重合，跳过。否则取</p>\n<p><span data-tex=\"block\">p_{\\rm new}=p+\\min(1,\\eta/\\|s-p\\|)(s-p).</span></p>\n<p>整段无碰才新增节点并记录父指针。进入目标邻域后还要检验最后一条边，若规定最大步长，最后一条边也应满足。失败就继续采样。达到迭代预算时只报告未找到，不据此证明无路。重现结果需保存种子、地图、步长、目标偏置与迭代次数。</p>\n<p>例如从 <span data-tex=\"inline\">(-1,0)</span> 向 <span data-tex=\"inline\">(0,1)</span> 扩展，<span data-tex=\"inline\">\\eta=0.5</span> m，第一节点约为 <span data-tex=\"inline\">(-0.64645,0.35355)</span>。继续取相同样本直到到达，再向 <span data-tex=\"inline\">(1,0)</span> 重复扩展，便得到长度 <span data-tex=\"inline\">2\\sqrt2</span> m 的一条无碰路线。若第一次直接朝目标走半米，落在 <span data-tex=\"inline\">(-0.5,0)</span>，刚好碰到膨胀圆，必须拒绝。普通 RRT 的首条解没有最短保证。</p>\n</details>",
+     "text": "书 559 / PDF 579。树上的节点仍是圆心位置，局部连接仍应覆盖整条线段。\n\n实现步骤与对照样例\n\n在上一题的膨胀地图中，把起点作为根。每轮以小概率取目标作样本，其余在可行区域均匀抽样。找最近节点 $p$，样本为 $s$。若重合，跳过。否则取\n\n$$p_{\\rm new}=p+\\min(1,\\eta/\\|s-p\\|)(s-p).$$\n\n整段无碰才新增节点并记录父指针。进入目标邻域后还要检验最后一条边，若规定最大步长，最后一条边也应满足。失败就继续采样。达到迭代预算时只报告未找到，不据此证明无路。重现结果需保存种子、地图、步长、目标偏置与迭代次数。\n\n例如从 $(-1,0)$ 向 $(0,1)$ 扩展，$\\eta=0.5$ m，第一节点约为 $(-0.64645,0.35355)$。继续取相同样本直到到达，再向 $(1,0)$ 重复扩展，便得到长度 $2\\sqrt2$ m 的一条无碰路线。若第一次直接朝目标走半米，落在 $(-0.5,0)$，刚好碰到膨胀圆，必须拒绝。普通 RRT 的首条解没有最短保证。\n\n",
+     "answer": null
+    },
+    {
+     "label": "练习 13.13 · 全向车的三项误差为什么同速衰减",
+     "kind": "read",
+     "anchor": "part13",
+     "html": "<p>书 559 / PDF 579，式 13.11 在书 522 / PDF 542。按题目只用前馈与比例反馈，初始位姿为 <span data-tex=\"inline\">(-\\pi/4,0.5,-0.5)</span>。</p>\n<details><summary>闭式解、误差曲线与程序验收</summary>\n\n<p>令实际减期望 <span data-tex=\"inline\">e=q-q_d</span>。<span data-tex=\"inline\">q_d=(t,0,t)</span>，前馈为 <span data-tex=\"inline\">(1,0,1)</span>。取 <span data-tex=\"inline\">\\dot q=\\dot q_d-ke</span>，<span data-tex=\"inline\">k&gt;0</span>，则 <span data-tex=\"inline\">\\dot e=-ke</span>，故</p>\n<p><span data-tex=\"block\">e(t)=(-\\pi/4,\\ 0.5,\\ -0.5)^T e^{-kt}.</span></p>\n<p><svg xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"13.13 · 理想全向车，实际减期望\" width=\"100%\" viewBox=\"0 0 454 230\" style=\"display:block;height:auto;max-width:454px;margin:12px auto;font-family:sans-serif\"><rect width=\"454\" height=\"230\" rx=\"10\" fill=\"#f7f9fc\"/><text x=\"227\" y=\"19\" text-anchor=\"middle\" font-size=\"14\" fill=\"#1e3248\">13.13 · 理想全向车，实际减期望</text><text x=\"75.7\" y=\"43\" text-anchor=\"middle\" font-size=\"13\" fill=\"#08746b\">航向（rad）</text><text x=\"227\" y=\"43\" text-anchor=\"middle\" font-size=\"13\" fill=\"#bd5611\">世界 x（m）</text><text x=\"378.3\" y=\"43\" text-anchor=\"middle\" font-size=\"13\" fill=\"#57437e\">世界 y（m）</text><text x=\"250\" y=\"70\" text-anchor=\"middle\" font-size=\"12\" fill=\"#203449\">三项同以指数衰减</text><path d=\"M60 176H440\" stroke=\"#d4ddea\"/><text x=\"53\" y=\"180\" text-anchor=\"end\" font-size=\"11\" fill=\"#32465e\">-0.8</text><path d=\"M60 127H440\" stroke=\"#7892ab\"/><text x=\"53\" y=\"131\" text-anchor=\"end\" font-size=\"11\" fill=\"#32465e\">0</text><path d=\"M60 78H440\" stroke=\"#d4ddea\"/><text x=\"53\" y=\"82\" text-anchor=\"end\" font-size=\"11\" fill=\"#32465e\">0.8</text><text x=\"60\" y=\"191\" text-anchor=\"middle\" font-size=\"11\" fill=\"#32465e\">0</text><text x=\"250\" y=\"191\" text-anchor=\"middle\" font-size=\"11\" fill=\"#32465e\">π/2</text><text x=\"440\" y=\"191\" text-anchor=\"middle\" font-size=\"11\" fill=\"#32465e\">π</text><polyline points=\"60,175.1 69.5,168.1 82.2,160.3 94.8,154 107.5,148.9 117,145.7 132.8,141.4 151.8,137.5 170.8,134.7 193,132.3 221.5,130.3 272.2,128.4 345,127.4 440,127.1\" fill=\"none\" stroke=\"#08746b\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><polyline points=\"60,96.4 72.7,102.2 82.2,105.8 104.3,112.3 123.3,116.3 136,118.3 158.2,121 174,122.4 218.3,124.8 259.5,125.9 332.3,126.7 440,126.9\" fill=\"none\" stroke=\"#bd5611\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><polyline points=\"60,157.6 72.7,151.8 82.2,148.2 104.3,141.7 123.3,137.7 136,135.7 158.2,133 174,131.6 218.3,129.2 259.5,128.1 332.3,127.3 440,127.1\" fill=\"none\" stroke=\"#57437e\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"227\" y=\"222\" text-anchor=\"middle\" font-size=\"12\" fill=\"#203449\">时间（s） · 各图纵轴按本分量单独标度</text></svg></p>\n<p>取 <span data-tex=\"inline\">k=2</span> s⁻¹，首拍世界指令为 <span data-tex=\"inline\">(1+\\pi/2,-1,2)</span>。在 <span data-tex=\"inline\">\\phi=-\\pi/4</span> 下，车身平移为 <span data-tex=\"inline\">(-3/\\sqrt2,1/\\sqrt2)</span> m/s。经轮速正向分配再反解，应恢复这组数。<span data-tex=\"inline\">t=\\pi</span> 时误差约为 <span data-tex=\"inline\">(-0.001467,0.000934,-0.000934)</span>。图采用闭式解。</p>\n<p>实现时每拍按当前航向旋转平移指令，再分配轮速、推进底盘、记录实际减期望。若直接在世界坐标用显式欧拉且参考是本题的直线，离散误差乘数为 <span data-tex=\"inline\">1-k\\Delta t</span>，要求 <span data-tex=\"inline\">0&lt;k\\Delta t&lt;2</span>。初拍可能超出实际轮速限制。加入饱和后应单列结果。朝向在 <span data-tex=\"inline\">\\pi</span> 附近需连续展开，避免人为制造一整圈误差。</p>\n</details>",
+     "text": "书 559 / PDF 579，式 13.11 在书 522 / PDF 542。按题目只用前馈与比例反馈，初始位姿为 $(-\\pi/4,0.5,-0.5)$。\n\n闭式解、误差曲线与程序验收\n\n令实际减期望 $e=q-q_d$。$q_d=(t,0,t)$，前馈为 $(1,0,1)$。取 $\\dot q=\\dot q_d-ke$，$k>0$，则 $\\dot e=-ke$，故\n\n$$e(t)=(-\\pi/4,\\ 0.5,\\ -0.5)^T e^{-kt}.$$\n\n13.13 · 理想全向车，实际减期望航向（rad）世界 x（m）世界 y（m）三项同以指数衰减-0.800.80π/2π时间（s） · 各图纵轴按本分量单独标度\n\n取 $k=2$ s⁻¹，首拍世界指令为 $(1+\\pi/2,-1,2)$。在 $\\phi=-\\pi/4$ 下，车身平移为 $(-3/\\sqrt2,1/\\sqrt2)$ m/s。经轮速正向分配再反解，应恢复这组数。$t=\\pi$ 时误差约为 $(-0.001467,0.000934,-0.000934)$。图采用闭式解。\n\n实现时每拍按当前航向旋转平移指令，再分配轮速、推进底盘、记录实际减期望。若直接在世界坐标用显式欧拉且参考是本题的直线，离散误差乘数为 $1-k\\Delta t$，要求 $0",
+     "answer": null
+    },
+    {
+     "label": "练习 13.14 · 独轮车保留滚角后有几行约束",
+     "kind": "read",
+     "anchor": "part14",
+     "html": "<p>书 559 / PDF 579。式 13.12 在书 524 / PDF 544，状态为 <span data-tex=\"inline\">(\\phi,x,y,\\theta)</span>，<span data-tex=\"inline\">\\theta</span> 为轮子滚角。</p>\n<details><summary>答案与检查</summary>\n\n<p>记 <span data-tex=\"inline\">C=\\cos\\phi,\\ S=\\sin\\phi</span>。沿车头的速度为 <span data-tex=\"inline\">v=C\\dot x+S\\dot y</span>，向左的速度为 <span data-tex=\"inline\">-S\\dot x+C\\dot y</span>。横向无侧滑且纵向纯滚，故</p>\n<p><span data-tex=\"block\">A(q)=\\begin{bmatrix}0&amp;-S&amp;C&amp;0\\\\0&amp;C&amp;S&amp;-r\\end{bmatrix},\\qquad A(q)\\dot q=0.</span></p>\n<p>第一行也可整体乘 <span data-tex=\"inline\">-1</span>。把式 13.12 的驱动列 <span data-tex=\"inline\">(0,rC,rS,1)^T</span> 和转向列 <span data-tex=\"inline\">(1,0,0,0)^T</span> 分别代入都得零。四维速度受两条独立关系约束，正好保留两种输入。若删去滚角，第二行改为确定滚速的关系，单看底盘只剩第一行。</p>\n</details>",
+     "text": "书 559 / PDF 579。式 13.12 在书 524 / PDF 544，状态为 $(\\phi,x,y,\\theta)$，$\\theta$ 为轮子滚角。\n\n答案与检查\n\n记 $C=\\cos\\phi,\\ S=\\sin\\phi$。沿车头的速度为 $v=C\\dot x+S\\dot y$，向左的速度为 $-S\\dot x+C\\dot y$。横向无侧滑且纵向纯滚，故\n\n$$A(q)=\\begin{bmatrix}0&-S&C&0\\\\0&C&S&-r\\end{bmatrix},\\qquad A(q)\\dot q=0.$$\n\n第一行也可整体乘 $-1$。把式 13.12 的驱动列 $(0,rC,rS,1)^T$ 和转向列 $(1,0,0,0)^T$ 分别代入都得零。四维速度受两条独立关系约束，正好保留两种输入。若删去滚角，第二行改为确定滚速的关系，单看底盘只剩第一行。\n\n",
+     "answer": null
+    },
+    {
+     "label": "练习 13.15 · 差速车的第三行约束可以直接积分吗",
+     "kind": "read",
+     "anchor": "part15",
+     "html": "<p>书 559 / PDF 579。式 13.14 在书 525 / PDF 545。状态为 <span data-tex=\"inline\">(\\phi,x,y,\\theta_L,\\theta_R)</span>，两轮中心距 <span data-tex=\"inline\">2d</span>。</p>\n<details><summary>答案与检查</summary>\n\n<p>两轮的纵向速度分别为 <span data-tex=\"inline\">v-d\\dot\\phi,\\ v+d\\dot\\phi</span>。令它们等于 <span data-tex=\"inline\">r\\dot\\theta_L,r\\dot\\theta_R</span>，再取和、差并附上横向条件，得</p>\n<p><span data-tex=\"block\">A(q)=\\begin{bmatrix}\n0&amp;-S&amp;C&amp;0&amp;0\\\\\n0&amp;C&amp;S&amp;-r/2&amp;-r/2\\\\\n1&amp;0&amp;0&amp;r/(2d)&amp;-r/(2d)\n\\end{bmatrix}.</span></p>\n<p>第三行是常系数，沿连续展开的角坐标可积为 <span data-tex=\"inline\">\\phi-r(\\theta_R-\\theta_L)/(2d)=\\mathrm{const}</span>。这不表示第一行也可积。例如 <span data-tex=\"inline\">r=0.1</span> m、<span data-tex=\"inline\">d=0.2</span> m、轮速 <span data-tex=\"inline\">(-2,2)</span> rad/s，底盘前进速度零，角速度为 <span data-tex=\"inline\">0.1(2+2)/0.4=1</span> rad/s，满足三式。若角度被截断到一圈，先处理绕回再积分。</p>\n</details>",
+     "text": "书 559 / PDF 579。式 13.14 在书 525 / PDF 545。状态为 $(\\phi,x,y,\\theta_L,\\theta_R)$，两轮中心距 $2d$。\n\n答案与检查\n\n两轮的纵向速度分别为 $v-d\\dot\\phi,\\ v+d\\dot\\phi$。令它们等于 $r\\dot\\theta_L,r\\dot\\theta_R$，再取和、差并附上横向条件，得\n\n$$A(q)=\\begin{bmatrix}\n0&-S&C&0&0\\\\\n0&C&S&-r/2&-r/2\\\\\n1&0&0&r/(2d)&-r/(2d)\n\\end{bmatrix}.$$\n\n第三行是常系数，沿连续展开的角坐标可积为 $\\phi-r(\\theta_R-\\theta_L)/(2d)=\\mathrm{const}$。这不表示第一行也可积。例如 $r=0.1$ m、$d=0.2$ m、轮速 $(-2,2)$ rad/s，底盘前进速度零，角速度为 $0.1(2+2)/0.4=1$ rad/s，满足三式。若角度被截断到一圈，先处理绕回再积分。\n\n",
+     "answer": null
+    },
+    {
+     "label": "练习 13.16 · 汽车前轮转角是输入还是状态",
+     "kind": "read",
+     "anchor": "part16",
+     "html": "<p>书 559 / PDF 579。式 13.16 在书 527 / PDF 547，状态 <span data-tex=\"inline\">(\\phi,x,y,\\psi)</span>，输入为后轴中点前进速度与转向速率。</p>\n<details><summary>答案与检查</summary>\n\n<p>后轴不能横滑，前轴中点前伸 <span data-tex=\"inline\">\\ell</span>，在车身系速度为 <span data-tex=\"inline\">(v,\\ell\\dot\\phi)</span>。投影到等效前轮的侧向 <span data-tex=\"inline\">(-\\sin\\psi,\\cos\\psi)</span> 等于零。因此</p>\n<p><span data-tex=\"block\">A(q)=\\begin{bmatrix}\n0&amp;-S&amp;C&amp;0\\\\\n\\ell\\cos\\psi&amp;-C\\sin\\psi&amp;-S\\sin\\psi&amp;0\n\\end{bmatrix}.</span></p>\n<p>若 <span data-tex=\"inline\">\\cos\\psi\\ne0</span>，第二式等价于 <span data-tex=\"inline\">\\dot\\phi=v\\tan\\psi/\\ell</span>。<span data-tex=\"inline\">\\psi</span> 的导数列为零，表示它可由转向电机另行驱动，速率上限是额外不等式。例取 <span data-tex=\"inline\">\\ell=2</span> m、<span data-tex=\"inline\">\\psi=30^\\circ</span>、<span data-tex=\"inline\">v=1</span> m/s，得 <span data-tex=\"inline\">\\dot\\phi\\approx0.2887</span> rad/s，转弯半径约 3.464 m。停车时 <span data-tex=\"inline\">v=0</span>，有限转角下车身不能原地掉头。</p>\n</details>",
+     "text": "书 559 / PDF 579。式 13.16 在书 527 / PDF 547，状态 $(\\phi,x,y,\\psi)$，输入为后轴中点前进速度与转向速率。\n\n答案与检查\n\n后轴不能横滑，前轴中点前伸 $\\ell$，在车身系速度为 $(v,\\ell\\dot\\phi)$。投影到等效前轮的侧向 $(-\\sin\\psi,\\cos\\psi)$ 等于零。因此\n\n$$A(q)=\\begin{bmatrix}\n0&-S&C&0\\\\\n\\ell\\cos\\psi&-C\\sin\\psi&-S\\sin\\psi&0\n\\end{bmatrix}.$$\n\n若 $\\cos\\psi\\ne0$，第二式等价于 $\\dot\\phi=v\\tan\\psi/\\ell$。$\\psi$ 的导数列为零，表示它可由转向电机另行驱动，速率上限是额外不等式。例取 $\\ell=2$ m、$\\psi=30^\\circ$、$v=1$ m/s，得 $\\dot\\phi\\approx0.2887$ rad/s，转弯半径约 3.464 m。停车时 $v=0$，有限转角下车身不能原地掉头。\n\n",
+     "answer": null
+    },
+    {
+     "label": "练习 13.17 · 不用车轮解释局部可达却不可控",
+     "kind": "read",
+     "anchor": "part17",
+     "html": "<p>书 559 / PDF 579。按书 531–532 / PDF 551–552 定义，检验任意短时间、任意小邻域，而非某次远处绕行。</p>\n<details><summary>两个系统的证明</summary>\n\n<p><strong>单向进料轴。</strong> <span data-tex=\"inline\">\\dot x=u,\\ 0\\le u\\le1</span>。给任意 <span data-tex=\"inline\">T&gt;0</span> 和起点的开邻域 <span data-tex=\"inline\">W</span>，可取足够小的 <span data-tex=\"inline\">\\epsilon&lt;T</span>，使 <span data-tex=\"inline\">[x_0,x_0+\\epsilon]\\subset W</span>。这整段都能在不超过 <span data-tex=\"inline\">\\epsilon</span> 的时间到达，具有一维内部。任何 <span data-tex=\"inline\">x&lt;x_0</span> 都不能到达，所以可达集不含起点的开邻域。</p>\n<p><strong>双通道注液。</strong> 两只容器已在容量区间内部，独立泵只能注入，<span data-tex=\"inline\">\\dot x=u_1,\\dot y=u_2,\\ 0\\le u_i\\le1</span>。选同样足够小的 <span data-tex=\"inline\">\\epsilon</span>，用常值流量即可覆盖以起点为左下角、边长 <span data-tex=\"inline\">\\epsilon</span> 的整个正方形。其内部面积 <span data-tex=\"inline\">\\epsilon^2&gt;0</span>，但任一容器体积减小的点都不可达。两例均是 STLA 且非 STLC，原因在于输入方向受限。</p>\n</details>",
+     "text": "书 559 / PDF 579。按书 531–532 / PDF 551–552 定义，检验任意短时间、任意小邻域，而非某次远处绕行。\n\n两个系统的证明\n\n**单向进料轴。** $\\dot x=u,\\ 0\\le u\\le1$。给任意 $T>0$ 和起点的开邻域 $W$，可取足够小的 $\\epsilon0$，但任一容器体积减小的点都不可达。两例均是 STLA 且非 STLC，原因在于输入方向受限。\n\n",
+     "answer": null
+    },
+    {
+     "label": "练习 13.18 · 四段短动作怎样留下二阶侧移",
+     "kind": "read",
+     "anchor": "part18",
+     "html": "<p>书 559 / PDF 579。对应书 533–535 / PDF 553–555 的式 13.26–13.28。顺序是先 <span data-tex=\"inline\">g_i</span>，再 <span data-tex=\"inline\">g_j</span>，然后 <span data-tex=\"inline\">-g_i,-g_j</span>。</p>\n<details><summary>逐步展开和符号检验</summary>\n\n<p>令 <span data-tex=\"inline\">f=g_i(q),g=g_j(q)</span>，其雅可比记为 <span data-tex=\"inline\">F,G</span>，都在起点求值。下式每行省略 <span data-tex=\"inline\">O(\\epsilon^3)</span>。单段沿场 <span data-tex=\"inline\">h</span> 前进有 <span data-tex=\"inline\">\\Delta q=\\epsilon h+\\epsilon^2 Dh\\,h/2</span>。反向段的一阶项反号，自身二阶项因两个负号相消仍为正。</p>\n<p><span data-tex=\"block\">\\begin{aligned}\nq_1&amp;=q+\\epsilon f+\\tfrac12\\epsilon^2Ff,\\\\\nq_2&amp;=q+\\epsilon(f+g)+\\epsilon^2(\\tfrac12Ff+Gf+\\tfrac12Gg),\\\\\nq_3&amp;=q+\\epsilon g+\\epsilon^2(Gf-Fg+\\tfrac12Gg),\\\\\nq_4&amp;=q+\\epsilon^2(Gf-Fg).\n\\end{aligned}</span></p>\n<p>第三步在 <span data-tex=\"inline\">q_2</span> 展开 <span data-tex=\"inline\">-f</span>，带来 <span data-tex=\"inline\">-F(f+g)+Ff/2</span>。第四步的 <span data-tex=\"inline\">-Gg+Gg/2</span> 消去余下的 <span data-tex=\"inline\">Gg/2</span>。两段换序时，交叉项由 <span data-tex=\"inline\">Gf</span> 换为 <span data-tex=\"inline\">Fg</span>，故两种推法都给 <span data-tex=\"inline\">\\epsilon^2[g_i,g_j]</span>。</p>\n<p>用标准车的前进与转向场检验。零航向先前进 0.1 m、左转 0.1 rad、倒行 0.1 m、再转回，得到 <span data-tex=\"inline\">(\\Delta x,\\Delta y)=(0.1(1-\\cos0.1),-0.1\\sin0.1)</span> m，约 <span data-tex=\"inline\">(0.00050,-0.00998)</span> m。二阶预测为向右 0.01 m，前向残差为三阶。</p>\n</details>",
+     "text": "书 559 / PDF 579。对应书 533–535 / PDF 553–555 的式 13.26–13.28。顺序是先 $g_i$，再 $g_j$，然后 $-g_i,-g_j$。\n\n逐步展开和符号检验\n\n令 $f=g_i(q),g=g_j(q)$，其雅可比记为 $F,G$，都在起点求值。下式每行省略 $O(\\epsilon^3)$。单段沿场 $h$ 前进有 $\\Delta q=\\epsilon h+\\epsilon^2 Dh\\,h/2$。反向段的一阶项反号，自身二阶项因两个负号相消仍为正。\n\n$$\\begin{aligned}\nq_1&=q+\\epsilon f+\\tfrac12\\epsilon^2Ff,\\\\\nq_2&=q+\\epsilon(f+g)+\\epsilon^2(\\tfrac12Ff+Gf+\\tfrac12Gg),\\\\\nq_3&=q+\\epsilon g+\\epsilon^2(Gf-Fg+\\tfrac12Gg),\\\\\nq_4&=q+\\epsilon^2(Gf-Fg).\n\\end{aligned}$$\n\n第三步在 $q_2$ 展开 $-f$，带来 $-F(f+g)+Ff/2$。第四步的 $-Gg+Gg/2$ 消去余下的 $Gg/2$。两段换序时，交叉项由 $Gf$ 换为 $Fg$，故两种推法都给 $\\epsilon^2[g_i,g_j]$。\n\n用标准车的前进与转向场检验。零航向先前进 0.1 m、左转 0.1 rad、倒行 0.1 m、再转回，得到 $(\\Delta x,\\Delta y)=(0.1(1-\\cos0.1),-0.1\\sin0.1)$ m，约 $(0.00050,-0.00998)$ m。二阶预测为向右 0.01 m，前向残差为三阶。\n\n",
+     "answer": null
+    },
+    {
+     "label": "练习 13.19 · 把前进与转向场写成车身常数矩阵",
+     "kind": "read",
+     "anchor": "part19",
+     "html": "<p>书 559 / PDF 579。式 13.18 在书 528 / PDF 548，输入依次为 <span data-tex=\"inline\">(v,\\omega)</span>。</p>\n<details><summary>答案与检查</summary>\n\n<p>标准模型在世界系中有 <span data-tex=\"inline\">\\dot\\phi=\\omega,\\dot x=v\\cos\\phi,\\dot y=v\\sin\\phi</span>。将后两项乘 <span data-tex=\"inline\">R(-\\phi)</span>，得 <span data-tex=\"inline\">(v,0)</span>。故</p>\n<p><span data-tex=\"block\">V_b=\\begin{bmatrix}0&amp;1\\\\1&amp;0\\\\0&amp;0\\end{bmatrix}\\begin{bmatrix}v\\\\\\omega\\end{bmatrix}.</span></p>\n<p>第一列为纯前进，第二列为原地转动的瞬时方向。矩阵是常量，转换回世界系后的向量场却依赖 <span data-tex=\"inline\">\\phi</span>。汽车还要满足 <span data-tex=\"inline\">v,\\omega</span> 的曲率限制，不能因为矩阵里有第二列就断言该输入可独立施加。</p>\n</details>",
+     "text": "书 559 / PDF 579。式 13.18 在书 528 / PDF 548，输入依次为 $(v,\\omega)$。\n\n答案与检查\n\n标准模型在世界系中有 $\\dot\\phi=\\omega,\\dot x=v\\cos\\phi,\\dot y=v\\sin\\phi$。将后两项乘 $R(-\\phi)$，得 $(v,0)$。故\n\n$$V_b=\\begin{bmatrix}0&1\\\\1&0\\\\0&0\\end{bmatrix}\\begin{bmatrix}v\\\\\\omega\\end{bmatrix}.$$\n\n第一列为纯前进，第二列为原地转动的瞬时方向。矩阵是常量，转换回世界系后的向量场却依赖 $\\phi$。汽车还要满足 $v,\\omega$ 的曲率限制，不能因为矩阵里有第二列就断言该输入可独立施加。\n\n",
+     "answer": null
+    },
+    {
+     "label": "练习 13.20 · 坐标李括号与矩阵交换子能给出同一方向吗",
+     "kind": "read",
+     "anchor": "part20",
+     "html": "<p>书 559 / PDF 579，续书 560 / PDF 580 式 13.38。令 <span data-tex=\"inline\">X\\in SE(2)</span> 把车身坐标换到世界系，车身体速度对应左不变场 <span data-tex=\"inline\">\\dot X=XA</span>。</p>\n<details><summary>答案与检查</summary>\n\n<p>按上题两列写出前进与转向的生成元，</p>\n<p><span data-tex=\"block\">A_1=\\begin{bmatrix}0&amp;0&amp;1\\\\0&amp;0&amp;0\\\\0&amp;0&amp;0\\end{bmatrix},\\qquad\nA_2=\\begin{bmatrix}0&amp;-1&amp;0\\\\1&amp;0&amp;0\\\\0&amp;0&amp;0\\end{bmatrix}.</span></p>\n<p>乘法给 <span data-tex=\"inline\">A_1A_2=0</span>，<span data-tex=\"inline\">A_2A_1</span> 只有第 2 行第 3 列等于 1。因此 <span data-tex=\"inline\">A_3=A_1A_2-A_2A_1</span> 为车身负 <span data-tex=\"inline\">y_b</span> 平移。左乘 <span data-tex=\"inline\">X</span> 后末列为 <span data-tex=\"inline\">(\\sin\\phi,-\\cos\\phi,0)^T</span>，转动块为零，对应 <span data-tex=\"inline\">(\\dot\\phi,\\dot x,\\dot y)=(0,\\sin\\phi,-\\cos\\phi)</span>。</p>\n<p>独立从坐标场 <span data-tex=\"inline\">g_1=(0,\\cos\\phi,\\sin\\phi)^T,g_2=(1,0,0)^T</span> 算，<span data-tex=\"inline\">Dg_2=0</span>，故 <span data-tex=\"inline\">Dg_2g_1-Dg_1g_2=-\\partial_\\phi g_1</span>，完全一致。若改用右不变场 <span data-tex=\"inline\">A_iX</span>，同一向量场括号约定给 <span data-tex=\"inline\">(A_2A_1-A_1A_2)X</span>，不能忘记交换顺序。</p>\n</details>",
+     "text": "书 559 / PDF 579，续书 560 / PDF 580 式 13.38。令 $X\\in SE(2)$ 把车身坐标换到世界系，车身体速度对应左不变场 $\\dot X=XA$。\n\n答案与检查\n\n按上题两列写出前进与转向的生成元，\n\n$$A_1=\\begin{bmatrix}0&0&1\\\\0&0&0\\\\0&0&0\\end{bmatrix},\\qquad\nA_2=\\begin{bmatrix}0&-1&0\\\\1&0&0\\\\0&0&0\\end{bmatrix}.$$\n\n乘法给 $A_1A_2=0$，$A_2A_1$ 只有第 2 行第 3 列等于 1。因此 $A_3=A_1A_2-A_2A_1$ 为车身负 $y_b$ 平移。左乘 $X$ 后末列为 $(\\sin\\phi,-\\cos\\phi,0)^T$，转动块为零，对应 $(\\dot\\phi,\\dot x,\\dot y)=(0,\\sin\\phi,-\\cos\\phi)$。\n\n独立从坐标场 $g_1=(0,\\cos\\phi,\\sin\\phi)^T,g_2=(1,0,0)^T$ 算，$Dg_2=0$，故 $Dg_2g_1-Dg_1g_2=-\\partial_\\phi g_1$，完全一致。若改用右不变场 $A_iX$，同一向量场括号约定给 $(A_2A_1-A_1A_2)X$，不能忘记交换顺序。\n\n",
+     "answer": null
+    },
+    {
+     "label": "练习 13.21 · 任意维数的符号括号程序如何验算",
+     "kind": "read",
+     "anchor": "part21",
+     "html": "<p>书 560 / PDF 580，续书 561 / PDF 581。接受相同变量顺序下的两个符号列向量，不把维度写死成三。</p>\n<details><summary>算法、恒等式和非零测试</summary>\n\n<p>读入坐标列表 <span data-tex=\"inline\">q=(q_1,\\ldots,q_n)</span>，检查 <span data-tex=\"inline\">f,g</span> 均有 <span data-tex=\"inline\">n</span> 项。对每个输出分量 <span data-tex=\"inline\">k</span> 初始化为零，遍历 <span data-tex=\"inline\">j=1,\\ldots,n</span>，求符号偏导并累加</p>\n<p><span data-tex=\"block\">b_k=\\sum_j\\left(\\frac{\\partial g_k}{\\partial q_j}f_j-\\frac{\\partial f_k}{\\partial q_j}g_j\\right).</span></p>\n<p>全部分量构造结束后再做符号化简，以免把尚未求导的变量提前数值化。程序应要求变量顺序明确，参数不应自动混入状态列表。</p>\n<p>对任意 <span data-tex=\"inline\">n\\ge1</span>，取 <span data-tex=\"inline\">f=e_1</span> 为常向量，<span data-tex=\"inline\">g=q_1^2e_n</span>，得到 <span data-tex=\"inline\">2q_1e_n</span>。例如五维在 <span data-tex=\"inline\">q_1=3</span> 时最后一项为 6，其他为零。这组非零结果能发现整体反号。再测 <span data-tex=\"inline\">[f,f]=0</span>、<span data-tex=\"inline\">[f,g]=-[g,f]</span> 与 <span data-tex=\"inline\">[f,[g,h]]+[g,[h,f]]+[h,[f,g]]=0</span>，最后回代 13.20 的非完整车。恒等式通过仍不能单独确定符号，必须保留非零方向检查。</p>\n</details>",
+     "text": "书 560 / PDF 580，续书 561 / PDF 581。接受相同变量顺序下的两个符号列向量，不把维度写死成三。\n\n算法、恒等式和非零测试\n\n读入坐标列表 $q=(q_1,\\ldots,q_n)$，检查 $f,g$ 均有 $n$ 项。对每个输出分量 $k$ 初始化为零，遍历 $j=1,\\ldots,n$，求符号偏导并累加\n\n$$b_k=\\sum_j\\left(\\frac{\\partial g_k}{\\partial q_j}f_j-\\frac{\\partial f_k}{\\partial q_j}g_j\\right).$$\n\n全部分量构造结束后再做符号化简，以免把尚未求导的变量提前数值化。程序应要求变量顺序明确，参数不应自动混入状态列表。\n\n对任意 $n\\ge1$，取 $f=e_1$ 为常向量，$g=q_1^2e_n$，得到 $2q_1e_n$。例如五维在 $q_1=3$ 时最后一项为 6，其他为零。这组非零结果能发现整体反号。再测 $[f,f]=0$、$[f,g]=-[g,f]$ 与 $[f,[g,h]]+[g,[h,f]]+[h,[f,g]]=0$，最后回代 13.20 的非完整车。恒等式通过仍不能单独确定符号，必须保留非零方向检查。\n\n",
+     "answer": null
+    },
+    {
+     "label": "练习 13.22 · 五个差速车状态为什么只能生成四个方向",
+     "kind": "read",
+     "anchor": "part22",
+     "html": "<p>书 561 / PDF 581。用式 13.14 的左右轮输入重新组合成单位前进和单位转向两个场。</p>\n<details><summary>答案与检查</summary>\n\n<p>状态仍为 <span data-tex=\"inline\">(\\phi,x,y,\\theta_L,\\theta_R)</span>，写 <span data-tex=\"inline\">C=\\cos\\phi,S=\\sin\\phi</span>。令</p>\n<p><span data-tex=\"block\">f=(0,C,S,1/r,1/r)^T,\\qquad g=(1,0,0,-d/r,d/r)^T.</span></p>\n<p>这是原轮速两列的可逆常系数组合。因为 <span data-tex=\"inline\">g</span> 恒定，<span data-tex=\"inline\">h=[f,g]=(0,S,-C,0,0)^T</span>，是纯侧移。再取 <span data-tex=\"inline\">[g,h]=Dh\\,g=(0,C,S,0,0)^T</span>，得到不改变滚角的纯纵移。它与 <span data-tex=\"inline\">f</span> 的平移部分相同，但滚角部分不同。</p>\n<p>这四列独立。后两列张成纯平移，第一列另有同向轮角，第二列另有转向。所有可行速度又满足 <span data-tex=\"inline\">\\dot\\phi-r(\\dot\\theta_R-\\dot\\theta_L)/(2d)=0</span>，积分得到上题组中的常量 <span data-tex=\"inline\">\\phi-r(\\theta_R-\\theta_L)/(2d)</span>，因此不能再生成第五维。只看三维底盘时不存在这条涉及轮角的额外状态限制。</p>\n</details>",
+     "text": "书 561 / PDF 581。用式 13.14 的左右轮输入重新组合成单位前进和单位转向两个场。\n\n答案与检查\n\n状态仍为 $(\\phi,x,y,\\theta_L,\\theta_R)$，写 $C=\\cos\\phi,S=\\sin\\phi$。令\n\n$$f=(0,C,S,1/r,1/r)^T,\\qquad g=(1,0,0,-d/r,d/r)^T.$$\n\n这是原轮速两列的可逆常系数组合。因为 $g$ 恒定，$h=[f,g]=(0,S,-C,0,0)^T$，是纯侧移。再取 $[g,h]=Dh\\,g=(0,C,S,0,0)^T$，得到不改变滚角的纯纵移。它与 $f$ 的平移部分相同，但滚角部分不同。\n\n这四列独立。后两列张成纯平移，第一列另有同向轮角，第二列另有转向。所有可行速度又满足 $\\dot\\phi-r(\\dot\\theta_R-\\dot\\theta_L)/(2d)=0$，积分得到上题组中的常量 $\\phi-r(\\theta_R-\\theta_L)/(2d)$，因此不能再生成第五维。只看三维底盘时不存在这条涉及轮角的额外状态限制。\n\n",
+     "answer": null
+    },
+    {
+     "label": "练习 13.23 · 汽车网格规划不能把每条边都画成直线",
+     "kind": "read",
+     "anchor": "part23",
+     "html": "<p>书 561 / PDF 581。采用可倒车的简化汽车、圆障碍和包住车身的保守圆盘。搜索节点保留航向，低层转向瞬时到位是额外假设。</p>\n<details><summary>运动段、扫掠检查与示例</summary>\n\n<p>将 <span data-tex=\"inline\">(x,y,\\phi)</span> 划格，保留每个到达格子的真实连续末位姿。取曲率 <span data-tex=\"inline\">\\kappa\\in\\{0,\\pm1/R_{\\min}\\}</span> 和带符号行程 <span data-tex=\"inline\">s=\\pm\\Delta</span>，其中 <span data-tex=\"inline\">R_{\\min}=\\ell/\\tan\\psi_{\\max}</span>。非零曲率时积分得到</p>\n<p><span data-tex=\"block\">\\phi'=\\phi+\\kappa s,\\quad x'=x+\\frac{\\sin\\phi'-\\sin\\phi}{\\kappa},\\quad\ny'=y+\\frac{\\cos\\phi-\\cos\\phi'}{\\kappa}.</span></p>\n<p>零曲率取直线极限。每段代价可取 <span data-tex=\"inline\">|s|</span>，启发量用到目标位置的直线距离。若给换向附加代价，把上一挡位加入状态。对直线用 13.11 的最近点，对圆弧先求圆心，再检验从圆心指向障碍圆心的径向角是否落在有向弧段内。若在，最近距离为两圆心距离与转弯半径之差的绝对值，否则取两端最小距离。与膨胀后的障碍半径比较。重合圆心时距离恒为转弯半径。</p>\n<p>取 <span data-tex=\"inline\">\\ell=1</span> m、<span data-tex=\"inline\">\\psi_{\\max}=45^\\circ</span>，从原点朝正 <span data-tex=\"inline\">x</span> 左转 <span data-tex=\"inline\">\\pi/2</span> m，终态为 <span data-tex=\"inline\">(\\pi/2,1,1)</span>，中点为 <span data-tex=\"inline\">(\\sqrt2/2,1-\\sqrt2/2)</span>。在中点放半径 0.1 m 的膨胀障碍，两个端点都安全，但整段必须拒绝。若转向速率有限，扩展状态应加入转角并积分转向速率，不能瞬间由满左切到满右。</p>\n</details>",
+     "text": "书 561 / PDF 581。采用可倒车的简化汽车、圆障碍和包住车身的保守圆盘。搜索节点保留航向，低层转向瞬时到位是额外假设。\n\n运动段、扫掠检查与示例\n\n将 $(x,y,\\phi)$ 划格，保留每个到达格子的真实连续末位姿。取曲率 $\\kappa\\in\\{0,\\pm1/R_{\\min}\\}$ 和带符号行程 $s=\\pm\\Delta$，其中 $R_{\\min}=\\ell/\\tan\\psi_{\\max}$。非零曲率时积分得到\n\n$$\\phi'=\\phi+\\kappa s,\\quad x'=x+\\frac{\\sin\\phi'-\\sin\\phi}{\\kappa},\\quad\ny'=y+\\frac{\\cos\\phi-\\cos\\phi'}{\\kappa}.$$\n\n零曲率取直线极限。每段代价可取 $|s|$，启发量用到目标位置的直线距离。若给换向附加代价，把上一挡位加入状态。对直线用 13.11 的最近点，对圆弧先求圆心，再检验从圆心指向障碍圆心的径向角是否落在有向弧段内。若在，最近距离为两圆心距离与转弯半径之差的绝对值，否则取两端最小距离。与膨胀后的障碍半径比较。重合圆心时距离恒为转弯半径。\n\n取 $\\ell=1$ m、$\\psi_{\\max}=45^\\circ$，从原点朝正 $x$ 左转 $\\pi/2$ m，终态为 $(\\pi/2,1,1)$，中点为 $(\\sqrt2/2,1-\\sqrt2/2)$。在中点放半径 0.1 m 的膨胀障碍，两个端点都安全，但整段必须拒绝。若转向速率有限，扩展状态应加入转角并积分转向速率，不能瞬间由满左切到满右。\n\n",
+     "answer": null
+    },
+    {
+     "label": "练习 13.24 · 给汽车做 RRT 时如何判断“离样本近”",
+     "kind": "read",
+     "anchor": "part24",
+     "html": "<p>书 561 / PDF 581。相距很近但车头相反的两个位姿，连接代价可能很大。</p>\n<details><summary>可实现步骤与失败测试</summary>\n\n<ol>\n<li>复用 13.23 的膨胀地图。采样位置与航向，少量直接采目标。候选邻近度可用 <span data-tex=\"inline\">\\|p-p_s\\|+R_{\\min}|\\operatorname{wrap}(\\phi-\\phi_s)|</span>，其中最短有符号角差落在 <span data-tex=\"inline\">(-\\pi,\\pi]</span>。这只是筛选指标，最终还要按可行运动连接。</li>\n<li>对候选节点试若干允许曲率、行驶方向和步长。仅前进车不得取负步长，可倒车则加入负步长。按 13.23 的弧段积分与扫掠测试，留下最接近样本且无碰的一段。若采用专门局部连接器，只前进可用 Dubins，可倒车可用 Reeds–Shepp。</li>\n<li>新节点存父节点、实际控制序列和时长。进入目标邻域后用同一车辆模型检查末段，逐段重放验证终点、航向、曲率及最小间隙。没有无碰末段就继续扩展。</li>\n</ol>\n<p>例取 <span data-tex=\"inline\">R_{\\min}=1</span> m，姿态相同且前方 0.2 m 的样本可直接拉直线。相同位置而航向差 <span data-tex=\"inline\">\\pi</span> 的样本，平移距离为零，筛选指标却为 <span data-tex=\"inline\">\\pi</span> m。绝不能把后者当作已经到达并原地转向。若按固定步数未找到路径，只能报告当前搜索预算下失败。</p>\n</details>",
+     "text": "书 561 / PDF 581。相距很近但车头相反的两个位姿，连接代价可能很大。\n\n可实现步骤与失败测试\n\n1. 复用 13.23 的膨胀地图。采样位置与航向，少量直接采目标。候选邻近度可用 $\\|p-p_s\\|+R_{\\min}|\\operatorname{wrap}(\\phi-\\phi_s)|$，其中最短有符号角差落在 $(-\\pi,\\pi]$。这只是筛选指标，最终还要按可行运动连接。\n2. 对候选节点试若干允许曲率、行驶方向和步长。仅前进车不得取负步长，可倒车则加入负步长。按 13.23 的弧段积分与扫掠测试，留下最接近样本且无碰的一段。若采用专门局部连接器，只前进可用 Dubins，可倒车可用 Reeds–Shepp。\n3. 新节点存父节点、实际控制序列和时长。进入目标邻域后用同一车辆模型检查末段，逐段重放验证终点、航向、曲率及最小间隙。没有无碰末段就继续扩展。\n\n例取 $R_{\\min}=1$ m，姿态相同且前方 0.2 m 的样本可直接拉直线。相同位置而航向差 $\\pi$ 的样本，平移距离为零，筛选指标却为 $\\pi$ m。绝不能把后者当作已经到达并原地转向。若按固定步数未找到路径，只能报告当前搜索预算下失败。\n\n",
+     "answer": null
+    },
+    {
+     "label": "练习 13.25 · 差速车跟踪前伸点，为什么能跟上路径却总慢一点",
+     "kind": "read",
+     "anchor": "part25",
+     "html": "<p>书 561 / PDF 581，控制律见书 545 / PDF 565 式 13.29。它对参考点只用比例反馈，不含目标速度前馈。</p>\n<details><summary>闭式对照与差速车实现</summary>\n\n<p>车体固定点 <span data-tex=\"inline\">P</span> 相对轴心为 <span data-tex=\"inline\">(x_r,y_r)</span>。世界系给出 <span data-tex=\"inline\">\\dot P=k(P_d-P)</span>。先令 <span data-tex=\"inline\">(a,b)^T=R(-\\phi)\\dot P</span>。因为 <span data-tex=\"inline\">a=v-y_r\\omega,\\ b=x_r\\omega</span>，当 <span data-tex=\"inline\">x_r\\ne0</span> 时取</p>\n<p><span data-tex=\"block\">\\omega=b/x_r,\\qquad v=a+y_r\\omega,\\qquad u_{L,R}=(v\\mp d\\omega)/r.</span></p>\n<p>用真实轮速和时间步长按 13.27 积分轴心，再由 <span data-tex=\"inline\">P=(x,y)^T+R(\\phi)(x_r,y_r)^T</span> 更新参考点。不要把车体原点当成 P。</p>\n<p>取 <span data-tex=\"inline\">P_d=(t,0)</span> m，<span data-tex=\"inline\">P(0)=(0,0.2)</span> m，<span data-tex=\"inline\">x_r=0.2</span> m、<span data-tex=\"inline\">y_r=0</span>、<span data-tex=\"inline\">\\phi_0=0</span>，故初始轴心在 <span data-tex=\"inline\">(-0.2,0.2)</span>。取 <span data-tex=\"inline\">k=2</span> s⁻¹、<span data-tex=\"inline\">r=0.1</span> m、<span data-tex=\"inline\">d=0.2</span> m。首拍 <span data-tex=\"inline\">\\dot P=(0,-0.4)</span> m/s，故 <span data-tex=\"inline\">\\omega=-2</span> rad/s、<span data-tex=\"inline\">v=0</span>、轮速 <span data-tex=\"inline\">(4,-4)</span> rad/s。独立解一阶方程得到</p>\n<p><span data-tex=\"block\">P(t)-P_d(t)=\\big(-(1-e^{-2t})/2,\\ 0.2e^{-2t}\\big)^T.</span></p>\n<p>在 2 s 时横向只差约 3.66 mm，但纵向落后约 0.491 m。持续匀速时沿程滞后趋向 <span data-tex=\"inline\">1/k=0.5</span> m。若在 2 s 后固定目标点，两项残差都会指数趋零。跟住一点也不保证姿态唯一，轴线上 <span data-tex=\"inline\">x_r=0</span> 更无法独立指定两个速度。</p>\n</details>",
+     "text": "书 561 / PDF 581，控制律见书 545 / PDF 565 式 13.29。它对参考点只用比例反馈，不含目标速度前馈。\n\n闭式对照与差速车实现\n\n车体固定点 $P$ 相对轴心为 $(x_r,y_r)$。世界系给出 $\\dot P=k(P_d-P)$。先令 $(a,b)^T=R(-\\phi)\\dot P$。因为 $a=v-y_r\\omega,\\ b=x_r\\omega$，当 $x_r\\ne0$ 时取\n\n$$\\omega=b/x_r,\\qquad v=a+y_r\\omega,\\qquad u_{L,R}=(v\\mp d\\omega)/r.$$\n\n用真实轮速和时间步长按 13.27 积分轴心，再由 $P=(x,y)^T+R(\\phi)(x_r,y_r)^T$ 更新参考点。不要把车体原点当成 P。\n\n取 $P_d=(t,0)$ m，$P(0)=(0,0.2)$ m，$x_r=0.2$ m、$y_r=0$、$\\phi_0=0$，故初始轴心在 $(-0.2,0.2)$。取 $k=2$ s⁻¹、$r=0.1$ m、$d=0.2$ m。首拍 $\\dot P=(0,-0.4)$ m/s，故 $\\omega=-2$ rad/s、$v=0$、轮速 $(4,-4)$ rad/s。独立解一阶方程得到\n\n$$P(t)-P_d(t)=\\big(-(1-e^{-2t})/2,\\ 0.2e^{-2t}\\big)^T.$$\n\n在 2 s 时横向只差约 3.66 mm，但纵向落后约 0.491 m。持续匀速时沿程滞后趋向 $1/k=0.5$ m。若在 2 s 后固定目标点，两项残差都会指数趋零。跟住一点也不保证姿态唯一，轴线上 $x_r=0$ 更无法独立指定两个速度。\n\n",
+     "answer": null
+    },
+    {
+     "label": "练习 13.26 · 完整位姿跟踪中三项增益各管什么",
+     "kind": "read",
+     "anchor": "part26",
+     "html": "<p>书 561 / PDF 581。误差与反馈见书 546–547 / PDF 566–567 的式 13.30–13.31，本题按原式取实际减参考。</p>\n<details><summary>控制律、局部解释与两组数值对照</summary>\n\n<p>令 <span data-tex=\"inline\">\\phi_e=\\phi-\\phi_d</span>，<span data-tex=\"inline\">(x_e,y_e)^T=R(-\\phi_d)(x-x_d,y-y_d)^T</span>。把误差转入期望车体系后，分别计算</p>\n<p><span data-tex=\"block\">v=\\frac{v_d-k_1|v_d|(x_e+y_e\\tan\\phi_e)}{\\cos\\phi_e},</span></p>\n<p><span data-tex=\"block\">\\omega=\\omega_d-k_2v_d y_e\\cos^2\\phi_e-k_3|v_d|\\sin\\phi_e\\cos\\phi_e.</span></p>\n<p>零误差还原前馈。取直线 <span data-tex=\"inline\">v_d=1,\\omega_d=0</span>，小误差下一阶近似为 <span data-tex=\"inline\">\\dot x_e=-k_1x_e,\\ \\dot y_e=\\phi_e,\\ \\dot\\phi_e=-k_2y_e-k_3\\phi_e</span>。所以 <span data-tex=\"inline\">k_1</span> 调整纵向衰减，<span data-tex=\"inline\">k_2,k_3</span> 在横向通道分别起恢复与阻尼作用。按 m、s，<span data-tex=\"inline\">k_1,k_3</span> 的量纲是 m⁻¹，<span data-tex=\"inline\">k_2</span> 是 m⁻²。</p>\n<p>自编对照取 <span data-tex=\"inline\">q_d=(0,t,0)</span>，初态 <span data-tex=\"inline\">(0.2,-0.3,0.25)</span>。每 0.001 s 更新控制，区间内用恒定体速度的圆弧推进，运行 5 s，不加轮速饱和。取 <span data-tex=\"inline\">r=0.1</span> m、<span data-tex=\"inline\">d=0.2</span> m。下图由本站独立数值积分得到。</p>\n<p><svg xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"13.26 · 沿正 x 方向跟踪直线\" width=\"100%\" viewBox=\"0 0 454 376\" style=\"display:block;height:auto;max-width:454px;margin:12px auto;font-family:sans-serif\"><rect width=\"454\" height=\"376\" rx=\"10\" fill=\"#f7f9fc\"/><text x=\"227\" y=\"19\" text-anchor=\"middle\" font-size=\"14\" fill=\"#1e3248\">13.26 · 沿正 x 方向跟踪直线</text><text x=\"113.5\" y=\"43\" text-anchor=\"middle\" font-size=\"13\" fill=\"#08746b\">(2, 4, 4)</text><text x=\"340.5\" y=\"43\" text-anchor=\"middle\" font-size=\"13\" fill=\"#bd5611\">(2, 9, 1)</text><text x=\"250\" y=\"70\" text-anchor=\"middle\" font-size=\"12\" fill=\"#203449\">航向误差（rad）</text><path d=\"M60 176H440\" stroke=\"#d4ddea\"/><text x=\"53\" y=\"180\" text-anchor=\"end\" font-size=\"11\" fill=\"#32465e\">-0.5</text><path d=\"M60 127H440\" stroke=\"#7892ab\"/><text x=\"53\" y=\"131\" text-anchor=\"end\" font-size=\"11\" fill=\"#32465e\">0</text><path d=\"M60 78H440\" stroke=\"#d4ddea\"/><text x=\"53\" y=\"82\" text-anchor=\"end\" font-size=\"11\" fill=\"#32465e\">0.5</text><text x=\"60\" y=\"191\" text-anchor=\"middle\" font-size=\"11\" fill=\"#32465e\">0</text><text x=\"250\" y=\"191\" text-anchor=\"middle\" font-size=\"11\" fill=\"#32465e\">2.5</text><text x=\"440\" y=\"191\" text-anchor=\"middle\" font-size=\"11\" fill=\"#32465e\">5</text><polyline points=\"60,107.4 63.6,115.1 68.7,124 73.1,130.1 78.5,135.8 84.2,140 89.3,142.5 95.3,144.3 102.3,145.2 110.9,145.1 121.5,143.9 158.8,137.1 185,133.3 205.7,131.2 228.9,129.6 260.7,128.3 301.6,127.5 440,127\" fill=\"none\" stroke=\"#08746b\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><polyline points=\"60,107.4 70.6,139.6 75,150.9 78.8,158.9 82.3,164.8 86.8,170.3 91.5,173.8 96.4,175.3 99.7,175.2 103.9,173.9 108.3,171.3 113.4,166.8 117.2,162.5 122.9,154.8 143.1,121.9 151.4,110.5 155.8,105.7 161.8,100.8 167.8,97.8 171.9,96.8 176.1,96.6 179.9,97.1 185.2,98.8 190.3,101.4 200.8,109.2 221,128.3 230.8,136.3 240.3,141.8 244.8,143.5 250.6,144.8 260.5,144.8 271.1,142.1 280.6,137.9 300.5,126.8 311.3,121.6 322.5,117.9 332.3,116.4 341.6,116.5 352.8,118.3 363,121.1 388.5,129.3 404.1,132.5 411.6,133.2 420.1,133.3 429.8,132.6 440,131.1\" fill=\"none\" stroke=\"#bd5611\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"250\" y=\"216\" text-anchor=\"middle\" font-size=\"12\" fill=\"#203449\">横向误差（m）</text><path d=\"M60 322H440\" stroke=\"#d4ddea\"/><text x=\"53\" y=\"326\" text-anchor=\"end\" font-size=\"11\" fill=\"#32465e\">-0.3</text><path d=\"M60 273H440\" stroke=\"#7892ab\"/><text x=\"53\" y=\"277\" text-anchor=\"end\" font-size=\"11\" fill=\"#32465e\">0</text><path d=\"M60 224H440\" stroke=\"#d4ddea\"/><text x=\"53\" y=\"228\" text-anchor=\"end\" font-size=\"11\" fill=\"#32465e\">0.3</text><text x=\"60\" y=\"337\" text-anchor=\"middle\" font-size=\"11\" fill=\"#32465e\">0</text><text x=\"250\" y=\"337\" text-anchor=\"middle\" font-size=\"11\" fill=\"#32465e\">2.5</text><text x=\"440\" y=\"337\" text-anchor=\"middle\" font-size=\"11\" fill=\"#32465e\">5</text><polyline points=\"60,232.2 63.7,230.2 68.1,229.1 72.8,229 77.9,229.9 88.3,233.7 119.4,248.7 140,256.4 153,260.1 168.8,263.6 181.8,265.8 200.1,268.1 233,270.6 275.7,272.1 334.1,272.8 440,273\" fill=\"none\" stroke=\"#08746b\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><polyline points=\"60,232.2 63.4,230.5 67.3,230.1 71.6,231.4 75.3,233.9 81.7,240.6 100.1,266.8 111.1,280.2 118.2,286.8 124.1,291 131.1,294.3 136.8,295.6 145,295.3 152.9,292.8 161.4,288.2 181.4,274.3 193.5,267 199.5,264.2 206.1,261.9 216.5,260.1 224.1,260.2 233.1,261.7 243.8,265 264.7,273.3 273.8,276.4 284,279 294.5,280.4 304.5,280.5 315.2,279.4 354.4,271 365.2,269.4 375.9,268.6 386,268.6 396.8,269.3 440,274.6\" fill=\"none\" stroke=\"#bd5611\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"227\" y=\"368\" text-anchor=\"middle\" font-size=\"12\" fill=\"#203449\">时间（s） · 各图纵轴按本分量单独标度</text></svg></p>\n<table>\n<thead>\n<tr>\n<th>增益</th>\n<th align=\"right\">2 s 位置距离</th>\n<th align=\"right\">5 s 位置距离</th>\n<th align=\"right\">5 s 航向误差</th>\n</tr>\n</thead>\n<tbody><tr>\n<td><span data-tex=\"inline\">(2,4,4)</span></td>\n<td align=\"right\">0.02356 m</td>\n<td align=\"right\">0.126 mm</td>\n<td align=\"right\">−0.000229 rad</td>\n</tr>\n<tr>\n<td><span data-tex=\"inline\">(2,9,1)</span></td>\n<td align=\"right\">0.07575 m</td>\n<td align=\"right\">9.967 mm</td>\n<td align=\"right\">−0.04183 rad</td>\n</tr>\n</tbody></table>\n<p>第一组小误差横向特征式 <span data-tex=\"inline\">(s+2)^2</span>。第二组是 <span data-tex=\"inline\">s^2+s+9</span>，振荡明显，峰值轮速也由约 18.77 增至 20.00 rad/s。将步长减半，第一组末位置距离约 0.125 mm。若参考速度为零，纠偏项会消失。若航向误差接近直角，线速度公式通常失去可用性，角速度的化简式在有界误差下仍有界。以上数值只评估这条运动参考。</p>\n</details>",
+     "text": "书 561 / PDF 581。误差与反馈见书 546–547 / PDF 566–567 的式 13.30–13.31，本题按原式取实际减参考。\n\n控制律、局部解释与两组数值对照\n\n令 $\\phi_e=\\phi-\\phi_d$，$(x_e,y_e)^T=R(-\\phi_d)(x-x_d,y-y_d)^T$。把误差转入期望车体系后，分别计算\n\n$$v=\\frac{v_d-k_1|v_d|(x_e+y_e\\tan\\phi_e)}{\\cos\\phi_e},$$\n\n$$\\omega=\\omega_d-k_2v_d y_e\\cos^2\\phi_e-k_3|v_d|\\sin\\phi_e\\cos\\phi_e.$$\n\n零误差还原前馈。取直线 $v_d=1,\\omega_d=0$，小误差下一阶近似为 $\\dot x_e=-k_1x_e,\\ \\dot y_e=\\phi_e,\\ \\dot\\phi_e=-k_2y_e-k_3\\phi_e$。所以 $k_1$ 调整纵向衰减，$k_2,k_3$ 在横向通道分别起恢复与阻尼作用。按 m、s，$k_1,k_3$ 的量纲是 m⁻¹，$k_2$ 是 m⁻²。\n\n自编对照取 $q_d=(0,t,0)$，初态 $(0.2,-0.3,0.25)$。每 0.001 s 更新控制，区间内用恒定体速度的圆弧推进，运行 5 s，不加轮速饱和。取 $r=0.1$ m、$d=0.2$ m。下图由本站独立数值积分得到。\n\n13.26 · 沿正 x 方向跟踪直线(2, 4, 4)(2, 9, 1)航向误差（rad）-0.500.502.55横向误差（m）-0.300.302.55时间（s） · 各图纵轴按本分量单独标度\n\n| 增益 | 2 s 位置距离 | 5 s 位置距离 | 5 s 航向误差 |\n|---|---:|---:|---:|\n| $(2,4,4)$ | 0.02356 m | 0.126 mm | −0.000229 rad |\n| $(2,9,1)$ | 0.07575 m | 9.967 mm | −0.04183 rad |\n\n第一组小误差横向特征式 $(s+2)^2$。第二组是 $s^2+s+9$，振荡明显，峰值轮速也由约 18.77 增至 20.00 rad/s。将步长减半，第一组末位置距离约 0.125 mm。若参考速度为零，纠偏项会消失。若航向误差接近直角，线速度公式通常失去可用性，角速度的化简式在有界误差下仍有界。以上数值只评估这条运动参考。\n\n",
+     "answer": null
+    },
+    {
+     "label": "练习 13.27 · 用汽车后轮编码器复原同时转向和前进",
+     "kind": "read",
+     "anchor": "part27",
+     "html": "<p>书 561 / PDF 581。通用位姿更新依据书 548–550 / PDF 568–570 式 13.32–13.36。参考点是后轴中点。</p>\n<details><summary>算法、积分证明与四分之一圈检查</summary>\n\n<p>按时间排序，先将编码器计数转成连续轮角，再对相邻行作差。左、右增量记 <span data-tex=\"inline\">\\Delta_L,\\Delta_R</span>。轮半径 <span data-tex=\"inline\">r</span>、半轮距 <span data-tex=\"inline\">d</span>。按两侧行程差与和求本拍转角、累计车身前向量、累计车身横向量，</p>\n<p><span data-tex=\"block\">a=\\frac{r(\\Delta_R-\\Delta_L)}{2d},\\quad b=\\frac{r(\\Delta_R+\\Delta_L)}2,\\quad c=0.</span></p>\n<p>对每拍恒定体速度，令归一化时间 <span data-tex=\"inline\">\\sigma\\in[0,1]</span>。旧车身系内真实位移为 <span data-tex=\"inline\">\\int_0^1 R(a\\sigma)(b,c)^T\\,d\\sigma</span>。积分正余弦得</p>\n<p><span data-tex=\"block\">A=\\frac{\\sin a}a,\\quad B=\\frac{1-\\cos a}a,\\quad\n\\begin{bmatrix}x'\\\\y'\\end{bmatrix}\n=\\begin{bmatrix}x\\\\y\\end{bmatrix}+R(\\phi)\n\\begin{bmatrix}Ab-Bc\\\\Bb+Ac\\end{bmatrix},\\qquad \\phi'=\\phi+a.</span></p>\n<p>用旧航向更新。零转角取 <span data-tex=\"inline\">A=1,B=0</span>，近零时可取 <span data-tex=\"inline\">A\\approx1-a^2/6,\\ B\\approx a/2-a^3/24</span>。若输入已经是轮角增量，不再乘时间。连续多拍按次序复合，每一拍都恒定体速度时，这就是逐段精确解。</p>\n<p>取 <span data-tex=\"inline\">r=0.1</span> m、<span data-tex=\"inline\">d=0.2</span> m，给 <span data-tex=\"inline\">\\Delta_L=10-\\pi,\\Delta_R=10+\\pi</span> rad，得到 <span data-tex=\"inline\">a=\\pi/2,b=1</span> m。从零位出发到 <span data-tex=\"inline\">(\\pi/2,2/\\pi,2/\\pi)</span>。等价的圆半径为 <span data-tex=\"inline\">b/a=2/\\pi</span> m。把两个轮角同时等分十次，应得到相同终态。但若轮角总量相同、拍内先走后转，终点可以不同，单靠总增量无法恢复未知的时间顺序。</p>\n</details>",
+     "text": "书 561 / PDF 581。通用位姿更新依据书 548–550 / PDF 568–570 式 13.32–13.36。参考点是后轴中点。\n\n算法、积分证明与四分之一圈检查\n\n按时间排序，先将编码器计数转成连续轮角，再对相邻行作差。左、右增量记 $\\Delta_L,\\Delta_R$。轮半径 $r$、半轮距 $d$。按两侧行程差与和求本拍转角、累计车身前向量、累计车身横向量，\n\n$$a=\\frac{r(\\Delta_R-\\Delta_L)}{2d},\\quad b=\\frac{r(\\Delta_R+\\Delta_L)}2,\\quad c=0.$$\n\n对每拍恒定体速度，令归一化时间 $\\sigma\\in[0,1]$。旧车身系内真实位移为 $\\int_0^1 R(a\\sigma)(b,c)^T\\,d\\sigma$。积分正余弦得\n\n$$A=\\frac{\\sin a}a,\\quad B=\\frac{1-\\cos a}a,\\quad\n\\begin{bmatrix}x'\\\\y'\\end{bmatrix}\n=\\begin{bmatrix}x\\\\y\\end{bmatrix}+R(\\phi)\n\\begin{bmatrix}Ab-Bc\\\\Bb+Ac\\end{bmatrix},\\qquad \\phi'=\\phi+a.$$\n\n用旧航向更新。零转角取 $A=1,B=0$，近零时可取 $A\\approx1-a^2/6,\\ B\\approx a/2-a^3/24$。若输入已经是轮角增量，不再乘时间。连续多拍按次序复合，每一拍都恒定体速度时，这就是逐段精确解。\n\n取 $r=0.1$ m、$d=0.2$ m，给 $\\Delta_L=10-\\pi,\\Delta_R=10+\\pi$ rad，得到 $a=\\pi/2,b=1$ m。从零位出发到 $(\\pi/2,2/\\pi,2/\\pi)$。等价的圆半径为 $b/a=2/\\pi$ m。把两个轮角同时等分十次，应得到相同终态。但若轮角总量相同、拍内先走后转，终点可以不同，单靠总增量无法恢复未知的时间顺序。\n\n",
+     "answer": null
+    },
+    {
+     "label": "练习 13.28 · 三个全向轮如何把横移和旋转分开",
+     "kind": "read",
+     "anchor": "part28",
+     "html": "<p>书 561 / PDF 581。令编码器增量按图 13.5 的上、右下、左下轮序排列，图在书 521 / PDF 541。</p>\n<details><summary>反解、横移与旋转的联合测试</summary>\n\n<p>把 13.3 的三行分别求和、第一行两倍减另两行、第三行减第二行。利用列正交性得到</p>\n<p><span data-tex=\"block\">a=-\\frac{r(\\Delta_1+\\Delta_2+\\Delta_3)}{3d},\\qquad\nb=\\frac{r(2\\Delta_1-\\Delta_2-\\Delta_3)}3,\\qquad\nc=\\frac{r(\\Delta_3-\\Delta_2)}{\\sqrt3}.</span></p>\n<p>逐拍代入 13.27 的旋转积分并保存位姿。三轮方阵可逆，轮角拟合残差为零并不能证明没有滑移。可用外部测量或惯性信息交叉核对。</p>\n<p>令 <span data-tex=\"inline\">d=0.2</span> m、<span data-tex=\"inline\">r=0.1</span> m，构造 <span data-tex=\"inline\">a=\\pi/2,b=1,c=0.5</span>。正向映射给 <span data-tex=\"inline\">\\Delta=(10-\\pi,-5-\\pi-2.5\\sqrt3,-5-\\pi+2.5\\sqrt3)</span> rad。其和为 <span data-tex=\"inline\">-3\\pi</span>，后两项差为 <span data-tex=\"inline\">5\\sqrt3</span>，反解恢复预设值。从零位出发 <span data-tex=\"inline\">A=B=2/\\pi</span>，故 <span data-tex=\"inline\">(x',y')=(1/\\pi,3/\\pi)</span> m。若把车身累计量直接当世界位移，就会错误地得到 <span data-tex=\"inline\">(1,0.5)</span>。</p>\n</details>",
+     "text": "书 561 / PDF 581。令编码器增量按图 13.5 的上、右下、左下轮序排列，图在书 521 / PDF 541。\n\n反解、横移与旋转的联合测试\n\n把 13.3 的三行分别求和、第一行两倍减另两行、第三行减第二行。利用列正交性得到\n\n$$a=-\\frac{r(\\Delta_1+\\Delta_2+\\Delta_3)}{3d},\\qquad\nb=\\frac{r(2\\Delta_1-\\Delta_2-\\Delta_3)}3,\\qquad\nc=\\frac{r(\\Delta_3-\\Delta_2)}{\\sqrt3}.$$\n\n逐拍代入 13.27 的旋转积分并保存位姿。三轮方阵可逆，轮角拟合残差为零并不能证明没有滑移。可用外部测量或惯性信息交叉核对。\n\n令 $d=0.2$ m、$r=0.1$ m，构造 $a=\\pi/2,b=1,c=0.5$。正向映射给 $\\Delta=(10-\\pi,-5-\\pi-2.5\\sqrt3,-5-\\pi+2.5\\sqrt3)$ rad。其和为 $-3\\pi$，后两项差为 $5\\sqrt3$，反解恢复预设值。从零位出发 $A=B=2/\\pi$，故 $(x',y')=(1/\\pi,3/\\pi)$ m。若把车身累计量直接当世界位移，就会错误地得到 $(1,0.5)$。\n\n",
+     "answer": null
+    },
+    {
+     "label": "练习 13.29 · 四轮里程计为何还要保存第四个残差",
+     "kind": "read",
+     "anchor": "part29",
+     "html": "<p>书 561 / PDF 581，续书 562 / PDF 582。按图 13.5 的左前、右前、右后、左后编号，图在书 521 / PDF 541。</p>\n<details><summary>最小二乘反解、回代与失配测试</summary>\n\n<p>由式 13.10 的三个正交列，取 <span data-tex=\"inline\">F=(H^TH)^{-1}H^T</span>，得到</p>\n<p><span data-tex=\"block\">a=\\frac{r(-\\Delta_1+\\Delta_2+\\Delta_3-\\Delta_4)}{4L},\\quad\nb=\\frac{r(\\Delta_1+\\Delta_2+\\Delta_3+\\Delta_4)}4,\\quad\nc=\\frac{r(-\\Delta_1+\\Delta_2-\\Delta_3+\\Delta_4)}4.</span></p>\n<p>取 <span data-tex=\"inline\">r=0.1</span> m、<span data-tex=\"inline\">L=0.4</span> m，试与 13.28 相同的 <span data-tex=\"inline\">a=\\pi/2,b=1,c=0.5</span>。输入轮角应为 <span data-tex=\"inline\">(5-2\\pi,15+2\\pi,5+2\\pi,15-2\\pi)</span> rad。前后两组和均为 20，反解再经 13.27 积分，终点也应为 <span data-tex=\"inline\">(1/\\pi,3/\\pi)</span> m，朝向为 <span data-tex=\"inline\">\\pi/2</span>。这是可以跨底盘类型复用的测试。</p>\n<p>若第一轮读数多 0.04 rad，则不相容量 <span data-tex=\"inline\">s=\\Delta_1+\\Delta_2-\\Delta_3-\\Delta_4=0.04</span> rad。残差向量恰为 <span data-tex=\"inline\">(s/4)(1,1,-1,-1)^T</span>，范数为 0.02 rad。程序应同时返回估计位姿和残差，检查轮序、时间对齐、轮径与打滑。共同尺度错误可能仍满足相容等式，不能只依赖残差。</p>\n</details>",
+     "text": "书 561 / PDF 581，续书 562 / PDF 582。按图 13.5 的左前、右前、右后、左后编号，图在书 521 / PDF 541。\n\n最小二乘反解、回代与失配测试\n\n由式 13.10 的三个正交列，取 $F=(H^TH)^{-1}H^T$，得到\n\n$$a=\\frac{r(-\\Delta_1+\\Delta_2+\\Delta_3-\\Delta_4)}{4L},\\quad\nb=\\frac{r(\\Delta_1+\\Delta_2+\\Delta_3+\\Delta_4)}4,\\quad\nc=\\frac{r(-\\Delta_1+\\Delta_2-\\Delta_3+\\Delta_4)}4.$$\n\n取 $r=0.1$ m、$L=0.4$ m，试与 13.28 相同的 $a=\\pi/2,b=1,c=0.5$。输入轮角应为 $(5-2\\pi,15+2\\pi,5+2\\pi,15-2\\pi)$ rad。前后两组和均为 20，反解再经 13.27 积分，终点也应为 $(1/\\pi,3/\\pi)$ m，朝向为 $\\pi/2$。这是可以跨底盘类型复用的测试。\n\n若第一轮读数多 0.04 rad，则不相容量 $s=\\Delta_1+\\Delta_2-\\Delta_3-\\Delta_4=0.04$ rad。残差向量恰为 $(s/4)(1,1,-1,-1)^T$，范数为 0.02 rad。程序应同时返回估计位姿和残差，检查轮序、时间对齐、轮径与打滑。共同尺度错误可能仍满足相容等式，不能只依赖残差。\n\n",
+     "answer": null
+    },
+    {
+     "label": "练习 13.30 · 差速底盘加一根转臂，为什么关节不能装在轴心",
+     "kind": "read",
+     "anchor": "part30",
+     "html": "<p>书 562 / PDF 582，图 13.24 在书 553 / PDF 573。这里讨论是否能产生任意平面末端扭量。若只需部分运动，轴心安装仍可能够用。</p>\n<details><summary>矩阵、行列式与退化方向</summary>\n\n<p>设 <span data-tex=\"inline\">a=L_1\\cos\\theta_1,\\ b=L_1\\sin\\theta_1</span>。末端原点在车身系位置为 <span data-tex=\"inline\">(x_r+a,b)</span>，末端正 <span data-tex=\"inline\">x_e</span> 沿杆。先用车身轴表示末端点速度，再换到末端轴。由刚体点速度关系，</p>\n<p><span data-tex=\"block\">\\omega_e=\\omega+\\dot\\theta_1,\\quad\nv_{ex}^{(b)}=v-b(\\omega+\\dot\\theta_1),\\quad\nv_{ey}^{(b)}=x_r\\omega+a(\\omega+\\dot\\theta_1).</span></p>\n<p>令 <span data-tex=\"inline\">C=\\cos\\theta_1,S=\\sin\\theta_1</span>，<span data-tex=\"inline\">k=r/(2d)</span>。按输入 <span data-tex=\"inline\">(u_L,u_R,\\dot\\theta_1)</span>，代入 <span data-tex=\"inline\">\\omega=k(u_R-u_L)</span>、<span data-tex=\"inline\">v=r(u_L+u_R)/2</span>，用 <span data-tex=\"inline\">R(-\\theta_1)</span> 旋转线速度，可得</p>\n<p><span data-tex=\"block\">J_e=\\begin{bmatrix}\n-k&amp;k&amp;1\\\\\nrC/2-kx_rS&amp;rC/2+kx_rS&amp;0\\\\\n-rS/2-k(x_rC+L_1)&amp;-rS/2+k(x_rC+L_1)&amp;L_1\n\\end{bmatrix}.</span></p>\n<p>若输入用轮缘线速度，前两列分别除以 <span data-tex=\"inline\">r</span>。计算行列式可先把第三行减去 <span data-tex=\"inline\">L_1</span> 倍第一行，得 <span data-tex=\"inline\">\\det J_e=x_r r^2/(2d)</span>。因此正常 <span data-tex=\"inline\">r,d&gt;0</span> 时唯一的几何失秩条件是 <span data-tex=\"inline\">x_r=0</span>，与 <span data-tex=\"inline\">L_1,\\theta_1</span> 无关。此时车体转向与关节绕同一轴旋转，两个作用重合。<span data-tex=\"inline\">x_r</span> 很小但非零时仍要查轮速。</p>\n<p>取 <span data-tex=\"inline\">r=0.1</span> m、<span data-tex=\"inline\">d=0.2</span> m、<span data-tex=\"inline\">x_r=0.3</span> m、<span data-tex=\"inline\">\\theta_1=0</span>，令车原地转 1 rad/s、关节转 <span data-tex=\"inline\">-1</span> rad/s，末端角速度为零，仍沿车身正 <span data-tex=\"inline\">y_b</span> 移动 0.3 m/s。把 <span data-tex=\"inline\">x_r</span> 降为零，这一侧移随即消失。</p>\n</details>",
+     "text": "书 562 / PDF 582，图 13.24 在书 553 / PDF 573。这里讨论是否能产生任意平面末端扭量。若只需部分运动，轴心安装仍可能够用。\n\n矩阵、行列式与退化方向\n\n设 $a=L_1\\cos\\theta_1,\\ b=L_1\\sin\\theta_1$。末端原点在车身系位置为 $(x_r+a,b)$，末端正 $x_e$ 沿杆。先用车身轴表示末端点速度，再换到末端轴。由刚体点速度关系，\n\n$$\\omega_e=\\omega+\\dot\\theta_1,\\quad\nv_{ex}^{(b)}=v-b(\\omega+\\dot\\theta_1),\\quad\nv_{ey}^{(b)}=x_r\\omega+a(\\omega+\\dot\\theta_1).$$\n\n令 $C=\\cos\\theta_1,S=\\sin\\theta_1$，$k=r/(2d)$。按输入 $(u_L,u_R,\\dot\\theta_1)$，代入 $\\omega=k(u_R-u_L)$、$v=r(u_L+u_R)/2$，用 $R(-\\theta_1)$ 旋转线速度，可得\n\n$$J_e=\\begin{bmatrix}\n-k&k&1\\\\\nrC/2-kx_rS&rC/2+kx_rS&0\\\\\n-rS/2-k(x_rC+L_1)&-rS/2+k(x_rC+L_1)&L_1\n\\end{bmatrix}.$$\n\n若输入用轮缘线速度，前两列分别除以 $r$。计算行列式可先把第三行减去 $L_1$ 倍第一行，得 $\\det J_e=x_r r^2/(2d)$。因此正常 $r,d>0$ 时唯一的几何失秩条件是 $x_r=0$，与 $L_1,\\theta_1$ 无关。此时车体转向与关节绕同一轴旋转，两个作用重合。$x_r$ 很小但非零时仍要查轮速。\n\n取 $r=0.1$ m、$d=0.2$ m、$x_r=0.3$ m、$\\theta_1=0$，令车原地转 1 rad/s、关节转 $-1$ rad/s，末端角速度为零，仍沿车身正 $y_b$ 移动 0.3 m/s。把 $x_r$ 降为零，这一侧移随即消失。\n\n",
+     "answer": null
+    },
+    {
+     "label": "练习 13.31 · 用车轮里程计闭合半圆跟踪回路",
+     "kind": "read",
+     "anchor": "part31",
+     "html": "<p>书 562 / PDF 582，图 13.24 与半圆参数在书 553 / PDF 573。原图提供初态示意，未标全数值尺寸与增益。下面明确给出按图比例选取的复现实验，避免把估读当成原书精确设定。</p>\n<details><summary>初态、控制、两组增益和收敛核对</summary>\n\n<p><strong>目标和模型。</strong> 令 <span data-tex=\"inline\">t\\in[0,1]</span> s，<span data-tex=\"inline\">\\alpha_d=-\\pi t</span>，<span data-tex=\"inline\">p_d=(-3\\cos\\pi t,3\\sin\\pi t)</span> m。初始车身朝右、臂竖直向上。本站按半圆半径 3 m 估取 <span data-tex=\"inline\">q_0=(0,-7,-1)</span>、<span data-tex=\"inline\">\\theta_{1,0}=\\pi/2</span>、<span data-tex=\"inline\">x_r=1.5</span> m、<span data-tex=\"inline\">L_1=2</span> m、<span data-tex=\"inline\">d=0.75</span> m，另取 <span data-tex=\"inline\">r=0.2</span> m。初始末端 <span data-tex=\"inline\">(-5.5,1)</span>，目标 <span data-tex=\"inline\">(-3,0)</span>，位置差 <span data-tex=\"inline\">\\sqrt{7.25}\\approx2.693</span> m。两者朝向差为 <span data-tex=\"inline\">-\\pi/2</span>。</p>\n<p><strong>每拍计算。</strong> 从里程计得到车身位姿，用 13.30 的几何关系算实际末端 <span data-tex=\"inline\">X</span>。参考体速度为 <span data-tex=\"inline\">V_d=(-\\pi,0,3\\pi)^T</span>，因为 <span data-tex=\"inline\">R(-\\alpha_d)\\dot p_d=(0,3\\pi)^T</span>。令 <span data-tex=\"inline\">D=X^{-1}X_d=(R(h),p)</span>，取连续主值角 <span data-tex=\"inline\">h</span>，<span data-tex=\"inline\">E=\\begin{bmatrix}0&amp;-1\\\\1&amp;0\\end{bmatrix}</span>。误差的平移部分为 <span data-tex=\"inline\">(h\\cot(h/2)I/2-hE/2)p</span>，在 <span data-tex=\"inline\">h=0</span> 时取 <span data-tex=\"inline\">p</span>。这给出 <span data-tex=\"inline\">e=(\\log D)^\\vee</span>。用式 13.37 构造</p>\n<p><span data-tex=\"block\">V_c=\\operatorname{Ad}_D V_d+K_pe+K_i z,\\qquad\n\\operatorname{Ad}_D(\\omega,v)=(\\omega,R(h)v-\\omega Ep).</span></p>\n<p>求解 <span data-tex=\"inline\">J_e(u_L,u_R,\\dot\\theta_1)^T=V_c</span>。也可把 <span data-tex=\"inline\">V_c</span> 的线速度转回车身轴得 <span data-tex=\"inline\">(A,B)</span>，直接反解 <span data-tex=\"inline\">\\omega=(B-a\\omega_e)/x_r,\\ v=A+b\\omega_e,\\ \\dot\\theta_1=\\omega_e-\\omega</span>。按 13.27 用轮角增量推进车身，臂角更新 <span data-tex=\"inline\">\\dot\\theta_1\\Delta t</span>，最后 <span data-tex=\"inline\">z\\gets z+e\\Delta t</span>。积分从零开始。</p>\n<p><svg xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"13.31 · 半圆跟踪中的积分超调\" width=\"100%\" viewBox=\"0 0 454 376\" style=\"display:block;height:auto;max-width:454px;margin:12px auto;font-family:sans-serif\"><rect width=\"454\" height=\"376\" rx=\"10\" fill=\"#f7f9fc\"/><text x=\"227\" y=\"19\" text-anchor=\"middle\" font-size=\"14\" fill=\"#1e3248\">13.31 · 半圆跟踪中的积分超调</text><text x=\"113.5\" y=\"43\" text-anchor=\"middle\" font-size=\"13\" fill=\"#08746b\">Kp = 12，Ki = 0</text><text x=\"340.5\" y=\"43\" text-anchor=\"middle\" font-size=\"13\" fill=\"#bd5611\">Kp = 12，Ki = 96</text><text x=\"250\" y=\"70\" text-anchor=\"middle\" font-size=\"12\" fill=\"#203449\">期望角减实际角（rad）</text><path d=\"M60 176H440\" stroke=\"#d4ddea\"/><text x=\"53\" y=\"180\" text-anchor=\"end\" font-size=\"11\" fill=\"#32465e\">-2</text><path d=\"M60 127H440\" stroke=\"#7892ab\"/><text x=\"53\" y=\"131\" text-anchor=\"end\" font-size=\"11\" fill=\"#32465e\">0</text><path d=\"M60 78H440\" stroke=\"#d4ddea\"/><text x=\"53\" y=\"82\" text-anchor=\"end\" font-size=\"11\" fill=\"#32465e\">2</text><text x=\"60\" y=\"191\" text-anchor=\"middle\" font-size=\"11\" fill=\"#32465e\">0</text><text x=\"250\" y=\"191\" text-anchor=\"middle\" font-size=\"11\" fill=\"#32465e\">0.5</text><text x=\"440\" y=\"191\" text-anchor=\"middle\" font-size=\"11\" fill=\"#32465e\">1</text><polyline points=\"60,165.5 67.6,157.2 74.4,151.3 82,146.1 91.5,141.1 101,137.4 114.3,133.8 124.6,131.9 139.8,130 167.9,128.2 208.2,127.3 440,127\" fill=\"none\" stroke=\"#08746b\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><polyline points=\"60,165.5 70.6,153.3 78.6,145.3 89.6,136.1 95.7,131.9 105.6,126.4 114.3,122.8 124.6,119.9 136,118.1 146.3,117.5 163,118 228.3,125.1 248.9,126.6 270.5,127.5 323,127.8 440,126.9\" fill=\"none\" stroke=\"#bd5611\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"250\" y=\"216\" text-anchor=\"middle\" font-size=\"12\" fill=\"#203449\">末端位置距离（m）</text><path d=\"M60 322H440\" stroke=\"#d4ddea\"/><text x=\"53\" y=\"326\" text-anchor=\"end\" font-size=\"11\" fill=\"#32465e\">-3</text><path d=\"M60 273H440\" stroke=\"#7892ab\"/><text x=\"53\" y=\"277\" text-anchor=\"end\" font-size=\"11\" fill=\"#32465e\">0</text><path d=\"M60 224H440\" stroke=\"#d4ddea\"/><text x=\"53\" y=\"228\" text-anchor=\"end\" font-size=\"11\" fill=\"#32465e\">3</text><text x=\"60\" y=\"337\" text-anchor=\"middle\" font-size=\"11\" fill=\"#32465e\">0</text><text x=\"250\" y=\"337\" text-anchor=\"middle\" font-size=\"11\" fill=\"#32465e\">0.5</text><text x=\"440\" y=\"337\" text-anchor=\"middle\" font-size=\"11\" fill=\"#32465e\">1</text><polyline points=\"60,229 71,240.2 80.1,247.8 88.1,253.2 96.5,257.7 106.7,261.9 120,265.7 141.3,269.3 171.3,271.6 216.6,272.7 440,273\" fill=\"none\" stroke=\"#08746b\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><polyline points=\"60,229 79,250.5 88.1,259.9 95.3,266.3 104.5,272.9 112.4,268.6 122.3,264.7 133.3,262.1 144.7,261 156.5,261.1 169.4,262.2 224.5,270.1 257.2,273 293.3,271.9 402.8,273 440,272.9\" fill=\"none\" stroke=\"#bd5611\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"227\" y=\"368\" text-anchor=\"middle\" font-size=\"12\" fill=\"#203449\">时间（s） · 各图纵轴按本分量单独标度</text></svg></p>\n<p><strong>数值复算。</strong> 本站用 <span data-tex=\"inline\">\\Delta t=0.001</span> s 更新 1000 次，未加速度饱和。比例增益均为 12 s⁻¹。无积分时末位置距离约 0.0201 mm，航向误差约 <span data-tex=\"inline\">-8.98\\times10^{-6}</span> rad。加入 <span data-tex=\"inline\">K_i=96</span> s⁻²，角误差从负值越过零，峰值约 <span data-tex=\"inline\">+0.387</span> rad，末位置距离约 5.35 mm。后一组步长减半后末位置距离约 5.13 mm，超调仍存在。前者峰值轮速约 142.7 rad/s，后者约 159.4 rad/s。图用于比较运动学跟踪和过量积分，不代表电机会达到这些速度。</p>\n</details>",
+     "text": "书 562 / PDF 582，图 13.24 与半圆参数在书 553 / PDF 573。原图提供初态示意，未标全数值尺寸与增益。下面明确给出按图比例选取的复现实验，避免把估读当成原书精确设定。\n\n初态、控制、两组增益和收敛核对\n\n**目标和模型。** 令 $t\\in[0,1]$ s，$\\alpha_d=-\\pi t$，$p_d=(-3\\cos\\pi t,3\\sin\\pi t)$ m。初始车身朝右、臂竖直向上。本站按半圆半径 3 m 估取 $q_0=(0,-7,-1)$、$\\theta_{1,0}=\\pi/2$、$x_r=1.5$ m、$L_1=2$ m、$d=0.75$ m，另取 $r=0.2$ m。初始末端 $(-5.5,1)$，目标 $(-3,0)$，位置差 $\\sqrt{7.25}\\approx2.693$ m。两者朝向差为 $-\\pi/2$。\n\n**每拍计算。** 从里程计得到车身位姿，用 13.30 的几何关系算实际末端 $X$。参考体速度为 $V_d=(-\\pi,0,3\\pi)^T$，因为 $R(-\\alpha_d)\\dot p_d=(0,3\\pi)^T$。令 $D=X^{-1}X_d=(R(h),p)$，取连续主值角 $h$，$E=\\begin{bmatrix}0&-1\\\\1&0\\end{bmatrix}$。误差的平移部分为 $(h\\cot(h/2)I/2-hE/2)p$，在 $h=0$ 时取 $p$。这给出 $e=(\\log D)^\\vee$。用式 13.37 构造\n\n$$V_c=\\operatorname{Ad}_D V_d+K_pe+K_i z,\\qquad\n\\operatorname{Ad}_D(\\omega,v)=(\\omega,R(h)v-\\omega Ep).$$\n\n求解 $J_e(u_L,u_R,\\dot\\theta_1)^T=V_c$。也可把 $V_c$ 的线速度转回车身轴得 $(A,B)$，直接反解 $\\omega=(B-a\\omega_e)/x_r,\\ v=A+b\\omega_e,\\ \\dot\\theta_1=\\omega_e-\\omega$。按 13.27 用轮角增量推进车身，臂角更新 $\\dot\\theta_1\\Delta t$，最后 $z\\gets z+e\\Delta t$。积分从零开始。\n\n13.31 · 半圆跟踪中的积分超调Kp = 12，Ki = 0Kp = 12，Ki = 96期望角减实际角（rad）-20200.51末端位置距离（m）-30300.51时间（s） · 各图纵轴按本分量单独标度\n\n**数值复算。** 本站用 $\\Delta t=0.001$ s 更新 1000 次，未加速度饱和。比例增益均为 12 s⁻¹。无积分时末位置距离约 0.0201 mm，航向误差约 $-8.98\\times10^{-6}$ rad。加入 $K_i=96$ s⁻²，角误差从负值越过零，峰值约 $+0.387$ rad，末位置距离约 5.35 mm。后一组步长减半后末位置距离约 5.13 mm，超调仍存在。前者峰值轮速约 142.7 rad/s，后者约 159.4 rad/s。图用于比较运动学跟踪和过量积分，不代表电机会达到这些速度。\n\n",
+     "answer": null
+    },
+    {
+     "label": "练习 13.32 · 轮子空转时应不应该完全改信惯性测量",
+     "kind": "read",
+     "anchor": "part32",
+     "html": "<p>书 562 / PDF 582。把误差究竟随路程、时间还是转角增长分开看。</p>\n<details><summary>误差来源与融合方案</summary>\n\n<p>在湿滑地面、快速起步、越过门槛或轮子悬空时，轮角很大也可能没有相应的底盘位移，短时间内校准过的惯性测量能提供独立线索。反过来，在平整高附着地面、轮径与轮距准确、长时间近匀速时，编码器直接给路程，通常比把加速度积分两次更有用。若加速度零偏为 0.02 m/s²，初态准确且零偏恒定，10 s 后仅这一项就带来 <span data-tex=\"inline\">0.02\\times10^2/2=1</span> m 的位置误差。陀螺零偏还会使姿态和重力补偿一起漂移。</p>\n<p>一种实现是统一时间戳、安装方向与参考点，把位置、速度、航向和传感器偏置纳入状态。用陀螺和扣除重力后的加速度作高频预测，再用编码器推算的车身体速度校正。若观测与预测差异显著，结合轮速相容残差和地面工况降低可疑轮速的权重。普通轮的无侧滑假设不能直接施加给全向轮底盘。确定静止时可加零速度约束。两套里程计若存在共同漂移，还需要外部定位才能约束长期绝对误差。这里是融合设计建议，未做实测验证。</p>\n</details>",
+     "text": "书 562 / PDF 582。把误差究竟随路程、时间还是转角增长分开看。\n\n误差来源与融合方案\n\n在湿滑地面、快速起步、越过门槛或轮子悬空时，轮角很大也可能没有相应的底盘位移，短时间内校准过的惯性测量能提供独立线索。反过来，在平整高附着地面、轮径与轮距准确、长时间近匀速时，编码器直接给路程，通常比把加速度积分两次更有用。若加速度零偏为 0.02 m/s²，初态准确且零偏恒定，10 s 后仅这一项就带来 $0.02\\times10^2/2=1$ m 的位置误差。陀螺零偏还会使姿态和重力补偿一起漂移。\n\n一种实现是统一时间戳、安装方向与参考点，把位置、速度、航向和传感器偏置纳入状态。用陀螺和扣除重力后的加速度作高频预测，再用编码器推算的车身体速度校正。若观测与预测差异显著，结合轮速相容残差和地面工况降低可疑轮速的权重。普通轮的无侧滑假设不能直接施加给全向轮底盘。确定静止时可加零速度约束。两套里程计若存在共同漂移，还需要外部定位才能约束长期绝对误差。这里是融合设计建议，未做实测验证。\n\n",
+     "answer": null
+    },
+    {
+     "label": "练习 13.33 · 四轮与五轴机械臂如何共同控制六维末端",
+     "kind": "read",
+     "anchor": "part33",
+     "html": "<p>书 562 / PDF 582，图 13.25 在书 563 / PDF 583。题设与各小问延续到书 566 / PDF 586。以下用 <span data-tex=\"inline\">T_{ab}</span> 将 b 系坐标变到 a 系，六维量角在前。题给的毫米统一换成米。</p>\n<details><summary>甲 · 零位旋量、秩与一个可复核的逆解（a–c）</summary>\n\n<p><strong>a　核对关节轴。</strong> 零位 <span data-tex=\"inline\">T_{b0}</span> 的平移为 <span data-tex=\"inline\">(0.1662,0,0.0026)</span>，<span data-tex=\"inline\">M_{0e}</span> 的平移为 <span data-tex=\"inline\">(0.033,0,0.6546)</span>，两者旋转均为单位阵。<span data-tex=\"inline\">0.147+0.155+0.135+0.2176=0.6546</span>。图中出纸面是负 <span data-tex=\"inline\">y</span>，轴 1 和 5 则朝正 <span data-tex=\"inline\">z</span>。以末端原点为参考，找从末端指向轴上一点的向量 <span data-tex=\"inline\">p_i</span>，代入 <span data-tex=\"inline\">v_i=-\\omega_i\\times p_i</span>。</p>\n<table>\n<thead>\n<tr>\n<th>轴</th>\n<th><span data-tex=\"inline\">\\omega_i</span></th>\n<th>可取的 <span data-tex=\"inline\">p_i</span>（m）</th>\n<th><span data-tex=\"inline\">v_i</span>（每单位角速度）</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>1</td>\n<td><span data-tex=\"inline\">(0,0,1)</span></td>\n<td><span data-tex=\"inline\">(-0.033,0,0)</span></td>\n<td><span data-tex=\"inline\">(0,0.033,0)</span></td>\n</tr>\n<tr>\n<td>2</td>\n<td><span data-tex=\"inline\">(0,-1,0)</span></td>\n<td><span data-tex=\"inline\">(0,0,-0.5076)</span></td>\n<td><span data-tex=\"inline\">(-0.5076,0,0)</span></td>\n</tr>\n<tr>\n<td>3</td>\n<td><span data-tex=\"inline\">(0,-1,0)</span></td>\n<td><span data-tex=\"inline\">(0,0,-0.3526)</span></td>\n<td><span data-tex=\"inline\">(-0.3526,0,0)</span></td>\n</tr>\n<tr>\n<td>4</td>\n<td><span data-tex=\"inline\">(0,-1,0)</span></td>\n<td><span data-tex=\"inline\">(0,0,-0.2176)</span></td>\n<td><span data-tex=\"inline\">(-0.2176,0,0)</span></td>\n</tr>\n<tr>\n<td>5</td>\n<td><span data-tex=\"inline\">(0,0,1)</span></td>\n<td><span data-tex=\"inline\">(0,0,0)</span></td>\n<td><span data-tex=\"inline\">(0,0,0)</span></td>\n</tr>\n</tbody></table>\n<p>五列与书 564 / PDF 584 的表一致。轴 1 在末端左方，正转使末端向正 <span data-tex=\"inline\">y</span> 运动。轴 2 的高度差为 <span data-tex=\"inline\">0.6546-0.147=0.5076</span>，可独立核对符号与长度。</p>\n<p><strong>b　逐个判断缺失方向。</strong> 令 <span data-tex=\"inline\">\\alpha=\\phi+\\theta_1,\\ b=\\theta_2,\\ c=\\theta_2+\\theta_3,\\ \\beta=c+\\theta_4</span>。由三根平行的俯仰轴直接得到</p>\n<p><span data-tex=\"block\">R_e=R_z(\\alpha)R_y(-\\beta)R_z(\\theta_5),</span></p>\n<p><span data-tex=\"block\">\\rho=0.033-0.155\\sin b-0.135\\sin c-0.2176\\sin\\beta,</span></p>\n<p><span data-tex=\"block\">p_e=\\begin{bmatrix}\nx+0.1662\\cos\\phi+\\rho\\cos\\alpha\\\\\ny+0.1662\\sin\\phi+\\rho\\sin\\alpha\\\\\n0.2459+0.155\\cos b+0.135\\cos c+0.2176\\cos\\beta\n\\end{bmatrix}.</span></p>\n<p>肩高 <span data-tex=\"inline\">0.2459=0.0963+0.0026+0.147</span>。底盘提供两个独立平移，可抵消其他关节额外带出的水平位移。角速度中，竖直轴与俯仰轴先贡献两个方向。末轴与竖直轴不平行，即 <span data-tex=\"inline\">\\sin\\beta\\ne0</span> 时才补出第三方向。在保持总俯仰不变时，还要能独立调整高度，</p>\n<p><span data-tex=\"block\">dz=-0.155\\sin b\\,db-0.135\\sin c\\,dc.</span></p>\n<p>因此满秩还要求 <span data-tex=\"inline\">\\sin b,\\sin c</span> 至少一项非零。两个条件每失去一个少一维，零位秩为 4。车身在世界的位置与航向只改变总体刚体变换，末端体雅可比中公共 <span data-tex=\"inline\">T_{sb}</span> 消去，故判据与 <span data-tex=\"inline\">q</span> 无关。</p>\n<p><strong>c　求目标位姿。</strong> 目标为 <span data-tex=\"inline\">R_x(-\\pi/2)</span>、<span data-tex=\"inline\">p=(0,1,0.4)</span> m。可用全位姿数值逆解，在每步计算 <span data-tex=\"inline\">e=(\\log(X^{-1}X_d))^\\vee</span>，解关于构型增量的雅可比方程，带步长回溯使误差缩小。若用轮速版 <span data-tex=\"inline\">J_e</span>，求出的是轮角增量与关节增量，底盘须经里程计更新。</p>\n<p>为便于纸笔复算，另选一条可降成单变量求根的分支。设 <span data-tex=\"inline\">\\phi=0,\\theta_1=\\pi/2,\\theta_5=-\\pi/2,\\beta=-\\pi/2,\\theta_3=0</span>。旋转正好满足要求。高度只需解 <span data-tex=\"inline\">f(b)=0.29\\cos b-0.1541=0</span>，从 <span data-tex=\"inline\">b=-1</span> 用 <span data-tex=\"inline\">b\\gets b-f(b)/(-0.29\\sin b)</span> 迭代至 <span data-tex=\"inline\">b\\approx-1.010568</span>。再取 <span data-tex=\"inline\">\\theta_4=-\\pi/2-b,\\ x=-0.1662,\\ y=1-\\rho</span>，得到</p>\n<p><span data-tex=\"block\">q\\approx(0,-0.1662,0.503731),\\quad\n\\theta\\approx(1.570796,-1.010568,0,-0.560228,-1.570796).</span></p>\n<p>代回 <span data-tex=\"inline\">x_e=-0.1662+0.1662=0</span>，<span data-tex=\"inline\">y_e=y+\\rho=1</span>，<span data-tex=\"inline\">z_e=0.2459+0.1541=0.4</span>。解不唯一，按题设未检查关节限位，亦未验证碰撞。</p>\n</details>\n\n<details><summary>乙 · 500 步控制、六分量误差图与第二组增益（d–e）</summary>\n\n<p>书 565–566 / PDF 585–586 给参考轨迹和初态。底盘四轮取 <span data-tex=\"inline\">r=0.0475</span> m、<span data-tex=\"inline\">\\ell+w=0.385</span> m，用 13.29 的 <span data-tex=\"inline\">F</span>。前三行角量，后三行平移，把 <span data-tex=\"inline\">F</span> 的三行填入 <span data-tex=\"inline\">F_6</span> 的第 3、4、5 行。用</p>\n<p><span data-tex=\"block\">J_e=\\big[\\operatorname{Ad}_{(T_{b0}T_{0e})^{-1}} F_6\\quad J_{\\rm arm}\\big]</span></p>\n<p>组合四个轮速和五个关节速度。也可对上半题的位姿分项求速度，将每列的世界角速度和末端原点线速度同时用 <span data-tex=\"inline\">R_e^T</span> 旋回末端系，得到同一矩阵。</p>\n<p><strong>轨迹和初始化。</strong> 设 <span data-tex=\"inline\">s=3t^2/25-2t^3/125,\\ \\dot s=6t/25-6t^2/125</span>，<span data-tex=\"inline\">0\\le t\\le5</span> s。令 <span data-tex=\"inline\">\\gamma=(1-s)\\pi/2</span>，则 <span data-tex=\"inline\">R_d=R_y(\\gamma)</span>、<span data-tex=\"inline\">p_d=(s,0,0.491)</span>。由 <span data-tex=\"inline\">R_d^T\\dot p_d</span> 得参考体速度</p>\n<p><span data-tex=\"block\">V_d=(0,-\\pi\\dot s/2,0,\\dot s\\cos\\gamma,0,\\dot s\\sin\\gamma)^T.</span></p>\n<p>首尾速度都为零。<span data-tex=\"inline\">t=2.5</span> s 时 <span data-tex=\"inline\">s=0.5,\\dot s=0.3</span>，角速度的 <span data-tex=\"inline\">y</span> 分量约 <span data-tex=\"inline\">-0.47124</span> rad/s，平移的 <span data-tex=\"inline\">x,z</span> 分量各约 0.21213 m/s。题设偏离初态为 <span data-tex=\"inline\">q_0=(-\\pi/8,-0.5,0.5)</span>、<span data-tex=\"inline\">\\theta_0=(0,-\\pi/4,\\pi/4,-\\pi/2,0)</span>。若只调试前馈，另用 <span data-tex=\"inline\">q_0=(0,-0.526,0)</span> 和相同关节初态。这只是近似对准，仍有约 0.640 mm 位置差。</p>\n<p><strong>每拍复算。</strong> 设 <span data-tex=\"inline\">\\Delta t=0.01</span> s，<span data-tex=\"inline\">z_0=0</span>。对 <span data-tex=\"inline\">k=0,\\ldots,499</span> 依次做以下四步。</p>\n<ol>\n<li>用 <span data-tex=\"inline\">t_k=k\\Delta t</span> 求 <span data-tex=\"inline\">X_d,V_d</span> 和实际 <span data-tex=\"inline\">X</span>，算 <span data-tex=\"inline\">D=X^{-1}X_d</span>。记录 <span data-tex=\"inline\">e=(\\log D)^\\vee</span> 的六个分量，再另存两原点欧氏距离 <span data-tex=\"inline\">\\|p_d-p_e\\|</span>。对数平移量一般不等于直接位置差。</li>\n<li>令 <span data-tex=\"inline\">V_c=\\operatorname{Ad}_D V_d+K_pe+K_i z</span>。解 <span data-tex=\"inline\">J_e\\xi=V_c</span> 的最小范数速度 <span data-tex=\"inline\">\\xi=(u,\\dot\\theta)</span>。本站用 <span data-tex=\"inline\">J_e^T</span> 的薄 QR 分解并重正交。若 <span data-tex=\"inline\">J_e^T=QR</span> 且行满秩，先解 <span data-tex=\"inline\">R^Ty=V_c</span>，再取 <span data-tex=\"inline\">\\xi=Qy</span>。保存残差和各轴速度峰值。接近失秩时需监控数值条件。</li>\n<li>底盘用 <span data-tex=\"inline\">\\Delta_{\\rm wheel}=u\\Delta t</span> 按 13.29 更新。手臂用 <span data-tex=\"inline\">\\theta^+=\\theta+\\dot\\theta\\Delta t</span>。所有指令都基于同一拍旧状态。</li>\n<li>积分用 <span data-tex=\"inline\">z^+=z+e\\Delta t</span>。完成 500 次推进后再记录 <span data-tex=\"inline\">t=5</span> 的终态，故有 501 个状态、500 组指令。不要再求终点下一拍速度。</li>\n</ol>\n<p><strong>独立数值结果。</strong> 按以上无打滑、未限速的运动学模型，以米和弧度数值作未加权最小范数，<span data-tex=\"inline\">K_p,K_i</span> 表中数值分别乘单位阵，单位为 s⁻¹、s⁻²。下图展示两组增益的六项对数误差。各图量程不同。</p>\n<p><svg xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"13.33 · 末端坐标系中的六个对数误差分量\" width=\"100%\" viewBox=\"0 0 575 522\" style=\"display:block;height:auto;max-width:575px;margin:12px auto;font-family:sans-serif\"><rect width=\"575\" height=\"522\" rx=\"10\" fill=\"#f7f9fc\"/><text x=\"287.5\" y=\"19\" text-anchor=\"middle\" font-size=\"14\" fill=\"#1e3248\">13.33 · 末端坐标系中的六个对数误差分量</text><text x=\"143.8\" y=\"43\" text-anchor=\"middle\" font-size=\"13\" fill=\"#08746b\">Kp = 6，Ki = 16</text><text x=\"431.3\" y=\"43\" text-anchor=\"middle\" font-size=\"13\" fill=\"#bd5611\">Kp = 3，Ki = 0</text><text x=\"166.75\" y=\"70\" text-anchor=\"middle\" font-size=\"12\" fill=\"#203449\">旋转 x（rad）</text><path d=\"M60 176H273.5\" stroke=\"#d4ddea\"/><text x=\"53\" y=\"180\" text-anchor=\"end\" font-size=\"11\" fill=\"#32465e\">-0.4</text><path d=\"M60 127H273.5\" stroke=\"#7892ab\"/><text x=\"53\" y=\"131\" text-anchor=\"end\" font-size=\"11\" fill=\"#32465e\">0</text><path d=\"M60 78H273.5\" stroke=\"#d4ddea\"/><text x=\"53\" y=\"82\" text-anchor=\"end\" font-size=\"11\" fill=\"#32465e\">0.4</text><text x=\"60\" y=\"191\" text-anchor=\"middle\" font-size=\"11\" fill=\"#32465e\">0</text><text x=\"166.8\" y=\"191\" text-anchor=\"middle\" font-size=\"11\" fill=\"#32465e\">2.5</text><text x=\"273.5\" y=\"191\" text-anchor=\"middle\" font-size=\"11\" fill=\"#32465e\">5</text><polyline points=\"60,175.1 63.8,152.5 68.5,134 71.5,126.6 74.5,121.7 77.5,118.8 80.9,117.4 83.1,117.2 86.9,117.8 106.5,124.9 113.4,126.3 121.5,127.1 273.5,127\" fill=\"none\" stroke=\"#08746b\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><polyline points=\"60,175.1 63.8,163.6 66.8,156.5 71.5,148.1 76.2,142.1 80.9,137.8 87.3,133.8 93.7,131.3 100.1,129.7 115.1,127.9 133.9,127.2 273.5,127\" fill=\"none\" stroke=\"#bd5611\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"454.25\" y=\"70\" text-anchor=\"middle\" font-size=\"12\" fill=\"#203449\">平移 x（mm）</text><path d=\"M347.5 176H561\" stroke=\"#d4ddea\"/><text x=\"340.5\" y=\"180\" text-anchor=\"end\" font-size=\"11\" fill=\"#32465e\">-1.5</text><path d=\"M347.5 127H561\" stroke=\"#7892ab\"/><text x=\"340.5\" y=\"131\" text-anchor=\"end\" font-size=\"11\" fill=\"#32465e\">0</text><path d=\"M347.5 78H561\" stroke=\"#d4ddea\"/><text x=\"340.5\" y=\"82\" text-anchor=\"end\" font-size=\"11\" fill=\"#32465e\">1.5</text><text x=\"347.5\" y=\"191\" text-anchor=\"middle\" font-size=\"11\" fill=\"#32465e\">0</text><text x=\"454.3\" y=\"191\" text-anchor=\"middle\" font-size=\"11\" fill=\"#32465e\">2.5</text><text x=\"561\" y=\"191\" text-anchor=\"middle\" font-size=\"11\" fill=\"#32465e\">5</text><polyline points=\"347.5,143.3 350.1,151.4 352.6,166.5 353.5,169.7 357.7,144.2 362.4,126.2 365,120.3 367.1,117 370.1,114.3 373.5,113.2 375.7,113.3 379.1,114.3 392.3,121.3 400.4,124.6 406.4,126.1 414.5,127.1 452.5,127.2 494.8,128.1 561,128\" fill=\"none\" stroke=\"#08746b\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><polyline points=\"347.5,143.3 353.5,144.4 360.3,147.7 361.6,147.1 367.1,141 372.7,136.6 379.5,133.1 385.1,131.2 393.6,129.3 402.6,128 415.4,126.8 432.9,125.9 455.1,126 475.2,127.4 561,138.3\" fill=\"none\" stroke=\"#bd5611\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"166.75\" y=\"216\" text-anchor=\"middle\" font-size=\"12\" fill=\"#203449\">旋转 y（rad）</text><path d=\"M60 322H273.5\" stroke=\"#d4ddea\"/><text x=\"53\" y=\"326\" text-anchor=\"end\" font-size=\"11\" fill=\"#32465e\">-0.00055</text><path d=\"M60 273H273.5\" stroke=\"#7892ab\"/><text x=\"53\" y=\"277\" text-anchor=\"end\" font-size=\"11\" fill=\"#32465e\">0</text><path d=\"M60 224H273.5\" stroke=\"#d4ddea\"/><text x=\"53\" y=\"228\" text-anchor=\"end\" font-size=\"11\" fill=\"#32465e\">0.00055</text><text x=\"60\" y=\"337\" text-anchor=\"middle\" font-size=\"11\" fill=\"#32465e\">0</text><text x=\"166.8\" y=\"337\" text-anchor=\"middle\" font-size=\"11\" fill=\"#32465e\">2.5</text><text x=\"273.5\" y=\"337\" text-anchor=\"middle\" font-size=\"11\" fill=\"#32465e\">5</text><polyline points=\"60,273 62.1,280.4 65.1,287 68.1,290 70.7,290.4 73.2,289.6 76.7,287.3 86,279.3 94.6,273.5 100.1,271 104.4,269.7 112.1,268.5 123.2,268.2 150.1,268.8 273.5,268.8\" fill=\"none\" stroke=\"#08746b\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><polyline points=\"60,273 63.8,286.2 66.8,294.1 70.2,300.8 74.5,306.7 79.2,310.6 83.1,312.4 89,313.4 95.9,312.8 108.3,309.1 132.2,298.2 273.5,224.4\" fill=\"none\" stroke=\"#bd5611\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"454.25\" y=\"216\" text-anchor=\"middle\" font-size=\"12\" fill=\"#203449\">平移 y（mm）</text><path d=\"M347.5 322H561\" stroke=\"#d4ddea\"/><text x=\"340.5\" y=\"326\" text-anchor=\"end\" font-size=\"11\" fill=\"#32465e\">-300</text><path d=\"M347.5 273H561\" stroke=\"#7892ab\"/><text x=\"340.5\" y=\"277\" text-anchor=\"end\" font-size=\"11\" fill=\"#32465e\">0</text><path d=\"M347.5 224H561\" stroke=\"#d4ddea\"/><text x=\"340.5\" y=\"228\" text-anchor=\"end\" font-size=\"11\" fill=\"#32465e\">300</text><text x=\"347.5\" y=\"337\" text-anchor=\"middle\" font-size=\"11\" fill=\"#32465e\">0</text><text x=\"454.3\" y=\"337\" text-anchor=\"middle\" font-size=\"11\" fill=\"#32465e\">2.5</text><text x=\"561\" y=\"337\" text-anchor=\"middle\" font-size=\"11\" fill=\"#32465e\">5</text><polyline points=\"347.5,320.7 351.3,298.4 356,280 359,272.6 362,267.7 365.4,264.6 368.4,263.5 371.4,263.3 375.7,264.2 387.6,268.9 394,270.9 400.9,272.3 409,273.1 561,273\" fill=\"none\" stroke=\"#08746b\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><polyline points=\"347.5,320.7 351.3,309.3 354.3,302.4 359,294 363.7,288 368.4,283.7 374,280.2 380.8,277.4 387.6,275.7 402.6,273.9 421.8,273.2 561,273\" fill=\"none\" stroke=\"#bd5611\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"166.75\" y=\"362\" text-anchor=\"middle\" font-size=\"12\" fill=\"#203449\">旋转 z（rad）</text><path d=\"M60 468H273.5\" stroke=\"#d4ddea\"/><text x=\"53\" y=\"472\" text-anchor=\"end\" font-size=\"11\" fill=\"#32465e\">-0.000095</text><path d=\"M60 419H273.5\" stroke=\"#7892ab\"/><text x=\"53\" y=\"423\" text-anchor=\"end\" font-size=\"11\" fill=\"#32465e\">0</text><path d=\"M60 370H273.5\" stroke=\"#d4ddea\"/><text x=\"53\" y=\"374\" text-anchor=\"end\" font-size=\"11\" fill=\"#32465e\">0.000095</text><text x=\"60\" y=\"483\" text-anchor=\"middle\" font-size=\"11\" fill=\"#32465e\">0</text><text x=\"166.8\" y=\"483\" text-anchor=\"middle\" font-size=\"11\" fill=\"#32465e\">2.5</text><text x=\"273.5\" y=\"483\" text-anchor=\"middle\" font-size=\"11\" fill=\"#32465e\">5</text><polyline points=\"60,419 61.3,415.6 62.1,416.1 63,418.2 70.2,454.1 72.4,459.6 73.7,460.7 74.5,460.6 75.8,459.2 78.4,452.4 81.4,439.7 89,401.6 92,390.4 95.4,382 97.1,379.8 99.3,378.7 100.6,378.9 102.3,380.1 105.3,384.1 108.3,390 117.6,412.1 122.3,421.2 125.3,425.5 128.3,428.6 133.4,431.3 136.4,431.6 141.6,430.5 155.6,423.5 161.6,421 168.9,419 174.9,418.2 187.2,418 214.6,419 273.5,419\" fill=\"none\" stroke=\"#08746b\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><polyline points=\"60,419 62.1,412.9 63.4,412.3 65.1,414.1 67.7,420.3 74.9,444 79.6,456.2 84.3,463.7 87.3,466.1 90.3,467 94.2,466.3 98.9,463.4 105.7,457 117.6,444.5 123.6,439 130,434.1 136,430.4 142.4,427.3 154.4,423.4 171,420.7 187.7,419.6 211.2,419.1 273.5,419\" fill=\"none\" stroke=\"#bd5611\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"454.25\" y=\"362\" text-anchor=\"middle\" font-size=\"12\" fill=\"#203449\">平移 z（mm）</text><path d=\"M347.5 468H561\" stroke=\"#d4ddea\"/><text x=\"340.5\" y=\"472\" text-anchor=\"end\" font-size=\"11\" fill=\"#32465e\">-75</text><path d=\"M347.5 419H561\" stroke=\"#7892ab\"/><text x=\"340.5\" y=\"423\" text-anchor=\"end\" font-size=\"11\" fill=\"#32465e\">0</text><path d=\"M347.5 370H561\" stroke=\"#d4ddea\"/><text x=\"340.5\" y=\"374\" text-anchor=\"end\" font-size=\"11\" fill=\"#32465e\">75</text><text x=\"347.5\" y=\"483\" text-anchor=\"middle\" font-size=\"11\" fill=\"#32465e\">0</text><text x=\"454.3\" y=\"483\" text-anchor=\"middle\" font-size=\"11\" fill=\"#32465e\">2.5</text><text x=\"561\" y=\"483\" text-anchor=\"middle\" font-size=\"11\" fill=\"#32465e\">5</text><polyline points=\"347.5,371.9 352.6,397.4 357.7,415 360.7,421.6 363.7,425.9 366.3,428.1 369.7,429.3 372.7,429.3 375.7,428.6 387.2,423.8 394.5,421.3 401.3,419.8 409.8,418.9 561,419\" fill=\"none\" stroke=\"#08746b\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><polyline points=\"347.5,371.9 351.3,382.5 356,392.4 360.7,399.6 363.7,403.2 368.4,407.6 373.5,411 381.2,414.3 388.9,416.2 404.7,418 426.5,418.7 561,419\" fill=\"none\" stroke=\"#bd5611\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"287.5\" y=\"514\" text-anchor=\"middle\" font-size=\"12\" fill=\"#203449\">时间（s） · 各图纵轴按本分量单独标度</text></svg></p>\n<table>\n<thead>\n<tr>\n<th><span data-tex=\"inline\">K_p,K_i</span></th>\n<th align=\"right\">5 s 位置距离</th>\n<th align=\"right\">5 s 相对转角</th>\n<th align=\"right\">峰值轮速</th>\n<th align=\"right\">峰值关节速度</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>6，16</td>\n<td align=\"right\">0.0303 mm</td>\n<td align=\"right\">0.0000471 rad</td>\n<td align=\"right\">66.71 rad/s</td>\n<td align=\"right\">7.31 rad/s</td>\n</tr>\n<tr>\n<td>3，0</td>\n<td align=\"right\">0.346 mm</td>\n<td align=\"right\">0.000545 rad</td>\n<td align=\"right\">33.27 rad/s</td>\n<td align=\"right\">2.78 rad/s</td>\n</tr>\n<tr>\n<td>3，0.02</td>\n<td align=\"right\">59.06 mm</td>\n<td align=\"right\">0.000683 rad</td>\n<td align=\"right\">342.38 rad/s</td>\n<td align=\"right\">35.32 rad/s</td>\n</tr>\n</tbody></table>\n<p>初始角误差范数约 0.39270 rad，位置距离约 0.29887 m。分别按各自初值的 2% 画带，以最后一次越界后的首个样本为准，且只观察到 5 s。第一组角、位置调节时间约 1.22、1.23 s。步长减半后约 1.230、1.235 s，末位置距离约 0.0138 mm。第二组分别为 1.29、1.30 s，步长减半后末位置距离约 0.168 mm。这里的“位置”取欧氏距离，不能拿某一初值为零的对数分量计算百分比。</p>\n<p><strong>怎样解释不同曲线。</strong> 第一组有积分，理想小误差近似特征式 <span data-tex=\"inline\">s^2+6s+16</span> 为欠阻尼。0.5 s 时，旋转误差 <span data-tex=\"inline\">x</span> 分量已由 <span data-tex=\"inline\">-0.39270</span> 变到 <span data-tex=\"inline\">+0.07884</span> rad，出现越过目标的现象。第二组同一时刻仍为 <span data-tex=\"inline\">-0.08563</span> rad，速度峰值更低。第三组说明小积分也不一定安全。末段 <span data-tex=\"inline\">\\sin\\beta</span> 接近零，微小的校正请求被逆解放大，某拍满足速度等式也不保证下一拍姿态准确。仅将第三组改用 <span data-tex=\"inline\">J^T(JJ^T+0.01^2I)^{-1}</span> 后，既有复算中峰值轮速降至约 28.49 rad/s，终点位置距离约 5.58 mm。阻尼改变了误差与速度的折中，并未施加硬限速。</p>\n<p>这组有限时长试算没有证明全局稳定性，也没有把候选增益作为实机建议。若重放运动，用保存的 <span data-tex=\"inline\">T_{sb}</span>、各关节角和工具位姿逐拍画车架及连杆，对齐同一时间的目标坐标系。本页给误差图与复算步骤，未制作运动影片。</p>\n</details>",
+     "text": "书 562 / PDF 582，图 13.25 在书 563 / PDF 583。题设与各小问延续到书 566 / PDF 586。以下用 $T_{ab}$ 将 b 系坐标变到 a 系，六维量角在前。题给的毫米统一换成米。\n\n甲 · 零位旋量、秩与一个可复核的逆解（a–c）\n\n**a　核对关节轴。** 零位 $T_{b0}$ 的平移为 $(0.1662,0,0.0026)$，$M_{0e}$ 的平移为 $(0.033,0,0.6546)$，两者旋转均为单位阵。$0.147+0.155+0.135+0.2176=0.6546$。图中出纸面是负 $y$，轴 1 和 5 则朝正 $z$。以末端原点为参考，找从末端指向轴上一点的向量 $p_i$，代入 $v_i=-\\omega_i\\times p_i$。\n\n| 轴 | $\\omega_i$ | 可取的 $p_i$（m） | $v_i$（每单位角速度） |\n|---|---|---|---|\n| 1 | $(0,0,1)$ | $(-0.033,0,0)$ | $(0,0.033,0)$ |\n| 2 | $(0,-1,0)$ | $(0,0,-0.5076)$ | $(-0.5076,0,0)$ |\n| 3 | $(0,-1,0)$ | $(0,0,-0.3526)$ | $(-0.3526,0,0)$ |\n| 4 | $(0,-1,0)$ | $(0,0,-0.2176)$ | $(-0.2176,0,0)$ |\n| 5 | $(0,0,1)$ | $(0,0,0)$ | $(0,0,0)$ |\n\n五列与书 564 / PDF 584 的表一致。轴 1 在末端左方，正转使末端向正 $y$ 运动。轴 2 的高度差为 $0.6546-0.147=0.5076$，可独立核对符号与长度。\n\n**b　逐个判断缺失方向。** 令 $\\alpha=\\phi+\\theta_1,\\ b=\\theta_2,\\ c=\\theta_2+\\theta_3,\\ \\beta=c+\\theta_4$。由三根平行的俯仰轴直接得到\n\n$$R_e=R_z(\\alpha)R_y(-\\beta)R_z(\\theta_5),$$\n\n$$\\rho=0.033-0.155\\sin b-0.135\\sin c-0.2176\\sin\\beta,$$\n\n$$p_e=\\begin{bmatrix}\nx+0.1662\\cos\\phi+\\rho\\cos\\alpha\\\\\ny+0.1662\\sin\\phi+\\rho\\sin\\alpha\\\\\n0.2459+0.155\\cos b+0.135\\cos c+0.2176\\cos\\beta\n\\end{bmatrix}.$$\n\n肩高 $0.2459=0.0963+0.0026+0.147$。底盘提供两个独立平移，可抵消其他关节额外带出的水平位移。角速度中，竖直轴与俯仰轴先贡献两个方向。末轴与竖直轴不平行，即 $\\sin\\beta\\ne0$ 时才补出第三方向。在保持总俯仰不变时，还要能独立调整高度，\n\n$$dz=-0.155\\sin b\\,db-0.135\\sin c\\,dc.$$\n\n因此满秩还要求 $\\sin b,\\sin c$ 至少一项非零。两个条件每失去一个少一维，零位秩为 4。车身在世界的位置与航向只改变总体刚体变换，末端体雅可比中公共 $T_{sb}$ 消去，故判据与 $q$ 无关。\n\n**c　求目标位姿。** 目标为 $R_x(-\\pi/2)$、$p=(0,1,0.4)$ m。可用全位姿数值逆解，在每步计算 $e=(\\log(X^{-1}X_d))^\\vee$，解关于构型增量的雅可比方程，带步长回溯使误差缩小。若用轮速版 $J_e$，求出的是轮角增量与关节增量，底盘须经里程计更新。\n\n为便于纸笔复算，另选一条可降成单变量求根的分支。设 $\\phi=0,\\theta_1=\\pi/2,\\theta_5=-\\pi/2,\\beta=-\\pi/2,\\theta_3=0$。旋转正好满足要求。高度只需解 $f(b)=0.29\\cos b-0.1541=0$，从 $b=-1$ 用 $b\\gets b-f(b)/(-0.29\\sin b)$ 迭代至 $b\\approx-1.010568$。再取 $\\theta_4=-\\pi/2-b,\\ x=-0.1662,\\ y=1-\\rho$，得到\n\n$$q\\approx(0,-0.1662,0.503731),\\quad\n\\theta\\approx(1.570796,-1.010568,0,-0.560228,-1.570796).$$\n\n代回 $x_e=-0.1662+0.1662=0$，$y_e=y+\\rho=1$，$z_e=0.2459+0.1541=0.4$。解不唯一，按题设未检查关节限位，亦未验证碰撞。\n\n\n\n乙 · 500 步控制、六分量误差图与第二组增益（d–e）\n\n书 565–566 / PDF 585–586 给参考轨迹和初态。底盘四轮取 $r=0.0475$ m、$\\ell+w=0.385$ m，用 13.29 的 $F$。前三行角量，后三行平移，把 $F$ 的三行填入 $F_6$ 的第 3、4、5 行。用\n\n$$J_e=\\big[\\operatorname{Ad}_{(T_{b0}T_{0e})^{-1}} F_6\\quad J_{\\rm arm}\\big]$$\n\n组合四个轮速和五个关节速度。也可对上半题的位姿分项求速度，将每列的世界角速度和末端原点线速度同时用 $R_e^T$ 旋回末端系，得到同一矩阵。\n\n**轨迹和初始化。** 设 $s=3t^2/25-2t^3/125,\\ \\dot s=6t/25-6t^2/125$，$0\\le t\\le5$ s。令 $\\gamma=(1-s)\\pi/2$，则 $R_d=R_y(\\gamma)$、$p_d=(s,0,0.491)$。由 $R_d^T\\dot p_d$ 得参考体速度\n\n$$V_d=(0,-\\pi\\dot s/2,0,\\dot s\\cos\\gamma,0,\\dot s\\sin\\gamma)^T.$$\n\n首尾速度都为零。$t=2.5$ s 时 $s=0.5,\\dot s=0.3$，角速度的 $y$ 分量约 $-0.47124$ rad/s，平移的 $x,z$ 分量各约 0.21213 m/s。题设偏离初态为 $q_0=(-\\pi/8,-0.5,0.5)$、$\\theta_0=(0,-\\pi/4,\\pi/4,-\\pi/2,0)$。若只调试前馈，另用 $q_0=(0,-0.526,0)$ 和相同关节初态。这只是近似对准，仍有约 0.640 mm 位置差。\n\n**每拍复算。** 设 $\\Delta t=0.01$ s，$z_0=0$。对 $k=0,\\ldots,499$ 依次做以下四步。\n\n1. 用 $t_k=k\\Delta t$ 求 $X_d,V_d$ 和实际 $X$，算 $D=X^{-1}X_d$。记录 $e=(\\log D)^\\vee$ 的六个分量，再另存两原点欧氏距离 $\\|p_d-p_e\\|$。对数平移量一般不等于直接位置差。\n2. 令 $V_c=\\operatorname{Ad}_D V_d+K_pe+K_i z$。解 $J_e\\xi=V_c$ 的最小范数速度 $\\xi=(u,\\dot\\theta)$。本站用 $J_e^T$ 的薄 QR 分解并重正交。若 $J_e^T=QR$ 且行满秩，先解 $R^Ty=V_c$，再取 $\\xi=Qy$。保存残差和各轴速度峰值。接近失秩时需监控数值条件。\n3. 底盘用 $\\Delta_{\\rm wheel}=u\\Delta t$ 按 13.29 更新。手臂用 $\\theta^+=\\theta+\\dot\\theta\\Delta t$。所有指令都基于同一拍旧状态。\n4. 积分用 $z^+=z+e\\Delta t$。完成 500 次推进后再记录 $t=5$ 的终态，故有 501 个状态、500 组指令。不要再求终点下一拍速度。\n\n**独立数值结果。** 按以上无打滑、未限速的运动学模型，以米和弧度数值作未加权最小范数，$K_p,K_i$ 表中数值分别乘单位阵，单位为 s⁻¹、s⁻²。下图展示两组增益的六项对数误差。各图量程不同。\n\n13.33 · 末端坐标系中的六个对数误差分量Kp = 6，Ki = 16Kp = 3，Ki = 0旋转 x（rad）-0.400.402.55平移 x（mm）-1.501.502.55旋转 y（rad）-0.0005500.0005502.55平移 y（mm）-300030002.55旋转 z（rad）-0.00009500.00009502.55平移 z（mm）-7507502.55时间（s） · 各图纵轴按本分量单独标度\n\n| $K_p,K_i$ | 5 s 位置距离 | 5 s 相对转角 | 峰值轮速 | 峰值关节速度 |\n|---|---:|---:|---:|---:|\n| 6，16 | 0.0303 mm | 0.0000471 rad | 66.71 rad/s | 7.31 rad/s |\n| 3，0 | 0.346 mm | 0.000545 rad | 33.27 rad/s | 2.78 rad/s |\n| 3，0.02 | 59.06 mm | 0.000683 rad | 342.38 rad/s | 35.32 rad/s |\n\n初始角误差范数约 0.39270 rad，位置距离约 0.29887 m。分别按各自初值的 2% 画带，以最后一次越界后的首个样本为准，且只观察到 5 s。第一组角、位置调节时间约 1.22、1.23 s。步长减半后约 1.230、1.235 s，末位置距离约 0.0138 mm。第二组分别为 1.29、1.30 s，步长减半后末位置距离约 0.168 mm。这里的“位置”取欧氏距离，不能拿某一初值为零的对数分量计算百分比。\n\n**怎样解释不同曲线。** 第一组有积分，理想小误差近似特征式 $s^2+6s+16$ 为欠阻尼。0.5 s 时，旋转误差 $x$ 分量已由 $-0.39270$ 变到 $+0.07884$ rad，出现越过目标的现象。第二组同一时刻仍为 $-0.08563$ rad，速度峰值更低。第三组说明小积分也不一定安全。末段 $\\sin\\beta$ 接近零，微小的校正请求被逆解放大，某拍满足速度等式也不保证下一拍姿态准确。仅将第三组改用 $J^T(JJ^T+0.01^2I)^{-1}$ 后，既有复算中峰值轮速降至约 28.49 rad/s，终点位置距离约 5.58 mm。阻尼改变了误差与速度的折中，并未施加硬限速。\n\n这组有限时长试算没有证明全局稳定性，也没有把候选增益作为实机建议。若重放运动，用保存的 $T_{sb}$、各关节角和工具位姿逐拍画车架及连杆，对齐同一时间的目标坐标系。本页给误差图与复算步骤，未制作运动影片。\n\n",
+     "answer": null
+    },
+    {
+     "label": "练习 13.34 · 转向轮翻转驱动方向时，转角究竟要加多少",
+     "kind": "read",
+     "anchor": "part34",
+     "html": "<p>书 566 / PDF 586，轮位参照书 521 / PDF 541 图 13.5。本题改成四个普通独立转向轮，每轮有一个转向角和一个带符号驱动速度。</p>\n<details><summary>答案、原式符号复核与转向速率限制</summary>\n\n<p>第 <span data-tex=\"inline\">i</span> 轮在 <span data-tex=\"inline\">(x_i,y_i)=(\\pm\\ell,\\pm w)</span>，轮心车身速度为 <span data-tex=\"inline\">a_i=v_x-y_i\\omega,\\ b_i=v_y+x_i\\omega</span>。无侧滑等价于 <span data-tex=\"inline\">ru_i(\\cos\\theta_i,\\sin\\theta_i)=(a_i,b_i)</span>。若轮心非零速，第一组解为</p>\n<p><span data-tex=\"block\">\\theta_i=\\operatorname{atan2}(b_i,a_i),\\qquad u_i=\\frac{\\sqrt{a_i^2+b_i^2}}r.</span></p>\n<p>另一组为 <span data-tex=\"inline\">(\\theta_i+\\pi,-u_i)</span>，两角可加整圈。若 <span data-tex=\"inline\">(a_i,b_i)=(0,0)</span>，驱动速度为零，方向不唯一，可以保持旧角或提前转到下一段所需方向。</p>\n<p><strong>本版括号复核。</strong> 书 566 / PDF 586 的 a 小问括号印作 <span data-tex=\"inline\">(-\\theta_i,-u_i)</span>。若 <span data-tex=\"inline\">\\theta_i=0,u_i&gt;0</span>，这样会把向前速度直接变为向后。依本题角度定义，反转驱动需同时将轮向翻转半圈。这里是本站代回速度方程的结论，未核实官方勘误。</p>\n<p><strong>速率限制。</strong> 在机械止挡允许的两组分支中，比较从当前角转过去的最短可行角差与驱动换向代价。若 <span data-tex=\"inline\">|\\dot\\theta_i|\\le\\Omega_i</span>，至少需要 <span data-tex=\"inline\">|\\Delta\\theta_i|/\\Omega_i</span>。例如旧角 <span data-tex=\"inline\">170^\\circ</span>、目标速度指向 <span data-tex=\"inline\">0^\\circ</span>，正驱需转 <span data-tex=\"inline\">170^\\circ</span>，允许倒驱时只需转到 <span data-tex=\"inline\">180^\\circ</span>，角差 <span data-tex=\"inline\">10^\\circ</span>。若上限 <span data-tex=\"inline\">60^\\circ</span>/s，后者仍需约 0.167 s，不能在 0.01 s 内完成。规划时要把四个转向角纳入状态，必要时减速、预转或停车，检查整个过渡中的侧滑相容性。</p>\n</details>",
+     "text": "书 566 / PDF 586，轮位参照书 521 / PDF 541 图 13.5。本题改成四个普通独立转向轮，每轮有一个转向角和一个带符号驱动速度。\n\n答案、原式符号复核与转向速率限制\n\n第 $i$ 轮在 $(x_i,y_i)=(\\pm\\ell,\\pm w)$，轮心车身速度为 $a_i=v_x-y_i\\omega,\\ b_i=v_y+x_i\\omega$。无侧滑等价于 $ru_i(\\cos\\theta_i,\\sin\\theta_i)=(a_i,b_i)$。若轮心非零速，第一组解为\n\n$$\\theta_i=\\operatorname{atan2}(b_i,a_i),\\qquad u_i=\\frac{\\sqrt{a_i^2+b_i^2}}r.$$\n\n另一组为 $(\\theta_i+\\pi,-u_i)$，两角可加整圈。若 $(a_i,b_i)=(0,0)$，驱动速度为零，方向不唯一，可以保持旧角或提前转到下一段所需方向。\n\n**本版括号复核。** 书 566 / PDF 586 的 a 小问括号印作 $(-\\theta_i,-u_i)$。若 $\\theta_i=0,u_i>0$，这样会把向前速度直接变为向后。依本题角度定义，反转驱动需同时将轮向翻转半圈。这里是本站代回速度方程的结论，未核实官方勘误。\n\n**速率限制。** 在机械止挡允许的两组分支中，比较从当前角转过去的最短可行角差与驱动换向代价。若 $|\\dot\\theta_i|\\le\\Omega_i$，至少需要 $|\\Delta\\theta_i|/\\Omega_i$。例如旧角 $170^\\circ$、目标速度指向 $0^\\circ$，正驱需转 $170^\\circ$，允许倒驱时只需转到 $180^\\circ$，角差 $10^\\circ$。若上限 $60^\\circ$/s，后者仍需约 0.167 s，不能在 0.01 s 内完成。规划时要把四个转向角纳入状态，必要时减速、预转或停车，检查整个过渡中的侧滑相容性。\n\n",
+     "answer": null
+    },
+    {
+     "label": "自检 · 一组轮角能否直接当作世界位移",
+     "kind": "quiz",
+     "anchor": "quiz",
+     "html": "<p>四轮麦克纳姆车按图 13.5 排列，<span data-tex=\"inline\">r=0.1</span> m，<span data-tex=\"inline\">L=0.4</span> m，初始朝向 <span data-tex=\"inline\">\\pi/2</span>。某拍编码器增量为 <span data-tex=\"inline\">(5-2\\pi,15+2\\pi,5+2\\pi,15-2\\pi)</span> rad。检验相容性，并求恒体速度假设下的世界位移。</p>\n",
+     "text": "四轮麦克纳姆车按图 13.5 排列，$r=0.1$ m，$L=0.4$ m，初始朝向 $\\pi/2$。某拍编码器增量为 $(5-2\\pi,15+2\\pi,5+2\\pi,15-2\\pi)$ rad。检验相容性，并求恒体速度假设下的世界位移。\n",
+     "answer": "<p>两组轮角和都为 20，故相容。由 13.29 得 <span data-tex=\"inline\">a=\\pi/2,b=1,c=0.5</span>。车身积分用 <span data-tex=\"inline\">A=B=2/\\pi</span>，得到旧车身系位移 <span data-tex=\"inline\">(1/\\pi,3/\\pi)</span> m。初始朝向为 <span data-tex=\"inline\">\\pi/2</span>，所以世界位移为 <span data-tex=\"inline\">(-3/\\pi,1/\\pi)</span> m，新朝向为 <span data-tex=\"inline\">\\pi</span>。直接把三项累计量加到位姿上会同时漏掉拍内转动和初始航向。</p>\n"
+    },
+    {
+     "label": "原书定位",
+     "kind": "source",
+     "anchor": "source",
+     "html": "<p>§13.8 起始书 557 / PDF 577，至书 566 / PDF 586。13.1–13.16 见书 557–559 / PDF 577–579，13.17–13.26 见书 559–561 / PDF 579–581，13.27–13.32 见书 561–562 / PDF 581–582，13.33–13.34 见书 562–566 / PDF 582–586。轮序、半圆示例和机械臂尺寸分别核对图 13.5、13.24、13.25。图表为本站按公式或独立数值记录重绘。13.31 的未标尺寸与初态为估读，13.33 提供有限时域运动学对照和误差图。未执行三语言教学示例，未制作影片。</p>\n",
+     "text": "§13.8 起始书 557 / PDF 577，至书 566 / PDF 586。13.1–13.16 见书 557–559 / PDF 577–579，13.17–13.26 见书 559–561 / PDF 579–581，13.27–13.32 见书 561–562 / PDF 581–582，13.33–13.34 见书 562–566 / PDF 582–586。轮序、半圆示例和机械臂尺寸分别核对图 13.5、13.24、13.25。图表为本站按公式或独立数值记录重绘。13.31 的未标尺寸与初态为估读，13.33 提供有限时域运动学对照和误差图。未执行三语言教学示例，未制作影片。",
+     "answer": null
+    }
+   ]
+  },
+  "A": {
+   "id": "A",
+   "links": [
+    [
+     "3.4",
+     "判断接触力和力矩关于哪一点"
+    ],
+    [
+     "5.2",
+     "用功率检查雅可比转置"
+    ]
+   ],
+   "fig": "refMoment",
+   "k": "A",
+   "title": "从末端的 10 牛顿查到关节力矩",
+   "question": "一根 40 厘米的水平机械臂向上顶出 10 牛顿，工具传感器中心的力矩是零，电机却要出 4 牛米，算上自重和加速又要出 8.244 牛米。这三种结果能同时成立吗？",
+   "intro": "<p>可以。第一项是关于工具中心的力矩，第二项是这股力对关节的力矩，第三项是电机维持指定运动所需的总力矩。换参考点会改变力矩，换坐标描述却不应改变功率。只要先分清“关于哪一点”和“哪一部分负载”，就能把附录里的位姿、速度、力和动力学公式接成一条可复算的链。</p>\n",
+   "plain": "可以。第一项是关于工具中心的力矩，第二项是这股力对关节的力矩，第三项是电机维持指定运动所需的总力矩。换参考点会改变力矩，换坐标描述却不应改变功率。只要先分清“关于哪一点”和“哪一部分负载”，就能把附录里的位姿、速度、力和动力学公式接成一条可复算的链。\n",
+   "parts": [
+    {
+     "label": "预备 · 把机构、正方向和已知量画清楚",
+     "kind": "basic",
+     "anchor": "basic",
+     "html": "<p>取世界系 <span data-tex=\"inline\">\\{s\\}</span> 的 x 轴向右、y 轴向上、z 轴指向读者。长 <span data-tex=\"inline\">L=0.4</span> m、质量 <span data-tex=\"inline\">m=2</span> kg 的均匀细杆在竖直平面内绕左端正 z 轴转动。关节角 <span data-tex=\"inline\">q=0</span> 时杆指向正 x，工具系 <span data-tex=\"inline\">\\{b\\}</span> 位于右端，轴向与世界系一致。考察经过零位的瞬间，<span data-tex=\"inline\">\\dot q=2</span> rad/s，<span data-tex=\"inline\">\\ddot q=3</span> rad/s²。重力加速度大小 <span data-tex=\"inline\">g_0=9.81</span> m/s²，忽略摩擦与工具质量。末端对环境沿正 y 施力 10 N，作用线穿过工具原点。环境对杆的力方向相反。</p>\n<p>先数可独立指定的运动。<span data-tex=\"inline\">N</span> 个构件含固定机架，活动构件各有 <span data-tex=\"inline\">d</span> 个自由度，平面取 3、空间取 6。<span data-tex=\"inline\">j</span> 个关节各保留 <span data-tex=\"inline\">f_i</span> 个相对自由度。若各关节施加的 <span data-tex=\"inline\">d-f_i</span> 个约束都独立，剩余自由度为</p>\n<p><span data-tex=\"block\">d(N-1)-\\sum_{i=1}^j(d-f_i)=d(N-1-j)+\\sum_{i=1}^j f_i.</span></p>\n<p>本杆 <span data-tex=\"inline\">N=2,j=1,f_1=1</span>，结果为 1。普通平面四杆机构 <span data-tex=\"inline\">N=j=4</span>，也得到 <span data-tex=\"inline\">3(4-1-4)+4=1</span>。特殊几何会使约束相关，遇到奇异位形还要分清瞬时速度与可持续运动。若只知道 <span data-tex=\"inline\">A(q)\\dot q=0</span>，能立刻确定的是速度要落在 <span data-tex=\"inline\">A</span> 的零空间。最后的轮车例子将说明，少一个瞬时方向仍可能通过多步运动到达那个方向。</p>\n",
+     "text": "取世界系 $\\{s\\}$ 的 x 轴向右、y 轴向上、z 轴指向读者。长 $L=0.4$ m、质量 $m=2$ kg 的均匀细杆在竖直平面内绕左端正 z 轴转动。关节角 $q=0$ 时杆指向正 x，工具系 $\\{b\\}$ 位于右端，轴向与世界系一致。考察经过零位的瞬间，$\\dot q=2$ rad/s，$\\ddot q=3$ rad/s²。重力加速度大小 $g_0=9.81$ m/s²，忽略摩擦与工具质量。末端对环境沿正 y 施力 10 N，作用线穿过工具原点。环境对杆的力方向相反。\n\n先数可独立指定的运动。$N$ 个构件含固定机架，活动构件各有 $d$ 个自由度，平面取 3、空间取 6。$j$ 个关节各保留 $f_i$ 个相对自由度。若各关节施加的 $d-f_i$ 个约束都独立，剩余自由度为\n\n$$d(N-1)-\\sum_{i=1}^j(d-f_i)=d(N-1-j)+\\sum_{i=1}^j f_i.$$\n\n本杆 $N=2,j=1,f_1=1$，结果为 1。普通平面四杆机构 $N=j=4$，也得到 $3(4-1-4)+4=1$。特殊几何会使约束相关，遇到奇异位形还要分清瞬时速度与可持续运动。若只知道 $A(q)\\dot q=0$，能立刻确定的是速度要落在 $A$ 的零空间。最后的轮车例子将说明，少一个瞬时方向仍可能通过多步运动到达那个方向。",
+     "answer": null
+    },
+    {
+     "label": "位姿相乘时，哪些长度需要先转向",
+     "kind": "read",
+     "anchor": "part1",
+     "html": "<p>全篇用列向量。<span data-tex=\"inline\">R=R_{sb}</span> 把工具系分量转到世界系，满足 <span data-tex=\"inline\">R^TR=I,\\det R=1</span>。<span data-tex=\"inline\">p</span> 是工具原点在世界系的位置。写 <span data-tex=\"inline\">T=T_{sb}=(R,p)</span>，则</p>\n<p><span data-tex=\"block\">T=\\begin{bmatrix}R&amp;p\\\\0&amp;1\\end{bmatrix},\\qquad\nT^{-1}=(R^T,-R^Tp),\\qquad\nT_{ab}T_{bc}=T_{ac}=(R_{ab}R_{bc},p_{ab}+R_{ab}p_{bc}).</span></p>\n<p>点的齐次末项是 1，故 <span data-tex=\"inline\">x_s=Rx_b+p</span>。方向的末项是 0，只乘 <span data-tex=\"inline\">R</span>。把两段平移直接相加会混用坐标系。以本杆零位为例，工具再向自身 x 伸出 0.1 m 后整杆正转 90°，新点在 <span data-tex=\"inline\">(0,0.5,0)</span> m。若把伸出量当成世界 x 位移，就会误得 <span data-tex=\"inline\">(0.1,0.4,0)</span> m。</p>\n<p>施加主动位移 <span data-tex=\"inline\">\\Delta=(Q,d)</span> 时，左乘 <span data-tex=\"inline\">\\Delta T</span> 把原点改成 <span data-tex=\"inline\">Qp+d</span>，先绕固定原点旋转再按世界系平移。右乘 <span data-tex=\"inline\">T\\Delta</span> 把原点改成 <span data-tex=\"inline\">p+Rd</span>，先按原工具轴平移再绕新原点转动工具轴。取 <span data-tex=\"inline\">d=0</span> 可看出，右乘纯旋转会让杆端原地改姿态，单关节转杆做不到这一点。</p>\n",
+     "text": "全篇用列向量。$R=R_{sb}$ 把工具系分量转到世界系，满足 $R^TR=I,\\det R=1$。$p$ 是工具原点在世界系的位置。写 $T=T_{sb}=(R,p)$，则\n\n$$T=\\begin{bmatrix}R&p\\\\0&1\\end{bmatrix},\\qquad\nT^{-1}=(R^T,-R^Tp),\\qquad\nT_{ab}T_{bc}=T_{ac}=(R_{ab}R_{bc},p_{ab}+R_{ab}p_{bc}).$$\n\n点的齐次末项是 1，故 $x_s=Rx_b+p$。方向的末项是 0，只乘 $R$。把两段平移直接相加会混用坐标系。以本杆零位为例，工具再向自身 x 伸出 0.1 m 后整杆正转 90°，新点在 $(0,0.5,0)$ m。若把伸出量当成世界 x 位移，就会误得 $(0.1,0.4,0)$ m。\n\n施加主动位移 $\\Delta=(Q,d)$ 时，左乘 $\\Delta T$ 把原点改成 $Qp+d$，先绕固定原点旋转再按世界系平移。右乘 $T\\Delta$ 把原点改成 $p+Rd$，先按原工具轴平移再绕新原点转动工具轴。取 $d=0$ 可看出，右乘纯旋转会让杆端原地改姿态，单关节转杆做不到这一点。",
+     "answer": null
+    },
+    {
+     "label": "由螺旋轴生成位姿，再从位姿读回运动",
+     "kind": "read",
+     "anchor": "part2",
+     "html": "<p>对三维向量 <span data-tex=\"inline\">a</span> 定义 <span data-tex=\"inline\">[a]x=a\\times x</span>，故 <span data-tex=\"inline\">[a]^T=-[a]</span>，<span data-tex=\"inline\">[a]x=-[x]a</span>，<span data-tex=\"inline\">R[a]R^T=[Ra]</span>。角分量排在前面，螺旋轴 <span data-tex=\"inline\">S=(\\omega,v)</span> 的矩阵为</p>\n<p><span data-tex=\"block\">[a]=\\begin{bmatrix}0&amp;-a_3&amp;a_2\\\\a_3&amp;0&amp;-a_1\\\\-a_2&amp;a_1&amp;0\\end{bmatrix},\\qquad\n[S]=\\begin{bmatrix}[\\omega]&amp;v\\\\0&amp;0\\end{bmatrix}.</span></p>\n<p>若旋转轴过点 <span data-tex=\"inline\">u</span>、单位方向为 <span data-tex=\"inline\">\\omega</span>，每转 1 rad 沿轴前进 <span data-tex=\"inline\">h</span> m，则 <span data-tex=\"inline\">v=-\\omega\\times u+h\\omega</span>。把轴上点 <span data-tex=\"inline\">u</span> 代入 <span data-tex=\"inline\">\\omega\\times u+v</span>，只剩轴向分量。<span data-tex=\"inline\">h</span> 是螺距参数，单位 m/rad。实际角速度由 <span data-tex=\"inline\">\\omega\\dot q</span> 给出。本杆 <span data-tex=\"inline\">u=0,h=0</span>，所以 <span data-tex=\"inline\">S=(e_z,0)</span>，其中 <span data-tex=\"inline\">e_z</span> 是 z 方向单位向量。</p>\n<p>令 <span data-tex=\"inline\">K=[\\omega]</span>。单位转轴使 <span data-tex=\"inline\">K^3=-K</span>，矩阵指数中高次项可合并为正弦和余弦。沿途平移方向也在转动，故要积分 <span data-tex=\"inline\">R(t)v</span>。</p>\n<p><span data-tex=\"block\">e^{[S]\\theta}=(R,p),\\quad R=I+\\sin\\theta K+(1-\\cos\\theta)K^2,</span></p>\n<p><span data-tex=\"block\">p=\\int_0^\\theta R(t)v\\,dt\n=\\big(\\theta I+(1-\\cos\\theta)K+(\\theta-\\sin\\theta)K^2\\big)v.</span></p>\n<p>纯直移改取 <span data-tex=\"inline\">\\omega=0,\\|v\\|=1</span>，参数 <span data-tex=\"inline\">\\theta</span> 按 m 计，得到 <span data-tex=\"inline\">R=I,p=v\\theta</span>。逆向求对数时先由 <span data-tex=\"inline\">\\cos\\theta=(\\operatorname{tr}R-1)/2</span> 取主角。<span data-tex=\"inline\">0&lt;\\theta&lt;\\pi</span> 时 <span data-tex=\"inline\">K=(R-R^T)/(2\\sin\\theta)</span>，再由上式解 <span data-tex=\"inline\">v</span>。单位旋转走纯平移分支，半圈用 <span data-tex=\"inline\">R+I=2\\omega\\omega^T</span> 的非零列确定轴并选定方向。两个端点都不能直接除以 <span data-tex=\"inline\">\\sin\\theta</span>。</p>\n",
+     "text": "对三维向量 $a$ 定义 $[a]x=a\\times x$，故 $[a]^T=-[a]$，$[a]x=-[x]a$，$R[a]R^T=[Ra]$。角分量排在前面，螺旋轴 $S=(\\omega,v)$ 的矩阵为\n\n$$[a]=\\begin{bmatrix}0&-a_3&a_2\\\\a_3&0&-a_1\\\\-a_2&a_1&0\\end{bmatrix},\\qquad\n[S]=\\begin{bmatrix}[\\omega]&v\\\\0&0\\end{bmatrix}.$$\n\n若旋转轴过点 $u$、单位方向为 $\\omega$，每转 1 rad 沿轴前进 $h$ m，则 $v=-\\omega\\times u+h\\omega$。把轴上点 $u$ 代入 $\\omega\\times u+v$，只剩轴向分量。$h$ 是螺距参数，单位 m/rad。实际角速度由 $\\omega\\dot q$ 给出。本杆 $u=0,h=0$，所以 $S=(e_z,0)$，其中 $e_z$ 是 z 方向单位向量。\n\n令 $K=[\\omega]$。单位转轴使 $K^3=-K$，矩阵指数中高次项可合并为正弦和余弦。沿途平移方向也在转动，故要积分 $R(t)v$。\n\n$$e^{[S]\\theta}=(R,p),\\quad R=I+\\sin\\theta K+(1-\\cos\\theta)K^2,$$\n\n$$p=\\int_0^\\theta R(t)v\\,dt\n=\\big(\\theta I+(1-\\cos\\theta)K+(\\theta-\\sin\\theta)K^2\\big)v.$$\n\n纯直移改取 $\\omega=0,\\|v\\|=1$，参数 $\\theta$ 按 m 计，得到 $R=I,p=v\\theta$。逆向求对数时先由 $\\cos\\theta=(\\operatorname{tr}R-1)/2$ 取主角。$0<\\theta<\\pi$ 时 $K=(R-R^T)/(2\\sin\\theta)$，再由上式解 $v$。单位旋转走纯平移分支，半圈用 $R+I=2\\omega\\omega^T$ 的非零列确定轴并选定方向。两个端点都不能直接除以 $\\sin\\theta$。",
+     "answer": null
+    },
+    {
+     "label": "推导 · 同一个运动为什么有两种线速度和同一个功率",
+     "kind": "proof",
+     "anchor": "proof",
+     "html": "<p>设 <span data-tex=\"inline\">V=(\\Omega,v)</span> 表示实际速度旋量，<span data-tex=\"inline\">\\Omega</span> 单位 rad/s，<span data-tex=\"inline\">v</span> 单位 m/s。按前面的方括号规则组装。对 <span data-tex=\"inline\">T</span> 求导，分别从右、左消去当前位姿，得</p>\n<p><span data-tex=\"block\">[V_s]=\\dot TT^{-1}\n=\\begin{bmatrix}\\dot RR^T&amp;\\dot p-\\dot RR^Tp\\\\0&amp;0\\end{bmatrix},\\qquad\n[V_b]=T^{-1}\\dot T\n=\\begin{bmatrix}R^T\\dot R&amp;R^T\\dot p\\\\0&amp;0\\end{bmatrix}.</span></p>\n<p>空间表示的线分量 <span data-tex=\"inline\">v_s=\\dot p-\\Omega_s\\times p</span>。要求某个随体点的速度，须加回 <span data-tex=\"inline\">\\Omega_s\\times x_s</span>。本杆端点 <span data-tex=\"inline\">\\dot p=2e_z\\times(0.4,0,0)^T=(0,0.8,0)^T</span> m/s，恰好 <span data-tex=\"inline\">v_s=0</span>，而 <span data-tex=\"inline\">v_b=R^T\\dot p=(0,0.8,0)^T</span> m/s。若直接拿 <span data-tex=\"inline\">v_s</span> 当作杆端速度，算出的做功会完全丢失。</p>\n<p>从 <span data-tex=\"inline\">[V_s]=T[V_b]T^{-1}</span> 展开，得 <span data-tex=\"inline\">V_s=H V_b</span>。记 <span data-tex=\"inline\">H(T)=\\operatorname{Ad}_T</span>，</p>\n<p><span data-tex=\"block\">H(T)=\\begin{bmatrix}R&amp;0\\\\{[p]}R&amp;R\\end{bmatrix},\\qquad\nH(TU)=H(T)H(U),\\qquad H(T^{-1})=H(T)^{-1}.</span></p>\n<p>力旋量 <span data-tex=\"inline\">F=(\\mu,f)</span> 按力矩 N·m、力 N 排列。任何试探速度下功率都应一致，所以 <span data-tex=\"inline\">F_s^THV_b=F_b^TV_b</span> 对所有 <span data-tex=\"inline\">V_b</span> 成立。这要求</p>\n<p><span data-tex=\"block\">F_b=H^TF_s,\\quad F_s=H^{-T}F_b,\\quad\nf_s=Rf_b,\\quad \\mu_s=R\\mu_b+p\\times Rf_b.</span></p>\n<p>工具中心 <span data-tex=\"inline\">\\mu_b=0</span>，移到轴心则 <span data-tex=\"inline\">\\mu_s=0.4\\times10\\,e_z=4e_z</span> N·m。用工具系算 <span data-tex=\"inline\">10\\times0.8=8</span> W，用世界系算 <span data-tex=\"inline\">4\\times2=8</span> W。这是向外输出的机械功率，尚未算入重力势能和杆的动能变化。若输入来自测量环境对机器人的传感器，先按作用与反作用把整组六维读数换向。</p>\n",
+     "text": "设 $V=(\\Omega,v)$ 表示实际速度旋量，$\\Omega$ 单位 rad/s，$v$ 单位 m/s。按前面的方括号规则组装。对 $T$ 求导，分别从右、左消去当前位姿，得\n\n$$[V_s]=\\dot TT^{-1}\n=\\begin{bmatrix}\\dot RR^T&\\dot p-\\dot RR^Tp\\\\0&0\\end{bmatrix},\\qquad\n[V_b]=T^{-1}\\dot T\n=\\begin{bmatrix}R^T\\dot R&R^T\\dot p\\\\0&0\\end{bmatrix}.$$\n\n空间表示的线分量 $v_s=\\dot p-\\Omega_s\\times p$。要求某个随体点的速度，须加回 $\\Omega_s\\times x_s$。本杆端点 $\\dot p=2e_z\\times(0.4,0,0)^T=(0,0.8,0)^T$ m/s，恰好 $v_s=0$，而 $v_b=R^T\\dot p=(0,0.8,0)^T$ m/s。若直接拿 $v_s$ 当作杆端速度，算出的做功会完全丢失。\n\n从 $[V_s]=T[V_b]T^{-1}$ 展开，得 $V_s=H V_b$。记 $H(T)=\\operatorname{Ad}_T$，\n\n$$H(T)=\\begin{bmatrix}R&0\\\\{[p]}R&R\\end{bmatrix},\\qquad\nH(TU)=H(T)H(U),\\qquad H(T^{-1})=H(T)^{-1}.$$\n\n力旋量 $F=(\\mu,f)$ 按力矩 N·m、力 N 排列。任何试探速度下功率都应一致，所以 $F_s^THV_b=F_b^TV_b$ 对所有 $V_b$ 成立。这要求\n\n$$F_b=H^TF_s,\\quad F_s=H^{-T}F_b,\\quad\nf_s=Rf_b,\\quad \\mu_s=R\\mu_b+p\\times Rf_b.$$\n\n工具中心 $\\mu_b=0$，移到轴心则 $\\mu_s=0.4\\times10\\,e_z=4e_z$ N·m。用工具系算 $10\\times0.8=8$ W，用世界系算 $4\\times2=8$ W。这是向外输出的机械功率，尚未算入重力势能和杆的动能变化。若输入来自测量环境对机器人的传感器，先按作用与反作用把整组六维读数换向。",
+     "answer": null
+    },
+    {
+     "label": "跨越多个关节时怎样选雅可比的每一列",
+     "kind": "read",
+     "anchor": "part4",
+     "html": "<p>把零位工具位姿记为 <span data-tex=\"inline\">M_0</span>，以免与下文的质量矩阵 <span data-tex=\"inline\">M(q)</span> 混淆。第 <span data-tex=\"inline\">i</span> 个关节单独以单位速率运动时，零位的空间轴为 <span data-tex=\"inline\">S_i</span>，体轴为 <span data-tex=\"inline\">B_i=H(M_0^{-1})S_i</span>。令 <span data-tex=\"inline\">E_i=e^{[S_i]q_i},D_i=e^{[B_i]q_i}</span>。由 <span data-tex=\"inline\">E_iM_0=M_0D_i</span> 逐项搬动零位矩阵可得两种正解</p>\n<p><span data-tex=\"block\">T=E_1\\cdots E_nM_0=M_0D_1\\cdots D_n.</span></p>\n<p>若用普通任务坐标 <span data-tex=\"inline\">x=f(q)</span>，则 <span data-tex=\"inline\">\\dot x=(\\partial f/\\partial q)\\dot q</span>。若任务量是速度旋量，则对上式的第 <span data-tex=\"inline\">i</span> 个因子求导。右乘 <span data-tex=\"inline\">T^{-1}</span> 会消去其后各项，左乘 <span data-tex=\"inline\">T^{-1}</span> 会消去其前各项。故 <span data-tex=\"inline\">V_s=J_s\\dot q,V_b=J_b\\dot q</span>，列向量为</p>\n<p><span data-tex=\"block\">J_{si}=H(E_1\\cdots E_{i-1})S_i,\\qquad\nJ_{bi}=H(D_n^{-1}\\cdots D_{i+1}^{-1})B_i.</span></p>\n<p>空乘积为单位阵，所以 <span data-tex=\"inline\">J_{s1}=S_1,J_{bn}=B_n</span>。另有 <span data-tex=\"inline\">J_s=HJ_b</span>。由 <span data-tex=\"inline\">\\tau^T\\dot q=F^TJ\\dot q</span> 得负载对应的关节广义力 <span data-tex=\"inline\">\\tau=J_s^TF_s=J_b^TF_b</span>。本例只有一列，<span data-tex=\"inline\">J_s=(e_z,0)</span>，<span data-tex=\"inline\">J_b=(e_z,0.4e_y)</span>。分别点乘得到 <span data-tex=\"inline\">1\\times4=0.4\\times10=4</span> N·m。两个系即便轴向一致，直接把 <span data-tex=\"inline\">J_s</span> 配 <span data-tex=\"inline\">F_b</span> 仍会误得零。</p>\n",
+     "text": "把零位工具位姿记为 $M_0$，以免与下文的质量矩阵 $M(q)$ 混淆。第 $i$ 个关节单独以单位速率运动时，零位的空间轴为 $S_i$，体轴为 $B_i=H(M_0^{-1})S_i$。令 $E_i=e^{[S_i]q_i},D_i=e^{[B_i]q_i}$。由 $E_iM_0=M_0D_i$ 逐项搬动零位矩阵可得两种正解\n\n$$T=E_1\\cdots E_nM_0=M_0D_1\\cdots D_n.$$\n\n若用普通任务坐标 $x=f(q)$，则 $\\dot x=(\\partial f/\\partial q)\\dot q$。若任务量是速度旋量，则对上式的第 $i$ 个因子求导。右乘 $T^{-1}$ 会消去其后各项，左乘 $T^{-1}$ 会消去其前各项。故 $V_s=J_s\\dot q,V_b=J_b\\dot q$，列向量为\n\n$$J_{si}=H(E_1\\cdots E_{i-1})S_i,\\qquad\nJ_{bi}=H(D_n^{-1}\\cdots D_{i+1}^{-1})B_i.$$\n\n空乘积为单位阵，所以 $J_{s1}=S_1,J_{bn}=B_n$。另有 $J_s=HJ_b$。由 $\\tau^T\\dot q=F^TJ\\dot q$ 得负载对应的关节广义力 $\\tau=J_s^TF_s=J_b^TF_b$。本例只有一列，$J_s=(e_z,0)$，$J_b=(e_z,0.4e_y)$。分别点乘得到 $1\\times4=0.4\\times10=4$ N·m。两个系即便轴向一致，直接把 $J_s$ 配 $F_b$ 仍会误得零。",
+     "answer": null
+    },
+    {
+     "label": "椭球为什么在同一方向一长一短",
+     "kind": "read",
+     "anchor": "part5",
+     "html": "<p>取已按任务单位归一化的满行秩 <span data-tex=\"inline\">J</span>，令 <span data-tex=\"inline\">W=JJ^T</span>。单位关节速率球映出的速度集合边界满足 <span data-tex=\"inline\">V^TW^{-1}V=1</span>，因为生成 <span data-tex=\"inline\">V</span> 的最小范数关节速度是 <span data-tex=\"inline\">J^TW^{-1}V</span>，其长度平方正是左式。关节广义力限于单位球时，利用 <span data-tex=\"inline\">\\tau=J^TF</span> 得力集合边界 <span data-tex=\"inline\">F^TWF=1</span>。</p>\n<p>沿 <span data-tex=\"inline\">W</span> 的某个单位特征向量，设特征值为 <span data-tex=\"inline\">\\lambda&gt;0</span>，代入得到速度半轴 <span data-tex=\"inline\">\\sqrt\\lambda</span>，力半轴 <span data-tex=\"inline\">1/\\sqrt\\lambda</span>。如 <span data-tex=\"inline\">J=\\operatorname{diag}(2,0.5)</span>，速度半轴为 2 和 0.5，力半轴为 0.5 和 2。第二项降到零，速度集合压成线段，第二方向的理想静力不再受这组关节力条件约束。此时 <span data-tex=\"inline\">W^{-1}</span> 不存在，实际承载仍有结构限制。尤其不能拿单杆的六行一列雅可比直接求六维速度椭球。</p>\n",
+     "text": "取已按任务单位归一化的满行秩 $J$，令 $W=JJ^T$。单位关节速率球映出的速度集合边界满足 $V^TW^{-1}V=1$，因为生成 $V$ 的最小范数关节速度是 $J^TW^{-1}V$，其长度平方正是左式。关节广义力限于单位球时，利用 $\\tau=J^TF$ 得力集合边界 $F^TWF=1$。\n\n沿 $W$ 的某个单位特征向量，设特征值为 $\\lambda>0$，代入得到速度半轴 $\\sqrt\\lambda$，力半轴 $1/\\sqrt\\lambda$。如 $J=\\operatorname{diag}(2,0.5)$，速度半轴为 2 和 0.5，力半轴为 0.5 和 2。第二项降到零，速度集合压成线段，第二方向的理想静力不再受这组关节力条件约束。此时 $W^{-1}$ 不存在，实际承载仍有结构限制。尤其不能拿单杆的六行一列雅可比直接求六维速度椭球。",
+     "answer": null
+    },
+    {
+     "label": "逆解中，什么时候能把误差直接乘逆矩阵",
+     "kind": "read",
+     "anchor": "part6",
+     "html": "<p>先把同样的 0.4 m 总长分成两段各 0.2 m，只要求平面位置 <span data-tex=\"inline\">(x,y)=(0.2,0.2)</span> m。余弦定理用到的三角形内角为 <span data-tex=\"inline\">\\pi-|q_2|</span>，故</p>\n<p><span data-tex=\"block\">\\cos q_2=\\frac{x^2+y^2-L_1^2-L_2^2}{2L_1L_2}=0,\\qquad\nq_1=\\operatorname{atan2}(y,x)-\\operatorname{atan2}(L_2\\sin q_2,L_1+L_2\\cos q_2).</span></p>\n<p>两支分别是 <span data-tex=\"inline\">(0^\\circ,90^\\circ)</span> 和 <span data-tex=\"inline\">(90^\\circ,-90^\\circ)</span>。它们的末端朝向 <span data-tex=\"inline\">q_1+q_2</span> 不同。若右端的余弦值明显超出 <span data-tex=\"inline\">[-1,1]</span>，目标不可达。若两等长杆折回原点，两个反正切都失去方向，第一角可自由选取。</p>\n<p>一般开链给定目标位姿 <span data-tex=\"inline\">T_{sd}</span> 时，从初值 <span data-tex=\"inline\">q_k</span> 算出当前工具到目标的相对运动，在当前工具系求误差</p>\n<p><span data-tex=\"block\">e_k=\\big(\\log(T_{sb}(q_k)^{-1}T_{sd})\\big)^\\vee,\\qquad\nq_{k+1}=q_k+J_b(q_k)^\\dagger e_k.</span></p>\n<p>符号 <span data-tex=\"inline\">\\vee</span> 把方括号矩阵还原成六维列向量。这里用的是角位移和螺旋运动的线性部分，单位 rad、m，尚未除以时间。小步近似 <span data-tex=\"inline\">J_b\\Delta q\\approx e_k</span> 才给出更新式。每次更新后重算位姿及误差，角、线两部分范数都达标才能说成功。遇到不可达目标、关节限位或残差不降，应限制步长和迭代数并报告剩余误差。</p>\n<p>对 <span data-tex=\"inline\">a</span> 行 <span data-tex=\"inline\">n</span> 列的雅可比，方阵满秩用普通逆。宽且满行秩时 <span data-tex=\"inline\">J^\\dagger=J^T(JJ^T)^{-1}</span>，满足 <span data-tex=\"inline\">JJ^\\dagger=I_a</span>，从多解中选最小范数。高且满列秩时 <span data-tex=\"inline\">J^\\dagger=(J^TJ)^{-1}J^T</span>，满足 <span data-tex=\"inline\">J^\\dagger J=I_n</span>，得到最小二乘近似。两种范数都依赖单位和权重。接近降秩可用奇异值分解检查小奇异值，显式求逆会放大噪声。上面两杆的位置解不能保证完整位姿也有解。</p>\n",
+     "text": "先把同样的 0.4 m 总长分成两段各 0.2 m，只要求平面位置 $(x,y)=(0.2,0.2)$ m。余弦定理用到的三角形内角为 $\\pi-|q_2|$，故\n\n$$\\cos q_2=\\frac{x^2+y^2-L_1^2-L_2^2}{2L_1L_2}=0,\\qquad\nq_1=\\operatorname{atan2}(y,x)-\\operatorname{atan2}(L_2\\sin q_2,L_1+L_2\\cos q_2).$$\n\n两支分别是 $(0^\\circ,90^\\circ)$ 和 $(90^\\circ,-90^\\circ)$。它们的末端朝向 $q_1+q_2$ 不同。若右端的余弦值明显超出 $[-1,1]$，目标不可达。若两等长杆折回原点，两个反正切都失去方向，第一角可自由选取。\n\n一般开链给定目标位姿 $T_{sd}$ 时，从初值 $q_k$ 算出当前工具到目标的相对运动，在当前工具系求误差\n\n$$e_k=\\big(\\log(T_{sb}(q_k)^{-1}T_{sd})\\big)^\\vee,\\qquad\nq_{k+1}=q_k+J_b(q_k)^\\dagger e_k.$$\n\n符号 $\\vee$ 把方括号矩阵还原成六维列向量。这里用的是角位移和螺旋运动的线性部分，单位 rad、m，尚未除以时间。小步近似 $J_b\\Delta q\\approx e_k$ 才给出更新式。每次更新后重算位姿及误差，角、线两部分范数都达标才能说成功。遇到不可达目标、关节限位或残差不降，应限制步长和迭代数并报告剩余误差。\n\n对 $a$ 行 $n$ 列的雅可比，方阵满秩用普通逆。宽且满行秩时 $J^\\dagger=J^T(JJ^T)^{-1}$，满足 $JJ^\\dagger=I_a$，从多解中选最小范数。高且满列秩时 $J^\\dagger=(J^TJ)^{-1}J^T$，满足 $J^\\dagger J=I_n$，得到最小二乘近似。两种范数都依赖单位和权重。接近降秩可用奇异值分解检查小奇异值，显式求逆会放大噪声。上面两杆的位置解不能保证完整位姿也有解。",
+     "answer": null
+    },
+    {
+     "label": "从质心惯量算到电机的 8.244 牛米",
+     "kind": "read",
+     "anchor": "part7",
+     "html": "<p>回到最初的单根刚杆。设质心系坐标为 <span data-tex=\"inline\">x</span>，质量元 <span data-tex=\"inline\">dm=\\rho(x)\\,dV</span>。绕单位轴 <span data-tex=\"inline\">a</span> 的半径平方为 <span data-tex=\"inline\">\\|x\\|^2-(a^Tx)^2</span>，所以转动惯量可写为 <span data-tex=\"inline\">a^TI_ca</span>，其中</p>\n<p><span data-tex=\"block\">I_c=\\int(\\|x\\|^2I_3-xx^T)\\,dm,\\qquad\nI_d=I_c+m(\\|d\\|^2I_3-dd^T).</span></p>\n<p>例如 <span data-tex=\"inline\">I_{xx}=\\int(y^2+z^2)\\,dm</span>，<span data-tex=\"inline\">I_{xy}=-\\int xy\\,dm</span>。第二式把参考点从质心移到偏置 <span data-tex=\"inline\">d</span> 处，轴向保持平行。展开积分时一阶项因 <span data-tex=\"inline\">\\int x\\,dm=0</span> 消失。细杆质心绕 z 的惯量为 <span data-tex=\"inline\">\\int_{-L/2}^{L/2}x^2(m/L)\\,dx=mL^2/12</span>。移到轴心再加 <span data-tex=\"inline\">m(L/2)^2</span>，得到 <span data-tex=\"inline\">I_O=mL^2/3=0.106666\\ldots</span> kg·m²。</p>\n<p>质心系的六维惯量是 <span data-tex=\"inline\">\\mathcal G_c=\\operatorname{diag}(I_c,mI_3)</span>。若 <span data-tex=\"inline\">V_a=HV_c</span>，由动能 <span data-tex=\"inline\">\\tfrac12V_c^T\\mathcal G_cV_c</span> 不变得 <span data-tex=\"inline\">\\mathcal G_a=H^{-T}\\mathcal G_cH^{-1}</span>。把各杆体速度 <span data-tex=\"inline\">V_i=J_{ib}\\dot q</span> 代入各自质心系的动能再相加，得</p>\n<p><span data-tex=\"block\">K=\\tfrac12\\dot q^TM(q)\\dot q,\\qquad M(q)=\\sum_iJ_{ib}^T\\mathcal G_iJ_{ib}.</span></p>\n<p>单杆有 <span data-tex=\"inline\">K=I_O\\dot q^2/2</span>，以水平为势能零点，<span data-tex=\"inline\">U=mg_0(L/2)\\sin q</span>。写 <span data-tex=\"inline\">\\mathcal L=K-U</span>。拉格朗日方程给出克服惯性与重力所需的力矩，再加向外施力所需的负载项</p>\n<p><span data-tex=\"block\">\\tau=\\frac{d}{dt}\\frac{\\partial\\mathcal L}{\\partial\\dot q}\n-\\frac{\\partial\\mathcal L}{\\partial q}+J^TF_{\\rm tip}\n=I_O\\ddot q+mg_0(L/2)\\cos q+J^TF_{\\rm tip}.</span></p>\n<p>在零位，三项依次为 <span data-tex=\"inline\">0.106666\\ldots\\times3=0.320</span>、<span data-tex=\"inline\">2\\times9.81\\times0.2=3.924</span> 和 4 N·m，总计 <strong>8.244 N·m</strong>。若杆竖直，重力通过轴线，重力项应为零。若工具仍沿世界正 y 施力，那股力的力矩也同时为零。</p>\n",
+     "text": "回到最初的单根刚杆。设质心系坐标为 $x$，质量元 $dm=\\rho(x)\\,dV$。绕单位轴 $a$ 的半径平方为 $\\|x\\|^2-(a^Tx)^2$，所以转动惯量可写为 $a^TI_ca$，其中\n\n$$I_c=\\int(\\|x\\|^2I_3-xx^T)\\,dm,\\qquad\nI_d=I_c+m(\\|d\\|^2I_3-dd^T).$$\n\n例如 $I_{xx}=\\int(y^2+z^2)\\,dm$，$I_{xy}=-\\int xy\\,dm$。第二式把参考点从质心移到偏置 $d$ 处，轴向保持平行。展开积分时一阶项因 $\\int x\\,dm=0$ 消失。细杆质心绕 z 的惯量为 $\\int_{-L/2}^{L/2}x^2(m/L)\\,dx=mL^2/12$。移到轴心再加 $m(L/2)^2$，得到 $I_O=mL^2/3=0.106666\\ldots$ kg·m²。\n\n质心系的六维惯量是 $\\mathcal G_c=\\operatorname{diag}(I_c,mI_3)$。若 $V_a=HV_c$，由动能 $\\tfrac12V_c^T\\mathcal G_cV_c$ 不变得 $\\mathcal G_a=H^{-T}\\mathcal G_cH^{-1}$。把各杆体速度 $V_i=J_{ib}\\dot q$ 代入各自质心系的动能再相加，得\n\n$$K=\\tfrac12\\dot q^TM(q)\\dot q,\\qquad M(q)=\\sum_iJ_{ib}^T\\mathcal G_iJ_{ib}.$$\n\n单杆有 $K=I_O\\dot q^2/2$，以水平为势能零点，$U=mg_0(L/2)\\sin q$。写 $\\mathcal L=K-U$。拉格朗日方程给出克服惯性与重力所需的力矩，再加向外施力所需的负载项\n\n$$\\tau=\\frac{d}{dt}\\frac{\\partial\\mathcal L}{\\partial\\dot q}\n-\\frac{\\partial\\mathcal L}{\\partial q}+J^TF_{\\rm tip}\n=I_O\\ddot q+mg_0(L/2)\\cos q+J^TF_{\\rm tip}.$$\n\n在零位，三项依次为 $0.106666\\ldots\\times3=0.320$、$2\\times9.81\\times0.2=3.924$ 和 4 N·m，总计 **8.244 N·m**。若杆竖直，重力通过轴线，重力项应为零。若工具仍沿世界正 y 施力，那股力的力矩也同时为零。",
+     "answer": null
+    },
+    {
+     "label": "多关节的速度二次项从哪里来",
+     "kind": "read",
+     "anchor": "part8",
+     "html": "<p>单杆绕固定轴的 <span data-tex=\"inline\">M</span> 是常数，但多关节的质量分布随姿态改变。对上式的 <span data-tex=\"inline\">K</span> 求导，动量 <span data-tex=\"inline\">M\\dot q</span> 的时间导数里出现 <span data-tex=\"inline\">\\dot M\\dot q</span>，同时还要减去 <span data-tex=\"inline\">\\partial K/\\partial q</span>。记 <span data-tex=\"inline\">\\partial_i=\\partial/\\partial q_i</span>，对称合并 <span data-tex=\"inline\">\\dot q_j\\dot q_k</span> 的系数得到</p>\n<p><span data-tex=\"block\">\\Gamma_{ijk}=\\tfrac12(\\partial_k M_{ij}+\\partial_j M_{ik}-\\partial_i M_{jk}),\\qquad\nC_{ij}=\\sum_k\\Gamma_{ijk}\\dot q_k,\\qquad c_i=\\sum_{j,k}\\Gamma_{ijk}\\dot q_j\\dot q_k.</span></p>\n<p>因此 <span data-tex=\"inline\">c=C\\dot q</span>，<span data-tex=\"inline\">g=\\partial U/\\partial q</span>，合称 <span data-tex=\"inline\">h=c+g</span>，无摩擦的开链满足 <span data-tex=\"inline\">\\tau=M\\ddot q+h+J^TF_{\\rm tip}</span>。只在同一构型比较时，所有速度一起翻倍使 <span data-tex=\"inline\">c</span> 变为四倍，<span data-tex=\"inline\">g</span> 不变。单杆的 <span data-tex=\"inline\">M</span> 导数全为零，故即使杆端有向心加速度，绕轴也没有相应的速度二次力矩。</p>\n",
+     "text": "单杆绕固定轴的 $M$ 是常数，但多关节的质量分布随姿态改变。对上式的 $K$ 求导，动量 $M\\dot q$ 的时间导数里出现 $\\dot M\\dot q$，同时还要减去 $\\partial K/\\partial q$。记 $\\partial_i=\\partial/\\partial q_i$，对称合并 $\\dot q_j\\dot q_k$ 的系数得到\n\n$$\\Gamma_{ijk}=\\tfrac12(\\partial_k M_{ij}+\\partial_j M_{ik}-\\partial_i M_{jk}),\\qquad\nC_{ij}=\\sum_k\\Gamma_{ijk}\\dot q_k,\\qquad c_i=\\sum_{j,k}\\Gamma_{ijk}\\dot q_j\\dot q_k.$$\n\n因此 $c=C\\dot q$，$g=\\partial U/\\partial q$，合称 $h=c+g$，无摩擦的开链满足 $\\tau=M\\ddot q+h+J^TF_{\\rm tip}$。只在同一构型比较时，所有速度一起翻倍使 $c$ 变为四倍，$g$ 不变。单杆的 $M$ 导数全为零，故即使杆端有向心加速度，绕轴也没有相应的速度二次力矩。",
+     "answer": null
+    },
+    {
+     "label": "用牛顿–欧拉递推独立验算",
+     "kind": "read",
+     "anchor": "part9",
+     "html": "<p>设 <span data-tex=\"inline\">V=(\\Omega,v)</span>。两个速度旋量的李括号可由矩阵交换子 <span data-tex=\"inline\">[V][W]-[W][V]</span> 取回六维向量，即 <span data-tex=\"inline\">\\operatorname{ad}_VW</span>。质心固连系中的刚体合力旋量满足</p>\n<p><span data-tex=\"block\">\\operatorname{ad}_V=\\begin{bmatrix}[\\Omega]&amp;0\\\\{[v]}&amp;[\\Omega]\\end{bmatrix},\\qquad\nF=\\mathcal G\\dot V-\\operatorname{ad}_V^T\\mathcal GV.</span></p>\n<p>计算整条链时，将第 <span data-tex=\"inline\">i</span> 系固定在第 <span data-tex=\"inline\">i</span> 杆质心，<span data-tex=\"inline\">A_i</span> 是该系中的关节轴，<span data-tex=\"inline\">M_{i,i-1}</span> 是零位时把父系坐标变到该系的位姿。固定基座初始化 <span data-tex=\"inline\">V_0=0,\\dot V_0=(0,-\\mathbf g)</span>，其中 <span data-tex=\"inline\">\\mathbf g</span> 是向下的重力加速度向量。这样惯性项已包含抵抗重力的需求。</p>\n<p><strong>从基座到末端。</strong> 令 <span data-tex=\"inline\">T_{i,i-1}=e^{-[A_i]q_i}M_{i,i-1}</span>，<span data-tex=\"inline\">H_i=H(T_{i,i-1})</span>。指数的负号来自这里要把父系表示换到子系。逐杆传入速度与加速度，移动坐标系求导产生括号项</p>\n<p><span data-tex=\"block\">V_i=H_iV_{i-1}+A_i\\dot q_i,\\qquad\n\\dot V_i=H_i\\dot V_{i-1}+\\operatorname{ad}_{V_i}A_i\\dot q_i+A_i\\ddot q_i.</span></p>\n<p><strong>从末端到基座。</strong> 在固定工具系给定 <span data-tex=\"inline\">F_{n+1}=F_{\\rm tip}</span>，以相应的固定变换构成 <span data-tex=\"inline\">H_{n+1}</span>。先把下游需求换回本杆，补上本杆所需的合力，再沿关节轴投影</p>\n<p><span data-tex=\"block\">F_i=H_{i+1}^TF_{i+1}+\\mathcal G_i\\dot V_i-\\operatorname{ad}_{V_i}^T\\mathcal G_iV_i,\\qquad\n\\tau_i=A_i^TF_i.</span></p>\n<p>单杆质心距轴 0.2 m，所需向上分力为 <span data-tex=\"inline\">2(9.81+0.2\\times3)+10=30.82</span> N。关于质心的力矩为 <span data-tex=\"inline\">(2\\times0.4^2/12)\\times3+0.2\\times10=2.08</span> N·m。沿关节轴投影得 <span data-tex=\"inline\">2.08+0.2\\times30.82=8.244</span> N·m。向心分力沿杆，对轴无矩。工具的 10 N 已随递推传入，再加一次 <span data-tex=\"inline\">J^TF_{\\rm tip}</span> 就会多算 4 N·m。</p>\n",
+     "text": "设 $V=(\\Omega,v)$。两个速度旋量的李括号可由矩阵交换子 $[V][W]-[W][V]$ 取回六维向量，即 $\\operatorname{ad}_VW$。质心固连系中的刚体合力旋量满足\n\n$$\\operatorname{ad}_V=\\begin{bmatrix}[\\Omega]&0\\\\{[v]}&[\\Omega]\\end{bmatrix},\\qquad\nF=\\mathcal G\\dot V-\\operatorname{ad}_V^T\\mathcal GV.$$\n\n计算整条链时，将第 $i$ 系固定在第 $i$ 杆质心，$A_i$ 是该系中的关节轴，$M_{i,i-1}$ 是零位时把父系坐标变到该系的位姿。固定基座初始化 $V_0=0,\\dot V_0=(0,-\\mathbf g)$，其中 $\\mathbf g$ 是向下的重力加速度向量。这样惯性项已包含抵抗重力的需求。\n\n**从基座到末端。** 令 $T_{i,i-1}=e^{-[A_i]q_i}M_{i,i-1}$，$H_i=H(T_{i,i-1})$。指数的负号来自这里要把父系表示换到子系。逐杆传入速度与加速度，移动坐标系求导产生括号项\n\n$$V_i=H_iV_{i-1}+A_i\\dot q_i,\\qquad\n\\dot V_i=H_i\\dot V_{i-1}+\\operatorname{ad}_{V_i}A_i\\dot q_i+A_i\\ddot q_i.$$\n\n**从末端到基座。** 在固定工具系给定 $F_{n+1}=F_{\\rm tip}$，以相应的固定变换构成 $H_{n+1}$。先把下游需求换回本杆，补上本杆所需的合力，再沿关节轴投影\n\n$$F_i=H_{i+1}^TF_{i+1}+\\mathcal G_i\\dot V_i-\\operatorname{ad}_{V_i}^T\\mathcal G_iV_i,\\qquad\n\\tau_i=A_i^TF_i.$$\n\n单杆质心距轴 0.2 m，所需向上分力为 $2(9.81+0.2\\times3)+10=30.82$ N。关于质心的力矩为 $(2\\times0.4^2/12)\\times3+0.2\\times10=2.08$ N·m。沿关节轴投影得 $2.08+0.2\\times30.82=8.244$ N·m。向心分力沿杆，对轴无矩。工具的 10 N 已随递推传入，再加一次 $J^TF_{\\rm tip}$ 就会多算 4 N·m。",
+     "answer": null
+    },
+    {
+     "label": "任务惯量和约束投影解决的是两类问题",
+     "kind": "read",
+     "anchor": "part10",
+     "html": "<p>先不计额外工具负载，令等效驱动满足 <span data-tex=\"inline\">\\tau=J^TF</span>，且 <span data-tex=\"inline\">V=J\\dot q</span>。当 <span data-tex=\"inline\">J</span> 是可逆方阵时，<span data-tex=\"inline\">\\dot V=J\\ddot q+\\dot J\\dot q</span> 给 <span data-tex=\"inline\">\\ddot q=J^{-1}(\\dot V-\\dot JJ^{-1}V)</span>。代入 <span data-tex=\"inline\">M\\ddot q+h</span> 再左乘 <span data-tex=\"inline\">J^{-T}</span>，得</p>\n<p><span data-tex=\"block\">F=\\Lambda\\dot V+\\eta,\\qquad\n\\Lambda=J^{-T}MJ^{-1},\\qquad\n\\eta=J^{-T}h(q,J^{-1}V)-\\Lambda\\dot JJ^{-1}V.</span></p>\n<p>例如单杆只取弧长任务，<span data-tex=\"inline\">J=L</span>，等效质量为 <span data-tex=\"inline\">I_O/L^2=2/3</span> kg，切向加速度为 <span data-tex=\"inline\">0.4\\times3=1.2</span> m/s²。惯性力为 0.8 N，乘臂长又回到 0.320 N·m。若冗余且任务满行秩，考察任务力引起的加速度增量可得 <span data-tex=\"inline\">\\delta\\dot V=JM^{-1}J^T\\delta F</span>，对应惯量为 <span data-tex=\"inline\">(JM^{-1}J^T)^{-1}</span>，还需另行处理内部运动。</p>\n<p>再看 <span data-tex=\"inline\">k</span> 条独立约束 <span data-tex=\"inline\">A\\dot q=0</span>。若 <span data-tex=\"inline\">M</span> 正定，消除 <span data-tex=\"inline\">\\tau=M\\ddot q+h+A^T\\lambda</span> 中的未知约束力，可取</p>\n<p><span data-tex=\"block\">P=I-A^T(AM^{-1}A^T)^{-1}AM^{-1},\\qquad P_v=M^{-1}PM.</span></p>\n<p>直接相乘可查 <span data-tex=\"inline\">PA^T=0,AP_v=0</span>。于是 <span data-tex=\"inline\">P\\tau=P(M\\ddot q+h)</span>，等价地 <span data-tex=\"inline\">P_v\\ddot q=P_vM^{-1}(\\tau-h)</span>。前者处理广义力，后者处理加速度，两者一般不同。</p>\n<p>取两直线轴质量为 2 和 1 kg，<span data-tex=\"inline\">A=(1,-1)</span> 要求同速，驱动力为 <span data-tex=\"inline\">(3,0)^T</span> N，<span data-tex=\"inline\">h=0</span>。有 <span data-tex=\"inline\">AM^{-1}A^T=1.5</span> kg⁻¹，<span data-tex=\"inline\">P\\tau=(2,1)^T</span> N。两轴加速度都是 1 m/s²，相当于 3 N 推 3 kg。若轨道弯曲使 <span data-tex=\"inline\">A</span> 改变，还须满足 <span data-tex=\"inline\">A\\ddot q=-\\dot A\\dot q</span>。只保留投影会漏掉沿圆周运动必需的法向加速度。</p>\n",
+     "text": "先不计额外工具负载，令等效驱动满足 $\\tau=J^TF$，且 $V=J\\dot q$。当 $J$ 是可逆方阵时，$\\dot V=J\\ddot q+\\dot J\\dot q$ 给 $\\ddot q=J^{-1}(\\dot V-\\dot JJ^{-1}V)$。代入 $M\\ddot q+h$ 再左乘 $J^{-T}$，得\n\n$$F=\\Lambda\\dot V+\\eta,\\qquad\n\\Lambda=J^{-T}MJ^{-1},\\qquad\n\\eta=J^{-T}h(q,J^{-1}V)-\\Lambda\\dot JJ^{-1}V.$$\n\n例如单杆只取弧长任务，$J=L$，等效质量为 $I_O/L^2=2/3$ kg，切向加速度为 $0.4\\times3=1.2$ m/s²。惯性力为 0.8 N，乘臂长又回到 0.320 N·m。若冗余且任务满行秩，考察任务力引起的加速度增量可得 $\\delta\\dot V=JM^{-1}J^T\\delta F$，对应惯量为 $(JM^{-1}J^T)^{-1}$，还需另行处理内部运动。\n\n再看 $k$ 条独立约束 $A\\dot q=0$。若 $M$ 正定，消除 $\\tau=M\\ddot q+h+A^T\\lambda$ 中的未知约束力，可取\n\n$$P=I-A^T(AM^{-1}A^T)^{-1}AM^{-1},\\qquad P_v=M^{-1}PM.$$\n\n直接相乘可查 $PA^T=0,AP_v=0$。于是 $P\\tau=P(M\\ddot q+h)$，等价地 $P_v\\ddot q=P_vM^{-1}(\\tau-h)$。前者处理广义力，后者处理加速度，两者一般不同。\n\n取两直线轴质量为 2 和 1 kg，$A=(1,-1)$ 要求同速，驱动力为 $(3,0)^T$ N，$h=0$。有 $AM^{-1}A^T=1.5$ kg⁻¹，$P\\tau=(2,1)^T$ N。两轴加速度都是 1 m/s²，相当于 3 N 推 3 kg。若轨道弯曲使 $A$ 改变，还须满足 $A\\ddot q=-\\dot A\\dot q$。只保留投影会漏掉沿圆周运动必需的法向加速度。",
+     "answer": null
+    },
+    {
+     "label": "同一条路径改用不同时间，哪些力矩会变",
+     "kind": "read",
+     "anchor": "part11",
+     "html": "<p>用无量纲进度 <span data-tex=\"inline\">s\\in[0,1]</span>。关节直线 <span data-tex=\"inline\">q(s)=q_0+s(q_1-q_0)</span> 让各关节走完相同比例。末端若要求沿固定螺旋轴，则直接在位姿空间插值</p>\n<p><span data-tex=\"block\">T(s)=T_0\\exp\\big(s\\log(T_0^{-1}T_1)\\big).</span></p>\n<p>代 <span data-tex=\"inline\">s=0</span> 得 <span data-tex=\"inline\">T_0</span>，代 <span data-tex=\"inline\">s=1</span> 得 <span data-tex=\"inline\">T_0T_0^{-1}T_1=T_1</span>。相对旋转恰为半圈时要约定分支。沿途是否都有连续且满足限位的逆解，仍要单独判断。</p>\n<p>路径对 <span data-tex=\"inline\">s</span> 的导数用撇号，时间导数用点。链式法则给出</p>\n<p><span data-tex=\"block\">\\dot q=q'\\dot s,\\qquad\n\\ddot q=q'\\ddot s+q''\\dot s^2.</span></p>\n<p>由于 <span data-tex=\"inline\">c(q,\\dot q)</span> 关于速度是二次齐次的，忽略摩擦和末端负载后，可把各关节力矩分成三组</p>\n<p><span data-tex=\"block\">\\tau=\\underbrace{Mq'}_{m(s)}\\ddot s+\n\\underbrace{\\big(Mq''+c(q,q')\\big)}_{c(s)}\\dot s^2+g(q(s)).</span></p>\n<p>这三个系数都是关节向量。曲率 <span data-tex=\"inline\">q''</span> 和前面由质量矩阵导出的速度二次项都会进入 <span data-tex=\"inline\">\\dot s^2</span> 的系数。本杆若按 <span data-tex=\"inline\">q(s)=\\pi s/2</span> 走四分之一圈，<span data-tex=\"inline\">q''=0</span> 且 <span data-tex=\"inline\">c=0</span>。在起点令 <span data-tex=\"inline\">\\ddot s=6/\\pi</span> s⁻²，仍有 <span data-tex=\"inline\">\\ddot q=3</span> rad/s²。去掉向外顶的 10 N 后，所需力矩变为 <span data-tex=\"inline\">0.320+3.924=4.244</span> N·m。</p>\n",
+     "text": "用无量纲进度 $s\\in[0,1]$。关节直线 $q(s)=q_0+s(q_1-q_0)$ 让各关节走完相同比例。末端若要求沿固定螺旋轴，则直接在位姿空间插值\n\n$$T(s)=T_0\\exp\\big(s\\log(T_0^{-1}T_1)\\big).$$\n\n代 $s=0$ 得 $T_0$，代 $s=1$ 得 $T_0T_0^{-1}T_1=T_1$。相对旋转恰为半圈时要约定分支。沿途是否都有连续且满足限位的逆解，仍要单独判断。\n\n路径对 $s$ 的导数用撇号，时间导数用点。链式法则给出\n\n$$\\dot q=q'\\dot s,\\qquad\n\\ddot q=q'\\ddot s+q''\\dot s^2.$$\n\n由于 $c(q,\\dot q)$ 关于速度是二次齐次的，忽略摩擦和末端负载后，可把各关节力矩分成三组\n\n$$\\tau=\\underbrace{Mq'}_{m(s)}\\ddot s+\n\\underbrace{\\big(Mq''+c(q,q')\\big)}_{c(s)}\\dot s^2+g(q(s)).$$\n\n这三个系数都是关节向量。曲率 $q''$ 和前面由质量矩阵导出的速度二次项都会进入 $\\dot s^2$ 的系数。本杆若按 $q(s)=\\pi s/2$ 走四分之一圈，$q''=0$ 且 $c=0$。在起点令 $\\ddot s=6/\\pi$ s⁻²，仍有 $\\ddot q=3$ rad/s²。去掉向外顶的 10 N 后，所需力矩变为 $0.320+3.924=4.244$ N·m。",
+     "answer": null
+    },
+    {
+     "label": "没有横移速度，车为什么仍能向侧面挪",
+     "kind": "read",
+     "anchor": "part12",
+     "html": "<p>用车的朝向与位置 <span data-tex=\"inline\">q=(\\phi,x,y)</span> 表示状态。直走与原地转向对应向量场 <span data-tex=\"inline\">g_1=(0,\\cos\\phi,\\sin\\phi)^T</span>、<span data-tex=\"inline\">g_2=(1,0,0)^T</span>。车头朝正 x 时，两者的 y 分量都为零。沿不同顺序执行动作却会改变下一步的车头方向。取书中向量场李括号顺序</p>\n<p><span data-tex=\"block\">[g_1,g_2]=Dg_2\\,g_1-Dg_1\\,g_2=(0,\\sin\\phi,-\\cos\\phi)^T.</span></p>\n<p>这里 <span data-tex=\"inline\">D</span> 是对状态的导数。<span data-tex=\"inline\">g_2</span> 恒定，所以第一项为零，第二项只需对 <span data-tex=\"inline\">g_1</span> 的朝向变量求导。初始朝向为零，结果指向负 y。实际先前进 <span data-tex=\"inline\">d=0.1</span> m，左转 <span data-tex=\"inline\">\\alpha=0.1</span> rad，倒退同样距离再转回原朝向。净位移为</p>\n<p><span data-tex=\"block\">\\Delta x=d(1-\\cos\\alpha)\\approx0.000500\\ {\\rm m},\\qquad\n\\Delta y=-d\\sin\\alpha\\approx-0.009983\\ {\\rm m}.</span></p>\n<p>主要横移量约为 <span data-tex=\"inline\">-d\\alpha</span>，与括号方向一致。每一瞬间都未侧滑，因此不能单凭一条侧向速度约束就把平面构型变量从三个减成两个。</p>\n",
+     "text": "用车的朝向与位置 $q=(\\phi,x,y)$ 表示状态。直走与原地转向对应向量场 $g_1=(0,\\cos\\phi,\\sin\\phi)^T$、$g_2=(1,0,0)^T$。车头朝正 x 时，两者的 y 分量都为零。沿不同顺序执行动作却会改变下一步的车头方向。取书中向量场李括号顺序\n\n$$[g_1,g_2]=Dg_2\\,g_1-Dg_1\\,g_2=(0,\\sin\\phi,-\\cos\\phi)^T.$$\n\n这里 $D$ 是对状态的导数。$g_2$ 恒定，所以第一项为零，第二项只需对 $g_1$ 的朝向变量求导。初始朝向为零，结果指向负 y。实际先前进 $d=0.1$ m，左转 $\\alpha=0.1$ rad，倒退同样距离再转回原朝向。净位移为\n\n$$\\Delta x=d(1-\\cos\\alpha)\\approx0.000500\\ {\\rm m},\\qquad\n\\Delta y=-d\\sin\\alpha\\approx-0.009983\\ {\\rm m}.$$\n\n主要横移量约为 $-d\\alpha$，与括号方向一致。每一瞬间都未侧滑，因此不能单凭一条侧向速度约束就把平面构型变量从三个减成两个。",
+     "answer": null
+    },
+    {
+     "label": "自检 · 让功率表给电机验账",
+     "kind": "quiz",
+     "anchor": "quiz",
+     "html": "<p>回到向上顶 10 N 的水平杆。电机瞬时功率与向外做功的 8 W 相差多少？若只把角速度改成 <span data-tex=\"inline\">-2</span> rad/s，保持角加速度、构型与工具施力不变，电机力矩是否也反号？</p>\n",
+     "text": "回到向上顶 10 N 的水平杆。电机瞬时功率与向外做功的 8 W 相差多少？若只把角速度改成 $-2$ rad/s，保持角加速度、构型与工具施力不变，电机力矩是否也反号？\n",
+     "answer": "<p>电机功率为 <span data-tex=\"inline\">8.244\\times2=16.488</span> W。动能增长率是 <span data-tex=\"inline\">I_O\\dot q\\ddot q=0.640</span> W，势能增长率是 <span data-tex=\"inline\">mg_0(L/2)\\cos q\\,\\dot q=7.848</span> W。二者合计 8.488 W，正好等于电机功率减去工具输出的 8 W。反转瞬时速度后，单杆质量矩阵仍为常数，重力、惯性与外载力矩均不变，电机仍出正 8.244 N·m。功率却变成 <span data-tex=\"inline\">-16.488</span> W，此时理想电机在吸收机械能。</p>\n"
+    },
+    {
+     "label": "原书定位",
+     "kind": "source",
+     "anchor": "source",
+     "html": "<p>附录 A 起于书 567 / PDF 587。本附录选录第 2、3、4、5、6、8、9、13 章的常用公式。下表按问题列出论据页，页码取本地版本。</p>\n<table>\n<thead>\n<tr>\n<th>要查的问题</th>\n<th>书页</th>\n<th>PDF 页</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>自由度、独立约束与速度方程</td>\n<td>567</td>\n<td>587</td>\n</tr>\n<tr>\n<td>位姿、左右乘、螺旋轴、指数与伴随</td>\n<td>568–569</td>\n<td>588–589</td>\n</tr>\n<tr>\n<td>指数积、雅可比、虚功和两类椭球</td>\n<td>569–570</td>\n<td>589–590</td>\n</tr>\n<tr>\n<td>余弦定理、数值逆解与伪逆</td>\n<td>571</td>\n<td>591</td>\n</tr>\n<tr>\n<td>拉格朗日方程、重力、速度项及惯量</td>\n<td>571–572</td>\n<td>591–592</td>\n</tr>\n<tr>\n<td>旋量括号、刚体动力学及递推</td>\n<td>573</td>\n<td>593</td>\n</tr>\n<tr>\n<td>逐杆合成质量矩阵、任务惯量与投影</td>\n<td>574</td>\n<td>594</td>\n</tr>\n<tr>\n<td>关节路径、螺旋插值、沿路径动力学与向量场括号</td>\n<td>575</td>\n<td>595</td>\n</tr>\n</tbody></table>\n<p>水平杆、双杆、椭球、两轴和轮车均为本站自编算例。功率核对、对数端点、冗余任务惯量、约束求导及路径系数展开属于本站推导或补充。原书在附录中将两类对数的完整算法指回 §3.2.3.3 和 §3.3.3.2。</p>\n",
+     "text": "附录 A 起于书 567 / PDF 587。本附录选录第 2、3、4、5、6、8、9、13 章的常用公式。下表按问题列出论据页，页码取本地版本。\n\n| 要查的问题 | 书页 | PDF 页 |\n|---|---|---|\n| 自由度、独立约束与速度方程 | 567 | 587 |\n| 位姿、左右乘、螺旋轴、指数与伴随 | 568–569 | 588–589 |\n| 指数积、雅可比、虚功和两类椭球 | 569–570 | 589–590 |\n| 余弦定理、数值逆解与伪逆 | 571 | 591 |\n| 拉格朗日方程、重力、速度项及惯量 | 571–572 | 591–592 |\n| 旋量括号、刚体动力学及递推 | 573 | 593 |\n| 逐杆合成质量矩阵、任务惯量与投影 | 574 | 594 |\n| 关节路径、螺旋插值、沿路径动力学与向量场括号 | 575 | 595 |\n\n水平杆、双杆、椭球、两轴和轮车均为本站自编算例。功率核对、对数端点、冗余任务惯量、约束求导及路径系数展开属于本站推导或补充。原书在附录中将两类对数的完整算法指回 §3.2.3.3 和 §3.3.3.2。",
+     "answer": null
+    }
+   ]
+  },
+  "B": {
+   "id": "B",
+   "links": [
+    [
+     "3.2.1",
+     "旋转矩阵要保持长度与手性"
+    ],
+    [
+     "3.2.3",
+     "从转轴和角度重建旋转"
+    ]
+   ],
+   "k": "B",
+   "title": "同一个姿态，怎样确认各套参数说的是同一件事",
+   "question": "把“绕 z 轴正转 90°”分别写成矩阵、三个角、四元数和三个半角参数，怎样用一根箭头查出符号有没有反？",
+   "intro": "<p>先约定列向量、右手正转，以及矩阵把工具系坐标换到世界系。让一根原本沿工具正 x 方向的箭头随工具转动，最后它应朝世界正 y。若有一套参数把箭头送到负 y，先查变换方向、叉乘符号和角度单位。只做一次参数的正反转换，可能让两处相反的约定彼此抵消。</p>\n",
+   "plain": "先约定列向量、右手正转，以及矩阵把工具系坐标换到世界系。让一根原本沿工具正 x 方向的箭头随工具转动，最后它应朝世界正 y。若有一套参数把箭头送到负 y，先查变换方向、叉乘符号和角度单位。只做一次参数的正反转换，可能让两处相反的约定彼此抵消。\n",
+   "parts": [
+    {
+     "label": "预备 · 姿态矩阵的三列各表示什么",
+     "kind": "basic",
+     "anchor": "basic",
+     "html": "<p>设工具系 <span data-tex=\"inline\">\\{b\\}</span> 初始与世界系 <span data-tex=\"inline\">\\{s\\}</span> 重合。<span data-tex=\"inline\">R=R_{sb}</span> 的三列分别是工具 x、y、z 三根单位轴在世界中的坐标。若一根随工具固定的向量在工具系写成 <span data-tex=\"inline\">u_b</span>，在世界系便是 <span data-tex=\"inline\">u_s=Ru_b</span>。若已知世界向量，要读它在工具系的分量，应使用 <span data-tex=\"inline\">R^T</span>。</p>\n<p>真正的三维旋转应满足 <span data-tex=\"inline\">R^TR=I</span> 和 <span data-tex=\"inline\">\\det R=1</span>。前者保证长度和夹角，后者排除镜像反射。角度放进三角函数时按 rad 计，例如 <span data-tex=\"inline\">90^\\circ=\\pi/2</span>。参数本身不携带位置，若要变换一个点还须加上工具原点的位置。</p>\n",
+     "text": "设工具系 $\\{b\\}$ 初始与世界系 $\\{s\\}$ 重合。$R=R_{sb}$ 的三列分别是工具 x、y、z 三根单位轴在世界中的坐标。若一根随工具固定的向量在工具系写成 $u_b$，在世界系便是 $u_s=Ru_b$。若已知世界向量，要读它在工具系的分量，应使用 $R^T$。\n\n真正的三维旋转应满足 $R^TR=I$ 和 $\\det R=1$。前者保证长度和夹角，后者排除镜像反射。角度放进三角函数时按 rad 计，例如 $90^\\circ=\\pi/2$。参数本身不携带位置，若要变换一个点还须加上工具原点的位置。",
+     "answer": null
+    },
+    {
+     "label": "推导 · 从基向量写出三个基本旋转",
+     "kind": "proof",
+     "anchor": "proof",
+     "html": "<p>令 <span data-tex=\"inline\">c=\\cos\\theta,s=\\sin\\theta</span>。绕 z 轴正转时，x 轴变成 <span data-tex=\"inline\">(c,s,0)^T</span>，y 轴变成 <span data-tex=\"inline\">(-s,c,0)^T</span>，z 轴保持不变。将三个结果排成列，再按右手次序循环换轴，得到</p>\n<p><span data-tex=\"block\">R_z(\\theta)=\\begin{bmatrix}c&amp;-s&amp;0\\\\s&amp;c&amp;0\\\\0&amp;0&amp;1\\end{bmatrix},\\qquad\nR_x(\\theta)=\\begin{bmatrix}1&amp;0&amp;0\\\\0&amp;c&amp;-s\\\\0&amp;s&amp;c\\end{bmatrix},</span></p>\n<p><span data-tex=\"block\">R_y(\\theta)=\\begin{bmatrix}c&amp;0&amp;s\\\\0&amp;1&amp;0\\\\-s&amp;0&amp;c\\end{bmatrix}.</span></p>\n<p>每个矩阵都有一根固定轴。正转 90° 时可以记住 <span data-tex=\"inline\">R_x e_y=e_z</span>、<span data-tex=\"inline\">R_y e_z=e_x</span>、<span data-tex=\"inline\">R_z e_x=e_y</span>。特别要留意绕 y 正转时 <span data-tex=\"inline\">e_x</span> 去往 <span data-tex=\"inline\">-e_z</span>，要用正确的一对轴做循环检验。</p>\n",
+     "text": "令 $c=\\cos\\theta,s=\\sin\\theta$。绕 z 轴正转时，x 轴变成 $(c,s,0)^T$，y 轴变成 $(-s,c,0)^T$，z 轴保持不变。将三个结果排成列，再按右手次序循环换轴，得到\n\n$$R_z(\\theta)=\\begin{bmatrix}c&-s&0\\\\s&c&0\\\\0&0&1\\end{bmatrix},\\qquad\nR_x(\\theta)=\\begin{bmatrix}1&0&0\\\\0&c&-s\\\\0&s&c\\end{bmatrix},$$\n\n$$R_y(\\theta)=\\begin{bmatrix}c&0&s\\\\0&1&0\\\\-s&0&c\\end{bmatrix}.$$\n\n每个矩阵都有一根固定轴。正转 90° 时可以记住 $R_x e_y=e_z$、$R_y e_z=e_x$、$R_z e_x=e_y$。特别要留意绕 y 正转时 $e_x$ 去往 $-e_z$，要用正确的一对轴做循环检验。",
+     "answer": null
+    },
+    {
+     "label": "用一支偏心探针贯穿附录",
+     "kind": "read",
+     "anchor": "part2",
+     "html": "<p>探针长 0.20 m，沿工具正 x 安装。只绕世界 z 轴正转 90°，探针方向向量变为 <span data-tex=\"inline\">(0,0.20,0)^T</span> m。下表都应得到同一结果。</p>\n<table>\n<thead>\n<tr>\n<th>表示</th>\n<th>本例的值</th>\n<th>先查哪条约定</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>体轴 ZYX</td>\n<td><span data-tex=\"inline\">(90^\\circ,0,0)</span></td>\n<td>每次轴随工具转动</td>\n</tr>\n<tr>\n<td>固定轴 XYZ 滚俯偏</td>\n<td><span data-tex=\"inline\">(0,0,90^\\circ)</span></td>\n<td>数组按滚转、俯仰、偏航排列</td>\n</tr>\n<tr>\n<td>标量在前的单位四元数</td>\n<td><span data-tex=\"inline\">(\\sqrt2/2,0,0,\\sqrt2/2)</span></td>\n<td>使用半角，整体变号等价</td>\n</tr>\n<tr>\n<td>Cayley–Rodrigues 参数</td>\n<td><span data-tex=\"inline\">(0,0,1)^T</span></td>\n<td>用正半角正切，半圈无有限值</td>\n</tr>\n</tbody></table>\n<p>一根箭头只能检验部分信息。绕探针自身转动并不改变探针方向。若要确认完整姿态，还要检验另一根非平行轴，或直接比较回代所得的三个矩阵列。</p>\n",
+     "text": "探针长 0.20 m，沿工具正 x 安装。只绕世界 z 轴正转 90°，探针方向向量变为 $(0,0.20,0)^T$ m。下表都应得到同一结果。\n\n| 表示 | 本例的值 | 先查哪条约定 |\n|---|---|---|\n| 体轴 ZYX | $(90^\\circ,0,0)$ | 每次轴随工具转动 |\n| 固定轴 XYZ 滚俯偏 | $(0,0,90^\\circ)$ | 数组按滚转、俯仰、偏航排列 |\n| 标量在前的单位四元数 | $(\\sqrt2/2,0,0,\\sqrt2/2)$ | 使用半角，整体变号等价 |\n| Cayley–Rodrigues 参数 | $(0,0,1)^T$ | 用正半角正切，半圈无有限值 |\n\n一根箭头只能检验部分信息。绕探针自身转动并不改变探针方向。若要确认完整姿态，还要检验另一根非平行轴，或直接比较回代所得的三个矩阵列。",
+     "answer": null
+    },
+    {
+     "label": "自检 · 两种相反的读数",
+     "kind": "quiz",
+     "anchor": "quiz",
+     "html": "<p>工具已绕世界 z 正转 90°。固定在世界正 x 的 0.20 m 向量，在工具系中朝哪？这和探针朝世界正 y 矛盾吗？</p>\n",
+     "text": "工具已绕世界 z 正转 90°。固定在世界正 x 的 0.20 m 向量，在工具系中朝哪？这和探针朝世界正 y 矛盾吗？\n",
+     "answer": "<p>用 <span data-tex=\"inline\">R_z(\\pi/2)^T(0.20,0,0)^T=(0,-0.20,0)^T</span> m。这里向量固定在世界中，读数随观察坐标系转动。前面的探针随工具一起转动，用的是相反方向的坐标变换，两者相容。</p>\n"
+    },
+    {
+     "label": "原书定位",
+     "kind": "source",
+     "anchor": "source",
+     "html": "<p>附录 B 起于书 577 / PDF 597。三根基本轴的旋转矩阵及体轴次序见该页。固定轴、四元数、半角正切参数分别见书 582–586 / PDF 602–606，式 B.8–B.32。探针和四种表示对照为本站自编，半角正负号在 §B.4 单独复核。</p>\n",
+     "text": "附录 B 起于书 577 / PDF 597。三根基本轴的旋转矩阵及体轴次序见该页。固定轴、四元数、半角正切参数分别见书 582–586 / PDF 602–606，式 B.8–B.32。探针和四种表示对照为本站自编，半角正负号在 §B.4 单独复核。",
+     "answer": null
+    }
+   ]
+  },
+  "B.1": {
+   "id": "B.1",
+   "links": [
+    [
+     "B",
+     "确定表示间怎样比较"
+    ],
+    [
+     "3.2.1",
+     "理解左乘与右乘"
+    ]
+   ],
+   "fig": "zyxChart",
+   "k": "B",
+   "title": "ZYX 欧拉角为什么常有两组答案",
+   "question": "把工具按体轴依次转 30°、120°、10°，角度读取程序却给出 −150°、60°、−170°。是它算错了哪一个角？",
+   "intro": "<p>两组角可以对应完全相同的姿态。中间角从 120° 换到 60° 时，正弦不变，余弦变号。把首角和尾角也各改半圈，矩阵中原本会变号的各项便能重新吻合。决定采用哪一组，要看角度范围、关节限位和上一帧的姿态。</p>\n",
+   "plain": "两组角可以对应完全相同的姿态。中间角从 120° 换到 60° 时，正弦不变，余弦变号。把首角和尾角也各改半圈，矩阵中原本会变号的各项便能重新吻合。决定采用哪一组，要看角度范围、关节限位和上一帧的姿态。\n",
+   "parts": [
+    {
+     "label": "预备 · 第二次旋转的轴已经动过",
+     "kind": "basic",
+     "anchor": "basic",
+     "html": "<p>像图 B.1 那样在一本书的角上标记工具系，初始与世界系重合。先绕书本当前 z 轴旋转 <span data-tex=\"inline\">\\alpha</span>，再绕已经跟着转过的 y 轴旋转 <span data-tex=\"inline\">\\beta</span>，最后绕更新后的 x 轴旋转 <span data-tex=\"inline\">\\gamma</span>。每次增量以当前工具系表达，接在现有矩阵右侧，所以</p>\n<p><span data-tex=\"block\">R=R_z(\\alpha)R_y(\\beta)R_x(\\gamma).</span></p>\n<p>这里 ZYX 指三次绕体轴操作的先后次序。角度展示用度，计算时转成 rad。用 <span data-tex=\"inline\">c_\\alpha,s_\\alpha</span> 简写余弦和正弦，另外两个角同理。</p>\n",
+     "text": "像图 B.1 那样在一本书的角上标记工具系，初始与世界系重合。先绕书本当前 z 轴旋转 $\\alpha$，再绕已经跟着转过的 y 轴旋转 $\\beta$，最后绕更新后的 x 轴旋转 $\\gamma$。每次增量以当前工具系表达，接在现有矩阵右侧，所以\n\n$$R=R_z(\\alpha)R_y(\\beta)R_x(\\gamma).$$\n\n这里 ZYX 指三次绕体轴操作的先后次序。角度展示用度，计算时转成 rad。用 $c_\\alpha,s_\\alpha$ 简写余弦和正弦，另外两个角同理。",
+     "answer": null
+    },
+    {
+     "label": "推导 · 只用第一列和第三行就能找到分支",
+     "kind": "proof",
+     "anchor": "proof",
+     "html": "<p>先看工具 x 轴。最后一次是绕它自身转动，对它没有影响。由 <span data-tex=\"inline\">R_y(\\beta)e_x=(c_\\beta,0,-s_\\beta)^T</span> 再左乘 <span data-tex=\"inline\">R_z(\\alpha)</span>，得到第一列。再看第三行，绕 z 的旋转不改 z 分量，所以只需取 <span data-tex=\"inline\">R_yR_x</span> 的第三行。</p>\n<p><span data-tex=\"block\">R_{\\cdot1}=\\begin{bmatrix}c_\\alpha c_\\beta\\\\s_\\alpha c_\\beta\\\\-s_\\beta\\end{bmatrix},\\qquad\nR_{3\\cdot}=\\begin{bmatrix}-s_\\beta&amp;c_\\beta s_\\gamma&amp;c_\\beta c_\\gamma\\end{bmatrix}.</span></p>\n<p>记 <span data-tex=\"inline\">r_{ij}</span> 为矩阵第 <span data-tex=\"inline\">i</span> 行第 <span data-tex=\"inline\">j</span> 列。第一列前两项平方相加得到 <span data-tex=\"inline\">h^2=r_{11}^2+r_{21}^2=c_\\beta^2</span>。若 <span data-tex=\"inline\">h&gt;0</span>，只从这两个数还看不出 <span data-tex=\"inline\">c_\\beta</span> 的正负。取正号时</p>\n<p><span data-tex=\"block\">\\beta=\\operatorname{atan2}(-r_{31},h),\\quad\n\\alpha=\\operatorname{atan2}(r_{21},r_{11}),\\quad\n\\gamma=\\operatorname{atan2}(r_{32},r_{33}).</span></p>\n<p>其中 <span data-tex=\"inline\">\\operatorname{atan2}(y,x)</span> 同时使用两个分量的符号来恢复象限。取负号时，可从主值解改为 <span data-tex=\"inline\">(\\alpha+\\pi,\\pi-\\beta,\\gamma+\\pi)</span>，再按要求增减整圈。若用 <span data-tex=\"inline\">-h</span> 求了另一支中间角，却还用正号分支的首尾角，就会重建出错误姿态。</p>\n",
+     "text": "先看工具 x 轴。最后一次是绕它自身转动，对它没有影响。由 $R_y(\\beta)e_x=(c_\\beta,0,-s_\\beta)^T$ 再左乘 $R_z(\\alpha)$，得到第一列。再看第三行，绕 z 的旋转不改 z 分量，所以只需取 $R_yR_x$ 的第三行。\n\n$$R_{\\cdot1}=\\begin{bmatrix}c_\\alpha c_\\beta\\\\s_\\alpha c_\\beta\\\\-s_\\beta\\end{bmatrix},\\qquad\nR_{3\\cdot}=\\begin{bmatrix}-s_\\beta&c_\\beta s_\\gamma&c_\\beta c_\\gamma\\end{bmatrix}.$$\n\n记 $r_{ij}$ 为矩阵第 $i$ 行第 $j$ 列。第一列前两项平方相加得到 $h^2=r_{11}^2+r_{21}^2=c_\\beta^2$。若 $h>0$，只从这两个数还看不出 $c_\\beta$ 的正负。取正号时\n\n$$\\beta=\\operatorname{atan2}(-r_{31},h),\\quad\n\\alpha=\\operatorname{atan2}(r_{21},r_{11}),\\quad\n\\gamma=\\operatorname{atan2}(r_{32},r_{33}).$$\n\n其中 $\\operatorname{atan2}(y,x)$ 同时使用两个分量的符号来恢复象限。取负号时，可从主值解改为 $(\\alpha+\\pi,\\pi-\\beta,\\gamma+\\pi)$，再按要求增减整圈。若用 $-h$ 求了另一支中间角，却还用正号分支的首尾角，就会重建出错误姿态。",
+     "answer": null
+    },
+    {
+     "label": "用具体数字检查每个象限",
+     "kind": "read",
+     "anchor": "part2",
+     "html": "<p>对 <span data-tex=\"inline\">(30^\\circ,120^\\circ,10^\\circ)</span>，有 <span data-tex=\"inline\">c_\\beta=-0.5</span>。第一列约为 <span data-tex=\"inline\">(-0.4330,-0.2500,-0.8660)^T</span>，第三行后两项约为 <span data-tex=\"inline\">(-0.08682,-0.49240)</span>。于是 <span data-tex=\"inline\">h=0.5</span>，主值中间角为 60°。另外两次反正切的两个输入都为负，依次给出 −150° 和 −170°。</p>\n<p>除了这五项，还可手查第二列第一项。由矩阵乘法，<span data-tex=\"inline\">r_{12}=c_\\alpha s_\\beta s_\\gamma-s_\\alpha c_\\gamma</span>。原来的三个角代入得 <span data-tex=\"inline\">0.75\\sin10^\\circ-0.5\\cos10^\\circ\\approx-0.3622</span>。另一组角中 <span data-tex=\"inline\">c_\\alpha,s_\\gamma</span> 同时反号，<span data-tex=\"inline\">s_\\alpha,c_\\gamma</span> 也同时反号，故结果相同。其余项按同样的成对变号规则保持不变。</p>\n",
+     "text": "对 $(30^\\circ,120^\\circ,10^\\circ)$，有 $c_\\beta=-0.5$。第一列约为 $(-0.4330,-0.2500,-0.8660)^T$，第三行后两项约为 $(-0.08682,-0.49240)$。于是 $h=0.5$，主值中间角为 60°。另外两次反正切的两个输入都为负，依次给出 −150° 和 −170°。\n\n除了这五项，还可手查第二列第一项。由矩阵乘法，$r_{12}=c_\\alpha s_\\beta s_\\gamma-s_\\alpha c_\\gamma$。原来的三个角代入得 $0.75\\sin10^\\circ-0.5\\cos10^\\circ\\approx-0.3622$。另一组角中 $c_\\alpha,s_\\gamma$ 同时反号，$s_\\alpha,c_\\gamma$ 也同时反号，故结果相同。其余项按同样的成对变号规则保持不变。",
+     "answer": null
+    },
+    {
+     "label": "两支合到一起时会发生什么",
+     "kind": "read",
+     "anchor": "part3",
+     "html": "<p>若 <span data-tex=\"inline\">h=0</span>，中间角到达 <span data-tex=\"inline\">\\pm90^\\circ</span>，上述两组用于求首尾角的输入都变成 <span data-tex=\"inline\">(0,0)</span>。此时可以恢复的是首尾角的一种组合，必须转入下一节的奇异分支。矩阵本身仍然有定义。</p>\n",
+     "text": "若 $h=0$，中间角到达 $\\pm90^\\circ$，上述两组用于求首尾角的输入都变成 $(0,0)$。此时可以恢复的是首尾角的一种组合，必须转入下一节的奇异分支。矩阵本身仍然有定义。",
+     "answer": null
+    },
+    {
+     "label": "自检 · 两组角是不是同一个姿态",
+     "kind": "quiz",
+     "anchor": "quiz",
+     "html": "<p><span data-tex=\"inline\">(20^\\circ,30^\\circ,-40^\\circ)</span> 的另一组非奇异表示是什么？若只把 30° 换为 150° 呢？</p>\n",
+     "text": "$(20^\\circ,30^\\circ,-40^\\circ)$ 的另一组非奇异表示是什么？若只把 30° 换为 150° 呢？\n",
+     "answer": "<p>中间角变为 <span data-tex=\"inline\">180^\\circ-30^\\circ=150^\\circ</span>，首尾各加 180° 再归入常用区间，得 <span data-tex=\"inline\">(-160^\\circ,150^\\circ,140^\\circ)</span>。只换中间角会让第一列前两项同时变号，例如 <span data-tex=\"inline\">r_{11}</span> 从约 0.814 变为 −0.814。</p>\n"
+    },
+    {
+     "label": "原书定位",
+     "kind": "source",
+     "anchor": "source",
+     "html": "<p>§B.1 起于书 577 / PDF 597。体轴顺序、展开矩阵和中间角两支见书 577–579 / PDF 597–599，图 B.1、式 B.1。另一分支的首尾角调整、矩阵回代和数值为本站推导。</p>\n",
+     "text": "§B.1 起于书 577 / PDF 597。体轴顺序、展开矩阵和中间角两支见书 577–579 / PDF 597–599，图 B.1、式 B.1。另一分支的首尾角调整、矩阵回代和数值为本站推导。",
+     "answer": null
+    }
+   ]
+  },
+  "B.1.1": {
+   "id": "B.1.1",
+   "links": [
+    [
+     "B.1",
+     "写出三个因子的乘积"
+    ],
+    [
+     "6.1",
+     "同一目标位姿可有多组关节角"
+    ]
+   ],
+   "k": "B",
+   "title": "ZYX 反解遇到正负 90° 怎么办",
+   "question": "偏航 30°、滚转 50°，俯仰转到正 90° 时程序只剩一个 20°，转到负 90° 时却剩 80°。为什么一个做减法，一个做加法？",
+   "intro": "<p>俯仰到正直角时，最后的 x 轴与最初的 z 轴反向，首尾两个角只留下差。转到负直角时，两轴同向，只留下和。矩阵仍然准确描述着姿态，只是已经不能从中独立分辨首尾各转了多少。</p>\n",
+   "plain": "俯仰到正直角时，最后的 x 轴与最初的 z 轴反向，首尾两个角只留下差。转到负直角时，两轴同向，只留下和。矩阵仍然准确描述着姿态，只是已经不能从中独立分辨首尾各转了多少。\n",
+   "parts": [
+    {
+     "label": "预备 · 明确输入、输出和分支约定",
+     "kind": "basic",
+     "anchor": "basic",
+     "html": "<p>输入 <span data-tex=\"inline\">R=(r_{ij})\\in SO(3)</span> 把工具系坐标变到世界系。输出按体轴 ZYX 次序排列，满足 <span data-tex=\"inline\">R=R_z(\\alpha)R_y(\\beta)R_x(\\gamma)</span>。按主值约定取 <span data-tex=\"inline\">\\alpha,\\gamma\\in(-\\pi,\\pi]</span>、<span data-tex=\"inline\">\\beta\\in[-\\pi/2,\\pi/2]</span>，端点两种都需处理。书中算法开头的区间印成右端开口，随后的分支却明确包含正直角。本站按分支保留该端点。</p>\n<p>输入若来自测量，先检查列是否近似正交、长度是否近似 1、行列式是否接近正 1。反射矩阵即使正交，也不可能还原为三个正常旋转的乘积。以下推导针对合法旋转。</p>\n",
+     "text": "输入 $R=(r_{ij})\\in SO(3)$ 把工具系坐标变到世界系。输出按体轴 ZYX 次序排列，满足 $R=R_z(\\alpha)R_y(\\beta)R_x(\\gamma)$。按主值约定取 $\\alpha,\\gamma\\in(-\\pi,\\pi]$、$\\beta\\in[-\\pi/2,\\pi/2]$，端点两种都需处理。书中算法开头的区间印成右端开口，随后的分支却明确包含正直角。本站按分支保留该端点。\n\n输入若来自测量，先检查列是否近似正交、长度是否近似 1、行列式是否接近正 1。反射矩阵即使正交，也不可能还原为三个正常旋转的乘积。以下推导针对合法旋转。",
+     "answer": null
+    },
+    {
+     "label": "推导 · 先做正常分支，再展开两个端点",
+     "kind": "proof",
+     "anchor": "proof",
+     "html": "<p>计算 <span data-tex=\"inline\">h=\\sqrt{r_{11}^2+r_{21}^2}</span>，在所取区间内等于 <span data-tex=\"inline\">\\cos\\beta</span>。若 <span data-tex=\"inline\">h</span> 明显大于误差水平，由第一列和第三行直接取</p>\n<p><span data-tex=\"block\">\\beta=\\operatorname{atan2}(-r_{31},h),\\qquad\n\\alpha=\\operatorname{atan2}(r_{21},r_{11}),\\qquad\n\\gamma=\\operatorname{atan2}(r_{32},r_{33}).</span></p>\n<p>这里一律按 <span data-tex=\"inline\">\\operatorname{atan2}(y,x)</span> 排列。若 <span data-tex=\"inline\">h=0</span>，这两个求首尾角的反正切都失去了方向。记 <span data-tex=\"inline\">c_\\alpha=\\cos\\alpha,s_\\alpha=\\sin\\alpha</span>，其余角同理。改用第二列中的两项</p>\n<p><span data-tex=\"block\">r_{12}=c_\\alpha s_\\beta s_\\gamma-s_\\alpha c_\\gamma,\\quad\nr_{22}=s_\\alpha s_\\beta s_\\gamma+c_\\alpha c_\\gamma.</span></p>\n<p><strong>正直角。</strong> <span data-tex=\"inline\">r_{31}=-1</span> 时 <span data-tex=\"inline\">s_\\beta=1</span>。两项分别为 <span data-tex=\"inline\">\\sin(\\gamma-\\alpha)</span> 和 <span data-tex=\"inline\">\\cos(\\gamma-\\alpha)</span>。取 <span data-tex=\"inline\">\\alpha=0</span> 作为代表，令 <span data-tex=\"inline\">\\gamma=\\operatorname{atan2}(r_{12},r_{22})</span>。</p>\n<p><strong>负直角。</strong> <span data-tex=\"inline\">r_{31}=1</span> 时 <span data-tex=\"inline\">s_\\beta=-1</span>。两项分别为 <span data-tex=\"inline\">-\\sin(\\gamma+\\alpha)</span> 和 <span data-tex=\"inline\">\\cos(\\gamma+\\alpha)</span>。仍取 <span data-tex=\"inline\">\\alpha=0</span>，改令 <span data-tex=\"inline\">\\gamma=-\\operatorname{atan2}(r_{12},r_{22})</span>。若得到 <span data-tex=\"inline\">-\\pi</span>，可按输出约定换成 <span data-tex=\"inline\">\\pi</span>。</p>\n",
+     "text": "计算 $h=\\sqrt{r_{11}^2+r_{21}^2}$，在所取区间内等于 $\\cos\\beta$。若 $h$ 明显大于误差水平，由第一列和第三行直接取\n\n$$\\beta=\\operatorname{atan2}(-r_{31},h),\\qquad\n\\alpha=\\operatorname{atan2}(r_{21},r_{11}),\\qquad\n\\gamma=\\operatorname{atan2}(r_{32},r_{33}).$$\n\n这里一律按 $\\operatorname{atan2}(y,x)$ 排列。若 $h=0$，这两个求首尾角的反正切都失去了方向。记 $c_\\alpha=\\cos\\alpha,s_\\alpha=\\sin\\alpha$，其余角同理。改用第二列中的两项\n\n$$r_{12}=c_\\alpha s_\\beta s_\\gamma-s_\\alpha c_\\gamma,\\quad\nr_{22}=s_\\alpha s_\\beta s_\\gamma+c_\\alpha c_\\gamma.$$\n\n**正直角。** $r_{31}=-1$ 时 $s_\\beta=1$。两项分别为 $\\sin(\\gamma-\\alpha)$ 和 $\\cos(\\gamma-\\alpha)$。取 $\\alpha=0$ 作为代表，令 $\\gamma=\\operatorname{atan2}(r_{12},r_{22})$。\n\n**负直角。** $r_{31}=1$ 时 $s_\\beta=-1$。两项分别为 $-\\sin(\\gamma+\\alpha)$ 和 $\\cos(\\gamma+\\alpha)$。仍取 $\\alpha=0$，改令 $\\gamma=-\\operatorname{atan2}(r_{12},r_{22})$。若得到 $-\\pi$，可按输出约定换成 $\\pi$。",
+     "answer": null
+    },
+    {
+     "label": "复算 20° 和 80°",
+     "kind": "read",
+     "anchor": "part2",
+     "html": "<p>取 <span data-tex=\"inline\">\\alpha=30^\\circ,\\gamma=50^\\circ</span>。正直角时 <span data-tex=\"inline\">(r_{12},r_{22})\\approx(0.3420,0.9397)</span>，代表解为 <span data-tex=\"inline\">(0,90^\\circ,20^\\circ)</span>。负直角时这两项约为 <span data-tex=\"inline\">(-0.9848,0.1736)</span>，代表解为 <span data-tex=\"inline\">(0,-90^\\circ,80^\\circ)</span>。把两组都按“首尾作差”处理，第二个例子便会算错。</p>\n",
+     "text": "取 $\\alpha=30^\\circ,\\gamma=50^\\circ$。正直角时 $(r_{12},r_{22})\\approx(0.3420,0.9397)$，代表解为 $(0,90^\\circ,20^\\circ)$。负直角时这两项约为 $(-0.9848,0.1736)$，代表解为 $(0,-90^\\circ,80^\\circ)$。把两组都按“首尾作差”处理，第二个例子便会算错。",
+     "answer": null
+    },
+    {
+     "label": "数值很小和真正为零怎样区分",
+     "kind": "read",
+     "anchor": "part3",
+     "html": "<p>若 <span data-tex=\"inline\">h=10^{-5}</span>，用于计算首角的两分量合成长度也只有 <span data-tex=\"inline\">10^{-5}</span>。垂直于这对分量的 <span data-tex=\"inline\">10^{-6}</span> 扰动就能使角度变化约 <span data-tex=\"inline\">\\arctan(0.1)\\approx5.71^\\circ</span>。因此近奇异判别的容差应和测量误差及任务精度配合。将近奇异值当作端点会引入近似，需要检查回代矩阵与原矩阵之差。</p>\n<p>若在连续轨迹上，奇异处固定首角为零可能造成读数跳变。可保留上一帧首角，再由已知的和或差求尾角。这个选择不会凭空恢复已经丢失的独立信息。</p>\n",
+     "text": "若 $h=10^{-5}$，用于计算首角的两分量合成长度也只有 $10^{-5}$。垂直于这对分量的 $10^{-6}$ 扰动就能使角度变化约 $\\arctan(0.1)\\approx5.71^\\circ$。因此近奇异判别的容差应和测量误差及任务精度配合。将近奇异值当作端点会引入近似，需要检查回代矩阵与原矩阵之差。\n\n若在连续轨迹上，奇异处固定首角为零可能造成读数跳变。可保留上一帧首角，再由已知的和或差求尾角。这个选择不会凭空恢复已经丢失的独立信息。",
+     "answer": null
+    },
+    {
+     "label": "自检 · 保留上一帧的偏航",
+     "kind": "quiz",
+     "anchor": "quiz",
+     "html": "<p>上述两个例子若都希望首角接近上一帧的 25°，取首角正好为 25° 时，两个尾角分别是多少？</p>\n",
+     "text": "上述两个例子若都希望首角接近上一帧的 25°，取首角正好为 25° 时，两个尾角分别是多少？\n",
+     "answer": "<p>正直角要求 <span data-tex=\"inline\">\\gamma-25^\\circ=20^\\circ</span>，所以取 45°。负直角要求 <span data-tex=\"inline\">\\gamma+25^\\circ=80^\\circ</span>，所以取 55°。回代的第二列保持原值，说明同一奇异姿态有一整族解。</p>\n"
+    },
+    {
+     "label": "原书定位",
+     "kind": "source",
+     "anchor": "source",
+     "html": "<p>§B.1.1 起于书 579 / PDF 599。矩阵、正常分支和两类奇异解均见该页，式 B.2–B.5 及步骤 b、c。角度范围另对照书 578 / PDF 598。端点口径、噪声估算和延续上一帧的数值为本站说明。</p>\n",
+     "text": "§B.1.1 起于书 579 / PDF 599。矩阵、正常分支和两类奇异解均见该页，式 B.2–B.5 及步骤 b、c。角度范围另对照书 578 / PDF 598。端点口径、噪声估算和延续上一帧的数值为本站说明。",
+     "answer": null
+    }
+   ]
+  },
+  "B.1.2": {
+   "id": "B.1.2",
+   "links": [
+    [
+     "B.1",
+     "改变旋转序列会改变奇异条件"
+    ],
+    [
+     "B.1.1",
+     "用矩阵回代筛选可用角度"
+    ]
+   ],
+   "k": "B",
+   "title": "换成 ZYZ，腕部在哪些角度失去一维",
+   "question": "同样是三个相交转轴，为什么 ZYX 腕在中间角 90° 时失去一个转动方向，ZYZ 腕却在中间角为零时就遇到这个问题？",
+   "intro": "<p>看第一根轴和最后一根轴什么时候共线。ZYX 的第三轴起初与第一轴垂直，要转过直角才会对齐。ZYZ 的第一和第三轴在零位就同向。两种次序都能表示任意姿态，但出现参数奇异的位置不同，反解算法也要相应调整。</p>\n",
+   "plain": "看第一根轴和最后一根轴什么时候共线。ZYX 的第三轴起初与第一轴垂直，要转过直角才会对齐。ZYZ 的第一和第三轴在零位就同向。两种次序都能表示任意姿态，但出现参数奇异的位置不同，反解算法也要相应调整。\n",
+   "parts": [
+    {
+     "label": "预备 · 将三个转动关节连成一条链",
+     "kind": "basic",
+     "anchor": "basic",
+     "html": "<p>按图 B.2，固定系为 <span data-tex=\"inline\">\\{0\\}</span>，三个运动系为 <span data-tex=\"inline\">\\{1\\},\\{2\\},\\{3\\}</span>。零位时四个坐标系的方向一致，图中原点分开标示，三根关节轴分别沿 z、y 和 x。若相邻姿态依次为 <span data-tex=\"inline\">R_{01}=R_z(\\alpha)</span>、<span data-tex=\"inline\">R_{12}=R_y(\\beta)</span>、<span data-tex=\"inline\">R_{23}=R_x(\\gamma)</span>，则 <span data-tex=\"inline\">R_{03}=R_{01}R_{12}R_{23}</span>，这就是体轴 ZYX。</p>\n<p>图 B.3 把这个腕画在 <span data-tex=\"inline\">\\beta=90^\\circ</span> 的位置。若重新约定第二关节零位和末轴方向，就能用首尾都是 z 的序列观察姿态。改参数时要同时说明轴的正方向和零点，不能把旧的三个读数原封不动地送进新公式。</p>\n",
+     "text": "按图 B.2，固定系为 $\\{0\\}$，三个运动系为 $\\{1\\},\\{2\\},\\{3\\}$。零位时四个坐标系的方向一致，图中原点分开标示，三根关节轴分别沿 z、y 和 x。若相邻姿态依次为 $R_{01}=R_z(\\alpha)$、$R_{12}=R_y(\\beta)$、$R_{23}=R_x(\\gamma)$，则 $R_{03}=R_{01}R_{12}R_{23}$，这就是体轴 ZYX。\n\n图 B.3 把这个腕画在 $\\beta=90^\\circ$ 的位置。若重新约定第二关节零位和末轴方向，就能用首尾都是 z 的序列观察姿态。改参数时要同时说明轴的正方向和零点，不能把旧的三个读数原封不动地送进新公式。",
+     "answer": null
+    },
+    {
+     "label": "推导 · 从第三轴在世界中的方向判断奇异性",
+     "kind": "proof",
+     "anchor": "proof",
+     "html": "<p>记 <span data-tex=\"inline\">c_\\alpha=\\cos\\alpha,s_\\alpha=\\sin\\alpha</span>，其余角同理。首轴为 <span data-tex=\"inline\">e_z</span>。对 ZYX，第三轴方向为</p>\n<p><span data-tex=\"block\">a_3=R_z(\\alpha)R_y(\\beta)e_x\n=(c_\\alpha c_\\beta,s_\\alpha c_\\beta,-s_\\beta)^T.</span></p>\n<p>当 <span data-tex=\"inline\">c_\\beta=0</span>，这个向量只剩竖直分量，第一、三轴共线。若改为 ZYZ，<span data-tex=\"inline\">R=R_z(\\alpha)R_y(\\beta)R_z(\\gamma)</span>，第三轴变为</p>\n<p><span data-tex=\"block\">a_3=R_z(\\alpha)R_y(\\beta)e_z\n=(c_\\alpha s_\\beta,s_\\alpha s_\\beta,c_\\beta)^T.</span></p>\n<p>现在要 <span data-tex=\"inline\">s_\\beta=0</span> 才共线。取 <span data-tex=\"inline\">\\beta\\in[0,\\pi]</span>，两个奇异点是 0 和 <span data-tex=\"inline\">\\pi</span>。此时三根轴只能给出两个独立的瞬时角速度方向。若是用欧拉角描述一般工具，这说明参数映射奇异。若三轴确是这台腕部的物理关节轴，也对应腕部运动学奇异。</p>\n",
+     "text": "记 $c_\\alpha=\\cos\\alpha,s_\\alpha=\\sin\\alpha$，其余角同理。首轴为 $e_z$。对 ZYX，第三轴方向为\n\n$$a_3=R_z(\\alpha)R_y(\\beta)e_x\n=(c_\\alpha c_\\beta,s_\\alpha c_\\beta,-s_\\beta)^T.$$\n\n当 $c_\\beta=0$，这个向量只剩竖直分量，第一、三轴共线。若改为 ZYZ，$R=R_z(\\alpha)R_y(\\beta)R_z(\\gamma)$，第三轴变为\n\n$$a_3=R_z(\\alpha)R_y(\\beta)e_z\n=(c_\\alpha s_\\beta,s_\\alpha s_\\beta,c_\\beta)^T.$$\n\n现在要 $s_\\beta=0$ 才共线。取 $\\beta\\in[0,\\pi]$，两个奇异点是 0 和 $\\pi$。此时三根轴只能给出两个独立的瞬时角速度方向。若是用欧拉角描述一般工具，这说明参数映射奇异。若三轴确是这台腕部的物理关节轴，也对应腕部运动学奇异。",
+     "answer": null
+    },
+    {
+     "label": "用 ZYZ 自己的矩阵元素反解",
+     "kind": "read",
+     "anchor": "part2",
+     "html": "<p>末次绕 z 轴不会改变第三列。由上式可得 <span data-tex=\"inline\">r_{13}=c_\\alpha s_\\beta,\\ r_{23}=s_\\alpha s_\\beta,\\ r_{33}=c_\\beta</span>。展开第三行还得 <span data-tex=\"inline\">r_{31}=-s_\\beta c_\\gamma,\\ r_{32}=s_\\beta s_\\gamma</span>。当 <span data-tex=\"inline\">0&lt;\\beta&lt;\\pi</span> 时</p>\n<p><span data-tex=\"block\">\\beta=\\operatorname{atan2}(\\sqrt{r_{13}^2+r_{23}^2},r_{33}),\\quad\n\\alpha=\\operatorname{atan2}(r_{23},r_{13}),\\quad\n\\gamma=\\operatorname{atan2}(r_{32},-r_{31}).</span></p>\n<p>取 <span data-tex=\"inline\">(30^\\circ,60^\\circ,45^\\circ)</span>，第三列约为 <span data-tex=\"inline\">(0.7500,0.4330,0.5000)^T</span>，第三行前两项为 <span data-tex=\"inline\">(-0.6124,0.6124)</span>。反算中间角为 <span data-tex=\"inline\">\\operatorname{atan2}(0.8660,0.5)=60^\\circ</span>，另两角正好恢复 30° 与 45°。</p>\n",
+     "text": "末次绕 z 轴不会改变第三列。由上式可得 $r_{13}=c_\\alpha s_\\beta,\\ r_{23}=s_\\alpha s_\\beta,\\ r_{33}=c_\\beta$。展开第三行还得 $r_{31}=-s_\\beta c_\\gamma,\\ r_{32}=s_\\beta s_\\gamma$。当 $0<\\beta<\\pi$ 时\n\n$$\\beta=\\operatorname{atan2}(\\sqrt{r_{13}^2+r_{23}^2},r_{33}),\\quad\n\\alpha=\\operatorname{atan2}(r_{23},r_{13}),\\quad\n\\gamma=\\operatorname{atan2}(r_{32},-r_{31}).$$\n\n取 $(30^\\circ,60^\\circ,45^\\circ)$，第三列约为 $(0.7500,0.4330,0.5000)^T$，第三行前两项为 $(-0.6124,0.6124)$。反算中间角为 $\\operatorname{atan2}(0.8660,0.5)=60^\\circ$，另两角正好恢复 30° 与 45°。",
+     "answer": null
+    },
+    {
+     "label": "相邻两根轴需要怎样安排",
+     "kind": "read",
+     "anchor": "part3",
+     "html": "<p>式 B.7 给出一类可覆盖全部姿态的三轴序列。第一轴垂直第二轴，第二轴垂直第三轴，首尾两轴彼此可以重合也可以不同。首尾角各用一个长 <span data-tex=\"inline\">2\\pi</span> 的区间，中间角选合适的长 <span data-tex=\"inline\">\\pi</span> 的区间。不同次序的区间起点和奇异处理要分别确定。</p>\n",
+     "text": "式 B.7 给出一类可覆盖全部姿态的三轴序列。第一轴垂直第二轴，第二轴垂直第三轴，首尾两轴彼此可以重合也可以不同。首尾角各用一个长 $2\\pi$ 的区间，中间角选合适的长 $\\pi$ 的区间。不同次序的区间起点和奇异处理要分别确定。",
+     "answer": null
+    },
+    {
+     "label": "自检 · 两个端点各保留哪种组合",
+     "kind": "quiz",
+     "anchor": "quiz",
+     "html": "<p>ZYZ 的首尾角为 30° 和 50°。中间角改成 0° 或 180° 时，能分别把两个 z 转动合成什么？</p>\n",
+     "text": "ZYZ 的首尾角为 30° 和 50°。中间角改成 0° 或 180° 时，能分别把两个 z 转动合成什么？\n",
+     "answer": "<p><span data-tex=\"inline\">\\beta=0</span> 时直接得到 <span data-tex=\"inline\">R_z(80^\\circ)</span>。<span data-tex=\"inline\">\\beta=\\pi</span> 时，绕 y 半圈把 z 方向反过来，故 <span data-tex=\"inline\">R_y(\\pi)R_z(\\gamma)=R_z(-\\gamma)R_y(\\pi)</span>。合并后得到 <span data-tex=\"inline\">R_z(-20^\\circ)R_y(\\pi)</span>。前端点保留和，后端点保留差。</p>\n"
+    },
+    {
+     "label": "原书定位",
+     "kind": "source",
+     "anchor": "source",
+     "html": "<p>§B.1.2 起于书 579 / PDF 599。腕系、ZYZ 及相邻轴正交条件见书 579–581 / PDF 599–601，图 B.2–B.3、式 B.6–B.7。ZYZ 的反解步骤、数值和端点合成为本站推导。</p>\n",
+     "text": "§B.1.2 起于书 579 / PDF 599。腕系、ZYZ 及相邻轴正交条件见书 579–581 / PDF 599–601，图 B.2–B.3、式 B.6–B.7。ZYZ 的反解步骤、数值和端点合成为本站推导。",
+     "answer": null
+    }
+   ]
+  },
+  "B.2": {
+   "id": "B.2",
+   "links": [
+    [
+     "B.1",
+     "区分随动轴和固定轴"
+    ],
+    [
+     "3.2.1",
+     "通过作用于基向量检查顺序"
+    ]
+   ],
+   "k": "B",
+   "title": "固定轴滚俯偏和体轴 ZYX 为何得到同一矩阵",
+   "question": "同事说先滚转、再俯仰、最后偏航，程序却把偏航矩阵写在最左边。它到底先执行了哪个动作？",
+   "intro": "<p>若三个动作都绕固定的世界轴，先滚转的矩阵会留在最右边，随后每次都从左侧乘上新的旋转。若改成绕随物体移动的轴，则先偏航、再俯仰、最后滚转也会得到相同乘积。要确定程序执行了什么，必须同时知道轴固定在哪里、三个数按什么顺序输入。</p>\n",
+   "plain": "若三个动作都绕固定的世界轴，先滚转的矩阵会留在最右边，随后每次都从左侧乘上新的旋转。若改成绕随物体移动的轴，则先偏航、再俯仰、最后滚转也会得到相同乘积。要确定程序执行了什么，必须同时知道轴固定在哪里、三个数按什么顺序输入。\n",
+   "parts": [
+    {
+     "label": "预备 · 先把三个名字放到轴上",
+     "kind": "basic",
+     "anchor": "basic",
+     "html": "<p>图 B.4 从工具系与空间系重合开始。把绕固定 x 轴的转动叫滚转，角度为 <span data-tex=\"inline\">\\gamma</span>。绕固定 y 轴的转动叫俯仰，角度为 <span data-tex=\"inline\">\\beta</span>。绕固定 z 轴的转动叫偏航，角度为 <span data-tex=\"inline\">\\alpha</span>。按动作发生的时间排列，XYZ 滚俯偏的读数为 <span data-tex=\"inline\">(\\gamma,\\beta,\\alpha)</span>。</p>\n<p>原书还举了飞机的例子，机体 x 轴朝机头，z 轴朝下，按右手系 y 轴朝右翼。若自己的设备取 x 向前、y 向左、z 向上，转角正向必须依据实际轴重算。名称相同无法替代坐标系约定。</p>\n",
+     "text": "图 B.4 从工具系与空间系重合开始。把绕固定 x 轴的转动叫滚转，角度为 $\\gamma$。绕固定 y 轴的转动叫俯仰，角度为 $\\beta$。绕固定 z 轴的转动叫偏航，角度为 $\\alpha$。按动作发生的时间排列，XYZ 滚俯偏的读数为 $(\\gamma,\\beta,\\alpha)$。\n\n原书还举了飞机的例子，机体 x 轴朝机头，z 轴朝下，按右手系 y 轴朝右翼。若自己的设备取 x 向前、y 向左、z 向上，转角正向必须依据实际轴重算。名称相同无法替代坐标系约定。",
+     "answer": null
+    },
+    {
+     "label": "推导 · 追踪一根随工具固定的箭头",
+     "kind": "proof",
+     "anchor": "proof",
+     "html": "<p>令 <span data-tex=\"inline\">R</span> 把工具坐标改写成世界坐标，<span data-tex=\"inline\">u_b</span> 为工具上的向量。它当前在世界中为 <span data-tex=\"inline\">Ru_b</span>。若再绕固定轴施加旋转 <span data-tex=\"inline\">Q</span>，新的世界向量是 <span data-tex=\"inline\">Q(Ru_b)</span>，所以更新规则为 <span data-tex=\"inline\">R\\leftarrow QR</span>。于是从初始 <span data-tex=\"inline\">I</span> 出发</p>\n<p><span data-tex=\"block\">R_1=R_x(\\gamma),\\qquad R_2=R_y(\\beta)R_1,\\qquad\nR_3=R_z(\\alpha)R_y(\\beta)R_x(\\gamma).</span></p>\n<p>若转动以当前工具系描述，先在工具坐标里作用 <span data-tex=\"inline\">Q</span>，再由已有的 <span data-tex=\"inline\">R</span> 换到世界，得到 <span data-tex=\"inline\">R(Qu_b)</span>。于是每次右乘。依次选体轴 z、y、x，角度为 <span data-tex=\"inline\">(\\alpha,\\beta,\\gamma)</span>，最终仍是同一个 <span data-tex=\"inline\">R_3</span>。姿态相同不要求中间经过的姿态相同。</p>\n",
+     "text": "令 $R$ 把工具坐标改写成世界坐标，$u_b$ 为工具上的向量。它当前在世界中为 $Ru_b$。若再绕固定轴施加旋转 $Q$，新的世界向量是 $Q(Ru_b)$，所以更新规则为 $R\\leftarrow QR$。于是从初始 $I$ 出发\n\n$$R_1=R_x(\\gamma),\\qquad R_2=R_y(\\beta)R_1,\\qquad\nR_3=R_z(\\alpha)R_y(\\beta)R_x(\\gamma).$$\n\n若转动以当前工具系描述，先在工具坐标里作用 $Q$，再由已有的 $R$ 换到世界，得到 $R(Qu_b)$。于是每次右乘。依次选体轴 z、y、x，角度为 $(\\alpha,\\beta,\\gamma)$，最终仍是同一个 $R_3$。姿态相同不要求中间经过的姿态相同。",
+     "answer": null
+    },
+    {
+     "label": "用两次直角转动抓出乘序错误",
+     "kind": "read",
+     "anchor": "part2",
+     "html": "<p>令滚转 90°、俯仰 0°、偏航 90°，工具上有一根沿正 x 的 0.20 m 探针。按固定轴顺序，第一步绕 x 转，探针方向不变。第二步角度为零。最后绕 z 正转，把它送到世界正 y，结果为 <span data-tex=\"inline\">(0,0.20,0)^T</span> m。</p>\n<p>现在故意把乘积写为 <span data-tex=\"inline\">R_x(90^\\circ)R_z(90^\\circ)</span>。作用到同一列向量时，先被右侧矩阵送往正 y，再由左侧矩阵送往正 z，结果为 <span data-tex=\"inline\">(0,0,0.20)^T</span> m。若测试只保留一个非零角，其他两项都是单位阵，就发现不了这种次序错误。</p>\n",
+     "text": "令滚转 90°、俯仰 0°、偏航 90°，工具上有一根沿正 x 的 0.20 m 探针。按固定轴顺序，第一步绕 x 转，探针方向不变。第二步角度为零。最后绕 z 正转，把它送到世界正 y，结果为 $(0,0.20,0)^T$ m。\n\n现在故意把乘积写为 $R_x(90^\\circ)R_z(90^\\circ)$。作用到同一列向量时，先被右侧矩阵送往正 y，再由左侧矩阵送往正 z，结果为 $(0,0,0.20)^T$ m。若测试只保留一个非零角，其他两项都是单位阵，就发现不了这种次序错误。",
+     "answer": null
+    },
+    {
+     "label": "从旋转矩阵读回滚俯偏",
+     "kind": "read",
+     "anchor": "part3",
+     "html": "<p>式 B.8 与体轴 ZYX 的矩阵逐项相同。若 <span data-tex=\"inline\">h=\\sqrt{r_{11}^2+r_{21}^2}&gt;0</span> 并取俯仰主值，按接口的滚、俯、偏顺序返回</p>\n<p><span data-tex=\"block\">\\left(\\operatorname{atan2}(r_{32},r_{33}),\\\n\\operatorname{atan2}(-r_{31},h),\\\n\\operatorname{atan2}(r_{21},r_{11})\\right).</span></p>\n<p>正负直角时转到 §B.1.1 的合并角分支。仅接近直角时，先按测量误差判别能否这样近似，并回代检查。即使换了角的排列，奇异姿态也不会消失。随时间变化的三个角的导数通常也不能直接当成同一坐标系里的角速度分量。</p>\n",
+     "text": "式 B.8 与体轴 ZYX 的矩阵逐项相同。若 $h=\\sqrt{r_{11}^2+r_{21}^2}>0$ 并取俯仰主值，按接口的滚、俯、偏顺序返回\n\n$$\\left(\\operatorname{atan2}(r_{32},r_{33}),\\\n\\operatorname{atan2}(-r_{31},h),\\\n\\operatorname{atan2}(r_{21},r_{11})\\right).$$\n\n正负直角时转到 §B.1.1 的合并角分支。仅接近直角时，先按测量误差判别能否这样近似，并回代检查。即使换了角的排列，奇异姿态也不会消失。随时间变化的三个角的导数通常也不能直接当成同一坐标系里的角速度分量。",
+     "answer": null
+    },
+    {
+     "label": "自检 · 只查一列够不够",
+     "kind": "quiz",
+     "anchor": "quiz",
+     "html": "<p>工具的滚转从 0° 改为 60°，俯仰始终为零，偏航始终为 90°。沿工具正 x 的探针终点会变吗？还可以查哪根轴？</p>\n",
+     "text": "工具的滚转从 0° 改为 60°，俯仰始终为零，偏航始终为 90°。沿工具正 x 的探针终点会变吗？还可以查哪根轴？\n",
+     "answer": "<p>不会。最右边的 <span data-tex=\"inline\">R_x</span> 保持探针方向，世界中始终朝正 y。但工具正 y 轴先变为 <span data-tex=\"inline\">(0,\\cos60^\\circ,\\sin60^\\circ)^T</span>，再绕 z 正转，得到 <span data-tex=\"inline\">(-0.5,0,\\sqrt3/2)^T</span>，与零滚转时的 <span data-tex=\"inline\">(-1,0,0)^T</span> 不同。至少再查一根非平行轴。</p>\n"
+    },
+    {
+     "label": "原书定位",
+     "kind": "source",
+     "anchor": "source",
+     "html": "<p>§B.2 起于书 582 / PDF 602。固定轴 XYZ、飞机机体系和等价矩阵见该页图 B.4、式 B.8。体轴矩阵和奇异分支另见书 578–579 / PDF 598–599。探针、错序与第二根轴检验为本站自编。</p>\n",
+     "text": "§B.2 起于书 582 / PDF 602。固定轴 XYZ、飞机机体系和等价矩阵见该页图 B.4、式 B.8。体轴矩阵和奇异分支另见书 578–579 / PDF 598–599。探针、错序与第二根轴检验为本站自编。",
+     "answer": null
+    }
+   ]
+  },
+  "B.3": {
+   "id": "B.3",
+   "links": [
+    [
+     "B",
+     "比较姿态时先消除表示差异"
+    ],
+    [
+     "3.2.3",
+     "用轴角解释四元数的半角"
+    ]
+   ],
+   "fig": "doubleQuat",
+   "k": "B",
+   "title": "单位四元数怎样跨过半圈",
+   "question": "将绕 z 轴转 180° 的矩阵换成四元数，先算标量再除以它，为什么会得到零除零？这次转动没有四元数吗？",
+   "intro": "<p>半圈的单位四元数完全存在，正 z 轴的一个表示是标量为零、向量部分为单位 z 轴。失败的是固定选标量作分母的算法。把四个分量的平方先算出来，选择绝对值最大的分量，再恢复其余三个，就能避开这个零分母。</p>\n",
+   "plain": "半圈的单位四元数完全存在，正 z 轴的一个表示是标量为零、向量部分为单位 z 轴。失败的是固定选标量作分母的算法。把四个分量的平方先算出来，选择绝对值最大的分量，再恢复其余三个，就能避开这个零分母。\n",
+   "parts": [
+    {
+     "label": "预备 · 一个长度约束和两个相反的表示",
+     "kind": "basic",
+     "anchor": "basic",
+     "html": "<p>本节用标量在前的 <span data-tex=\"inline\">q=(q_0,u)</span>，<span data-tex=\"inline\">u=(q_1,q_2,q_3)^T</span>。绕单位轴 <span data-tex=\"inline\">\\hat\\omega</span> 右手正转 <span data-tex=\"inline\">\\theta</span>，角度用 rad，取</p>\n<p><span data-tex=\"block\">q_0=\\cos(\\theta/2),\\qquad u=\\hat\\omega\\sin(\\theta/2).</span></p>\n<p>所以 <span data-tex=\"inline\">q_0^2+u^Tu=1</span>。四个无量纲分量受一个约束，构成四维空间中的单位三维球面 <span data-tex=\"inline\">S^3</span>。令 <span data-tex=\"inline\">[u]x=u\\times x</span>。由半角公式代入 Rodrigues 公式可得</p>\n<p><span data-tex=\"block\">R=I+2q_0[u]+2[u]^2=(q_0^2-u^Tu)I+2uu^T+2q_0[u].</span></p>\n<p>所有项都是二次组合，<span data-tex=\"inline\">q</span> 和 <span data-tex=\"inline\">-q</span> 对应同一旋转。若只有向量部分反号，通常得到逆旋转。对连续记录，可选取与上一帧内积非负的符号，避免仅因换代表而产生跳变。零转角时旋转轴不唯一，但四元数可直接取 <span data-tex=\"inline\">(1,0,0,0)</span>。</p>\n",
+     "text": "本节用标量在前的 $q=(q_0,u)$，$u=(q_1,q_2,q_3)^T$。绕单位轴 $\\hat\\omega$ 右手正转 $\\theta$，角度用 rad，取\n\n$$q_0=\\cos(\\theta/2),\\qquad u=\\hat\\omega\\sin(\\theta/2).$$\n\n所以 $q_0^2+u^Tu=1$。四个无量纲分量受一个约束，构成四维空间中的单位三维球面 $S^3$。令 $[u]x=u\\times x$。由半角公式代入 Rodrigues 公式可得\n\n$$R=I+2q_0[u]+2[u]^2=(q_0^2-u^Tu)I+2uu^T+2q_0[u].$$\n\n所有项都是二次组合，$q$ 和 $-q$ 对应同一旋转。若只有向量部分反号，通常得到逆旋转。对连续记录，可选取与上一帧内积非负的符号，避免仅因换代表而产生跳变。零转角时旋转轴不唯一，但四元数可直接取 $(1,0,0,0)$。",
+     "answer": null
+    },
+    {
+     "label": "推导 · 为什么先取标量会在半圈失效",
+     "kind": "proof",
+     "anchor": "proof",
+     "html": "<p>对上式取迹并减去转置，可得</p>\n<p><span data-tex=\"block\">1+\\operatorname{tr}R=4q_0^2,\\qquad R-R^T=4q_0[u].</span></p>\n<p>若旋转角选在 <span data-tex=\"inline\">[0,\\pi]</span> 且 <span data-tex=\"inline\">q_0</span> 远离零，可取 <span data-tex=\"inline\">q_0=\\sqrt{1+\\operatorname{tr}R}/2</span>，再求</p>\n<p><span data-tex=\"block\">u=\\frac{1}{4q_0}\\begin{bmatrix}r_{32}-r_{23}\\\\r_{13}-r_{31}\\\\r_{21}-r_{12}\\end{bmatrix}.</span></p>\n<p>本地书页的式 B.11 末项把减号后的字符印作带下标 12 的数字 2。由反对称差和式 B.12 的第 2 行第 1 列、第 1 行第 2 列可直接核出这里应为 <span data-tex=\"inline\">r_{12}</span>。这是本站按同页公式的复核。</p>\n<p>例如 <span data-tex=\"inline\">R_z(90^\\circ)</span> 的迹为 1，<span data-tex=\"inline\">q_0=\\sqrt2/2</span>，末项分子 <span data-tex=\"inline\">1-(-1)=2</span>，得到 <span data-tex=\"inline\">q_3=\\sqrt2/2</span>。而 <span data-tex=\"inline\">R_z(180^\\circ)=\\operatorname{diag}(-1,-1,1)</span> 的迹为 <span data-tex=\"inline\">-1</span>，反对称差也为零，继续作除法就会失败。</p>\n",
+     "text": "对上式取迹并减去转置，可得\n\n$$1+\\operatorname{tr}R=4q_0^2,\\qquad R-R^T=4q_0[u].$$\n\n若旋转角选在 $[0,\\pi]$ 且 $q_0$ 远离零，可取 $q_0=\\sqrt{1+\\operatorname{tr}R}/2$，再求\n\n$$u=\\frac{1}{4q_0}\\begin{bmatrix}r_{32}-r_{23}\\\\r_{13}-r_{31}\\\\r_{21}-r_{12}\\end{bmatrix}.$$\n\n本地书页的式 B.11 末项把减号后的字符印作带下标 12 的数字 2。由反对称差和式 B.12 的第 2 行第 1 列、第 1 行第 2 列可直接核出这里应为 $r_{12}$。这是本站按同页公式的复核。\n\n例如 $R_z(90^\\circ)$ 的迹为 1，$q_0=\\sqrt2/2$，末项分子 $1-(-1)=2$，得到 $q_3=\\sqrt2/2$。而 $R_z(180^\\circ)=\\operatorname{diag}(-1,-1,1)$ 的迹为 $-1$，反对称差也为零，继续作除法就会失败。",
+     "answer": null
+    },
+    {
+     "label": "选择最大分量，完整恢复四个数",
+     "kind": "read",
+     "anchor": "part2",
+     "html": "<p>从矩阵对角项 <span data-tex=\"inline\">r_{ii}=2(q_0^2+q_i^2)-1</span> 可算出四个候选值</p>\n<p><span data-tex=\"block\">4q_0^2=1+\\operatorname{tr}R,\\qquad\n4q_i^2=1+2r_{ii}-\\operatorname{tr}R,\\quad i=1,2,3.</span></p>\n<p>取其中最大的数开方再除以 2，将该分量选为正。单位长度保证最大分量的绝对值至少是 <span data-tex=\"inline\">1/2</span>。若选到 <span data-tex=\"inline\">q_0</span>，直接用前式。若选到向量分量 <span data-tex=\"inline\">q_i</span>，用下表中的三个分子，分别除以 <span data-tex=\"inline\">4q_i</span>。</p>\n<table>\n<thead>\n<tr>\n<th>已知分量</th>\n<th>求标量 <span data-tex=\"inline\">q_0</span></th>\n<th>求另一向量分量</th>\n<th>求最后一个分量</th>\n</tr>\n</thead>\n<tbody><tr>\n<td><span data-tex=\"inline\">q_1</span></td>\n<td><span data-tex=\"inline\">r_{32}-r_{23}</span></td>\n<td><span data-tex=\"inline\">q_2</span> 用 <span data-tex=\"inline\">r_{12}+r_{21}</span></td>\n<td><span data-tex=\"inline\">q_3</span> 用 <span data-tex=\"inline\">r_{13}+r_{31}</span></td>\n</tr>\n<tr>\n<td><span data-tex=\"inline\">q_2</span></td>\n<td><span data-tex=\"inline\">r_{13}-r_{31}</span></td>\n<td><span data-tex=\"inline\">q_1</span> 用 <span data-tex=\"inline\">r_{12}+r_{21}</span></td>\n<td><span data-tex=\"inline\">q_3</span> 用 <span data-tex=\"inline\">r_{23}+r_{32}</span></td>\n</tr>\n<tr>\n<td><span data-tex=\"inline\">q_3</span></td>\n<td><span data-tex=\"inline\">r_{21}-r_{12}</span></td>\n<td><span data-tex=\"inline\">q_1</span> 用 <span data-tex=\"inline\">r_{13}+r_{31}</span></td>\n<td><span data-tex=\"inline\">q_2</span> 用 <span data-tex=\"inline\">r_{23}+r_{32}</span></td>\n</tr>\n</tbody></table>\n<p>各对称和等于 <span data-tex=\"inline\">4q_iq_j</span>，是因为加上转置时叉乘项消失。半圈 z 例的四个候选为 <span data-tex=\"inline\">(0,0,0,4)</span>，故取 <span data-tex=\"inline\">q_3=1</span>，其余三项全为零。最终应检查输入确为旋转、四元数长度接近 1、重建矩阵与输入一致。若需要标量非负的代表，最后再整体换号。</p>\n",
+     "text": "从矩阵对角项 $r_{ii}=2(q_0^2+q_i^2)-1$ 可算出四个候选值\n\n$$4q_0^2=1+\\operatorname{tr}R,\\qquad\n4q_i^2=1+2r_{ii}-\\operatorname{tr}R,\\quad i=1,2,3.$$\n\n取其中最大的数开方再除以 2，将该分量选为正。单位长度保证最大分量的绝对值至少是 $1/2$。若选到 $q_0$，直接用前式。若选到向量分量 $q_i$，用下表中的三个分子，分别除以 $4q_i$。\n\n| 已知分量 | 求标量 $q_0$ | 求另一向量分量 | 求最后一个分量 |\n|---|---|---|---|\n| $q_1$ | $r_{32}-r_{23}$ | $q_2$ 用 $r_{12}+r_{21}$ | $q_3$ 用 $r_{13}+r_{31}$ |\n| $q_2$ | $r_{13}-r_{31}$ | $q_1$ 用 $r_{12}+r_{21}$ | $q_3$ 用 $r_{23}+r_{32}$ |\n| $q_3$ | $r_{21}-r_{12}$ | $q_1$ 用 $r_{13}+r_{31}$ | $q_2$ 用 $r_{23}+r_{32}$ |\n\n各对称和等于 $4q_iq_j$，是因为加上转置时叉乘项消失。半圈 z 例的四个候选为 $(0,0,0,4)$，故取 $q_3=1$，其余三项全为零。最终应检查输入确为旋转、四元数长度接近 1、重建矩阵与输入一致。若需要标量非负的代表，最后再整体换号。",
+     "answer": null
+    },
+    {
+     "label": "两个转动合成时，谁在前面",
+     "kind": "read",
+     "anchor": "part3",
+     "html": "<p>式 B.13–B.15 用二阶复矩阵乘法组织分量。写为实数向量，若 <span data-tex=\"inline\">q=(a,u),p=(b,v)</span>，则对应 <span data-tex=\"inline\">R_qR_p</span> 的乘积为</p>\n<p><span data-tex=\"block\">q\\otimes p=(ab-u^Tv,\\ av+bu+u\\times v).</span></p>\n<p>矩阵作用于列向量时右侧先作用。取 <span data-tex=\"inline\">q</span> 为绕 z 正转 90°，<span data-tex=\"inline\">p</span> 为绕 x 正转 90°。各自非零分量都是 <span data-tex=\"inline\">\\sqrt2/2</span>。点积为零，叉乘沿正 y，得到 <span data-tex=\"inline\">(1,1,1,1)/2</span>。把工具正 x 代入重建矩阵，应得到正 y。若对调乘积，叉乘项变号，正 x 会被送到正 z。</p>\n",
+     "text": "式 B.13–B.15 用二阶复矩阵乘法组织分量。写为实数向量，若 $q=(a,u),p=(b,v)$，则对应 $R_qR_p$ 的乘积为\n\n$$q\\otimes p=(ab-u^Tv,\\ av+bu+u\\times v).$$\n\n矩阵作用于列向量时右侧先作用。取 $q$ 为绕 z 正转 90°，$p$ 为绕 x 正转 90°。各自非零分量都是 $\\sqrt2/2$。点积为零，叉乘沿正 y，得到 $(1,1,1,1)/2$。把工具正 x 代入重建矩阵，应得到正 y。若对调乘积，叉乘项变号，正 x 会被送到正 z。",
+     "answer": null
+    },
+    {
+     "label": "自检 · 斜轴半圈的负号藏在哪里",
+     "kind": "quiz",
+     "anchor": "quiz",
+     "html": "<p>若矩阵三行为 <span data-tex=\"inline\">(0,-1,0)</span>、<span data-tex=\"inline\">(-1,0,0)</span>、<span data-tex=\"inline\">(0,0,-1)</span>，求一个单位四元数。只从对角线分别开正平方根够吗？</p>\n",
+     "text": "若矩阵三行为 $(0,-1,0)$、$(-1,0,0)$、$(0,0,-1)$，求一个单位四元数。只从对角线分别开正平方根够吗？\n",
+     "answer": "<p>迹为 <span data-tex=\"inline\">-1</span>，四个候选为 <span data-tex=\"inline\">(0,2,2,0)</span>。取 <span data-tex=\"inline\">q_1=\\sqrt2/2</span>，则 <span data-tex=\"inline\">q_2=(-1-1)/(4q_1)=-\\sqrt2/2</span>，得到 <span data-tex=\"inline\">(0,\\sqrt2/2,-\\sqrt2/2,0)</span>。非对角项决定两项的相对符号。若都取正值，重建的 <span data-tex=\"inline\">r_{12}</span> 会变成正 1。</p>\n"
+    },
+    {
+     "label": "原书定位",
+     "kind": "source",
+     "anchor": "source",
+     "html": "<p>§B.3 起于书 583 / PDF 603。单位四元数、迹、反解和旋转矩阵见该页式 B.9–B.12，复矩阵与乘积见书 584 / PDF 604，式 B.13–B.15。最大分量算法、下标核查及算例为本站推导，下标疑点未确认为正式勘误。</p>\n",
+     "text": "§B.3 起于书 583 / PDF 603。单位四元数、迹、反解和旋转矩阵见该页式 B.9–B.12，复矩阵与乘积见书 584 / PDF 604，式 B.13–B.15。最大分量算法、下标核查及算例为本站推导，下标疑点未确认为正式勘误。",
+     "answer": null
+    }
+   ]
+  },
+  "B.4": {
+   "id": "B.4",
+   "links": [
+    [
+     "B.3",
+     "先理解半角正弦与余弦"
+    ],
+    [
+     "3.2.3",
+     "核对轴向和叉乘正号"
+    ]
+   ],
+   "fig": "halfTurn",
+   "k": "B",
+   "title": "半角正切参数怎样查符号、半圈和复合顺序",
+   "question": "令三个参数为零、零、一，为什么用同一附录里的两组公式，一组把正 x 转到正 y，另一组却转到负 y？",
+   "intro": "<p>按右手正转、列向量和叉乘矩阵的通常定义，正 z 参数为 1 对应绕 z 正转 90°。本地书页的式 B.17–B.18 使用了相反的参数符号，单独配成一对可以往返，却与 B.16、B.21–B.22 的方向不一致。要查出这个问题，必须再测一个已知去向的向量。</p>\n",
+   "plain": "按右手正转、列向量和叉乘矩阵的通常定义，正 z 参数为 1 对应绕 z 正转 90°。本地书页的式 B.17–B.18 使用了相反的参数符号，单独配成一对可以往返，却与 B.16、B.21–B.22 的方向不一致。要查出这个问题，必须再测一个已知去向的向量。\n",
+   "parts": [
+    {
+     "label": "预备 · 三个数能表示哪些转角",
+     "kind": "basic",
+     "anchor": "basic",
+     "html": "<p>设 <span data-tex=\"inline\">R</span> 把工具系坐标映到世界系，<span data-tex=\"inline\">[a]x=a\\times x</span>。绕单位轴 <span data-tex=\"inline\">\\hat\\omega</span> 转 <span data-tex=\"inline\">\\theta</span> 时，Cayley–Rodrigues 参数定义为</p>\n<p><span data-tex=\"block\">r=\\hat\\omega\\tan(\\theta/2),\\qquad K=[r],\\qquad D=1+r^Tr.</span></p>\n<p><span data-tex=\"inline\">r</span> 无量纲，<span data-tex=\"inline\">\\theta</span> 以 rad 计。把轴角的转角限制在 <span data-tex=\"inline\">[0,\\pi)</span>，就有 <span data-tex=\"inline\">\\theta=2\\arctan\\|r\\|</span>，非零时轴为 <span data-tex=\"inline\">r/\\|r\\|</span>。零向量给单位旋转，<span data-tex=\"inline\">-r</span> 给原旋转的逆。转到半圈时正切发散，不能用有限的 <span data-tex=\"inline\">r</span> 表示。这套坐标只在不含半圈的范围内使用。</p>\n",
+     "text": "设 $R$ 把工具系坐标映到世界系，$[a]x=a\\times x$。绕单位轴 $\\hat\\omega$ 转 $\\theta$ 时，Cayley–Rodrigues 参数定义为\n\n$$r=\\hat\\omega\\tan(\\theta/2),\\qquad K=[r],\\qquad D=1+r^Tr.$$\n\n$r$ 无量纲，$\\theta$ 以 rad 计。把轴角的转角限制在 $[0,\\pi)$，就有 $\\theta=2\\arctan\\|r\\|$，非零时轴为 $r/\\|r\\|$。零向量给单位旋转，$-r$ 给原旋转的逆。转到半圈时正切发散，不能用有限的 $r$ 表示。这套坐标只在不含半圈的范围内使用。",
+     "answer": null
+    },
+    {
+     "label": "推导 · 从半角公式确定正负号",
+     "kind": "proof",
+     "anchor": "proof",
+     "html": "<p>令 <span data-tex=\"inline\">t=\\tan(\\theta/2)</span>。利用 <span data-tex=\"inline\">\\sin\\theta=2t/(1+t^2)</span> 和 <span data-tex=\"inline\">1-\\cos\\theta=2t^2/(1+t^2)</span>，把 Rodrigues 公式中的轴与 <span data-tex=\"inline\">t</span> 合并成 <span data-tex=\"inline\">K</span>。再由向量三重积得到 <span data-tex=\"inline\">K^2=rr^T-(r^Tr)I</span>，故</p>\n<p><span data-tex=\"block\">R=I+\\frac{2(K+K^2)}D\n=\\frac{(1-r^Tr)I+2rr^T+2K}D.</span></p>\n<p>这正是式 B.21 的符号。右乘 <span data-tex=\"inline\">I-K</span>，用 <span data-tex=\"inline\">K^3=-(r^Tr)K</span> 消去三次项，得到 <span data-tex=\"inline\">R(I-K)=I+K</span>。移项给 <span data-tex=\"inline\">(R+I)K=R-I</span>。由于同一矩阵的有理函数彼此可交换，得到配套的一对</p>\n<p><span data-tex=\"block\">R=(I+K)(I-K)^{-1},\\qquad K=(R-I)(R+I)^{-1}.</span></p>\n<p>另取迹和反对称差，有 <span data-tex=\"inline\">1+\\operatorname{tr}R=4/D</span>，<span data-tex=\"inline\">R-R^T=4K/D</span>。两式相除得 <span data-tex=\"inline\">K=(R-R^T)/(1+\\operatorname{tr}R)</span>，与式 B.22–B.24 相符。接近半圈时分母很小，不能指望这个除法仍有良好精度。</p>\n",
+     "text": "令 $t=\\tan(\\theta/2)$。利用 $\\sin\\theta=2t/(1+t^2)$ 和 $1-\\cos\\theta=2t^2/(1+t^2)$，把 Rodrigues 公式中的轴与 $t$ 合并成 $K$。再由向量三重积得到 $K^2=rr^T-(r^Tr)I$，故\n\n$$R=I+\\frac{2(K+K^2)}D\n=\\frac{(1-r^Tr)I+2rr^T+2K}D.$$\n\n这正是式 B.21 的符号。右乘 $I-K$，用 $K^3=-(r^Tr)K$ 消去三次项，得到 $R(I-K)=I+K$。移项给 $(R+I)K=R-I$。由于同一矩阵的有理函数彼此可交换，得到配套的一对\n\n$$R=(I+K)(I-K)^{-1},\\qquad K=(R-I)(R+I)^{-1}.$$\n\n另取迹和反对称差，有 $1+\\operatorname{tr}R=4/D$，$R-R^T=4K/D$。两式相除得 $K=(R-R^T)/(1+\\operatorname{tr}R)$，与式 B.22–B.24 相符。接近半圈时分母很小，不能指望这个除法仍有良好精度。",
+     "answer": null
+    },
+    {
+     "label": "把正 90° 和 180° 分开核查",
+     "kind": "read",
+     "anchor": "part2",
+     "html": "<p>取 <span data-tex=\"inline\">r=(0,0,1)^T</span>，此时 <span data-tex=\"inline\">D=2</span>。直接代入可得</p>\n<p><span data-tex=\"block\">K=\\begin{bmatrix}0&amp;-1&amp;0\\\\1&amp;0&amp;0\\\\0&amp;0&amp;0\\end{bmatrix},\\qquad\nR=\\begin{bmatrix}0&amp;-1&amp;0\\\\1&amp;0&amp;0\\\\0&amp;0&amp;1\\end{bmatrix}.</span></p>\n<p>第一列是正 y。书 584 页式 B.17 写成 <span data-tex=\"inline\">(I-K)(I+K)^{-1}</span>，对同一个 <span data-tex=\"inline\">K</span> 给出这里的 <span data-tex=\"inline\">R^T</span>，第一列是负 y。式 B.18 同样恢复 <span data-tex=\"inline\">-K</span>。若为了兼容已有接口采用那一对，必须显式改变参数约定，不能把反解结果直接送入上面的 B.21。</p>\n<p>正好半圈还要检查书 585 页的两个替代式。</p>\n<ul>\n<li>式 B.19 在 <span data-tex=\"inline\">(I-K)(I+K)^{-1}</span> 外整体取负。由于 <span data-tex=\"inline\">K^T=-K</span>，<span data-tex=\"inline\">I-K=(I+K)^T</span>，两个行列式相等。原乘积行列式为 1，三维整体取负后为 <span data-tex=\"inline\">(-1)^3=-1</span>，无法表示正常三维旋转。</li>\n<li>式 B.20 需要 <span data-tex=\"inline\">(I-R)^{-1}</span>。三维旋转总保留旋转轴，故 <span data-tex=\"inline\">(I-R)\\hat\\omega=0</span>。例如正 z 半圈时 <span data-tex=\"inline\">R=\\operatorname{diag}(-1,-1,1)</span>，<span data-tex=\"inline\">I-R</span> 末列为零，根本没有该逆矩阵。</li>\n</ul>\n<p>因此这两式按原页写法不能解决半圈。遇到半圈可保留旋转矩阵，或改用 §B.3 的最大四元数分量法。本例四元数取 <span data-tex=\"inline\">(0,0,0,1)</span>。用一个很大的有限数代替无穷只会得到近似半圈。</p>\n",
+     "text": "取 $r=(0,0,1)^T$，此时 $D=2$。直接代入可得\n\n$$K=\\begin{bmatrix}0&-1&0\\\\1&0&0\\\\0&0&0\\end{bmatrix},\\qquad\nR=\\begin{bmatrix}0&-1&0\\\\1&0&0\\\\0&0&1\\end{bmatrix}.$$\n\n第一列是正 y。书 584 页式 B.17 写成 $(I-K)(I+K)^{-1}$，对同一个 $K$ 给出这里的 $R^T$，第一列是负 y。式 B.18 同样恢复 $-K$。若为了兼容已有接口采用那一对，必须显式改变参数约定，不能把反解结果直接送入上面的 B.21。\n\n正好半圈还要检查书 585 页的两个替代式。\n\n- 式 B.19 在 $(I-K)(I+K)^{-1}$ 外整体取负。由于 $K^T=-K$，$I-K=(I+K)^T$，两个行列式相等。原乘积行列式为 1，三维整体取负后为 $(-1)^3=-1$，无法表示正常三维旋转。\n- 式 B.20 需要 $(I-R)^{-1}$。三维旋转总保留旋转轴，故 $(I-R)\\hat\\omega=0$。例如正 z 半圈时 $R=\\operatorname{diag}(-1,-1,1)$，$I-R$ 末列为零，根本没有该逆矩阵。\n\n因此这两式按原页写法不能解决半圈。遇到半圈可保留旋转矩阵，或改用 §B.3 的最大四元数分量法。本例四元数取 $(0,0,0,1)$。用一个很大的有限数代替无穷只会得到近似半圈。",
+     "answer": null
+    },
+    {
+     "label": "两次旋转怎样合并",
+     "kind": "read",
+     "anchor": "part3",
+     "html": "<p>参数 <span data-tex=\"inline\">r_i</span> 对应的单位四元数可写成 <span data-tex=\"inline\">(1,r_i)/\\sqrt{1+r_i^Tr_i}</span>。按 <span data-tex=\"inline\">R_3=R_1R_2</span> 乘两四元数，忽略共同正分母，标量为 <span data-tex=\"inline\">1-r_1^Tr_2</span>，向量为 <span data-tex=\"inline\">r_1+r_2+r_1\\times r_2</span>。向量除以标量得</p>\n<p><span data-tex=\"block\">r_3=\\frac{r_1+r_2+r_1\\times r_2}{1-r_1^Tr_2}.</span></p>\n<p>先绕固定 x 正转 90°，再绕固定 z 正转 90°，应取 <span data-tex=\"inline\">r_1=e_z,r_2=e_x</span>，得到 <span data-tex=\"inline\">r_3=(1,1,1)^T</span>。其单位四元数为 <span data-tex=\"inline\">(1,1,1,1)/2</span>，可与上一节交叉检查。</p>\n<p>两次绕正 z 各转 90° 时，分母为零，合成结果是半圈。式 B.26–B.28 改用四元数的向量部分 <span data-tex=\"inline\">s=r/\\sqrt D</span>，记 <span data-tex=\"inline\">a=\\sqrt{1-s^Ts}</span>。两输入都取非负标量时，合成得到</p>\n<p><span data-tex=\"block\">a_3=a_1a_2-s_1^Ts_2,\\qquad\ns_3=a_2s_1+a_1s_2+s_1\\times s_2.</span></p>\n<p>按 <span data-tex=\"inline\">R_3=I+2a_3[s_3]+2[s_3]^2</span> 重建。若想继续使用非负平方根而 <span data-tex=\"inline\">a_3&lt;0</span>，需先把标量与向量同时反号。例如两次正转 120°，乘积为 <span data-tex=\"inline\">(-1/2,0,0,\\sqrt3/2)</span>。把标量改成正值时，最后一项也必须反号，才能表示原来的 240°，即沿负 z 转 120°。</p>\n",
+     "text": "参数 $r_i$ 对应的单位四元数可写成 $(1,r_i)/\\sqrt{1+r_i^Tr_i}$。按 $R_3=R_1R_2$ 乘两四元数，忽略共同正分母，标量为 $1-r_1^Tr_2$，向量为 $r_1+r_2+r_1\\times r_2$。向量除以标量得\n\n$$r_3=\\frac{r_1+r_2+r_1\\times r_2}{1-r_1^Tr_2}.$$\n\n先绕固定 x 正转 90°，再绕固定 z 正转 90°，应取 $r_1=e_z,r_2=e_x$，得到 $r_3=(1,1,1)^T$。其单位四元数为 $(1,1,1,1)/2$，可与上一节交叉检查。\n\n两次绕正 z 各转 90° 时，分母为零，合成结果是半圈。式 B.26–B.28 改用四元数的向量部分 $s=r/\\sqrt D$，记 $a=\\sqrt{1-s^Ts}$。两输入都取非负标量时，合成得到\n\n$$a_3=a_1a_2-s_1^Ts_2,\\qquad\ns_3=a_2s_1+a_1s_2+s_1\\times s_2.$$\n\n按 $R_3=I+2a_3[s_3]+2[s_3]^2$ 重建。若想继续使用非负平方根而 $a_3<0$，需先把标量与向量同时反号。例如两次正转 120°，乘积为 $(-1/2,0,0,\\sqrt3/2)$。把标量改成正值时，最后一项也必须反号，才能表示原来的 240°，即沿负 z 转 120°。",
+     "answer": null
+    },
+    {
+     "label": "角速度和角加速度如何选叉乘方向",
+     "kind": "read",
+     "anchor": "part4",
+     "html": "<p>沿光滑曲线 <span data-tex=\"inline\">r(t)</span>，空间角速度取自 <span data-tex=\"inline\">\\dot RR^T</span>，体角速度取自 <span data-tex=\"inline\">R^T\\dot R</span>。令单位四元数 <span data-tex=\"inline\">q=(1,r)/\\sqrt D</span>，两者分别为 <span data-tex=\"inline\">2\\dot q\\otimes q^{-1}</span> 和 <span data-tex=\"inline\">2q^{-1}\\otimes\\dot q</span> 的向量部分。求导时归一化因子产生的项与 <span data-tex=\"inline\">q</span> 平行，乘逆后只影响标量部分。交换乘法次序会改变叉乘项的正负，故上号为空间系，下号为体系。</p>\n<p><span data-tex=\"block\">\\omega_{s,b}=\\frac2D(\\dot r\\pm r\\times\\dot r),\\qquad\n\\dot\\omega_{s,b}=\\frac2D\\big(\\ddot r\\pm r\\times\\ddot r-(r^T\\dot r)\\omega_{s,b}\\big).</span></p>\n<p>第二式用到 <span data-tex=\"inline\">\\dot r\\times\\dot r=0</span> 与 <span data-tex=\"inline\">\\dot D=2r^T\\dot r</span>。角速度和角加速度单位分别为 rad/s 和 rad/s²。只测固定转轴会让叉乘恒为零，因此要用轴方向也在变化的例子查符号。</p>\n",
+     "text": "沿光滑曲线 $r(t)$，空间角速度取自 $\\dot RR^T$，体角速度取自 $R^T\\dot R$。令单位四元数 $q=(1,r)/\\sqrt D$，两者分别为 $2\\dot q\\otimes q^{-1}$ 和 $2q^{-1}\\otimes\\dot q$ 的向量部分。求导时归一化因子产生的项与 $q$ 平行，乘逆后只影响标量部分。交换乘法次序会改变叉乘项的正负，故上号为空间系，下号为体系。\n\n$$\\omega_{s,b}=\\frac2D(\\dot r\\pm r\\times\\dot r),\\qquad\n\\dot\\omega_{s,b}=\\frac2D\\big(\\ddot r\\pm r\\times\\ddot r-(r^T\\dot r)\\omega_{s,b}\\big).$$\n\n第二式用到 $\\dot r\\times\\dot r=0$ 与 $\\dot D=2r^T\\dot r$。角速度和角加速度单位分别为 rad/s 和 rad/s²。只测固定转轴会让叉乘恒为零，因此要用轴方向也在变化的例子查符号。",
+     "answer": null
+    },
+    {
+     "label": "自检 · 一次同时查空间系、体系和分母求导",
+     "kind": "quiz",
+     "anchor": "quiz",
+     "html": "<p>某时刻 <span data-tex=\"inline\">r=(0,0,1)^T</span>，<span data-tex=\"inline\">\\dot r=(1,0,1)^T</span> s⁻¹，<span data-tex=\"inline\">\\ddot r=0</span>。两种角速度和角加速度各是多少？</p>\n",
+     "text": "某时刻 $r=(0,0,1)^T$，$\\dot r=(1,0,1)^T$ s⁻¹，$\\ddot r=0$。两种角速度和角加速度各是多少？\n",
+     "answer": "<p>此时 <span data-tex=\"inline\">D=2</span>，<span data-tex=\"inline\">r\\times\\dot r=(0,1,0)^T</span> s⁻¹，<span data-tex=\"inline\">r^T\\dot r=1</span> s⁻¹。空间角速度为 <span data-tex=\"inline\">(1,1,1)^T</span> rad/s，体角速度为 <span data-tex=\"inline\">(1,-1,1)^T</span> rad/s。用正 z 旋转 90° 的矩阵把体角速度转到空间系，结果吻合。两种角加速度分别为 <span data-tex=\"inline\">(-1,-1,-1)^T</span> 和 <span data-tex=\"inline\">(-1,1,-1)^T</span> rad/s²。虽然参数二阶导数为零，分母变化仍会使角速度变化。</p>\n"
+    },
+    {
+     "label": "原书定位",
+     "kind": "source",
+     "anchor": "source",
+     "html": "<p>§B.4 起于书 584 / PDF 604。参数及两套矩阵写法见书 584–585 / PDF 604–605，式 B.16–B.24。复合规则和导数见书 585–586 / PDF 605–606，式 B.25–B.32。B.17–B.20 的符号、行列式和可逆性为本站按本地页图独立复核，未确认为出版社正式勘误。半圈、复合和变轴算例均为本站推演。</p>\n",
+     "text": "§B.4 起于书 584 / PDF 604。参数及两套矩阵写法见书 584–585 / PDF 604–605，式 B.16–B.24。复合规则和导数见书 585–586 / PDF 605–606，式 B.25–B.32。B.17–B.20 的符号、行列式和可逆性为本站按本地页图独立复核，未确认为出版社正式勘误。半圈、复合和变轴算例均为本站推演。",
+     "answer": null
+    }
+   ]
+  },
+  "C": {
+   "id": "C",
+   "links": [
+    [
+     "3.3.1",
+     "读懂相邻标架的刚体变换"
+    ],
+    [
+     "4.1.1",
+     "回忆如何从关节轴描述机构"
+    ]
+   ],
+   "k": "C",
+   "title": "D–H 参数与一条可复算的位姿链",
+   "question": "两节各长 0.1 m 的手臂，关节角都填对了，为什么程序算出的工具点总停在第二个关节上？",
+   "intro": "<p>本书把第 2 帧的 z 轴放在第二个转轴上。若这一帧原点选在肘关节，乘完两行关节变换就只到了肘部。还要沿已经转过的末杆方向走 0.1 m，才到工具点。漏掉这一步会留下长度固定、方向随手臂变化的误差。</p>\n",
+   "plain": "本书把第 2 帧的 z 轴放在第二个转轴上。若这一帧原点选在肘关节，乘完两行关节变换就只到了肘部。还要沿已经转过的末杆方向走 0.1 m，才到工具点。漏掉这一步会留下长度固定、方向随手臂变化的误差。\n",
+   "parts": [
+    {
+     "label": "预备 · 先分清关节、连杆和坐标系",
+     "kind": "basic",
+     "anchor": "basic",
+     "html": "<p>开链从固定基座出发，经过 n 个单自由度关节到最后一节连杆。含基座共有 <span data-tex=\"inline\">n+1</span> 个连杆，编号为 <span data-tex=\"inline\">0,\\ldots,n</span>。第 i 个关节连接连杆 <span data-tex=\"inline\">i-1</span> 和 i。把坐标系固定在各自连杆上，相邻连杆的相对位姿只受它们之间那一个关节变量影响。</p>\n<p>记 <span data-tex=\"inline\">T_{ab}</span> 为把 b 系中的齐次列坐标写成 a 系坐标的变换，右上角是 b 系原点在 a 系中的位置，左上角的三列分别给出 b 系三根轴的方向。角度计算用 rad，距离用 m。以 <span data-tex=\"inline\">\\theta_i</span> 统称关节变量时，移动关节的 <span data-tex=\"inline\">\\theta_i</span> 仍然是距离。</p>\n<p>D–H 方法通过专门选取连杆坐标系，为每对相邻帧记录四个量。本书写作 <span data-tex=\"inline\">(\\alpha_{i-1},a_{i-1},d_i,\\phi_i)</span>，分别表示扭角、两轴间距、沿当前关节轴的偏移、绕当前轴的角度。每行通常只有 <span data-tex=\"inline\">d_i</span> 或 <span data-tex=\"inline\">\\phi_i</span> 中一个随动作变化。四列参数不会把单自由度的关节变成四自由度。</p>\n",
+     "text": "开链从固定基座出发，经过 n 个单自由度关节到最后一节连杆。含基座共有 $n+1$ 个连杆，编号为 $0,\\ldots,n$。第 i 个关节连接连杆 $i-1$ 和 i。把坐标系固定在各自连杆上，相邻连杆的相对位姿只受它们之间那一个关节变量影响。\n\n记 $T_{ab}$ 为把 b 系中的齐次列坐标写成 a 系坐标的变换，右上角是 b 系原点在 a 系中的位置，左上角的三列分别给出 b 系三根轴的方向。角度计算用 rad，距离用 m。以 $\\theta_i$ 统称关节变量时，移动关节的 $\\theta_i$ 仍然是距离。\n\nD–H 方法通过专门选取连杆坐标系，为每对相邻帧记录四个量。本书写作 $(\\alpha_{i-1},a_{i-1},d_i,\\phi_i)$，分别表示扭角、两轴间距、沿当前关节轴的偏移、绕当前轴的角度。每行通常只有 $d_i$ 或 $\\phi_i$ 中一个随动作变化。四列参数不会把单自由度的关节变成四自由度。",
+     "answer": null
+    },
+    {
+     "label": "推导 · 为什么关节按编号从左到右排列",
+     "kind": "proof",
+     "anchor": "proof",
+     "html": "<p>同一工具点在末帧有坐标 <span data-tex=\"inline\">\\bar p_n</span>，横线表示最后一项补 1。先写到倒数第二帧，再逐级回到基座，</p>\n<p><span data-tex=\"block\">\\bar p_{n-1}=T_{n-1,n}\\bar p_n,\\qquad\n\\bar p_0=T_{01}T_{12}\\cdots T_{n-1,n}\\bar p_n.</span></p>\n<p>相邻两个变换中间的下标必须吻合。式 C.1 把这个乘积记为 <span data-tex=\"inline\">T_{0n}</span>。点坐标先受到最右矩阵作用。若从基座开始逐帧搭建坐标系，则每增加一节，就把它相对上一帧的变换乘在当前链的右侧。这两种读法给同一个乘积。</p>\n<p>若工程中的世界系 <span data-tex=\"inline\">\\{s\\}</span> 与基座帧不同，工具中心系 <span data-tex=\"inline\">\\{e\\}</span> 也与末帧不同，完整链是</p>\n<p><span data-tex=\"block\">T_{se}=T_{s0}\\left(\\prod_{i=1}^n T_{i-1,i}(q_i)\\right)T_{ne}.</span></p>\n<p>首尾两项是固定安装变换。基座安装误差影响整台手臂相对世界的位置和方向，工具偏移则跟着末杆转动。能否将首尾项省掉，取决于物理测量点和坐标轴是否已经重合。</p>\n",
+     "text": "同一工具点在末帧有坐标 $\\bar p_n$，横线表示最后一项补 1。先写到倒数第二帧，再逐级回到基座，\n\n$$\\bar p_{n-1}=T_{n-1,n}\\bar p_n,\\qquad\n\\bar p_0=T_{01}T_{12}\\cdots T_{n-1,n}\\bar p_n.$$\n\n相邻两个变换中间的下标必须吻合。式 C.1 把这个乘积记为 $T_{0n}$。点坐标先受到最右矩阵作用。若从基座开始逐帧搭建坐标系，则每增加一节，就把它相对上一帧的变换乘在当前链的右侧。这两种读法给同一个乘积。\n\n若工程中的世界系 $\\{s\\}$ 与基座帧不同，工具中心系 $\\{e\\}$ 也与末帧不同，完整链是\n\n$$T_{se}=T_{s0}\\left(\\prod_{i=1}^n T_{i-1,i}(q_i)\\right)T_{ne}.$$\n\n首尾两项是固定安装变换。基座安装误差影响整台手臂相对世界的位置和方向，工具偏移则跟着末杆转动。能否将首尾项省掉，取决于物理测量点和坐标轴是否已经重合。",
+     "answer": null
+    },
+    {
+     "label": "用两行参数和一个工具偏移找夹具",
+     "kind": "read",
+     "anchor": "part2",
+     "html": "<p>两根转轴均沿正 z，零位两杆向正 x，长度 <span data-tex=\"inline\">L_1=L_2=0.1</span> m。基座帧在肩部，帧 1 随第一杆转动，帧 2 在肘部并随第二杆转动。两行参数依次为 <span data-tex=\"inline\">(0,0,0,q_1)</span>、<span data-tex=\"inline\">(0,L_1,0,q_2)</span>，工具固连在距肘 <span data-tex=\"inline\">L_2</span> 处且与帧 2 同向。</p>\n<p>把绕 z 旋转和沿 x 平移的齐次矩阵分别记作 <span data-tex=\"inline\">R_z</span>、<span data-tex=\"inline\">T_x</span>，取 <span data-tex=\"inline\">T_{s0}=I</span>，则</p>\n<p><span data-tex=\"block\">T_{se}=R_z(q_1)\\,T_x(L_1)\\,R_z(q_2)\\,T_x(L_2).</span></p>\n<p>第一段平移只跟着肩部转，第二段同时跟着肩和肘转。把两个位移向量相加，</p>\n<p><span data-tex=\"block\">p_{se}=\\begin{bmatrix}\nL_1\\cos q_1+L_2\\cos(q_1+q_2)\\\\\nL_1\\sin q_1+L_2\\sin(q_1+q_2)\\\\0\n\\end{bmatrix},\\qquad \\psi=q_1+q_2.</span></p>\n<table>\n<thead>\n<tr>\n<th>肩、肘角</th>\n<th>肘位置 m</th>\n<th>工具位置 m</th>\n<th>工具朝向</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>0°，0°</td>\n<td>(0.1, 0)</td>\n<td>(0.2, 0)</td>\n<td>0°</td>\n</tr>\n<tr>\n<td>0°，90°</td>\n<td>(0.1, 0)</td>\n<td>(0.1, 0.1)</td>\n<td>90°</td>\n</tr>\n<tr>\n<td>90°，−90°</td>\n<td>(0, 0.1)</td>\n<td>(0.1, 0.1)</td>\n<td>0°</td>\n</tr>\n</tbody></table>\n<p>后两次工具点重合，朝向相差直角。只比较一个点的位置，连装夹方向错了都可能查不出来。再检查工具 x 轴，或取工具轴上另一个点，就能区分两个姿态。</p>\n",
+     "text": "两根转轴均沿正 z，零位两杆向正 x，长度 $L_1=L_2=0.1$ m。基座帧在肩部，帧 1 随第一杆转动，帧 2 在肘部并随第二杆转动。两行参数依次为 $(0,0,0,q_1)$、$(0,L_1,0,q_2)$，工具固连在距肘 $L_2$ 处且与帧 2 同向。\n\n把绕 z 旋转和沿 x 平移的齐次矩阵分别记作 $R_z$、$T_x$，取 $T_{s0}=I$，则\n\n$$T_{se}=R_z(q_1)\\,T_x(L_1)\\,R_z(q_2)\\,T_x(L_2).$$\n\n第一段平移只跟着肩部转，第二段同时跟着肩和肘转。把两个位移向量相加，\n\n$$p_{se}=\\begin{bmatrix}\nL_1\\cos q_1+L_2\\cos(q_1+q_2)\\\\\nL_1\\sin q_1+L_2\\sin(q_1+q_2)\\\\0\n\\end{bmatrix},\\qquad \\psi=q_1+q_2.$$\n\n| 肩、肘角 | 肘位置 m | 工具位置 m | 工具朝向 |\n|---|---|---|---|\n| 0°，0° | (0.1, 0) | (0.2, 0) | 0° |\n| 0°，90° | (0.1, 0) | (0.1, 0.1) | 90° |\n| 90°，−90° | (0, 0.1) | (0.1, 0.1) | 0° |\n\n后两次工具点重合，朝向相差直角。只比较一个点的位置，连装夹方向错了都可能查不出来。再检查工具 x 轴，或取工具轴上另一个点，就能区分两个姿态。",
+     "answer": null
+    },
+    {
+     "label": "怎样排查一张陌生的参数表",
+     "kind": "read",
+     "anchor": "part3",
+     "html": "<p>先按 §C.1 标出关节正向和每帧原点。按 §C.2 的几何条件确认这些帧能用单行表示，再按 §C.3 计算每行的旋转和平移。遇到零位不为零的角或伸缩关节，可对照 §C.4 的三个空间机构。最后依 §C.5 把零位与轴线抽出，与第 4 章指数积逐轴比对。若很小的装配误差引起巨大的表项变化，则看 §C.6 关于近乎平行轴的分析。</p>\n<p>实际核对至少使用零位、单个关节正向小运动和多个关节同时改变三组姿态。零位主要查固定偏置，单轴运动能查符号与单位，多轴运动才容易暴露矩阵次序错误。若两个程序都来自同一张错误的表，还要拿实物几何或独立测量作对照。</p>\n",
+     "text": "先按 §C.1 标出关节正向和每帧原点。按 §C.2 的几何条件确认这些帧能用单行表示，再按 §C.3 计算每行的旋转和平移。遇到零位不为零的角或伸缩关节，可对照 §C.4 的三个空间机构。最后依 §C.5 把零位与轴线抽出，与第 4 章指数积逐轴比对。若很小的装配误差引起巨大的表项变化，则看 §C.6 关于近乎平行轴的分析。\n\n实际核对至少使用零位、单个关节正向小运动和多个关节同时改变三组姿态。零位主要查固定偏置，单轴运动能查符号与单位，多轴运动才容易暴露矩阵次序错误。若两个程序都来自同一张错误的表，还要拿实物几何或独立测量作对照。",
+     "answer": null
+    },
+    {
+     "label": "自检 · 世界坐标下的工具点",
+     "kind": "quiz",
+     "anchor": "quiz",
+     "html": "<p>再把整台手臂的基座原点装在世界 <span data-tex=\"inline\">(0.4,0.2,0)</span> m，基座相对世界绕正 z 转 90°。肩角 0°、肘角 90° 时，工具点及朝向是多少？</p>\n",
+     "text": "再把整台手臂的基座原点装在世界 $(0.4,0.2,0)$ m，基座相对世界绕正 z 转 90°。肩角 0°、肘角 90° 时，工具点及朝向是多少？\n",
+     "answer": "<p>先在基座系算出 <span data-tex=\"inline\">(0.1,0.1,0)</span> m。基座旋转把它改写成世界方向的 <span data-tex=\"inline\">(-0.1,0.1,0)</span> m，再加基座原点得 <span data-tex=\"inline\">(0.3,0.3,0)</span> m。工具朝向为 <span data-tex=\"inline\">90^\\circ+90^\\circ=180^\\circ</span>。若只加安装平移，就会误报 <span data-tex=\"inline\">(0.5,0.3,0)</span> m。</p>\n"
+    },
+    {
+     "label": "原书定位",
+     "kind": "source",
+     "anchor": "source",
+     "html": "<p>附录 C 起于书 587 / PDF 607，开链编号与连乘见式 C.1，同页。首尾帧选择见书 590–591 / PDF 610–611，单行约定见书 592–593 / PDF 612–613。独立的世界、工具安装变换及双杆排错为本站补充，沿用第 4 章精读的 0.1 m 双杆算例。</p>\n",
+     "text": "附录 C 起于书 587 / PDF 607，开链编号与连乘见式 C.1，同页。首尾帧选择见书 590–591 / PDF 610–611，单行约定见书 592–593 / PDF 612–613。独立的世界、工具安装变换及双杆排错为本站补充，沿用第 4 章精读的 0.1 m 双杆算例。",
+     "answer": null
+    }
+   ]
+  },
+  "C.1": {
+   "id": "C.1",
+   "links": [
+    [
+     "C",
+     "识别表中每一列的几何意义"
+    ],
+    [
+     "3.2.1",
+     "检查右手系"
+    ]
+   ],
+   "k": "C",
+   "title": "从两根关节轴确定连杆坐标系",
+   "question": "已经知道两个关节轴的位置，为什么还不能立即填出下一帧沿轴偏移了多少？",
+   "intro": "<p>两根轴的公垂线能给出前一帧的原点，还能在当前轴上标出一个垂足。当前帧的原点通常由当前轴与再下一根轴确定。沿当前轴从垂足量到原点，才得到有正负的偏距。两处若相差 20 cm，直接把垂足当原点就会漏掉这 20 cm。</p>\n",
+   "plain": "两根轴的公垂线能给出前一帧的原点，还能在当前轴上标出一个垂足。当前帧的原点通常由当前轴与再下一根轴确定。沿当前轴从垂足量到原点，才得到有正负的偏距。两处若相差 20 cm，直接把垂足当原点就会漏掉这 20 cm。\n",
+   "parts": [
+    {
+     "label": "预备 · 先决定哪根轴跟哪个关节走",
+     "kind": "basic",
+     "anchor": "basic",
+     "html": "<p>本书让第 i 帧的 <span data-tex=\"inline\">\\hat z_i</span> 与<strong>第 i 个关节</strong>的轴一致。转动正向按右手定则，移动正向沿 <span data-tex=\"inline\">\\hat z_i</span>。先在同一张零位图里画出所有关节的单位方向和轴上一点，写明坐标用 m、角用 rad。关节读数增大时若与所选正向相反，要在读数转换中明确负号。</p>\n<p>先看两条既不平行又不相交的转轴。它们之间有唯一的最短线段，两端分别落在轴 <span data-tex=\"inline\">i-1</span> 和轴 i 上。记两端为 P、Q。取 <span data-tex=\"inline\">O_{i-1}=P</span>，令 <span data-tex=\"inline\">\\hat x_{i-1}</span> 从 P 指向 Q，再用 <span data-tex=\"inline\">\\hat y_{i-1}=\\hat z_{i-1}\\times\\hat x_{i-1}</span> 补成右手系。换到轴 i 和 <span data-tex=\"inline\">i+1</span> 重复，才会定出 <span data-tex=\"inline\">O_i</span>、<span data-tex=\"inline\">\\hat x_i</span>。</p>\n",
+     "text": "本书让第 i 帧的 $\\hat z_i$ 与**第 i 个关节**的轴一致。转动正向按右手定则，移动正向沿 $\\hat z_i$。先在同一张零位图里画出所有关节的单位方向和轴上一点，写明坐标用 m、角用 rad。关节读数增大时若与所选正向相反，要在读数转换中明确负号。\n\n先看两条既不平行又不相交的转轴。它们之间有唯一的最短线段，两端分别落在轴 $i-1$ 和轴 i 上。记两端为 P、Q。取 $O_{i-1}=P$，令 $\\hat x_{i-1}$ 从 P 指向 Q，再用 $\\hat y_{i-1}=\\hat z_{i-1}\\times\\hat x_{i-1}$ 补成右手系。换到轴 i 和 $i+1$ 重复，才会定出 $O_i$、$\\hat x_i$。",
+     "answer": null
+    },
+    {
+     "label": "推导 · 给定轴线坐标怎样算出公垂线",
+     "kind": "proof",
+     "anchor": "proof",
+     "html": "<p>把两根轴写为 <span data-tex=\"inline\">P=p+s u,\\ Q=q+t v</span>，其中 <span data-tex=\"inline\">u,v</span> 是单位方向，<span data-tex=\"inline\">s,t</span> 以 m 计，<span data-tex=\"inline\">p,q</span> 是各自轴上的已知点。令 <span data-tex=\"inline\">w=q-p,\\ \\gamma=u^Tv</span>。最短连接向量 <span data-tex=\"inline\">Q-P=w+t v-s u</span> 必须与两轴都垂直。因此</p>\n<p><span data-tex=\"block\">s-\\gamma t=u^Tw,\\qquad \\gamma s-t=v^Tw.</span></p>\n<p>将第二式代入第一式，便于手算的结果是</p>\n<p><span data-tex=\"block\">s=\\frac{u^Tw-\\gamma v^Tw}{1-\\gamma^2},\\qquad\nt=\\gamma s-v^Tw.</span></p>\n<p>两向量平行或反平行时分母为零，须另选垂足。其余情况先计算 P、Q，再检查 <span data-tex=\"inline\">(Q-P)^Tu</span> 和 <span data-tex=\"inline\">(Q-P)^Tv</span> 是否接近零。若 P、Q 重合，距离已经确定为零，横轴方向却不能用零向量归一化。</p>\n",
+     "text": "把两根轴写为 $P=p+s u,\\ Q=q+t v$，其中 $u,v$ 是单位方向，$s,t$ 以 m 计，$p,q$ 是各自轴上的已知点。令 $w=q-p,\\ \\gamma=u^Tv$。最短连接向量 $Q-P=w+t v-s u$ 必须与两轴都垂直。因此\n\n$$s-\\gamma t=u^Tw,\\qquad \\gamma s-t=v^Tw.$$\n\n将第二式代入第一式，便于手算的结果是\n\n$$s=\\frac{u^Tw-\\gamma v^Tw}{1-\\gamma^2},\\qquad\nt=\\gamma s-v^Tw.$$\n\n两向量平行或反平行时分母为零，须另选垂足。其余情况先计算 P、Q，再检查 $(Q-P)^Tu$ 和 $(Q-P)^Tv$ 是否接近零。若 P、Q 重合，距离已经确定为零，横轴方向却不能用零向量归一化。",
+     "answer": null
+    },
+    {
+     "label": "量出四个参数，保留角的符号",
+     "kind": "read",
+     "anchor": "part2",
+     "html": "<p>令旧轴 <span data-tex=\"inline\">\\hat z_{i-1}=u</span>，新轴 <span data-tex=\"inline\">\\hat z_i=v</span>。对非零的公垂线，<span data-tex=\"inline\">a_{i-1}=\\|Q-P\\|,\\ \\hat x_{i-1}=(Q-P)/a_{i-1}</span>。这个“杆长”量的是轴间距离，弯折连杆的实际外形长度可以完全不同。</p>\n<p>偏距 <span data-tex=\"inline\">d_i=v^T(O_i-Q)</span>。沿正轴为正，反向为负。两个角都要给出旋转轴、起始方向和终止方向。用双参数反正切同时保留正弦和余弦符号，</p>\n<p><span data-tex=\"block\">\\begin{aligned}\n\\alpha_{i-1}&amp;=\\operatorname{atan2}\\bigl(\\hat x_{i-1}^T(u\\times v),u^Tv\\bigr),\\\\\n\\phi_i&amp;=\\operatorname{atan2}\\bigl(v^T(\\hat x_{i-1}\\times\\hat x_i),\\hat x_{i-1}^T\\hat x_i\\bigr).\n\\end{aligned}</span></p>\n<p>第一行绕旧 x 量旧 z 到新 z，第二行绕新 z 量旧 x 到新 x。只求反余弦会把正负直角混成同一个角。机械零位未必对应零表项。转动关节常有 <span data-tex=\"inline\">\\phi_i=\\phi_{i0}+q_i</span>，移动关节常有 <span data-tex=\"inline\">d_i=d_{i0}+q_i</span>。</p>\n",
+     "text": "令旧轴 $\\hat z_{i-1}=u$，新轴 $\\hat z_i=v$。对非零的公垂线，$a_{i-1}=\\|Q-P\\|,\\ \\hat x_{i-1}=(Q-P)/a_{i-1}$。这个“杆长”量的是轴间距离，弯折连杆的实际外形长度可以完全不同。\n\n偏距 $d_i=v^T(O_i-Q)$。沿正轴为正，反向为负。两个角都要给出旋转轴、起始方向和终止方向。用双参数反正切同时保留正弦和余弦符号，\n\n$$\\begin{aligned}\n\\alpha_{i-1}&=\\operatorname{atan2}\\bigl(\\hat x_{i-1}^T(u\\times v),u^Tv\\bigr),\\\\\n\\phi_i&=\\operatorname{atan2}\\bigl(v^T(\\hat x_{i-1}\\times\\hat x_i),\\hat x_{i-1}^T\\hat x_i\\bigr).\n\\end{aligned}$$\n\n第一行绕旧 x 量旧 z 到新 z，第二行绕新 z 量旧 x 到新 x。只求反余弦会把正负直角混成同一个角。机械零位未必对应零表项。转动关节常有 $\\phi_i=\\phi_{i0}+q_i$，移动关节常有 $d_i=d_{i0}+q_i$。",
+     "answer": null
+    },
+    {
+     "label": "跟着一组坐标找出偏距",
+     "kind": "read",
+     "anchor": "part3",
+     "html": "<p>令 <span data-tex=\"inline\">p=(0,0,0)</span>，<span data-tex=\"inline\">u=e_z</span>，<span data-tex=\"inline\">q=(0.3,0.1,0)</span> m，<span data-tex=\"inline\">v=-e_y</span>。两方向正交，<span data-tex=\"inline\">\\gamma=0</span>，故 <span data-tex=\"inline\">s=0,\\ t=0.1</span> m。算得 <span data-tex=\"inline\">P=(0,0,0)</span>，<span data-tex=\"inline\">Q=(0.3,0,0)</span> m。旧 x 指向正 x，两轴间距为 0.3 m。由 <span data-tex=\"inline\">e_z\\times(-e_y)=e_x</span> 知扭角为正 90°。</p>\n<p>再由下一对轴定出 <span data-tex=\"inline\">O_i=(0.3,-0.2,0)</span> m，<span data-tex=\"inline\">\\hat x_i=e_z</span>。从 Q 沿负 y 走 0.2 m 正是沿着新 z 的正向，于是 <span data-tex=\"inline\">d_i=+0.2</span> m。绕负 y 把正 x 转到正 z 也要正转 90°。这一行就是 <span data-tex=\"inline\">(\\pi/2,0.3,0.2,\\pi/2)</span>。§C.3 将从这四个量重新算出原点和三根轴，构成正反两次核对。</p>\n",
+     "text": "令 $p=(0,0,0)$，$u=e_z$，$q=(0.3,0.1,0)$ m，$v=-e_y$。两方向正交，$\\gamma=0$，故 $s=0,\\ t=0.1$ m。算得 $P=(0,0,0)$，$Q=(0.3,0,0)$ m。旧 x 指向正 x，两轴间距为 0.3 m。由 $e_z\\times(-e_y)=e_x$ 知扭角为正 90°。\n\n再由下一对轴定出 $O_i=(0.3,-0.2,0)$ m，$\\hat x_i=e_z$。从 Q 沿负 y 走 0.2 m 正是沿着新 z 的正向，于是 $d_i=+0.2$ m。绕负 y 把正 x 转到正 z 也要正转 90°。这一行就是 $(\\pi/2,0.3,0.2,\\pi/2)$。§C.3 将从这四个量重新算出原点和三根轴，构成正反两次核对。",
+     "answer": null
+    },
+    {
+     "label": "哪些情形没有唯一的公垂线",
+     "kind": "read",
+     "anchor": "part4",
+     "html": "<ul>\n<li><strong>相交且不平行。</strong> 取交点为前一帧原点，<span data-tex=\"inline\">a=0</span>。可沿归一化的 <span data-tex=\"inline\">u\\times v</span> 或其反向选横轴。换向后须重算扭角及相邻角度偏置。</li>\n<li><strong>平行且分开。</strong> 两根轴上可同时沿共同方向滑动两个垂足。选便于测量、能令更多偏移为零的位置。同向时扭角为零，反向时为半圈。</li>\n<li><strong>同轴。</strong> 轴间距为零，原点沿轴的位置、横轴朝向还要另外指定。应把这个约定与编码器的零位一同记录。</li>\n<li><strong>含移动关节。</strong> 用平移正向作 z，固定角度、改变偏距。纯平移作用于刚体各点的速度相同，可选方便的平行轴线代表这项运动，但相邻帧和固定尺寸仍须按同一几何重算。</li>\n</ul>\n",
+     "text": "- **相交且不平行。** 取交点为前一帧原点，$a=0$。可沿归一化的 $u\\times v$ 或其反向选横轴。换向后须重算扭角及相邻角度偏置。\n- **平行且分开。** 两根轴上可同时沿共同方向滑动两个垂足。选便于测量、能令更多偏移为零的位置。同向时扭角为零，反向时为半圈。\n- **同轴。** 轴间距为零，原点沿轴的位置、横轴朝向还要另外指定。应把这个约定与编码器的零位一同记录。\n- **含移动关节。** 用平移正向作 z，固定角度、改变偏距。纯平移作用于刚体各点的速度相同，可选方便的平行轴线代表这项运动，但相邻帧和固定尺寸仍须按同一几何重算。",
+     "answer": null
+    },
+    {
+     "label": "首尾两帧如何接回实物",
+     "kind": "read",
+     "anchor": "part5",
+     "html": "<p>基座少一根前轴，通常使帧 0 与帧 1 在机械零位重合。此时第一关节若为转动，首行仅剩转角变化。若为移动，首行仅剩沿 z 的位移变化。最后一帧少一根后轴，可在允许范围内让它便于描述作业。若夹具原点或车间坐标轴不满足上述规则，保留单独的固定变换，避免扭曲中间连杆的参数。</p>\n",
+     "text": "基座少一根前轴，通常使帧 0 与帧 1 在机械零位重合。此时第一关节若为转动，首行仅剩转角变化。若为移动，首行仅剩沿 z 的位移变化。最后一帧少一根后轴，可在允许范围内让它便于描述作业。若夹具原点或车间坐标轴不满足上述规则，保留单独的固定变换，避免扭曲中间连杆的参数。",
+     "answer": null
+    },
+    {
+     "label": "自检 · 沿同一条轴换一个测量基准",
+     "kind": "quiz",
+     "anchor": "quiz",
+     "html": "<p>仍用上例，若轴线上给定的参考点改取 <span data-tex=\"inline\">q'=(0.3,-0.4,0)</span> m，其他几何不变，偏距会变成 −0.2 m 吗？</p>\n",
+     "text": "仍用上例，若轴线上给定的参考点改取 $q'=(0.3,-0.4,0)$ m，其他几何不变，偏距会变成 −0.2 m 吗？\n",
+     "answer": "<p>不会。此时 <span data-tex=\"inline\">v^T(q'-p)=0.4</span> m，所以 <span data-tex=\"inline\">t=-0.4</span> m，算出的垂足仍是 <span data-tex=\"inline\">Q=(0.3,0,0)</span> m。偏距从 Q 量到实际原点，依然是 <span data-tex=\"inline\">+0.2</span> m。若直接从测量参考点量到原点，就把一项任意选择误当成连杆参数。</p>\n"
+    },
+    {
+     "label": "原书定位",
+     "kind": "source",
+     "anchor": "source",
+     "html": "<p>§C.1 起于书 587 / PDF 607。图 C.1、坐标轴和原点规则见书 588 / PDF 608，参数定义、相交和平行情形见书 589 / PDF 609。图 C.2、移动关节及首尾帧见书 590–591 / PDF 610–611。轴线求交、带符号量角和 0.3 m 机构为本站推导及自编算例。</p>\n",
+     "text": "§C.1 起于书 587 / PDF 607。图 C.1、坐标轴和原点规则见书 588 / PDF 608，参数定义、相交和平行情形见书 589 / PDF 609。图 C.2、移动关节及首尾帧见书 590–591 / PDF 610–611。轴线求交、带符号量角和 0.3 m 机构为本站推导及自编算例。",
+     "answer": null
+    }
+   ]
+  },
+  "C.2": {
+   "id": "C.2",
+   "links": [
+    [
+     "C.1",
+     "数清建系时施加的限制"
+    ],
+    [
+     "2.1",
+     "明确一般刚体的自由度"
+    ]
+   ],
+   "k": "C",
+   "title": "四个 D–H 参数能表示哪些相邻位姿",
+   "question": "空间位姿需要六个独立量，一行只有四个数，少掉的两个量去了哪里？",
+   "intro": "<p>建模时先让旧 x 轴垂直于新 z 轴，再让它们相交。这样就限定了相邻坐标系之间的方向和位置。连杆上的坐标系可以按这两条规则重新选取，机械臂本身的运动能力没有减少。若给定两套不能移动的测量坐标系，一行四参数就未必足够。</p>\n",
+   "plain": "建模时先让旧 x 轴垂直于新 z 轴，再让它们相交。这样就限定了相邻坐标系之间的方向和位置。连杆上的坐标系可以按这两条规则重新选取，机械臂本身的运动能力没有减少。若给定两套不能移动的测量坐标系，一行四参数就未必足够。\n",
+   "parts": [
+    {
+     "label": "预备 · 一只刚体和一对专门选择的帧",
+     "kind": "basic",
+     "anchor": "basic",
+     "html": "<p>一般空间刚体有三项位置自由度和三项姿态自由度。D–H 方法使用的是一组特别选取的连杆帧。所说的四参数是描述相邻帧几何关系的表项数。对一个造好的转动关节，其中三个常量由几何决定，随运动变化的量只有转角。</p>\n<p>设给定齐次矩阵的旋转部分为 R，平移列为 p。两者都在旧帧表达。记 <span data-tex=\"inline\">u=e_x</span> 为旧 x 轴单位方向，<span data-tex=\"inline\">v=Re_z</span> 为新 z 轴单位方向。旧 x 轴经过原点，新 z 轴经过 p。两条直线写成 <span data-tex=\"inline\">s u</span> 和 <span data-tex=\"inline\">p+t v</span>，其中 <span data-tex=\"inline\">s,t</span> 的单位为 m。先检查 R 的三列是否正交、长度为 1，且 <span data-tex=\"inline\">\\det R=1</span>。</p>\n",
+     "text": "一般空间刚体有三项位置自由度和三项姿态自由度。D–H 方法使用的是一组特别选取的连杆帧。所说的四参数是描述相邻帧几何关系的表项数。对一个造好的转动关节，其中三个常量由几何决定，随运动变化的量只有转角。\n\n设给定齐次矩阵的旋转部分为 R，平移列为 p。两者都在旧帧表达。记 $u=e_x$ 为旧 x 轴单位方向，$v=Re_z$ 为新 z 轴单位方向。旧 x 轴经过原点，新 z 轴经过 p。两条直线写成 $s u$ 和 $p+t v$，其中 $s,t$ 的单位为 m。先检查 R 的三列是否正交、长度为 1，且 $\\det R=1$。",
+     "answer": null
+    },
+    {
+     "label": "推导 · 两个可直接查表的几何条件",
+     "kind": "proof",
+     "anchor": "proof",
+     "html": "<p>旧 x 必须垂直于新 z，所以</p>\n<p><span data-tex=\"block\">u^Tv=R_{13}=0.</span></p>\n<p>两轴还要相交，存在 <span data-tex=\"inline\">s,t</span> 满足 <span data-tex=\"inline\">s u=p+t v</span>。把未知数移到同一边，相当于要求 p 可以写成 <span data-tex=\"inline\">a u+d v</span>。由于 u 和 v 互相垂直，二者张成的平面有单位法向 <span data-tex=\"inline\">u\\times v</span>，第二项检验为</p>\n<p><span data-tex=\"block\">(u\\times v)^Tp=0.</span></p>\n<p>第一项是方向余弦，无量纲。第二项是有正负的离面距离，用 m。两项合格时，直接取 <span data-tex=\"inline\">a=u^Tp,\\ d=v^Tp</span>。若严格执行“旧 x 从前轴指向后轴”的正长度约定，还应检查 <span data-tex=\"inline\">a\\ge0</span>。允许有符号长度的代数实现和严格按该规则放帧的参数表，要事先区分。</p>\n<p>方向也可以还原。<span data-tex=\"inline\">R_{13}=0</span> 表明新 z 落在旧 yz 平面，故可取</p>\n<p><span data-tex=\"block\">\\alpha=\\operatorname{atan2}(-R_{23},R_{33}),\\qquad\n\\phi=\\operatorname{atan2}(-R_{12},R_{11}).</span></p>\n<p>绕 x 转 <span data-tex=\"inline\">\\alpha</span> 后，旧 z 已与新 z 对齐。剩余的相对旋转保持 z 不变，只能绕 z 转，角度就是 <span data-tex=\"inline\">\\phi</span>。因此对合法旋转，满足上述两条几何等式就能按 §C.3 的乘序还原矩阵，角度可差整圈。给定实测数据时，应分别给角度和长度设置容差。</p>\n",
+     "text": "旧 x 必须垂直于新 z，所以\n\n$$u^Tv=R_{13}=0.$$\n\n两轴还要相交，存在 $s,t$ 满足 $s u=p+t v$。把未知数移到同一边，相当于要求 p 可以写成 $a u+d v$。由于 u 和 v 互相垂直，二者张成的平面有单位法向 $u\\times v$，第二项检验为\n\n$$(u\\times v)^Tp=0.$$\n\n第一项是方向余弦，无量纲。第二项是有正负的离面距离，用 m。两项合格时，直接取 $a=u^Tp,\\ d=v^Tp$。若严格执行“旧 x 从前轴指向后轴”的正长度约定，还应检查 $a\\ge0$。允许有符号长度的代数实现和严格按该规则放帧的参数表，要事先区分。\n\n方向也可以还原。$R_{13}=0$ 表明新 z 落在旧 yz 平面，故可取\n\n$$\\alpha=\\operatorname{atan2}(-R_{23},R_{33}),\\qquad\n\\phi=\\operatorname{atan2}(-R_{12},R_{11}).$$\n\n绕 x 转 $\\alpha$ 后，旧 z 已与新 z 对齐。剩余的相对旋转保持 z 不变，只能绕 z 转，角度就是 $\\phi$。因此对合法旋转，满足上述两条几何等式就能按 §C.3 的乘序还原矩阵，角度可差整圈。给定实测数据时，应分别给角度和长度设置容差。",
+     "answer": null
+    },
+    {
+     "label": "图 C.3 为什么给出两个反例",
+     "kind": "read",
+     "anchor": "part2",
+     "html": "<p>先让两个帧完全同向，令 <span data-tex=\"inline\">R=I</span>，新原点沿旧 y 移 0.1 m。此时 <span data-tex=\"inline\">u=e_x,\\ v=e_z</span>，第一关通过。但 <span data-tex=\"inline\">u\\times v=-e_y</span>，与 p 点积得 <span data-tex=\"inline\">-0.1</span> m。旧 x 轴上的点全有 <span data-tex=\"inline\">y=0</span>，新 z 轴上的点全有 <span data-tex=\"inline\">y=0.1</span> m，二者根本不相交。随意增加杆长或偏距也补不出这段 y 位移。</p>\n<p>再让原点重合，方向绕 y 正转 30°。新 z 在旧 x 上的分量为 <span data-tex=\"inline\">\\sin30^\\circ=0.5</span>，第一关就不成立。图 C.3 的两种失败分别发生在位置与方向。这里限制的是本书<strong>单行</strong>变换，不能由此推出多行连乘也不能实现横移或绕 y 旋转。</p>\n",
+     "text": "先让两个帧完全同向，令 $R=I$，新原点沿旧 y 移 0.1 m。此时 $u=e_x,\\ v=e_z$，第一关通过。但 $u\\times v=-e_y$，与 p 点积得 $-0.1$ m。旧 x 轴上的点全有 $y=0$，新 z 轴上的点全有 $y=0.1$ m，二者根本不相交。随意增加杆长或偏距也补不出这段 y 位移。\n\n再让原点重合，方向绕 y 正转 30°。新 z 在旧 x 上的分量为 $\\sin30^\\circ=0.5$，第一关就不成立。图 C.3 的两种失败分别发生在位置与方向。这里限制的是本书**单行**变换，不能由此推出多行连乘也不能实现横移或绕 y 旋转。",
+     "answer": null
+    },
+    {
+     "label": "反过来验证一组可行数据",
+     "kind": "read",
+     "anchor": "part3",
+     "html": "<p>给出上节机构的一次测量，</p>\n<p><span data-tex=\"block\">R=\\begin{bmatrix}0&amp;-1&amp;0\\\\0&amp;0&amp;-1\\\\1&amp;0&amp;0\\end{bmatrix},\n\\qquad p=(0.3,-0.2,0)^T\\ \\mathrm m.</span></p>\n<p>新 z 为 <span data-tex=\"inline\">-e_y</span>，与旧 x 正交，两者叉积为 <span data-tex=\"inline\">-e_z</span>，而 p 的 z 分量为零。投影得 <span data-tex=\"inline\">a=0.3</span> m、<span data-tex=\"inline\">d=0.2</span> m。再算 <span data-tex=\"inline\">\\operatorname{atan2}(1,0)</span> 两次，均得 <span data-tex=\"inline\">\\pi/2</span>。若测得 p 的 z 分量为 0.004 m，旋转仍完全相同，第二项就会给出 −4 mm 的残差。应先确认测量点和连杆帧定义，再决定是重新放帧还是单列安装偏移。</p>\n",
+     "text": "给出上节机构的一次测量，\n\n$$R=\\begin{bmatrix}0&-1&0\\\\0&0&-1\\\\1&0&0\\end{bmatrix},\n\\qquad p=(0.3,-0.2,0)^T\\ \\mathrm m.$$\n\n新 z 为 $-e_y$，与旧 x 正交，两者叉积为 $-e_z$，而 p 的 z 分量为零。投影得 $a=0.3$ m、$d=0.2$ m。再算 $\\operatorname{atan2}(1,0)$ 两次，均得 $\\pi/2$。若测得 p 的 z 分量为 0.004 m，旋转仍完全相同，第二项就会给出 −4 mm 的残差。应先确认测量点和连杆帧定义，再决定是重新放帧还是单列安装偏移。",
+     "answer": null
+    },
+    {
+     "label": "四个表项可以再减吗",
+     "kind": "read",
+     "anchor": "part4",
+     "html": "<p>在本书讨论的一般开链连杆帧约定中，原书援引 Denavit 与 Hartenberg 关于四参数最少性的结果。上面的两项检验说明这套约定怎样把相邻帧关系限制在四参数族里。它们本身没有证明一切可能的建系规则都无法再缩减。平面两转轴、交腕等特殊结构确实可能有很多零值。</p>\n<p>还要留意其他资料可能用 x 轴沿关节、z 轴沿公垂线，或将关节轴编号放在前一帧。同名的四列不能保证同一变换。交换表格前应附一张坐标图、一行完整乘法和一组零位核对值。</p>\n",
+     "text": "在本书讨论的一般开链连杆帧约定中，原书援引 Denavit 与 Hartenberg 关于四参数最少性的结果。上面的两项检验说明这套约定怎样把相邻帧关系限制在四参数族里。它们本身没有证明一切可能的建系规则都无法再缩减。平面两转轴、交腕等特殊结构确实可能有很多零值。\n\n还要留意其他资料可能用 x 轴沿关节、z 轴沿公垂线，或将关节轴编号放在前一帧。同名的四列不能保证同一变换。交换表格前应附一张坐标图、一行完整乘法和一组零位核对值。",
+     "answer": null
+    },
+    {
+     "label": "自检 · 非零的 y 分量必然不合法吗",
+     "kind": "quiz",
+     "anchor": "quiz",
+     "html": "<p>沿用上面的 R，令 <span data-tex=\"inline\">p=(0.3,0.2,0)^T</span> m。是否仍能写成单行？偏距是多少？</p>\n",
+     "text": "沿用上面的 R，令 $p=(0.3,0.2,0)^T$ m。是否仍能写成单行？偏距是多少？\n",
+     "answer": "<p>可以。新 z 仍是负 y，p 仍在旧 x 与新 z 张成的平面里。杆长 <span data-tex=\"inline\">a=0.3</span> m，偏距 <span data-tex=\"inline\">d=(-e_y)^Tp=-0.2</span> m。图 C.3 的纯 y 平移之所以失败，关键在于当时两帧同向。只看平移列的某一项会误判。</p>\n"
+    },
+    {
+     "label": "原书定位",
+     "kind": "source",
+     "anchor": "source",
+     "html": "<p>§C.2 起于书 591 / PDF 611。两帧反例和几何自由度讨论见书 591 图 C.3，四参数最少性引用与替代建系约定见书 592 / PDF 612。两项矩阵判据、参数反求与测量数值为本站依据书 592–593 / PDF 612–613 的单行矩阵推导。</p>\n",
+     "text": "§C.2 起于书 591 / PDF 611。两帧反例和几何自由度讨论见书 591 图 C.3，四参数最少性引用与替代建系约定见书 592 / PDF 612。两项矩阵判据、参数反求与测量数值为本站依据书 592–593 / PDF 612–613 的单行矩阵推导。",
+     "answer": null
+    }
+   ]
+  },
+  "C.3": {
+   "id": "C.3",
+   "links": [
+    [
+     "C.1",
+     "核对轴编号和正方向"
+    ],
+    [
+     "3.3.1",
+     "理解按标架次序相乘"
+    ]
+   ],
+   "fig": "dhFrame",
+   "k": "C",
+   "title": "从一行 D–H 参数算到整条手臂",
+   "question": "把关节从零转到 90°，为什么这一行矩阵的平移列没变，连杆上的笔尖却走了一段圆弧？",
+   "intro": "<p>这一行描述的原点位于关节转轴上。绕这根轴转动，原点不动，横轴方向却在改变。笔尖若装在横轴正向 0.1 m 处，就会绕原点画半径 0.1 m 的圆。还要记住，这里的“不动”是相对于上一帧而言，前面关节仍能把整根轴带走。</p>\n",
+   "plain": "这一行描述的原点位于关节转轴上。绕这根轴转动，原点不动，横轴方向却在改变。笔尖若装在横轴正向 0.1 m 处，就会绕原点画半径 0.1 m 的圆。还要记住，这里的“不动”是相对于上一帧而言，前面关节仍能把整根轴带走。\n",
+   "parts": [
+    {
+     "label": "预备 · 先认清四个动作各自的轴",
+     "kind": "basic",
+     "anchor": "basic",
+     "html": "<p>本书用 <span data-tex=\"inline\">T_{i-1,i}</span> 将当前帧 i 的列坐标写在前一帧 <span data-tex=\"inline\">i-1</span> 中。暂记 <span data-tex=\"inline\">\\alpha=\\alpha_{i-1},\\ a=a_{i-1},\\ d=d_i,\\ \\phi=\\phi_i</span>。用 <span data-tex=\"inline\">\\mathcal R</span> 表示包含旋转的齐次矩阵，<span data-tex=\"inline\">\\mathcal T</span> 表示纯平移的齐次矩阵。角用 rad、长度用 m。按本书的顺序，</p>\n<p><span data-tex=\"block\">T_{i-1,i}=\\mathcal R_x(\\alpha)\\,\\mathcal T_x(a)\\,\n\\mathcal T_z(d)\\,\\mathcal R_z(\\phi).</span></p>\n<p>从旧帧搭建新帧时，每步绕或沿<strong>当时的局部轴</strong>。先绕旧 x 转扭角，再沿该 x 走到新关节轴的垂足。此时 z 已指向新轴，沿它移动 d 到当前原点，最后绕它旋转 <span data-tex=\"inline\">\\phi</span>。对一个给定的齐次列向量进行坐标换算时，矩阵仍是右边先作用。</p>\n",
+     "text": "本书用 $T_{i-1,i}$ 将当前帧 i 的列坐标写在前一帧 $i-1$ 中。暂记 $\\alpha=\\alpha_{i-1},\\ a=a_{i-1},\\ d=d_i,\\ \\phi=\\phi_i$。用 $\\mathcal R$ 表示包含旋转的齐次矩阵，$\\mathcal T$ 表示纯平移的齐次矩阵。角用 rad、长度用 m。按本书的顺序，\n\n$$T_{i-1,i}=\\mathcal R_x(\\alpha)\\,\\mathcal T_x(a)\\,\n\\mathcal T_z(d)\\,\\mathcal R_z(\\phi).$$\n\n从旧帧搭建新帧时，每步绕或沿**当时的局部轴**。先绕旧 x 转扭角，再沿该 x 走到新关节轴的垂足。此时 z 已指向新轴，沿它移动 d 到当前原点，最后绕它旋转 $\\phi$。对一个给定的齐次列向量进行坐标换算时，矩阵仍是右边先作用。",
+     "answer": null
+    },
+    {
+     "label": "推导 · 分开计算方向和位置",
+     "kind": "proof",
+     "anchor": "proof",
+     "html": "<p>用 <span data-tex=\"inline\">(R,p)</span> 简写齐次变换，两次连乘满足</p>\n<p><span data-tex=\"block\">(R_1,p_1)(R_2,p_2)=(R_1R_2,\\ p_1+R_1p_2).</span></p>\n<p>第二个平移向量的分量写在第一步之后的轴上，所以必须先转回旧轴。应用两次，得</p>\n<p><span data-tex=\"block\">R=R_x(\\alpha)R_z(\\phi),\\qquad\np=R_x(\\alpha)(a e_x+d e_z)=a e_x+d R_x(\\alpha)e_z.</span></p>\n<p>绕 x 转动保持 <span data-tex=\"inline\">e_x</span> 不变，把 <span data-tex=\"inline\">e_z</span> 变为 <span data-tex=\"inline\">(0,-\\sin\\alpha,\\cos\\alpha)^T</span>。<span data-tex=\"inline\">\\phi</span> 只改变新帧的两根横轴。记 <span data-tex=\"inline\">c_\\alpha=\\cos\\alpha,\\ s_\\alpha=\\sin\\alpha</span>，<span data-tex=\"inline\">\\phi</span> 同理，逐列相乘得到</p>\n<p><span data-tex=\"block\">T_{i-1,i}=\n\\begin{bmatrix}\nc_\\phi&amp;-s_\\phi&amp;0&amp;a\\\\\nc_\\alpha s_\\phi&amp;c_\\alpha c_\\phi&amp;-s_\\alpha&amp;-d s_\\alpha\\\\\ns_\\alpha s_\\phi&amp;s_\\alpha c_\\phi&amp;c_\\alpha&amp;d c_\\alpha\\\\\n0&amp;0&amp;0&amp;1\n\\end{bmatrix}.</span></p>\n<p>先读第三列，它给出当前关节的正轴。再读最后一列，它等于旧 x 方向的 a 加上新 z 方向的 d。两方向互相垂直，故 <span data-tex=\"inline\">\\|p\\|^2=a^2+d^2</span>。这是一个不用重乘四个矩阵就能查出的必要条件。</p>\n",
+     "text": "用 $(R,p)$ 简写齐次变换，两次连乘满足\n\n$$(R_1,p_1)(R_2,p_2)=(R_1R_2,\\ p_1+R_1p_2).$$\n\n第二个平移向量的分量写在第一步之后的轴上，所以必须先转回旧轴。应用两次，得\n\n$$R=R_x(\\alpha)R_z(\\phi),\\qquad\np=R_x(\\alpha)(a e_x+d e_z)=a e_x+d R_x(\\alpha)e_z.$$\n\n绕 x 转动保持 $e_x$ 不变，把 $e_z$ 变为 $(0,-\\sin\\alpha,\\cos\\alpha)^T$。$\\phi$ 只改变新帧的两根横轴。记 $c_\\alpha=\\cos\\alpha,\\ s_\\alpha=\\sin\\alpha$，$\\phi$ 同理，逐列相乘得到\n\n$$T_{i-1,i}=\n\\begin{bmatrix}\nc_\\phi&-s_\\phi&0&a\\\\\nc_\\alpha s_\\phi&c_\\alpha c_\\phi&-s_\\alpha&-d s_\\alpha\\\\\ns_\\alpha s_\\phi&s_\\alpha c_\\phi&c_\\alpha&d c_\\alpha\\\\\n0&0&0&1\n\\end{bmatrix}.$$\n\n先读第三列，它给出当前关节的正轴。再读最后一列，它等于旧 x 方向的 a 加上新 z 方向的 d。两方向互相垂直，故 $\\|p\\|^2=a^2+d^2$。这是一个不用重乘四个矩阵就能查出的必要条件。",
+     "answer": null
+    },
+    {
+     "label": "追踪原点和距轴 10 cm 的笔尖",
+     "kind": "read",
+     "anchor": "part2",
+     "html": "<p>取 <span data-tex=\"inline\">a=0.3</span> m、<span data-tex=\"inline\">\\alpha=90^\\circ=\\pi/2</span>、<span data-tex=\"inline\">d=0.2</span> m，本例无零位角偏置，故图中关节角 <span data-tex=\"inline\">\\theta=\\phi</span>。新 z 指向旧负 y，原点固定在 <span data-tex=\"inline\">(0.3,-0.2,0)</span> m。第一列给出新 x 方向 <span data-tex=\"inline\">(\\cos\\theta,0,\\sin\\theta)^T</span>。笔尖在新帧的坐标是 <span data-tex=\"inline\">(0.1,0,0)</span> m，因此在旧帧有</p>\n<p><span data-tex=\"block\">p_{\\rm tip}=\n\\begin{bmatrix}0.3+0.1\\cos\\theta\\\\-0.2\\\\0.1\\sin\\theta\\end{bmatrix}\\mathrm m.</span></p>\n<table>\n<thead>\n<tr>\n<th>关节角</th>\n<th>原点 m</th>\n<th>笔尖 m</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>0°</td>\n<td>(0.3, −0.2, 0)</td>\n<td>(0.4, −0.2, 0)</td>\n</tr>\n<tr>\n<td>30°</td>\n<td>(0.3, −0.2, 0)</td>\n<td>(0.38660, −0.2, 0.05)</td>\n</tr>\n<tr>\n<td>90°</td>\n<td>(0.3, −0.2, 0)</td>\n<td>(0.3, −0.2, 0.1)</td>\n</tr>\n<tr>\n<td>−90°</td>\n<td>(0.3, −0.2, 0)</td>\n<td>(0.3, −0.2, −0.1)</td>\n</tr>\n</tbody></table>\n<p>每个笔尖都满足 <span data-tex=\"inline\">(x-0.3)^2+z^2=0.01</span>，其中长度以 m 代数值。按右手定则，绕负 y 正转会把正 x 带向正 z。若程序算成了负 z，先检查扭角或旋转方向。若原点随 <span data-tex=\"inline\">\\theta</span> 一起转，应核对矩阵乘序与原点选择。</p>\n",
+     "text": "取 $a=0.3$ m、$\\alpha=90^\\circ=\\pi/2$、$d=0.2$ m，本例无零位角偏置，故图中关节角 $\\theta=\\phi$。新 z 指向旧负 y，原点固定在 $(0.3,-0.2,0)$ m。第一列给出新 x 方向 $(\\cos\\theta,0,\\sin\\theta)^T$。笔尖在新帧的坐标是 $(0.1,0,0)$ m，因此在旧帧有\n\n$$p_{\\rm tip}=\n\\begin{bmatrix}0.3+0.1\\cos\\theta\\\\-0.2\\\\0.1\\sin\\theta\\end{bmatrix}\\mathrm m.$$\n\n| 关节角 | 原点 m | 笔尖 m |\n|---|---|---|\n| 0° | (0.3, −0.2, 0) | (0.4, −0.2, 0) |\n| 30° | (0.3, −0.2, 0) | (0.38660, −0.2, 0.05) |\n| 90° | (0.3, −0.2, 0) | (0.3, −0.2, 0.1) |\n| −90° | (0.3, −0.2, 0) | (0.3, −0.2, −0.1) |\n\n每个笔尖都满足 $(x-0.3)^2+z^2=0.01$，其中长度以 m 代数值。按右手定则，绕负 y 正转会把正 x 带向正 z。若程序算成了负 z，先检查扭角或旋转方向。若原点随 $\\theta$ 一起转，应核对矩阵乘序与原点选择。",
+     "answer": null
+    },
+    {
+     "label": "同轴操作可以换，跨轴操作要重算",
+     "kind": "read",
+     "anchor": "part3",
+     "html": "<p><span data-tex=\"inline\">\\mathcal R_x(\\alpha)</span> 与 <span data-tex=\"inline\">\\mathcal T_x(a)</span> 交换不影响结果，因为旋转保持这根轴的方向。沿 z 的平移与绕 z 的旋转同理。可若把 <span data-tex=\"inline\">\\mathcal T_z(d)</span> 移到 <span data-tex=\"inline\">\\mathcal R_x(\\alpha)</span> 左边，就会沿旧 z 走 0.2 m，上例原点变成 <span data-tex=\"inline\">(0.3,0,0.2)</span> m。两个点离旧原点一样远，方向却完全不同。只检查距离不足以发现这一错误。</p>\n<p>若同一机构把本关节改成移动关节，<span data-tex=\"inline\">\\phi</span> 固定，<span data-tex=\"inline\">d=0.2+q</span>，初始几何不变。正向伸出 10 mm 会让 y 从 −0.20 m 变为 −0.21 m，原点和笔尖一起平移，方向矩阵保持原值。</p>\n",
+     "text": "$\\mathcal R_x(\\alpha)$ 与 $\\mathcal T_x(a)$ 交换不影响结果，因为旋转保持这根轴的方向。沿 z 的平移与绕 z 的旋转同理。可若把 $\\mathcal T_z(d)$ 移到 $\\mathcal R_x(\\alpha)$ 左边，就会沿旧 z 走 0.2 m，上例原点变成 $(0.3,0,0.2)$ m。两个点离旧原点一样远，方向却完全不同。只检查距离不足以发现这一错误。\n\n若同一机构把本关节改成移动关节，$\\phi$ 固定，$d=0.2+q$，初始几何不变。正向伸出 10 mm 会让 y 从 −0.20 m 变为 −0.21 m，原点和笔尖一起平移，方向矩阵保持原值。",
+     "answer": null
+    },
+    {
+     "label": "如何逐行连乘并定位出错的那一行",
+     "kind": "read",
+     "anchor": "part4",
+     "html": "<p>从 <span data-tex=\"inline\">R_{00}=I,\\ p_{00}=0</span> 出发，假设本行相对旋转和平移是 <span data-tex=\"inline\">R_i,p_i</span>。按</p>\n<p><span data-tex=\"block\">p_{0i}=p_{0,i-1}+R_{0,i-1}p_i,\\qquad\nR_{0i}=R_{0,i-1}R_i</span></p>\n<p>累计。平移更新使用上一行结束时的旋转。每一行都记录 <span data-tex=\"inline\">p_{0i}</span> 与 <span data-tex=\"inline\">R_{0i}e_z</span>，同图纸上的关节位置和轴方向对比。若当前关节是转动副，只动它时本帧原点不应改变，下一帧原点却可以移动。若是移动副，原点位移应沿本帧 z。最后再把工具变换乘在链的右端。</p>\n",
+     "text": "从 $R_{00}=I,\\ p_{00}=0$ 出发，假设本行相对旋转和平移是 $R_i,p_i$。按\n\n$$p_{0i}=p_{0,i-1}+R_{0,i-1}p_i,\\qquad\nR_{0i}=R_{0,i-1}R_i$$\n\n累计。平移更新使用上一行结束时的旋转。每一行都记录 $p_{0i}$ 与 $R_{0i}e_z$，同图纸上的关节位置和轴方向对比。若当前关节是转动副，只动它时本帧原点不应改变，下一帧原点却可以移动。若是移动副，原点位移应沿本帧 z。最后再把工具变换乘在链的右端。",
+     "answer": null
+    },
+    {
+     "label": "自检 · 关节上游还有一个转台",
+     "kind": "quiz",
+     "anchor": "quiz",
+     "html": "<p>本例关节角 90°，旧帧又相对世界绕正 z 转了 90°，两者原点重合。当前帧原点、笔尖和当前关节轴在世界中分别是什么？</p>\n",
+     "text": "本例关节角 90°，旧帧又相对世界绕正 z 转了 90°，两者原点重合。当前帧原点、笔尖和当前关节轴在世界中分别是什么？\n",
+     "answer": "<p>旧帧坐标 <span data-tex=\"inline\">(x,y,z)</span> 变成世界坐标 <span data-tex=\"inline\">(-y,x,z)</span>。原点为 <span data-tex=\"inline\">(0.2,0.3,0)</span> m，笔尖为 <span data-tex=\"inline\">(0.2,0.3,0.1)</span> m。关节轴从旧负 y 变成世界正 x，仍穿过当前原点。笔尖到轴的距离保持 0.1 m。</p>\n"
+    },
+    {
+     "label": "原书定位",
+     "kind": "source",
+     "anchor": "source",
+     "html": "<p>§C.3 起于书 592 / PDF 612。单行矩阵与四个基本变换见同页式 C.2–5，局部轴动作顺序和同轴交换见书 593 / PDF 613。这里按式 C.1 连乘方向及书 592 矩阵使用 <span data-tex=\"inline\">T_{i-1,i}</span>。0.3 m 间距、0.2 m 偏置、笔尖轨迹及换序检查为本站自编。</p>\n",
+     "text": "§C.3 起于书 592 / PDF 612。单行矩阵与四个基本变换见同页式 C.2–5，局部轴动作顺序和同轴交换见书 593 / PDF 613。这里按式 C.1 连乘方向及书 592 矩阵使用 $T_{i-1,i}$。0.3 m 间距、0.2 m 偏置、笔尖轨迹及换序检查为本站自编。",
+     "answer": null
+    }
+   ]
+  },
+  "C.4": {
+   "id": "C.4",
+   "links": [
+    [
+     "C.3",
+     "从一行参数写出一个矩阵"
+    ],
+    [
+     "4.1.1",
+     "逐轴对照正运动学"
+    ]
+   ],
+   "k": "C",
+   "title": "三张空间机械臂参数表怎样逐轴验算",
+   "question": "所有关节读数都为零，为什么表里仍有正负 90°，甚至连续出现两个 180°？",
+   "intro": "<p>关节零位由机械基准确定，D–H 角则由相邻横轴的方向决定。两者的起算线可能不同。例如书中的空间三转动关节手臂，第二行在零位仍绕本地 z 转 −90°。少掉它，原本竖直向下的第二段杆就被摆到了水平方向，零位末端会整整错过一个直角。</p>\n",
+   "plain": "关节零位由机械基准确定，D–H 角则由相邻横轴的方向决定。两者的起算线可能不同。例如书中的空间三转动关节手臂，第二行在零位仍绕本地 z 转 −90°。少掉它，原本竖直向下的第二段杆就被摆到了水平方向，零位末端会整整错过一个直角。\n",
+   "parts": [
+    {
+     "label": "预备 · 表格里的固定角和变量怎样区分",
+     "kind": "basic",
+     "anchor": "basic",
+     "html": "<p>沿用书 592 的顺序，以下每行按 <span data-tex=\"inline\">(\\alpha_{i-1},a_{i-1},d_i,\\phi_i)</span> 排列。<span data-tex=\"inline\">q_i</span> 是相对图示零位的关节读数，R 表示转动，P 表示移动。表内角以弧度书写，长度用 m。每行先求</p>\n<p><span data-tex=\"block\">R_i=R_x(\\alpha_{i-1})R_z(\\phi_i),\\qquad\np_i=a_{i-1}e_x+d_iR_x(\\alpha_{i-1})e_z.</span></p>\n<p>累计时用上一级姿态把 <span data-tex=\"inline\">p_i</span> 转回基座，再加到上一级位置。为简写，下文 <span data-tex=\"inline\">x_i,y_i,z_i</span> 表示第 i 帧三根单位轴在基座中的方向，<span data-tex=\"inline\">O_i</span> 表示原点。图中的坐标三叉有时画在连杆外，用虚线指向安装点，计算原点应看表项和实际轴交点。</p>\n",
+     "text": "沿用书 592 的顺序，以下每行按 $(\\alpha_{i-1},a_{i-1},d_i,\\phi_i)$ 排列。$q_i$ 是相对图示零位的关节读数，R 表示转动，P 表示移动。表内角以弧度书写，长度用 m。每行先求\n\n$$R_i=R_x(\\alpha_{i-1})R_z(\\phi_i),\\qquad\np_i=a_{i-1}e_x+d_iR_x(\\alpha_{i-1})e_z.$$\n\n累计时用上一级姿态把 $p_i$ 转回基座，再加到上一级位置。为简写，下文 $x_i,y_i,z_i$ 表示第 i 帧三根单位轴在基座中的方向，$O_i$ 表示原点。图中的坐标三叉有时画在连杆外，用虚线指向安装点，计算原点应看表项和实际轴交点。",
+     "answer": null
+    },
+    {
+     "label": "推导 · 例 C.1 的 3R 为什么向下伸",
+     "kind": "proof",
+     "anchor": "proof",
+     "html": "<p>按图 4.3 选基座在第一关节，帧 1 与基座在零位重合。三行依次为</p>\n<p><span data-tex=\"block\">\\begin{array}{c|rrrr}\ni &amp; \\alpha_{i-1}&amp;a_{i-1}&amp;d_i&amp;\\phi_i\\\\\\hline\n1&amp;0&amp;0&amp;0&amp;q_1\\\\\n2&amp;\\pi/2&amp;L_1&amp;0&amp;q_2-\\pi/2\\\\\n3&amp;-\\pi/2&amp;L_2&amp;0&amp;q_3\n\\end{array}</span></p>\n<ol>\n<li>所有读数置零。第一行是恒等变换。第二行先沿 <span data-tex=\"inline\">x_1</span> 走 <span data-tex=\"inline\">L_1</span>，使 <span data-tex=\"inline\">O_2=L_1 e_x</span>。扭角把 <span data-tex=\"inline\">z_2</span> 指向 <span data-tex=\"inline\">-e_y</span>。</li>\n<li>第二行的角为 <span data-tex=\"inline\">-\\pi/2</span>。由 <span data-tex=\"inline\">R_x(\\pi/2)R_z(-\\pi/2)</span> 逐列得到 <span data-tex=\"inline\">(x_2,y_2,z_2)=(-e_z,e_x,-e_y)</span>。第三行的长度正沿 <span data-tex=\"inline\">x_2</span>，所以 <span data-tex=\"inline\">O_3=L_1 e_x-L_2 e_z</span>。</li>\n<li>第三行的负直角扭转使 <span data-tex=\"inline\">z_3=y_2=e_x</span>，零位 <span data-tex=\"inline\">x_3=x_2=-e_z</span>，故 <span data-tex=\"inline\">y_3=e_y</span>。三列组合为 <span data-tex=\"inline\">R_y(\\pi/2)</span>，可对照书 141 的零位矩阵。</li>\n</ol>\n<p>仅改变第二轴时，<span data-tex=\"inline\">x_2=\\sin q_2\\,e_x-\\cos q_2\\,e_z</span>，于是</p>\n<p><span data-tex=\"block\">O_3=(L_1+L_2\\sin q_2,\\ 0,\\ -L_2\\cos q_2)^T.</span></p>\n<p>取 <span data-tex=\"inline\">L_1=0.3</span> m、<span data-tex=\"inline\">L_2=0.2</span> m。零位为 <span data-tex=\"inline\">(0.3,0,-0.2)</span> m，<span data-tex=\"inline\">q_2=30^\\circ</span> 时为 <span data-tex=\"inline\">(0.4,0,-0.17321)</span> m。若删去角偏置，零读数会给 <span data-tex=\"inline\">(0.5,0,0)</span> m，位置误差大小 <span data-tex=\"inline\">0.2\\sqrt2\\approx0.283</span> m。只改第三轴，末帧原点不移，装在轴外的工具仍会动。</p>\n",
+     "text": "按图 4.3 选基座在第一关节，帧 1 与基座在零位重合。三行依次为\n\n$$\\begin{array}{c|rrrr}\ni & \\alpha_{i-1}&a_{i-1}&d_i&\\phi_i\\\\\\hline\n1&0&0&0&q_1\\\\\n2&\\pi/2&L_1&0&q_2-\\pi/2\\\\\n3&-\\pi/2&L_2&0&q_3\n\\end{array}$$\n\n1. 所有读数置零。第一行是恒等变换。第二行先沿 $x_1$ 走 $L_1$，使 $O_2=L_1 e_x$。扭角把 $z_2$ 指向 $-e_y$。\n2. 第二行的角为 $-\\pi/2$。由 $R_x(\\pi/2)R_z(-\\pi/2)$ 逐列得到 $(x_2,y_2,z_2)=(-e_z,e_x,-e_y)$。第三行的长度正沿 $x_2$，所以 $O_3=L_1 e_x-L_2 e_z$。\n3. 第三行的负直角扭转使 $z_3=y_2=e_x$，零位 $x_3=x_2=-e_z$，故 $y_3=e_y$。三列组合为 $R_y(\\pi/2)$，可对照书 141 的零位矩阵。\n\n仅改变第二轴时，$x_2=\\sin q_2\\,e_x-\\cos q_2\\,e_z$，于是\n\n$$O_3=(L_1+L_2\\sin q_2,\\ 0,\\ -L_2\\cos q_2)^T.$$\n\n取 $L_1=0.3$ m、$L_2=0.2$ m。零位为 $(0.3,0,-0.2)$ m，$q_2=30^\\circ$ 时为 $(0.4,0,-0.17321)$ m。若删去角偏置，零读数会给 $(0.5,0,0)$ m，位置误差大小 $0.2\\sqrt2\\approx0.283$ m。只改第三轴，末帧原点不移，装在轴外的工具仍会动。",
+     "answer": null
+    },
+    {
+     "label": "例 C.2 的 RRRP 最后一列为什么没有变量",
+     "kind": "read",
+     "anchor": "part2",
+     "html": "<p>图 C.4 的前三个关节转动，最后一个关节伸缩。四行变成</p>\n<p><span data-tex=\"block\">\\begin{array}{c|rrrr}\ni &amp; \\alpha_{i-1}&amp;a_{i-1}&amp;d_i&amp;\\phi_i\\\\\\hline\n1&amp;0&amp;0&amp;0&amp;q_1\\\\\n2&amp;\\pi/2&amp;0&amp;0&amp;q_2\\\\\n3&amp;0&amp;L_2&amp;0&amp;q_3+\\pi/2\\\\\n4&amp;\\pi/2&amp;0&amp;q_4&amp;0\n\\end{array}</span></p>\n<p>这里的 <span data-tex=\"inline\">q_4</span> 即原图标为 <span data-tex=\"inline\">\\theta_4</span> 的移动变量，单位是 m。它填进偏距栏。零位时 <span data-tex=\"inline\">O_2=0</span>，<span data-tex=\"inline\">(x_2,y_2,z_2)=(e_x,e_z,-e_y)</span>。第三行沿 <span data-tex=\"inline\">x_2</span> 走 <span data-tex=\"inline\">L_2</span>，再把两根横轴转成 <span data-tex=\"inline\">x_3=e_z,\\ y_3=-e_x</span>。第四行的扭角把 <span data-tex=\"inline\">z_4</span> 转成 <span data-tex=\"inline\">-y_3=e_x</span>，最终三轴依次为 <span data-tex=\"inline\">(e_z,-e_y,e_x)</span>。</p>\n<p>保持 <span data-tex=\"inline\">q_1=0</span>，用两根平行转轴 <span data-tex=\"inline\">z_2,z_3</span> 的同向转动可得</p>\n<p><span data-tex=\"block\">O_4=L_2\\begin{bmatrix}\\cos q_2\\\\0\\\\\\sin q_2\\end{bmatrix}\n+q_4\\begin{bmatrix}\\cos(q_2+q_3)\\\\0\\\\\\sin(q_2+q_3)\\end{bmatrix}.</span></p>\n<p>取 <span data-tex=\"inline\">L_2=0.2</span> m，<span data-tex=\"inline\">q_2=q_3=0</span>，伸出 10 mm 抵达 <span data-tex=\"inline\">(0.21,0,0)</span> m。若 <span data-tex=\"inline\">q_3</span> 先转 90°，同一伸长量会把末端送到 <span data-tex=\"inline\">(0.2,0,0.01)</span> m。最后一轴自身只平移，它在世界中的正方向取决于前面三轴。若第一轴也转，还要将两项同时左乘 <span data-tex=\"inline\">R_z(q_1)</span>。</p>\n",
+     "text": "图 C.4 的前三个关节转动，最后一个关节伸缩。四行变成\n\n$$\\begin{array}{c|rrrr}\ni & \\alpha_{i-1}&a_{i-1}&d_i&\\phi_i\\\\\\hline\n1&0&0&0&q_1\\\\\n2&\\pi/2&0&0&q_2\\\\\n3&0&L_2&0&q_3+\\pi/2\\\\\n4&\\pi/2&0&q_4&0\n\\end{array}$$\n\n这里的 $q_4$ 即原图标为 $\\theta_4$ 的移动变量，单位是 m。它填进偏距栏。零位时 $O_2=0$，$(x_2,y_2,z_2)=(e_x,e_z,-e_y)$。第三行沿 $x_2$ 走 $L_2$，再把两根横轴转成 $x_3=e_z,\\ y_3=-e_x$。第四行的扭角把 $z_4$ 转成 $-y_3=e_x$，最终三轴依次为 $(e_z,-e_y,e_x)$。\n\n保持 $q_1=0$，用两根平行转轴 $z_2,z_3$ 的同向转动可得\n\n$$O_4=L_2\\begin{bmatrix}\\cos q_2\\\\0\\\\\\sin q_2\\end{bmatrix}\n+q_4\\begin{bmatrix}\\cos(q_2+q_3)\\\\0\\\\\\sin(q_2+q_3)\\end{bmatrix}.$$\n\n取 $L_2=0.2$ m，$q_2=q_3=0$，伸出 10 mm 抵达 $(0.21,0,0)$ m。若 $q_3$ 先转 90°，同一伸长量会把末端送到 $(0.2,0,0.01)$ m。最后一轴自身只平移，它在世界中的正方向取决于前面三轴。若第一轴也转，还要将两项同时左乘 $R_z(q_1)$。",
+     "answer": null
+    },
+    {
+     "label": "例 C.3 的 6R 怎样检查腕部",
+     "kind": "read",
+     "anchor": "part3",
+     "html": "<p>图 C.5 的前三行沿用 RRRP 的前三行，但第三行长度改成 <span data-tex=\"inline\">L_1</span>。后三行是</p>\n<p><span data-tex=\"block\">\\begin{array}{c|rrrr}\ni &amp; \\alpha_{i-1}&amp;a_{i-1}&amp;d_i&amp;\\phi_i\\\\\\hline\n4&amp;\\pi/2&amp;0&amp;L_2&amp;q_4+\\pi\\\\\n5&amp;\\pi/2&amp;0&amp;0&amp;q_5+\\pi\\\\\n6&amp;\\pi/2&amp;0&amp;0&amp;q_6\n\\end{array}</span></p>\n<p>第四行现在沿 <span data-tex=\"inline\">z_4</span> 走固定距离 <span data-tex=\"inline\">L_2</span>，关节变量进入角度栏。第五、六行没有平移，故 <span data-tex=\"inline\">O_4=O_5=O_6</span>。这就是前三轴确定腕心位置、后三轴控制朝向的球腕结构。若工具另有偏移，腕关节会改变工具点位置。</p>\n<p>从零位的 <span data-tex=\"inline\">(x_3,y_3,z_3)=(e_z,-e_x,-e_y)</span> 出发，每次正扭 90° 都把新 z 设为上一帧的负 y。若随后还有固定半圈，则两根新横轴一同反向。逐行结果如下。</p>\n<table>\n<thead>\n<tr>\n<th>帧</th>\n<th>x 方向</th>\n<th>y 方向</th>\n<th>z 方向</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>4</td>\n<td><span data-tex=\"inline\">-e_z</span></td>\n<td><span data-tex=\"inline\">e_y</span></td>\n<td><span data-tex=\"inline\">e_x</span></td>\n</tr>\n<tr>\n<td>5</td>\n<td><span data-tex=\"inline\">e_z</span></td>\n<td><span data-tex=\"inline\">-e_x</span></td>\n<td><span data-tex=\"inline\">-e_y</span></td>\n</tr>\n<tr>\n<td>6</td>\n<td><span data-tex=\"inline\">e_z</span></td>\n<td><span data-tex=\"inline\">-e_y</span></td>\n<td><span data-tex=\"inline\">e_x</span></td>\n</tr>\n</tbody></table>\n<p>取 <span data-tex=\"inline\">L_1=0.3</span> m、<span data-tex=\"inline\">L_2=0.2</span> m，腕心在 <span data-tex=\"inline\">(0.5,0,0)</span> m。第四、六轴都通过腕心且同向，两列瞬时运动完全相同。分别给它们 <span data-tex=\"inline\">+0.2,-0.2</span> rad/s，其他关节不动，末端瞬时速度为零。第五轴离开这种对齐姿态后，两轴一般不再重合，不能把两列永久合并。</p>\n",
+     "text": "图 C.5 的前三行沿用 RRRP 的前三行，但第三行长度改成 $L_1$。后三行是\n\n$$\\begin{array}{c|rrrr}\ni & \\alpha_{i-1}&a_{i-1}&d_i&\\phi_i\\\\\\hline\n4&\\pi/2&0&L_2&q_4+\\pi\\\\\n5&\\pi/2&0&0&q_5+\\pi\\\\\n6&\\pi/2&0&0&q_6\n\\end{array}$$\n\n第四行现在沿 $z_4$ 走固定距离 $L_2$，关节变量进入角度栏。第五、六行没有平移，故 $O_4=O_5=O_6$。这就是前三轴确定腕心位置、后三轴控制朝向的球腕结构。若工具另有偏移，腕关节会改变工具点位置。\n\n从零位的 $(x_3,y_3,z_3)=(e_z,-e_x,-e_y)$ 出发，每次正扭 90° 都把新 z 设为上一帧的负 y。若随后还有固定半圈，则两根新横轴一同反向。逐行结果如下。\n\n| 帧 | x 方向 | y 方向 | z 方向 |\n|---|---|---|---|\n| 4 | $-e_z$ | $e_y$ | $e_x$ |\n| 5 | $e_z$ | $-e_x$ | $-e_y$ |\n| 6 | $e_z$ | $-e_y$ | $e_x$ |\n\n取 $L_1=0.3$ m、$L_2=0.2$ m，腕心在 $(0.5,0,0)$ m。第四、六轴都通过腕心且同向，两列瞬时运动完全相同。分别给它们 $+0.2,-0.2$ rad/s，其他关节不动，末端瞬时速度为零。第五轴离开这种对齐姿态后，两轴一般不再重合，不能把两列永久合并。",
+     "answer": null
+    },
+    {
+     "label": "三张表共用的核对办法",
+     "kind": "read",
+     "anchor": "part4",
+     "html": "<p>先用长度项找每个关节中心，再用第三列找轴正向，最后在每轴上施加微小正读数。转动轴过点 r、方向为 <span data-tex=\"inline\">\\omega</span> 时，工具点 p 的每弧度位移率是 <span data-tex=\"inline\">\\omega\\times(p-r)</span>。移动轴的每米位移率就是该轴的单位方向。这个几何结果可逐轴对照参数表所得位移变化，特别能发现把移动量误当角度、将固定零偏删掉、扭角手性取反三类错误。</p>\n",
+     "text": "先用长度项找每个关节中心，再用第三列找轴正向，最后在每轴上施加微小正读数。转动轴过点 r、方向为 $\\omega$ 时，工具点 p 的每弧度位移率是 $\\omega\\times(p-r)$。移动轴的每米位移率就是该轴的单位方向。这个几何结果可逐轴对照参数表所得位移变化，特别能发现把移动量误当角度、将固定零偏删掉、扭角手性取反三类错误。",
+     "answer": null
+    },
+    {
+     "label": "自检 · 怎样让最后一个转轴的运动显出来",
+     "kind": "quiz",
+     "anchor": "quiz",
+     "html": "<p>在 3R 零位，取 <span data-tex=\"inline\">L_1=0.3</span> m、<span data-tex=\"inline\">L_2=0.2</span> m。若把笔尖安装在帧 3 的 x 正向 0.05 m，单独让第三轴正转 90°，笔尖从哪儿到哪儿？</p>\n",
+     "text": "在 3R 零位，取 $L_1=0.3$ m、$L_2=0.2$ m。若把笔尖安装在帧 3 的 x 正向 0.05 m，单独让第三轴正转 90°，笔尖从哪儿到哪儿？\n",
+     "answer": "<p>初始 <span data-tex=\"inline\">x_3=-e_z</span>，笔尖在 <span data-tex=\"inline\">(0.3,0,-0.25)</span> m。末轴 <span data-tex=\"inline\">z_3=e_x</span>，绕正 x 转直角把负 z 带到正 y，故笔尖变为 <span data-tex=\"inline\">(0.3,0.05,-0.2)</span> m。两次 <span data-tex=\"inline\">O_3</span> 都是 <span data-tex=\"inline\">(0.3,0,-0.2)</span> m，笔尖到轴的距离始终为 0.05 m。</p>\n"
+    },
+    {
+     "label": "原书定位",
+     "kind": "source",
+     "anchor": "source",
+     "html": "<p>§C.4 起于书 593 / PDF 613。例 C.1 的三行几何由该页及书 141 / PDF 161 图 4.3 核对。例 C.2 在书 593–594 / PDF 613–614，见图 C.4。例 C.3 在书 594–595 / PDF 614–615，见图 C.5。上表用弧度重写原书机构参数，位置、轴向、腕部退化和笔尖算例为本站逐行推算。</p>\n",
+     "text": "§C.4 起于书 593 / PDF 613。例 C.1 的三行几何由该页及书 141 / PDF 161 图 4.3 核对。例 C.2 在书 593–594 / PDF 613–614，见图 C.4。例 C.3 在书 594–595 / PDF 614–615，见图 C.5。上表用弧度重写原书机构参数，位置、轴向、腕部退化和笔尖算例为本站逐行推算。",
+     "answer": null
+    }
+   ]
+  },
+  "C.5": {
+   "id": "C.5",
+   "links": [
+    [
+     "C.3",
+     "固定部分和关节变量如何分开"
+    ],
+    [
+     "4.1.1",
+     "在零位确定空间螺旋轴"
+    ]
+   ],
+   "k": "C",
+   "title": "从 D–H 表提取指数积的关节轴",
+   "question": "每个关节都沿自己的 z 轴运动，怎样把它们写成同一个基座坐标系中的螺旋轴？",
+   "intro": "<p>把所有关节读数置零，逐行累乘到当前帧。当前帧的第三根轴给出关节方向，平移列给出轴上一点。转动关节还要由这一点计算轴矩，移动关节只要方向。所有这些轴都在同一零位记录一次，运动时再按关节顺序乘指数。</p>\n",
+   "plain": "把所有关节读数置零，逐行累乘到当前帧。当前帧的第三根轴给出关节方向，平移列给出轴上一点。转动关节还要由这一点计算轴矩，移动关节只要方向。所有这些轴都在同一零位记录一次，运动时再按关节顺序乘指数。\n",
+   "parts": [
+    {
+     "label": "预备 · 把常量与实际读数拆开",
+     "kind": "basic",
+     "anchor": "basic",
+     "html": "<p>记 <span data-tex=\"inline\">T_i(q_i)=T_{i-1,i}(q_i)</span>，每行次序是绕 x 转、沿 x 移、沿新 z 移、绕新 z 转。把编码器的零读数定义为 <span data-tex=\"inline\">q_i=0</span>，令 <span data-tex=\"inline\">M_i=T_i(0)</span>。先将正向与 D–H 轴对齐。若读数正向与轴相反，可反转该变量的符号，避免重复变号。</p>\n<p>六维螺旋轴先排角分量再排线分量。三维零向量写为 0。当前帧中的局部轴为</p>\n<p><span data-tex=\"block\">A_i=\\begin{cases}\n(e_z,0)^T&amp;\\text{R},\\\\\n(0,e_z)^T&amp;\\text{P}.\n\\end{cases}</span></p>\n<p>这里把两组三维量堆成一列，<span data-tex=\"inline\">[A_i]</span> 是对应的 <span data-tex=\"inline\">4\\times4</span> 速度矩阵。转动关节的 <span data-tex=\"inline\">q_i</span> 用 rad，指数为绕局部 z 的纯转动。移动关节的 <span data-tex=\"inline\">q_i</span> 用 m，速度矩阵的平方为零，所以指数只有 <span data-tex=\"inline\">I+[A_i]q_i</span> 两项，正好沿 z 平移。</p>\n<p>对转动关节，把 <span data-tex=\"inline\">\\phi_i=\\phi_{i0}+q_i</span> 拆成两个旋转。对移动关节，把 <span data-tex=\"inline\">d_i=d_{i0}+q_i</span> 拆成两个平移，利用同轴平移与旋转可交换，将可变量放到最右。两者都得到</p>\n<p><span data-tex=\"block\">T_i(q_i)=M_i\\,e^{[A_i]q_i}.</span></p>\n<p>若图表中有 <span data-tex=\"inline\">q_i-\\pi/2</span> 或 <span data-tex=\"inline\">q_i+\\pi</span>，固定角已经进入 <span data-tex=\"inline\">M_i</span>。把整列角度直接清零会改变后续关节的基准方向。</p>\n",
+     "text": "记 $T_i(q_i)=T_{i-1,i}(q_i)$，每行次序是绕 x 转、沿 x 移、沿新 z 移、绕新 z 转。把编码器的零读数定义为 $q_i=0$，令 $M_i=T_i(0)$。先将正向与 D–H 轴对齐。若读数正向与轴相反，可反转该变量的符号，避免重复变号。\n\n六维螺旋轴先排角分量再排线分量。三维零向量写为 0。当前帧中的局部轴为\n\n$$A_i=\\begin{cases}\n(e_z,0)^T&\\text{R},\\\\\n(0,e_z)^T&\\text{P}.\n\\end{cases}$$\n\n这里把两组三维量堆成一列，$[A_i]$ 是对应的 $4\\times4$ 速度矩阵。转动关节的 $q_i$ 用 rad，指数为绕局部 z 的纯转动。移动关节的 $q_i$ 用 m，速度矩阵的平方为零，所以指数只有 $I+[A_i]q_i$ 两项，正好沿 z 平移。\n\n对转动关节，把 $\\phi_i=\\phi_{i0}+q_i$ 拆成两个旋转。对移动关节，把 $d_i=d_{i0}+q_i$ 拆成两个平移，利用同轴平移与旋转可交换，将可变量放到最右。两者都得到\n\n$$T_i(q_i)=M_i\\,e^{[A_i]q_i}.$$\n\n若图表中有 $q_i-\\pi/2$ 或 $q_i+\\pi$，固定角已经进入 $M_i$。把整列角度直接清零会改变后续关节的基准方向。",
+     "answer": null
+    },
+    {
+     "label": "推导 · 为什么要乘到当前行才取轴",
+     "kind": "proof",
+     "anchor": "proof",
+     "html": "<p>任意可逆矩阵 P 和同阶矩阵 Y 满足 <span data-tex=\"inline\">P Y^k P^{-1}=(P Y P^{-1})^k</span>，因为相邻的 <span data-tex=\"inline\">P^{-1}P</span> 可以消去。对指数级数逐项使用，</p>\n<p><span data-tex=\"block\">P e^Y P^{-1}=e^{P Y P^{-1}},\\qquad P e^Y=e^{PYP^{-1}}P.</span></p>\n<p>这一步让固定矩阵跨过一个指数，代价是把指数中的轴换到新的坐标系。以两行为例，先把 <span data-tex=\"inline\">M_1</span> 移过第一个指数，再把 <span data-tex=\"inline\">M_1M_2</span> 移过第二个指数，</p>\n<p><span data-tex=\"block\">\\begin{aligned}\nT_{02}\n&amp;=M_1e^{[A_1]q_1}M_2e^{[A_2]q_2}\\\\\n&amp;=e^{[S_1]q_1}M_1M_2e^{[A_2]q_2}\\\\\n&amp;=e^{[S_1]q_1}e^{[S_2]q_2}M_1M_2.\n\\end{aligned}</span></p>\n<p>一般地，令 <span data-tex=\"inline\">P_i=M_1\\cdots M_i=(R_i,p_i)</span>。由于 <span data-tex=\"inline\">A_i</span> 附在帧 i 且写在 <span data-tex=\"inline\">M_i</span> 的右侧，换轴时必须包含第 i 行。</p>\n<p><span data-tex=\"block\">[S_i]=P_i[A_i]P_i^{-1},\\qquad\nS_i=\\operatorname{Ad}_{P_i}A_i,\\qquad\nT_{0n}=\\left(\\prod_{i=1}^n e^{[S_i]q_i}\\right)M,\\quad M=P_n.</span></p>\n<p>指数按关节号递增排列。<span data-tex=\"inline\">P_i</span> 是零位的前 i 行乘积。若用运动中的姿态重新变换一次轴，再套这套空间指数积，前面几个关节的旋转就可能计入两遍。</p>\n",
+     "text": "任意可逆矩阵 P 和同阶矩阵 Y 满足 $P Y^k P^{-1}=(P Y P^{-1})^k$，因为相邻的 $P^{-1}P$ 可以消去。对指数级数逐项使用，\n\n$$P e^Y P^{-1}=e^{P Y P^{-1}},\\qquad P e^Y=e^{PYP^{-1}}P.$$\n\n这一步让固定矩阵跨过一个指数，代价是把指数中的轴换到新的坐标系。以两行为例，先把 $M_1$ 移过第一个指数，再把 $M_1M_2$ 移过第二个指数，\n\n$$\\begin{aligned}\nT_{02}\n&=M_1e^{[A_1]q_1}M_2e^{[A_2]q_2}\\\\\n&=e^{[S_1]q_1}M_1M_2e^{[A_2]q_2}\\\\\n&=e^{[S_1]q_1}e^{[S_2]q_2}M_1M_2.\n\\end{aligned}$$\n\n一般地，令 $P_i=M_1\\cdots M_i=(R_i,p_i)$。由于 $A_i$ 附在帧 i 且写在 $M_i$ 的右侧，换轴时必须包含第 i 行。\n\n$$[S_i]=P_i[A_i]P_i^{-1},\\qquad\nS_i=\\operatorname{Ad}_{P_i}A_i,\\qquad\nT_{0n}=\\left(\\prod_{i=1}^n e^{[S_i]q_i}\\right)M,\\quad M=P_n.$$\n\n指数按关节号递增排列。$P_i$ 是零位的前 i 行乘积。若用运动中的姿态重新变换一次轴，再套这套空间指数积，前面几个关节的旋转就可能计入两遍。",
+     "answer": null
+    },
+    {
+     "label": "从伴随变换读出轴线",
+     "kind": "read",
+     "anchor": "part2",
+     "html": "<p>令 <span data-tex=\"inline\">z_i=R_i e_z</span>。按角在前的伴随公式，局部转动轴变成 <span data-tex=\"inline\">\\omega_i=z_i,\\ v_i=p_i\\times z_i</span>。取轴上任一点 <span data-tex=\"inline\">p_i+\\lambda z_i</span>，代入 <span data-tex=\"inline\">\\omega_i\\times p+v_i</span> 都是零，因而符合转轴上点静止的要求。若把叉积写反，一般连转轴上的点都会运动。移动轴则为 <span data-tex=\"inline\">\\omega_i=0,\\ v_i=z_i</span>，不依赖轴上取点。</p>\n<p>若另外给了世界到基座、末帧到工具的固定变换，空间轴在世界中应由 <span data-tex=\"inline\">T_{s0}P_i</span> 求出，总零位变为 <span data-tex=\"inline\">M=T_{s0}P_nT_{ne}</span>。工具偏置影响 M，保持同一基座时不会改变关节的空间轴。再用 <span data-tex=\"inline\">B_i=\\operatorname{Ad}_{M^{-1}}S_i</span> 可得工具零位系中的体轴，写成 <span data-tex=\"inline\">T_{se}=M\\prod_i e^{[B_i]q_i}</span>。</p>\n",
+     "text": "令 $z_i=R_i e_z$。按角在前的伴随公式，局部转动轴变成 $\\omega_i=z_i,\\ v_i=p_i\\times z_i$。取轴上任一点 $p_i+\\lambda z_i$，代入 $\\omega_i\\times p+v_i$ 都是零，因而符合转轴上点静止的要求。若把叉积写反，一般连转轴上的点都会运动。移动轴则为 $\\omega_i=0,\\ v_i=z_i$，不依赖轴上取点。\n\n若另外给了世界到基座、末帧到工具的固定变换，空间轴在世界中应由 $T_{s0}P_i$ 求出，总零位变为 $M=T_{s0}P_nT_{ne}$。工具偏置影响 M，保持同一基座时不会改变关节的空间轴。再用 $B_i=\\operatorname{Ad}_{M^{-1}}S_i$ 可得工具零位系中的体轴，写成 $T_{se}=M\\prod_i e^{[B_i]q_i}$。",
+     "answer": null
+    },
+    {
+     "label": "用双杆的第二轴核对符号和长度",
+     "kind": "read",
+     "anchor": "part3",
+     "html": "<p>取两杆各 0.1 m 的平面 2R，零位朝正 x，世界与肩部重合。第一帧在肩，第二帧在肘。两行分别是绕 z 转 <span data-tex=\"inline\">q_1</span>，以及沿局部 x 移 0.1 m 后绕 z 转 <span data-tex=\"inline\">q_2</span>。工具还要沿末杆 x 移 0.1 m。</p>\n<p>零位 <span data-tex=\"inline\">P_1=I</span>，<span data-tex=\"inline\">P_2</span> 的平移为 <span data-tex=\"inline\">(0.1,0,0)^T</span>，工具零位 M 平移为 <span data-tex=\"inline\">(0.2,0,0)^T</span>，所有零位方向相同。于是</p>\n<p><span data-tex=\"block\">\\begin{aligned}\nS_1&amp;=(0,0,1,0,0,0)^T,\\\\\nS_2&amp;=(0,0,1,0,-0.1,0)^T,\\\\\nB_1&amp;=(0,0,1,0,0.2,0)^T,\\\\\nB_2&amp;=(0,0,1,0,0.1,0)^T.\n\\end{aligned}</span></p>\n<p>从肩看，第二轴在前方，<span data-tex=\"inline\">0.1 e_x\\times e_z=-0.1e_y</span>。从工具看，第二轴在后方，<span data-tex=\"inline\">-0.1 e_x\\times e_z=0.1 e_y</span>。同一根轴的线分量符号不同，描述的是不同参考原点。</p>\n<p>取 <span data-tex=\"inline\">q_1=0,\\ q_2=\\pi/2</span>。绕通过 <span data-tex=\"inline\">p=(0.1,0,0)^T</span> 的轴旋转，位置更新为 <span data-tex=\"inline\">p+R_z(\\pi/2)(p_{\\rm tip,0}-p)</span>，所以工具落在 <span data-tex=\"inline\">(0.1,0.1,0)</span> m。若误用 <span data-tex=\"inline\">P_1</span> 提取第二轴，两轴会重合，工具将绕肩转到 <span data-tex=\"inline\">(0,0.2,0)</span> m。只试零位两种程序都会通过。</p>\n",
+     "text": "取两杆各 0.1 m 的平面 2R，零位朝正 x，世界与肩部重合。第一帧在肩，第二帧在肘。两行分别是绕 z 转 $q_1$，以及沿局部 x 移 0.1 m 后绕 z 转 $q_2$。工具还要沿末杆 x 移 0.1 m。\n\n零位 $P_1=I$，$P_2$ 的平移为 $(0.1,0,0)^T$，工具零位 M 平移为 $(0.2,0,0)^T$，所有零位方向相同。于是\n\n$$\\begin{aligned}\nS_1&=(0,0,1,0,0,0)^T,\\\\\nS_2&=(0,0,1,0,-0.1,0)^T,\\\\\nB_1&=(0,0,1,0,0.2,0)^T,\\\\\nB_2&=(0,0,1,0,0.1,0)^T.\n\\end{aligned}$$\n\n从肩看，第二轴在前方，$0.1 e_x\\times e_z=-0.1e_y$。从工具看，第二轴在后方，$-0.1 e_x\\times e_z=0.1 e_y$。同一根轴的线分量符号不同，描述的是不同参考原点。\n\n取 $q_1=0,\\ q_2=\\pi/2$。绕通过 $p=(0.1,0,0)^T$ 的轴旋转，位置更新为 $p+R_z(\\pi/2)(p_{\\rm tip,0}-p)$，所以工具落在 $(0.1,0.1,0)$ m。若误用 $P_1$ 提取第二轴，两轴会重合，工具将绕肩转到 $(0,0.2,0)$ m。只试零位两种程序都会通过。",
+     "answer": null
+    },
+    {
+     "label": "伸缩关节怎样交叉检查",
+     "kind": "read",
+     "anchor": "part4",
+     "html": "<p>§C.4 的 RRRP 在零位最后一根轴指向基座正 x，所以 <span data-tex=\"inline\">S_4=(0,0,0,1,0,0)^T</span>。仅伸出 0.01 m，矩阵指数应把位置沿正 x 增加 0.01 m，姿态不变。若先转动上游关节，指数积左边的那些旋转会自动转动这段位移。比较实时雅可比时，当前第 i 列还要受前 <span data-tex=\"inline\">i-1</span> 个运动指数的伴随作用，不能把零位 <span data-tex=\"inline\">S_i</span> 永远当成当前列。</p>\n",
+     "text": "§C.4 的 RRRP 在零位最后一根轴指向基座正 x，所以 $S_4=(0,0,0,1,0,0)^T$。仅伸出 0.01 m，矩阵指数应把位置沿正 x 增加 0.01 m，姿态不变。若先转动上游关节，指数积左边的那些旋转会自动转动这段位移。比较实时雅可比时，当前第 i 列还要受前 $i-1$ 个运动指数的伴随作用，不能把零位 $S_i$ 永远当成当前列。",
+     "answer": null
+    },
+    {
+     "label": "自检 · 把工具换成长探针",
+     "kind": "quiz",
+     "anchor": "quiz",
+     "html": "<p>将双杆末帧到工具的偏移由 0.1 m 改成 0.15 m，朝向不变。哪些轴或零位参数会变？肘关节单独正转 90° 后工具落在哪里？</p>\n",
+     "text": "将双杆末帧到工具的偏移由 0.1 m 改成 0.15 m，朝向不变。哪些轴或零位参数会变？肘关节单独正转 90° 后工具落在哪里？\n",
+     "answer": "<p>基座、关节轴和机械零位不变，两根空间轴都不变。工具零位平移变成 0.25 m，两根体轴的线分量分别变为 <span data-tex=\"inline\">0.25e_y</span>、<span data-tex=\"inline\">0.15e_y</span>。肘部仍在 <span data-tex=\"inline\">(0.1,0,0)</span> m，工具从它向正 y 伸出 0.15 m，故终点为 <span data-tex=\"inline\">(0.1,0.15,0)</span> m。</p>\n"
+    },
+    {
+     "label": "原书定位",
+     "kind": "source",
+     "anchor": "source",
+     "html": "<p>§C.5 起于书 595 / PDF 615。局部常量和两类关节指数见书 595–596 / PDF 615–616 式 C.6–9，连乘与换序见书 596 / PDF 616 式 C.10–13。伴随与轴的物理意义见书 597 / PDF 617 式 C.14–15。零偏并入常量、显式工具变换、体轴转换和双杆算例为本站按第 3、4 章作的延伸。</p>\n",
+     "text": "§C.5 起于书 595 / PDF 615。局部常量和两类关节指数见书 595–596 / PDF 615–616 式 C.6–9，连乘与换序见书 596 / PDF 616 式 C.10–13。伴随与轴的物理意义见书 597 / PDF 617 式 C.14–15。零偏并入常量、显式工具变换、体轴转换和双杆算例为本站按第 3、4 章作的延伸。",
+     "answer": null
+    }
+   ]
+  },
+  "C.6": {
+   "id": "C.6",
+   "links": [
+    [
+     "C.5",
+     "比较两套模型的瞬时运动"
+    ],
+    [
+     "C.2",
+     "明确基座和工具何时需要额外变换"
+    ]
+   ],
+   "k": "C",
+   "title": "从图纸建模到实测标定，怎样选择表示法",
+   "question": "两根轴只改了 0.05°，算出来的连杆坐标原点却挪了半米，机械臂真的变长了吗？",
+   "intro": "<p>可能只是在两根近乎平行的轴上重新寻找公垂线。两条直线延长到很远的地方才最接近，微小的倾角变化就能让垂足移动很远。D–H 表里某些偏距因此大幅改变，真实轴线在工作区域内却几乎没动。要把建系敏感性与机械臂实际误差分开检查。</p>\n",
+   "plain": "可能只是在两根近乎平行的轴上重新寻找公垂线。两条直线延长到很远的地方才最接近，微小的倾角变化就能让垂足移动很远。D–H 表里某些偏距因此大幅改变，真实轴线在工作区域内却几乎没动。要把建系敏感性与机械臂实际误差分开检查。\n",
+   "parts": [
+    {
+     "label": "预备 · 两套模型各自需要测什么",
+     "kind": "basic",
+     "anchor": "basic",
+     "html": "<p>D–H 方法给每对相邻连杆安放符合约定的帧，用扭角、长度、偏距和转角描述一行。优点是表项紧凑，容易从已有机械图纸核查尺寸。交接时还应说明帧编号、关节旋转正向、编码器零位、角度单位以及首尾安装变换。转动副改变角，移动副改变偏距。</p>\n<p>指数积方法先选基座、工具和关节零位。给每个转轴量一根单位方向和轴上一点，给每个移动副量一个平移方向，最后记录零位工具位姿 M。无需为每个连杆再定一组横轴和原点。两类关节都进入 <span data-tex=\"inline\">e^{[S_i]q_i}</span>，但转动读数用 rad、移动读数用 m，计量单位仍须分清。</p>\n",
+     "text": "D–H 方法给每对相邻连杆安放符合约定的帧，用扭角、长度、偏距和转角描述一行。优点是表项紧凑，容易从已有机械图纸核查尺寸。交接时还应说明帧编号、关节旋转正向、编码器零位、角度单位以及首尾安装变换。转动副改变角，移动副改变偏距。\n\n指数积方法先选基座、工具和关节零位。给每个转轴量一根单位方向和轴上一点，给每个移动副量一个平移方向，最后记录零位工具位姿 M。无需为每个连杆再定一组横轴和原点。两类关节都进入 $e^{[S_i]q_i}$，但转动读数用 rad、移动读数用 m，计量单位仍须分清。",
+     "answer": null
+    },
+    {
+     "label": "推导 · 一毫米错位怎样把垂足送到半米外",
+     "kind": "proof",
+     "anchor": "proof",
+     "html": "<p>在同一个坐标系中取两条无限长轴线，位置用 m，角度 <span data-tex=\"inline\">\\epsilon</span> 在计算中用 rad。第一轴沿 z，第二轴经过 <span data-tex=\"inline\">(a,b,0)</span>，向负 y 微倾，</p>\n<p><span data-tex=\"block\">P(s)=(0,0,s)^T,\\qquad\nQ(t)=(a,\\ b-t\\sin\\epsilon,\\ t\\cos\\epsilon)^T.</span></p>\n<p>公垂线要先垂直第一轴，所以两个垂足的高度相同，<span data-tex=\"inline\">s=t\\cos\\epsilon</span>。此时连接向量只余 <span data-tex=\"inline\">(a,b-t\\sin\\epsilon,0)^T</span>。再要求它与第二轴方向 <span data-tex=\"inline\">(0,-\\sin\\epsilon,\\cos\\epsilon)^T</span> 正交，在 <span data-tex=\"inline\">\\sin\\epsilon\\ne0</span> 时得到</p>\n<p><span data-tex=\"block\">b-t\\sin\\epsilon=0,\\qquad\nt=\\frac{b}{\\sin\\epsilon},\\qquad s=b\\cot\\epsilon.</span></p>\n<p>取 <span data-tex=\"inline\">a=0.30</span> m、<span data-tex=\"inline\">b=0.001</span> m。两个垂足的水平连线始终长 0.30 m，高度却强烈依赖倾角。</p>\n<table>\n<thead>\n<tr>\n<th>倾角</th>\n<th>垂足的共同高度 s</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>0.20°</td>\n<td>约 0.28648 m</td>\n</tr>\n<tr>\n<td>0.10°</td>\n<td>约 0.57296 m</td>\n</tr>\n<tr>\n<td>0.05°</td>\n<td>约 1.14592 m</td>\n</tr>\n<tr>\n<td>−0.05°</td>\n<td>约 −1.14592 m</td>\n</tr>\n</tbody></table>\n<p>由 <span data-tex=\"inline\">ds/d\\epsilon=-b/\\sin^2\\epsilon</span> 可见，小角度附近很敏感。由 0.10° 改成 0.05°，垂足上移约 0.573 m。反观设备实际的 0.2 m 高度处，第二轴横坐标为 <span data-tex=\"inline\">y=b-0.2\\tan\\epsilon</span>，变化只有约 0.175 mm。这两个数字分别描述选定的帧原点和工作区内的物理轴线，不能把它们当成同一种标定误差。</p>\n",
+     "text": "在同一个坐标系中取两条无限长轴线，位置用 m，角度 $\\epsilon$ 在计算中用 rad。第一轴沿 z，第二轴经过 $(a,b,0)$，向负 y 微倾，\n\n$$P(s)=(0,0,s)^T,\\qquad\nQ(t)=(a,\\ b-t\\sin\\epsilon,\\ t\\cos\\epsilon)^T.$$\n\n公垂线要先垂直第一轴，所以两个垂足的高度相同，$s=t\\cos\\epsilon$。此时连接向量只余 $(a,b-t\\sin\\epsilon,0)^T$。再要求它与第二轴方向 $(0,-\\sin\\epsilon,\\cos\\epsilon)^T$ 正交，在 $\\sin\\epsilon\\ne0$ 时得到\n\n$$b-t\\sin\\epsilon=0,\\qquad\nt=\\frac{b}{\\sin\\epsilon},\\qquad s=b\\cot\\epsilon.$$\n\n取 $a=0.30$ m、$b=0.001$ m。两个垂足的水平连线始终长 0.30 m，高度却强烈依赖倾角。\n\n| 倾角 | 垂足的共同高度 s |\n|---|---|\n| 0.20° | 约 0.28648 m |\n| 0.10° | 约 0.57296 m |\n| 0.05° | 约 1.14592 m |\n| −0.05° | 约 −1.14592 m |\n\n由 $ds/d\\epsilon=-b/\\sin^2\\epsilon$ 可见，小角度附近很敏感。由 0.10° 改成 0.05°，垂足上移约 0.573 m。反观设备实际的 0.2 m 高度处，第二轴横坐标为 $y=b-0.2\\tan\\epsilon$，变化只有约 0.175 mm。这两个数字分别描述选定的帧原点和工作区内的物理轴线，不能把它们当成同一种标定误差。",
+     "answer": null
+    },
+    {
+     "label": "正好平行为什么不能套用极限",
+     "kind": "read",
+     "anchor": "part2",
+     "html": "<p>当 <span data-tex=\"inline\">\\epsilon=0</span> 时，两轴平行。任意相同高度的两点都能给出一条公垂线，间距变为 <span data-tex=\"inline\">\\sqrt{a^2+b^2}</span>。可以把高度直接选为零。上节非平行情形依靠第二轴的微小斜率消去 y 偏差，平行后该条件不再决定高度。把很小的角强行置零，等于选择了另外一个几何模型。是否允许这样近似，要用工作范围和允许误差判断。</p>\n<p>若 <span data-tex=\"inline\">b=0</span>，非平行时垂足恰在零高度。近乎平行的轴也可能给出很规整的一张表。问题是微小测量偏差是否会被放大，不能仅凭当前数字看起来正常就判定标定可靠。</p>\n",
+     "text": "当 $\\epsilon=0$ 时，两轴平行。任意相同高度的两点都能给出一条公垂线，间距变为 $\\sqrt{a^2+b^2}$。可以把高度直接选为零。上节非平行情形依靠第二轴的微小斜率消去 y 偏差，平行后该条件不再决定高度。把很小的角强行置零，等于选择了另外一个几何模型。是否允许这样近似，要用工作范围和允许误差判断。\n\n若 $b=0$，非平行时垂足恰在零高度。近乎平行的轴也可能给出很规整的一张表。问题是微小测量偏差是否会被放大，不能仅凭当前数字看起来正常就判定标定可靠。",
+     "answer": null
+    },
+    {
+     "label": "换成关节螺旋轴会发生什么",
+     "kind": "read",
+     "anchor": "part3",
+     "html": "<p>第二轴是纯转轴。直接用离工作区近的点 <span data-tex=\"inline\">p=(a,b,0)^T</span>。角分量为单位轴向，线分量为轴矩，</p>\n<p><span data-tex=\"block\">\\omega=(0,-\\sin\\epsilon,\\cos\\epsilon)^T,\\qquad\nv=p\\times\\omega=(b\\cos\\epsilon,-a\\cos\\epsilon,-a\\sin\\epsilon)^T.</span></p>\n<p>当 <span data-tex=\"inline\">\\epsilon</span> 接近零，这六个分量均有平稳的极限，不再出现除以小角度的运算。用轴上另一个点 <span data-tex=\"inline\">p+\\lambda\\omega</span> 算出的 v 相同，可以直接挑选容易测量的点。当前构型的雅可比列则由上游关节运动把零位轴变换到所需坐标系。</p>\n<p>六个分量不等于六个独立待估数。纯转动需保留 <span data-tex=\"inline\">\\|\\omega\\|=1,\\ \\omega^Tv=0</span>。纯平移则有 <span data-tex=\"inline\">\\omega=0,\\ \\|v\\|=1</span>。若不加这些结构条件，拟合出的“关节”可能改变单位尺度，甚至变成同时旋转和平移的螺旋运动。指数积改善了公垂线选取带来的困难，仍需足够多且方向有差异的测量姿态。</p>\n",
+     "text": "第二轴是纯转轴。直接用离工作区近的点 $p=(a,b,0)^T$。角分量为单位轴向，线分量为轴矩，\n\n$$\\omega=(0,-\\sin\\epsilon,\\cos\\epsilon)^T,\\qquad\nv=p\\times\\omega=(b\\cos\\epsilon,-a\\cos\\epsilon,-a\\sin\\epsilon)^T.$$\n\n当 $\\epsilon$ 接近零，这六个分量均有平稳的极限，不再出现除以小角度的运算。用轴上另一个点 $p+\\lambda\\omega$ 算出的 v 相同，可以直接挑选容易测量的点。当前构型的雅可比列则由上游关节运动把零位轴变换到所需坐标系。\n\n六个分量不等于六个独立待估数。纯转动需保留 $\\|\\omega\\|=1,\\ \\omega^Tv=0$。纯平移则有 $\\omega=0,\\ \\|v\\|=1$。若不加这些结构条件，拟合出的“关节”可能改变单位尺度，甚至变成同时旋转和平移的螺旋运动。指数积改善了公垂线选取带来的困难，仍需足够多且方向有差异的测量姿态。",
+     "answer": null
+    },
+    {
+     "label": "检查究竟是哪一种问题",
+     "kind": "read",
+     "anchor": "part4",
+     "html": "<ul>\n<li>只有参数表中的中间原点剧烈变化，工具在多组姿态下仍接近实测值，先查建系敏感性。</li>\n<li>当前姿态下不同关节产生相同末端速度，如 §C.4 零位腕部的第四、六轴，应检查速度雅可比的秩。改写模型不会恢复已经重合的运动方向。</li>\n<li>多套校准参数都能拟合同一批观测，却在新姿态上给出不同结果，应检查测量布置和参数可辨识性。只测一个工具点可能看不到绕该点的转动。</li>\n</ul>\n<p>已有设备只提供 D–H 表时，可保留原编号与原尺寸，按 §C.5 转换后，用实物上独立测得的多组姿态对照。新模型若直接从轴线和工具位姿建立，指数积通常省去寻找每条公垂线的步骤。无论用哪种表示，最终应在同一世界系、同一工具点下分别报告位置与方向误差。</p>\n",
+     "text": "- 只有参数表中的中间原点剧烈变化，工具在多组姿态下仍接近实测值，先查建系敏感性。\n- 当前姿态下不同关节产生相同末端速度，如 §C.4 零位腕部的第四、六轴，应检查速度雅可比的秩。改写模型不会恢复已经重合的运动方向。\n- 多套校准参数都能拟合同一批观测，却在新姿态上给出不同结果，应检查测量布置和参数可辨识性。只测一个工具点可能看不到绕该点的转动。\n\n已有设备只提供 D–H 表时，可保留原编号与原尺寸，按 §C.5 转换后，用实物上独立测得的多组姿态对照。新模型若直接从轴线和工具位姿建立，指数积通常省去寻找每条公垂线的步骤。无论用哪种表示，最终应在同一世界系、同一工具点下分别报告位置与方向误差。",
+     "answer": null
+    },
+    {
+     "label": "自检 · 能否用一张零位照片验证两关节的零偏",
+     "kind": "quiz",
+     "anchor": "quiz",
+     "html": "<p>设两相邻转轴完全重合、正向一致，中间没有使轴错开的变换，两个角都可能带常值零偏。只凭工具位姿能把两个零偏各自识别出来吗？</p>\n",
+     "text": "设两相邻转轴完全重合、正向一致，中间没有使轴错开的变换，两个角都可能带常值零偏。只凭工具位姿能把两个零偏各自识别出来吗？\n",
+     "answer": "<p>不能。同一根空间轴 S 的两项满足 <span data-tex=\"inline\">e^{[S]\\alpha}e^{[S]\\beta}=e^{[S](\\alpha+\\beta)}</span>。给第一项多加一个小角，再从第二项减去同样的角，工具位姿始终不变。即使采集多组末端姿态也只能看到偏置之和。需要独立观测中间连杆或单个关节基准，单纯改换坐标表示无济于事。</p>\n"
+    },
+    {
+     "label": "原书定位",
+     "kind": "source",
+     "anchor": "source",
+     "html": "<p>§C.6 书 597–598 / PDF 617–618。D–H 帧选择、参数数量与近乎平行轴的困难见书 597，指数积所需的零位、首尾帧、关节轴及雅可比解释见书 597–598。毫米错位、垂足高度、轴矩极限及可辨识性反例为本站推导与自编。</p>\n",
+     "text": "§C.6 书 597–598 / PDF 617–618。D–H 帧选择、参数数量与近乎平行轴的困难见书 597，指数积所需的零位、首尾帧、关节轴及雅可比解释见书 597–598。毫米错位、垂足高度、轴矩极限及可辨识性反例为本站推导与自编。",
+     "answer": null
+    }
+   ]
+  },
+  "D": {
+   "id": "D",
+   "links": [
+    [
+     "6.2",
+     "识别无精确解时的最小二乘"
+    ],
+    [
+     "8.7",
+     "乘子如何表示约束作用"
+    ]
+   ],
+   "fig": "projectCost",
+   "k": "D",
+   "title": "最小二乘、等式约束与拉格朗日乘子",
+   "question": "两个电机合起来要出 1 个单位的力，全部交给左电机或右电机都能做到，怎样判断谁的代价更小？",
+   "intro": "<p>先将两个电机的出力和代价无量纲化。若代价为两个出力平方和的一半，再为左电机每单位出力加 1，全部交给右电机的代价是 0.5，全部交给左电机却是 1.5。两种方案都满足合力要求。要判断最优，还得查沿合力不变的方向重新分配，能否进一步降低代价。</p>\n",
+   "plain": "先将两个电机的出力和代价无量纲化。若代价为两个出力平方和的一半，再为左电机每单位出力加 1，全部交给右电机的代价是 0.5，全部交给左电机却是 1.5。两种方案都满足合力要求。要判断最优，还得查沿合力不变的方向重新分配，能否进一步降低代价。\n",
+   "parts": [
+    {
+     "label": "预备 · 测量误差和必须满足的约束",
+     "kind": "basic",
+     "anchor": "basic",
+     "html": "<p>设两只电机的归一化出力为 x、y，正方向相同，暂时允许负值。题目中有两种不同性质的要求。</p>\n<ul>\n<li>合力 <span data-tex=\"inline\">x+y=1</span> 是必须满足的等式。沿着这条直线移动，才是在比较可执行的分配。</li>\n<li>代价 <span data-tex=\"inline\">f(x,y)=\\tfrac12(x^2+y^2)+cx</span> 用来给可执行的方案排序。<span data-tex=\"inline\">c</span> 是给第一只电机的线性代价系数。开头取 <span data-tex=\"inline\">c=1</span>。这个简化代价用于说明优化方法，不直接代表真实电机的电功率。</li>\n</ul>\n<p>如果两只传感器测量的是同一个未知量，分别读出 1 和 3，就无法把两个读数都当成必须精确满足的等式。此时可最小化预测与读数之间的平方误差。<strong>先分清哪些等式要严格遵守，哪些读数只需尽量拟合</strong>，再决定使用哪组方程。</p>\n",
+     "text": "设两只电机的归一化出力为 x、y，正方向相同，暂时允许负值。题目中有两种不同性质的要求。\n\n- 合力 $x+y=1$ 是必须满足的等式。沿着这条直线移动，才是在比较可执行的分配。\n- 代价 $f(x,y)=\\tfrac12(x^2+y^2)+cx$ 用来给可执行的方案排序。$c$ 是给第一只电机的线性代价系数。开头取 $c=1$。这个简化代价用于说明优化方法，不直接代表真实电机的电功率。\n\n如果两只传感器测量的是同一个未知量，分别读出 1 和 3，就无法把两个读数都当成必须精确满足的等式。此时可最小化预测与读数之间的平方误差。**先分清哪些等式要严格遵守，哪些读数只需尽量拟合**，再决定使用哪组方程。",
+     "answer": null
+    },
+    {
+     "label": "为什么极小值首先要查斜率",
+     "kind": "read",
+     "anchor": "part1",
+     "html": "<p>无约束的一元可微函数在定义域内点取得局部极小值时，左右两边都不能下降。若斜率为正，向左走一小步就会下降，斜率为负则向右走。于是 <span data-tex=\"inline\">f'(x_*)=0</span>。若二阶导数存在，还必须有 <span data-tex=\"inline\">f''(x_*)\\ge0</span>。</p>\n<p>这两项都满足也未必是极小值。<span data-tex=\"inline\">f(x)=x^3</span> 在零处一、二阶导数都为零，往左仍会下降。<span data-tex=\"inline\">x^4</span> 在零处二阶导数也为零，却确实在这里最小。若只允许 <span data-tex=\"inline\">x\\ge0</span>，则 <span data-tex=\"inline\">f(x)=x</span> 在边界 0 取最小，斜率为 1。前面的零斜率结论用到了两侧方向都可走。</p>\n<p>多维时取任意方向 h，沿直线看函数 <span data-tex=\"inline\">f(z+th)</span>。在 <span data-tex=\"inline\">t=0</span> 的斜率为 <span data-tex=\"inline\">\\nabla f(z)^T h</span>。无约束内点可向任意方向移动，所以极小点需 <span data-tex=\"inline\">\\nabla f(z_*)=0</span>。若目标二阶连续可微，各方向的二阶导数还应非负，即 Hessian 矩阵在该点半正定。后面遇到等式时，只需检查留在约束面上的运动。</p>\n",
+     "text": "无约束的一元可微函数在定义域内点取得局部极小值时，左右两边都不能下降。若斜率为正，向左走一小步就会下降，斜率为负则向右走。于是 $f'(x_*)=0$。若二阶导数存在，还必须有 $f''(x_*)\\ge0$。\n\n这两项都满足也未必是极小值。$f(x)=x^3$ 在零处一、二阶导数都为零，往左仍会下降。$x^4$ 在零处二阶导数也为零，却确实在这里最小。若只允许 $x\\ge0$，则 $f(x)=x$ 在边界 0 取最小，斜率为 1。前面的零斜率结论用到了两侧方向都可走。\n\n多维时取任意方向 h，沿直线看函数 $f(z+th)$。在 $t=0$ 的斜率为 $\\nabla f(z)^T h$。无约束内点可向任意方向移动，所以极小点需 $\\nabla f(z_*)=0$。若目标二阶连续可微，各方向的二阶导数还应非负，即 Hessian 矩阵在该点半正定。后面遇到等式时，只需检查留在约束面上的运动。",
+     "answer": null
+    },
+    {
+     "label": "两次读数怎样得到一个估计",
+     "kind": "read",
+     "anchor": "part2",
+     "html": "<p>传感器共同测一个量 z。两次读数为 1 和 3，单位和可信程度相同。残差取“预测减观测”，半平方和是</p>\n<p><span data-tex=\"block\">f(z)=\\tfrac12\\left[(z-1)^2+(z-3)^2\\right]\n=z^2-4z+5=(z-2)^2+1.</span></p>\n<p>最优估计是 2。残差分别为 <span data-tex=\"inline\">1,-1</span>，没有一项为零，但两项的一阶影响恰好抵消。取其他任意 <span data-tex=\"inline\">2+h</span>，代价增加 <span data-tex=\"inline\">h^2</span>。这既给出结果，也证明没有更好的选择。</p>\n<p>改成多变量，令 <span data-tex=\"inline\">A\\in\\mathbb R^{m\\times n}</span> 为测量矩阵，<span data-tex=\"inline\">z\\in\\mathbb R^n</span> 为参数，<span data-tex=\"inline\">b\\in\\mathbb R^m</span> 为读数。若 <span data-tex=\"inline\">m&gt;n</span>，测量数多于未知数，带噪声的 b 常常落在 A 的列空间外。若 b 恰在列空间内，即使方程很多也可以精确求解。</p>\n",
+     "text": "传感器共同测一个量 z。两次读数为 1 和 3，单位和可信程度相同。残差取“预测减观测”，半平方和是\n\n$$f(z)=\\tfrac12\\left[(z-1)^2+(z-3)^2\\right]\n=z^2-4z+5=(z-2)^2+1.$$\n\n最优估计是 2。残差分别为 $1,-1$，没有一项为零，但两项的一阶影响恰好抵消。取其他任意 $2+h$，代价增加 $h^2$。这既给出结果，也证明没有更好的选择。\n\n改成多变量，令 $A\\in\\mathbb R^{m\\times n}$ 为测量矩阵，$z\\in\\mathbb R^n$ 为参数，$b\\in\\mathbb R^m$ 为读数。若 $m>n$，测量数多于未知数，带噪声的 b 常常落在 A 的列空间外。若 b 恰在列空间内，即使方程很多也可以精确求解。",
+     "answer": null
+    },
+    {
+     "label": "推导 · 从一次扰动得到正规方程",
+     "kind": "proof",
+     "anchor": "proof",
+     "html": "<p>先把半平方和完整展开。交叉项 <span data-tex=\"inline\">z^TA^Tb</span> 是标量，与自己的转置 <span data-tex=\"inline\">b^TAz</span> 相等，故</p>\n<p><span data-tex=\"block\">\\begin{aligned}\nf(z)&amp;=\\tfrac12\\|Az-b\\|^2\\\\\n&amp;=\\tfrac12\\left(z^TA^TAz-2b^TAz+b^Tb\\right).\n\\end{aligned}</span></p>\n<p>给参数加任意小扰动 h。新残差为原残差加 <span data-tex=\"inline\">Ah</span>，因此代价的增量是</p>\n<p><span data-tex=\"block\">f(z+h)-f(z)=h^TA^T(Az-b)+\\tfrac12\\|Ah\\|^2.</span></p>\n<p>第一项随 h 一次变化，第二项是二次量。若 <span data-tex=\"inline\">g=A^T(Az-b)\\ne0</span>，取 <span data-tex=\"inline\">h=-\\epsilon g</span>，增量为 <span data-tex=\"inline\">-\\epsilon\\|g\\|^2+\\epsilon^2\\|Ag\\|^2/2</span>。充分小的正 <span data-tex=\"inline\">\\epsilon</span> 使它为负。因此最小点必须满足书中式 D.1，</p>\n<p><span data-tex=\"block\">A^TAz_*=A^Tb.</span></p>\n<p>反过来，满足这个方程时一次项消失，剩下的半平方项对任意 h 都非负，所以它也是全局最小的充分条件。几何上，残差 <span data-tex=\"inline\">Az_*-b</span> 垂直于 A 的每一列。投影结果 <span data-tex=\"inline\">Az_*</span> 是列空间中离 b 最近的点。</p>\n<h3>什么时候解唯一</h3>\n<p>若 A 满列秩，非零 h 必有 <span data-tex=\"inline\">Ah\\ne0</span>，代价增加严格为正。此时 <span data-tex=\"inline\">A^TA</span> 对称正定，唯一解可写为 <span data-tex=\"inline\">(A^TA)^{-1}A^Tb</span>。若有非零 <span data-tex=\"inline\">h</span> 满足 <span data-tex=\"inline\">Ah=0</span>，则 <span data-tex=\"inline\">z_*</span> 和 <span data-tex=\"inline\">z_*+h</span> 产生完全相同的观测。两项参数只能看到和时，重复测量这个和再多次也分不开它们。</p>\n<p>数值上可用 QR 分解直接解最小二乘，接近秩亏时可用奇异值分解检查可辨方向。满列秩时 <span data-tex=\"inline\">A^TA</span> 的二范数条件数是 A 的平方，因为奇异值被平方了。写下逆矩阵便于证明，实施时应优先求解线性系统。若残差混有角度和长度，要先选尺度或权重。换一套长度单位就能改变未经缩放的平方和，进而改变解。</p>\n<h3>原页半平方和的独立复核</h3>\n<p>本地预印本书 599 页末的展开式只在二次项前保留了二分之一，交叉项仍写成 <span data-tex=\"inline\">-2b^TAz</span>。按开头两次测量，照该行展开会得到 <span data-tex=\"inline\">z^2-8z+10</span>，其驻点为 4。代回<strong>原来的</strong>半平方和，<span data-tex=\"inline\">f(4)=5</span>，大于 <span data-tex=\"inline\">f(2)=1</span>。正确做法是让二分之一乘整个括号，得到的梯度与下一页式 D.1 一致。常数项漏乘只改变目标数值，交叉项漏乘会改变最优点。</p>\n",
+     "text": "先把半平方和完整展开。交叉项 $z^TA^Tb$ 是标量，与自己的转置 $b^TAz$ 相等，故\n\n$$\\begin{aligned}\nf(z)&=\\tfrac12\\|Az-b\\|^2\\\\\n&=\\tfrac12\\left(z^TA^TAz-2b^TAz+b^Tb\\right).\n\\end{aligned}$$\n\n给参数加任意小扰动 h。新残差为原残差加 $Ah$，因此代价的增量是\n\n$$f(z+h)-f(z)=h^TA^T(Az-b)+\\tfrac12\\|Ah\\|^2.$$\n\n第一项随 h 一次变化，第二项是二次量。若 $g=A^T(Az-b)\\ne0$，取 $h=-\\epsilon g$，增量为 $-\\epsilon\\|g\\|^2+\\epsilon^2\\|Ag\\|^2/2$。充分小的正 $\\epsilon$ 使它为负。因此最小点必须满足书中式 D.1，\n\n$$A^TAz_*=A^Tb.$$\n\n反过来，满足这个方程时一次项消失，剩下的半平方项对任意 h 都非负，所以它也是全局最小的充分条件。几何上，残差 $Az_*-b$ 垂直于 A 的每一列。投影结果 $Az_*$ 是列空间中离 b 最近的点。\n\n### 什么时候解唯一\n\n若 A 满列秩，非零 h 必有 $Ah\\ne0$，代价增加严格为正。此时 $A^TA$ 对称正定，唯一解可写为 $(A^TA)^{-1}A^Tb$。若有非零 $h$ 满足 $Ah=0$，则 $z_*$ 和 $z_*+h$ 产生完全相同的观测。两项参数只能看到和时，重复测量这个和再多次也分不开它们。\n\n数值上可用 QR 分解直接解最小二乘，接近秩亏时可用奇异值分解检查可辨方向。满列秩时 $A^TA$ 的二范数条件数是 A 的平方，因为奇异值被平方了。写下逆矩阵便于证明，实施时应优先求解线性系统。若残差混有角度和长度，要先选尺度或权重。换一套长度单位就能改变未经缩放的平方和，进而改变解。\n\n### 原页半平方和的独立复核\n\n本地预印本书 599 页末的展开式只在二次项前保留了二分之一，交叉项仍写成 $-2b^TAz$。按开头两次测量，照该行展开会得到 $z^2-8z+10$，其驻点为 4。代回**原来的**半平方和，$f(4)=5$，大于 $f(2)=1$。正确做法是让二分之一乘整个括号，得到的梯度与下一页式 D.1 一致。常数项漏乘只改变目标数值，交叉项漏乘会改变最优点。",
+     "answer": null
+    },
+    {
+     "label": "合力不变时，只剩一个可移动方向",
+     "kind": "read",
+     "anchor": "part4",
+     "html": "<p>回到两电机。由 <span data-tex=\"inline\">y=1-x</span> 直接代入，沿可行直线的目标变为</p>\n<p><span data-tex=\"block\">\\begin{aligned}\nF(x)&amp;=\\tfrac12\\left(x^2+(1-x)^2\\right)+cx\\\\\n&amp;=x^2+(c-1)x+\\tfrac12\\\\\n&amp;=\\left(x-\\frac{1-c}{2}\\right)^2+\\frac12-\\frac{(1-c)^2}{4}.\n\\end{aligned}</span></p>\n<p>平方项在 <span data-tex=\"inline\">x_*=(1-c)/2</span> 处取零，<span data-tex=\"inline\">y_*=(1+c)/2</span>。若 <span data-tex=\"inline\">c=0</span>，均分为 <span data-tex=\"inline\">(0.5,0.5)</span>。若 <span data-tex=\"inline\">c=1</span>，得到 <span data-tex=\"inline\">(0,1)</span>，最小代价为 0.5。若 <span data-tex=\"inline\">c=2</span>，得到 <span data-tex=\"inline\">(-0.5,1.5)</span>。最后一种结果用到了允许反向出力的条件。</p>\n<p>在 <span data-tex=\"inline\">c=1</span> 的最小点，原目标的梯度 <span data-tex=\"inline\">(x+c,y)^T=(1,1)^T</span> 并不为零。想沿负梯度走，会让总出力变小。任何合法改变量都是 <span data-tex=\"inline\">(h,-h)^T</span>，与 <span data-tex=\"inline\">(1,1)^T</span> 点积为零。把这些变化代入原式，代价恰增加 <span data-tex=\"inline\">h^2</span>。这就是从“全空间斜率为零”改为“沿可行方向斜率为零”的原因。</p>\n",
+     "text": "回到两电机。由 $y=1-x$ 直接代入，沿可行直线的目标变为\n\n$$\\begin{aligned}\nF(x)&=\\tfrac12\\left(x^2+(1-x)^2\\right)+cx\\\\\n&=x^2+(c-1)x+\\tfrac12\\\\\n&=\\left(x-\\frac{1-c}{2}\\right)^2+\\frac12-\\frac{(1-c)^2}{4}.\n\\end{aligned}$$\n\n平方项在 $x_*=(1-c)/2$ 处取零，$y_*=(1+c)/2$。若 $c=0$，均分为 $(0.5,0.5)$。若 $c=1$，得到 $(0,1)$，最小代价为 0.5。若 $c=2$，得到 $(-0.5,1.5)$。最后一种结果用到了允许反向出力的条件。\n\n在 $c=1$ 的最小点，原目标的梯度 $(x+c,y)^T=(1,1)^T$ 并不为零。想沿负梯度走，会让总出力变小。任何合法改变量都是 $(h,-h)^T$，与 $(1,1)^T$ 点积为零。把这些变化代入原式，代价恰增加 $h^2$。这就是从“全空间斜率为零”改为“沿可行方向斜率为零”的原因。",
+     "answer": null
+    },
+    {
+     "label": "拉格朗日乘子从何而来",
+     "kind": "read",
+     "anchor": "part5",
+     "html": "<p>写成一般形式，最小化 <span data-tex=\"inline\">f(z)</span>，要求 <span data-tex=\"inline\">g(z)=0</span>。这里 <span data-tex=\"inline\">g:\\mathbb R^n\\to\\mathbb R^m</span>，约束雅可比 <span data-tex=\"inline\">Dg</span> 有 m 行 n 列。若 <span data-tex=\"inline\">z(t)</span> 是约束面上的光滑曲线，令 <span data-tex=\"inline\">z(0)=z_*,\\ \\dot z(0)=h</span>，对 <span data-tex=\"inline\">g(z(t))=0</span> 求导就有</p>\n<p><span data-tex=\"block\">Dg(z_*)h=0.</span></p>\n<p>在约束光滑且 <span data-tex=\"inline\">Dg(z_*)</span> 满行秩的正则点，所有这样的切向方向构成 <span data-tex=\"inline\">\\ker Dg(z_*)</span>。局部极小点的梯度与它们都正交。根据线性代数，零空间的正交补恰是 <span data-tex=\"inline\">Dg(z_*)^T</span> 的列空间。用式 D.2 的加号约定，存在 <span data-tex=\"inline\">\\lambda\\in\\mathbb R^m</span> 满足</p>\n<p><span data-tex=\"block\">\\nabla f(z_*)+Dg(z_*)^T\\lambda=0,\\qquad g(z_*)=0.</span></p>\n<p>也可将它们看作 <span data-tex=\"inline\">L(z,\\lambda)=f(z)+\\lambda^Tg(z)</span> 对 z 和 <span data-tex=\"inline\">\\lambda</span> 分别求偏导后置零，共 <span data-tex=\"inline\">n+m</span> 个方程。乘子项抵消了目标梯度中沿约束法向的部分。这里求的是联合驻点，一般不能把 L 对两组变量同时最小化。</p>\n<p>本例取 <span data-tex=\"inline\">g=x+y-1</span>，得 <span data-tex=\"inline\">x+c+\\lambda=0,\\ y+\\lambda=0</span>。在 <span data-tex=\"inline\">c=1</span> 时 <span data-tex=\"inline\">x=0,\\ y=1,\\ \\lambda=-1</span>。若统一把约束改为 <span data-tex=\"inline\">1-x-y</span>，乘子会反号，最优出力不变。改变记号时，约束函数和驻点方程要一起改变。</p>\n",
+     "text": "写成一般形式，最小化 $f(z)$，要求 $g(z)=0$。这里 $g:\\mathbb R^n\\to\\mathbb R^m$，约束雅可比 $Dg$ 有 m 行 n 列。若 $z(t)$ 是约束面上的光滑曲线，令 $z(0)=z_*,\\ \\dot z(0)=h$，对 $g(z(t))=0$ 求导就有\n\n$$Dg(z_*)h=0.$$\n\n在约束光滑且 $Dg(z_*)$ 满行秩的正则点，所有这样的切向方向构成 $\\ker Dg(z_*)$。局部极小点的梯度与它们都正交。根据线性代数，零空间的正交补恰是 $Dg(z_*)^T$ 的列空间。用式 D.2 的加号约定，存在 $\\lambda\\in\\mathbb R^m$ 满足\n\n$$\\nabla f(z_*)+Dg(z_*)^T\\lambda=0,\\qquad g(z_*)=0.$$\n\n也可将它们看作 $L(z,\\lambda)=f(z)+\\lambda^Tg(z)$ 对 z 和 $\\lambda$ 分别求偏导后置零，共 $n+m$ 个方程。乘子项抵消了目标梯度中沿约束法向的部分。这里求的是联合驻点，一般不能把 L 对两组变量同时最小化。\n\n本例取 $g=x+y-1$，得 $x+c+\\lambda=0,\\ y+\\lambda=0$。在 $c=1$ 时 $x=0,\\ y=1,\\ \\lambda=-1$。若统一把约束改为 $1-x-y$，乘子会反号，最优出力不变。改变记号时，约束函数和驻点方程要一起改变。",
+     "answer": null
+    },
+    {
+     "label": "正则性与最小性各要检查一次",
+     "kind": "read",
+     "anchor": "part6",
+     "html": "<p><strong>正则性。</strong> 最小化 <span data-tex=\"inline\">f(x)=x</span> 且 <span data-tex=\"inline\">x^2=0</span>。唯一可行点 0 必为最优，但约束导数在那里等于 0，驻点方程 <span data-tex=\"inline\">1+2x\\lambda=0</span> 没有解。这说明没有满足乘子方程的解，有时是因为约束表达退化。改用同一可行集的正则约束 <span data-tex=\"inline\">x=0</span> 即可。</p>\n<p><strong>最小性。</strong> 若在 <span data-tex=\"inline\">x^2+y^2=1</span> 上最小化 x，约束梯度处处非零，<span data-tex=\"inline\">(1,0)</span> 和 <span data-tex=\"inline\">(-1,0)</span> 都能满足乘子方程，前者是最大点，后者才是最小点。一般问题还要比较候选点或检查约束面上的曲率。只有额外结构才允许一次求解就判定最优。</p>\n",
+     "text": "**正则性。** 最小化 $f(x)=x$ 且 $x^2=0$。唯一可行点 0 必为最优，但约束导数在那里等于 0，驻点方程 $1+2x\\lambda=0$ 没有解。这说明没有满足乘子方程的解，有时是因为约束表达退化。改用同一可行集的正则约束 $x=0$ 即可。\n\n**最小性。** 若在 $x^2+y^2=1$ 上最小化 x，约束梯度处处非零，$(1,0)$ 和 $(-1,0)$ 都能满足乘子方程，前者是最大点，后者才是最小点。一般问题还要比较候选点或检查约束面上的曲率。只有额外结构才允许一次求解就判定最优。",
+     "answer": null
+    },
+    {
+     "label": "正定二次代价怎样消去乘子",
+     "kind": "read",
+     "anchor": "part7",
+     "html": "<p>设 <span data-tex=\"inline\">z\\in\\mathbb R^n</span>，令 <span data-tex=\"inline\">\\boldsymbol c</span> 表示线性代价的系数列，与前面标量 c 区分。现在 <span data-tex=\"inline\">A\\in\\mathbb R^{m\\times n}</span> 表示<strong>严格约束</strong>，<span data-tex=\"inline\">m\\le n</span>，且 A 满行秩。目标与条件为</p>\n<p><span data-tex=\"block\">f(z)=\\tfrac12z^TQz+\\boldsymbol c^Tz,\\qquad Az=b.</span></p>\n<p><span data-tex=\"inline\">Q</span> 为 <span data-tex=\"inline\">n\\times n</span> 实对称正定矩阵，即对每个非零 h 有 <span data-tex=\"inline\">h^TQh&gt;0</span>。由对称性，二次项的梯度为 <span data-tex=\"inline\">Qz</span>。将驻点和约束写成一组方程，</p>\n<p><span data-tex=\"block\">\\begin{bmatrix}Q&amp;A^T\\\\A&amp;0\\end{bmatrix}\n\\begin{bmatrix}z\\\\\\lambda\\end{bmatrix}\n=\\begin{bmatrix}-\\boldsymbol c\\\\ b\\end{bmatrix}.</span></p>\n<ol>\n<li>从第一行解出 <span data-tex=\"inline\">z=-Q^{-1}\\boldsymbol c-Q^{-1}A^T\\lambda</span>。</li>\n<li>代入第二行，整理得 <span data-tex=\"inline\">(AQ^{-1}A^T)\\lambda=-b-AQ^{-1}\\boldsymbol c</span>。右端两个负号都来自移项。</li>\n<li>对任意非零 <span data-tex=\"inline\">y\\in\\mathbb R^m</span>，满行秩保证 <span data-tex=\"inline\">A^Ty\\ne0</span>，故 <span data-tex=\"inline\">y^TAQ^{-1}A^Ty&gt;0</span>。于是这个 <span data-tex=\"inline\">m\\times m</span> 矩阵可逆。记 <span data-tex=\"inline\">B=(AQ^{-1}A^T)^{-1},\\ G=Q^{-1}A^TB</span>。</li>\n<li>先算乘子，再代回第一行，得到</li>\n</ol>\n<p><span data-tex=\"block\">\\boxed{\\lambda=-B(b+AQ^{-1}\\boldsymbol c),\\qquad\nz_*=Gb-(I-GA)Q^{-1}\\boldsymbol c.}</span></p>\n<p><span data-tex=\"inline\">G</span> 有 n 行 m 列，<span data-tex=\"inline\">AG=I_m</span>，因此 <span data-tex=\"inline\">Gb</span> 已满足约束，第二项只能在约束零空间内调整出力。若线性项为零且 <span data-tex=\"inline\">Q=I</span>，则 <span data-tex=\"inline\">G=A^T(AA^T)^{-1}</span>，正是满行秩情形的最小范数右逆。第 6 章用冗余关节分配速度也会遇到这种结构。</p>\n<p>对任意可行改变量 h，有 <span data-tex=\"inline\">Ah=0</span>，所以</p>\n<p><span data-tex=\"block\">f(z_*+h)-f(z_*)=-\\lambda^TAh+\\tfrac12h^TQh=\\tfrac12h^TQh.</span></p>\n<p>对所有非零 h，这个量严格为正，故求得的是唯一全局最小点。若 Q 只有半正定，仍可检查它在约束零空间上是否严格为正，但不能再直接沿用含 <span data-tex=\"inline\">Q^{-1}</span> 的公式。若约束行重复，乘子也可能不唯一，须先检查可行性与独立约束。</p>\n",
+     "text": "设 $z\\in\\mathbb R^n$，令 $\\boldsymbol c$ 表示线性代价的系数列，与前面标量 c 区分。现在 $A\\in\\mathbb R^{m\\times n}$ 表示**严格约束**，$m\\le n$，且 A 满行秩。目标与条件为\n\n$$f(z)=\\tfrac12z^TQz+\\boldsymbol c^Tz,\\qquad Az=b.$$\n\n$Q$ 为 $n\\times n$ 实对称正定矩阵，即对每个非零 h 有 $h^TQh>0$。由对称性，二次项的梯度为 $Qz$。将驻点和约束写成一组方程，\n\n$$\\begin{bmatrix}Q&A^T\\\\A&0\\end{bmatrix}\n\\begin{bmatrix}z\\\\\\lambda\\end{bmatrix}\n=\\begin{bmatrix}-\\boldsymbol c\\\\ b\\end{bmatrix}.$$\n\n1. 从第一行解出 $z=-Q^{-1}\\boldsymbol c-Q^{-1}A^T\\lambda$。\n2. 代入第二行，整理得 $(AQ^{-1}A^T)\\lambda=-b-AQ^{-1}\\boldsymbol c$。右端两个负号都来自移项。\n3. 对任意非零 $y\\in\\mathbb R^m$，满行秩保证 $A^Ty\\ne0$，故 $y^TAQ^{-1}A^Ty>0$。于是这个 $m\\times m$ 矩阵可逆。记 $B=(AQ^{-1}A^T)^{-1},\\ G=Q^{-1}A^TB$。\n4. 先算乘子，再代回第一行，得到\n\n$$\\boxed{\\lambda=-B(b+AQ^{-1}\\boldsymbol c),\\qquad\nz_*=Gb-(I-GA)Q^{-1}\\boldsymbol c.}$$\n\n$G$ 有 n 行 m 列，$AG=I_m$，因此 $Gb$ 已满足约束，第二项只能在约束零空间内调整出力。若线性项为零且 $Q=I$，则 $G=A^T(AA^T)^{-1}$，正是满行秩情形的最小范数右逆。第 6 章用冗余关节分配速度也会遇到这种结构。\n\n对任意可行改变量 h，有 $Ah=0$，所以\n\n$$f(z_*+h)-f(z_*)=-\\lambda^TAh+\\tfrac12h^TQh=\\tfrac12h^TQh.$$\n\n对所有非零 h，这个量严格为正，故求得的是唯一全局最小点。若 Q 只有半正定，仍可检查它在约束零空间上是否严格为正，但不能再直接沿用含 $Q^{-1}$ 的公式。若约束行重复，乘子也可能不唯一，须先检查可行性与独立约束。",
+     "answer": null
+    },
+    {
+     "label": "书 600 页末两式为什么只验合力查不出问题",
+     "kind": "read",
+     "anchor": "part8",
+     "html": "<p>本地预印本的联合方程与上文一致，但随后给出的显式解在 <span data-tex=\"inline\">Gb</span> 后用加号，乘子表达式也与上文整体反号。仅把乘子改名无法解释出力方向随之改变。因为 <span data-tex=\"inline\">A(I-GA)=0</span>，<strong>不论投影项前是加还是减，都能通过合力检查</strong>。</p>\n<p>用开头的 <span data-tex=\"inline\">c=1</span> 独立核对。取 <span data-tex=\"inline\">Q=I_2,\\ A=[1\\ \\ 1],\\ b=1,\\ \\boldsymbol c=(1,0)^T</span>。由 <span data-tex=\"inline\">AA^T=2</span> 得 <span data-tex=\"inline\">B=1/2,\\ G=(1/2,1/2)^T</span>，投影项 <span data-tex=\"inline\">(I-GA)\\boldsymbol c=(1/2,-1/2)^T</span>。定义驻点残差 <span data-tex=\"inline\">r=Qz+\\boldsymbol c+A^T\\lambda</span>。</p>\n<table>\n<thead>\n<tr>\n<th>计算方法</th>\n<th>出力 (x, y)</th>\n<th>乘子</th>\n<th>合力残差</th>\n<th>驻点残差 r</th>\n<th>原始代价</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>本站按联立方程消元</td>\n<td>(0, 1)</td>\n<td>−1</td>\n<td>0</td>\n<td>(0, 0)</td>\n<td>0.5</td>\n</tr>\n<tr>\n<td>按该页末尾显式式子代入</td>\n<td>(1, 0)</td>\n<td>1</td>\n<td>0</td>\n<td>(3, 1)</td>\n<td>1.5</td>\n</tr>\n</tbody></table>\n<p>即便不计算乘子，也能在第二方案把左电机减 0.1、右电机增 0.1。合力仍为 1，代价从 1.5 降到 <span data-tex=\"inline\">0.9^2+0.5=1.31</span>，足以否定其最优性。第一方案则与上面直接配平方的结果一致。</p>\n<p>同页还把 Q 的所属空间印为向量空间，正定条件未排除零向量。按矩阵乘法和正定定义，上文采用 <span data-tex=\"inline\">Q\\in\\mathbb R^{n\\times n}</span> 且只对非零向量要求严格为正。这些是依据所给预印本页图与独立计算的核对，未核实其他版本或出版社正式勘误。</p>\n",
+     "text": "本地预印本的联合方程与上文一致，但随后给出的显式解在 $Gb$ 后用加号，乘子表达式也与上文整体反号。仅把乘子改名无法解释出力方向随之改变。因为 $A(I-GA)=0$，**不论投影项前是加还是减，都能通过合力检查**。\n\n用开头的 $c=1$ 独立核对。取 $Q=I_2,\\ A=[1\\ \\ 1],\\ b=1,\\ \\boldsymbol c=(1,0)^T$。由 $AA^T=2$ 得 $B=1/2,\\ G=(1/2,1/2)^T$，投影项 $(I-GA)\\boldsymbol c=(1/2,-1/2)^T$。定义驻点残差 $r=Qz+\\boldsymbol c+A^T\\lambda$。\n\n| 计算方法 | 出力 (x, y) | 乘子 | 合力残差 | 驻点残差 r | 原始代价 |\n|---|---|---|---|---|---|\n| 本站按联立方程消元 | (0, 1) | −1 | 0 | (0, 0) | 0.5 |\n| 按该页末尾显式式子代入 | (1, 0) | 1 | 0 | (3, 1) | 1.5 |\n\n即便不计算乘子，也能在第二方案把左电机减 0.1、右电机增 0.1。合力仍为 1，代价从 1.5 降到 $0.9^2+0.5=1.31$，足以否定其最优性。第一方案则与上面直接配平方的结果一致。\n\n同页还把 Q 的所属空间印为向量空间，正定条件未排除零向量。按矩阵乘法和正定定义，上文采用 $Q\\in\\mathbb R^{n\\times n}$ 且只对非零向量要求严格为正。这些是依据所给预印本页图与独立计算的核对，未核实其他版本或出版社正式勘误。",
+     "answer": null
+    },
+    {
+     "label": "自检 · 电机只能推，不能拉",
+     "kind": "quiz",
+     "anchor": "quiz",
+     "html": "<p>将左电机的线性代价系数改为 <span data-tex=\"inline\">c=2</span>。先允许双向出力，求最优分配、乘子和代价。再加上 <span data-tex=\"inline\">x\\ge0,\\ y\\ge0</span>，应该怎样改变答案？为什么不能把负分量直接改成零就结束？</p>\n",
+     "text": "将左电机的线性代价系数改为 $c=2$。先允许双向出力，求最优分配、乘子和代价。再加上 $x\\ge0,\\ y\\ge0$，应该怎样改变答案？为什么不能把负分量直接改成零就结束？\n",
+     "answer": "<p>双向时 <span data-tex=\"inline\">x=(1-2)/2=-0.5,\\ y=1.5,\\ \\lambda=-1.5</span>，代价为 <span data-tex=\"inline\">(0.25+2.25)/2-1=0.25</span>。两条驻点方程均成立。若只把负值截断成 0，合力会变成 1.5。</p>\n<p>仅能推时由 <span data-tex=\"inline\">y=1-x</span> 得 <span data-tex=\"inline\">0\\le x\\le1</span>，代价为 <span data-tex=\"inline\">(x+0.5)^2+0.25</span>。它在这段区间内递增，最低点移到左端，故 <span data-tex=\"inline\">x=0,\\ y=1</span>，代价为 0.5。此时边界约束起作用，原有的等式乘子方程不再单独描述最优点。</p>\n"
+    },
+    {
+     "label": "原书定位",
+     "kind": "source",
+     "anchor": "source",
+     "html": "<p>附录 D 起于书 599 / PDF 619。无约束必要条件、超定问题和半平方和见该页，正规方程 D.1、等式约束正则性与 D.2、正定二次代价及页末显式式子见书 600 / PDF 620。本站从原始目标和联立方程重新推导，分别核对书 599 展开系数、书 600 矩阵维数与解的符号。传感器、两电机、约束退化及单向出力均为自编，未把本站修正标为出版方结论。</p>\n",
+     "text": "附录 D 起于书 599 / PDF 619。无约束必要条件、超定问题和半平方和见该页，正规方程 D.1、等式约束正则性与 D.2、正定二次代价及页末显式式子见书 600 / PDF 620。本站从原始目标和联立方程重新推导，分别核对书 599 展开系数、书 600 矩阵维数与解的符号。传感器、两电机、约束退化及单向出力均为自编，未把本站修正标为出版方结论。",
+     "answer": null
+    }
+   ]
   }
  },
  "tests": [
@@ -21080,6 +24736,457 @@ const readingBook = {
    1,
    "滑动门槛为重量的 0.4 倍，翻倒门槛为 0.6 倍。先达到较小的值。",
    "12.6"
+  ],
+  [
+   "航向为 π/2，世界系位置速度是 (0, −0.6) m/s。车身系速度是什么？",
+   [
+    "(0, −0.6) m/s",
+    "(−0.6, 0) m/s",
+    "(0.6, 0) m/s"
+   ],
+   1,
+   "车头朝世界正 y。用 R(−π/2) 将世界速度转回车身系，得到沿车头反向 0.6 m/s。",
+   "13"
+  ],
+  [
+   "按图 13.5 的左前、右前、右后、左后轮序，哪组麦克纳姆轮速不相容？",
+   [
+    "(4, 4, 4, 4)",
+    "(−3, 3, 3, −3)",
+    "(2, 2, 2, 1)"
+   ],
+   2,
+   "前两轮和应等于后两轮和。最后一组分别为 4 和 3，找不到共同的无滑移刚体运动。",
+   "13.2.1"
+  ],
+  [
+   "圆形底盘半径 0.20 m，圆柱半径 0.35 m，规划另留 0.05 m 净间隙。车心与柱心至少相距多少？",
+   [
+    "0.60 m",
+    "0.40 m",
+    "0.55 m"
+   ],
+   0,
+   "把底盘半径、障碍半径和预留净间隙相加，0.20＋0.35＋0.05＝0.60 m。还需检查整段路线的最小距离。",
+   "13.2.2"
+  ],
+  [
+   "全向车用速度前馈加比例反馈，增益 2 s⁻¹，初始位置误差 0.4 m。理想连续无饱和模型下 1 s 后约剩多少？",
+   [
+    "0.2 m",
+    "0.147 m",
+    "0.054 m"
+   ],
+   2,
+   "前馈抵消参考速度，误差按 exp(−2t) 衰减。0.4×exp(−2) 约为 0.0541 m。",
+   "13.2.3"
+  ],
+  [
+   "差速车轮半径 0.05 m，左右轮中心距 0.4 m。两轮角速度分别为 −4 和 4 rad/s，底盘怎样运动？",
+   [
+    "原地顺时针转 1 rad/s",
+    "原地逆时针转 1 rad/s",
+    "直行 0.2 m/s"
+   ],
+   1,
+   "两轮平均速度为零。右轮减左轮再乘半径，得到速度差 0.4 m/s，除以完整轮距得正 1 rad/s。",
+   "13.3.1.2"
+  ],
+  [
+   "简化汽车轴距 2 m，虚拟前轮最大转角 30°。最小转弯半径约为多少？",
+   [
+    "1.15 m",
+    "3.46 m",
+    "2.00 m"
+   ],
+   1,
+   "无侧滑时半径为轴距除以转角正切，2/tan30°＝2√3 m。",
+   "13.3.1.3"
+  ],
+  [
+   "差速车上固定点的车身坐标为 (0, 0.2) m。为什么不能独立指定这个点的任意二维速度？",
+   [
+    "该点的瞬时横向分量恒为零",
+    "轮半径相同",
+    "只要反转两轮就能任意横移"
+   ],
+   0,
+   "该点在驱动轮轴线上，横向速度为 xᵣω＝0。偏置 yᵣ 只能影响前向分量 v−yᵣω。",
+   "13.3.1.4"
+  ],
+  [
+   "只准前进的车从零航向出发，保持在航向绝对值小于 π/3 的小邻域内。哪一事实足以否定 STLC？",
+   [
+    "短时可达集有内部",
+    "前进与转向场的括号非零",
+    "x 坐标始终不减"
+   ],
+   2,
+   "前进速度非负且 cosφ 为正，故 x 的导数非负，起点正后方再近的点也不可达。",
+   "13.3.2.1"
+  ],
+  [
+   "零航向标准车按前进场、转向场、负前进场、负转向场依次走同样短时间。主要净运动方向是什么？",
+   [
+    "世界负 y",
+    "世界正 x",
+    "世界正 y"
+   ],
+   0,
+   "本章括号按 Dg₂g₁−Dg₁g₂ 排列，等于 (0, sinφ, −cosφ)。零航向时二阶主项指向负 y。",
+   "13.3.2.2"
+  ],
+  [
+   "只前进汽车在空旷平面上、曲率有上界。哪些几何片段构成其最短路径候选？",
+   [
+    "最小半径圆弧与直线",
+    "任意转弯半径的圆弧与原地转向",
+    "任意横移与直线"
+   ],
+   0,
+   "Dubins 模型的候选由最小半径转弯 C 和直线 S 组成，退化段可为零。普通汽车不能原地转向。",
+   "13.3.3.1"
+  ],
+  [
+   "将式 13.31 用到静止参考，令期望线速度和角速度都为零，航向误差远离直角。会发生什么？",
+   [
+    "自动原地对准参考角",
+    "始终以最大速度靠近",
+    "两项指令都归零，残差可能保留"
+   ],
+   2,
+   "位置与角度校正都乘了期望线速度或其绝对值。参考停止后这些项消失，不能据此实现完整位姿定点稳定。",
+   "13.3.4"
+  ],
+  [
+   "车轮编码器已给出本拍角增量，里程计按恒定体速度算出了旧车身系位移。下一步应怎样转到世界系？",
+   [
+    "再乘一次采样周期",
+    "用旧航向旋转，随后更新航向",
+    "先更新航向，再用新航向旋转"
+   ],
+   1,
+   "增量本身已包含采样时长，圆弧积分的结果在旧车身系表达，因此应用旧航向。",
+   "13.4"
+  ],
+  [
+   "移动机械臂将四个轮速和五个关节角速度合成为末端体扭量。组合雅可比的尺寸是多少？",
+   [
+    "9×6",
+    "6×5",
+    "6×9"
+   ],
+   2,
+   "输出是六维扭量，输入共 9 维，所以矩阵为 6 行 9 列。底盘贡献要先换到末端坐标系。",
+   "13.5"
+  ],
+  [
+   "四麦克纳姆轮车的 L＝0.4 m，r＝0.05 m，单轮限速 10 rad/s。若车身 ω＝0.5 rad/s，前进 0.2 m/s，还可同时横移多快？",
+   [
+    "0.1 m/s",
+    "0.3 m/s",
+    "0.5 m/s"
+   ],
+   0,
+   "共同轮限速要求 L|ω|＋|vₓ|＋|vᵧ|≤rU。转向和前进已经用了 0.4 m/s，余量为 0.1 m/s。",
+   "13.6"
+  ],
+  [
+   "按练习 13.33 的理想 youBot 模型，五个关节均为零时，组合雅可比为何只有四个独立方向？",
+   [
+    "四只轮子只能提供一个平移方向",
+    "末轴与竖轴平行，且俯仰微动不能独立改变高度",
+    "底盘世界位置未知，必然少两个方向"
+   ],
+   1,
+   "零位已有平面两平移、偏航和俯仰。末轴与竖直方向平行，且保持总俯仰时高度的一阶导数为零，所以只剩四维。",
+   "13.8"
+  ],
+  [
+   "一个空间机构有 6 个局部独立坐标，三个约束在附近的秩恒为 2。局部自由度是多少？",
+   [
+    "3",
+    "4",
+    "2"
+   ],
+   1,
+   "只扣除独立约束的秩，6−2=4。若秩在邻域变化须另作分析。",
+   "A"
+  ],
+  [
+   "某扭量用空间系表达，受力用工具系表达，能直接做内积求功率吗？",
+   [
+    "可以，都是六维",
+    "只需把力旋量转置",
+    "先转换到一致的参考系、参考点和分量顺序"
+   ],
+   2,
+   "功率配对要求扭量和力旋量采用对偶变换。维数相同并不能保证物理含义相同。",
+   "A"
+  ],
+  [
+   "水平向右 0.2 m 处施加 10 N 向上力，忽略其他载荷。关于原点的力矩是多少？",
+   [
+    "逆时针 2 N·m",
+    "顺时针 2 N·m",
+    "逆时针 50 N·m"
+   ],
+   0,
+   "平面力矩为 x fᵧ−y fₓ，得 0.2×10=2 N·m。",
+   "A"
+  ],
+  [
+   "两点间作静止起止的三次时间标度，时长加倍，峰值路径速率如何变？",
+   [
+    "不变",
+    "变为一半",
+    "变为四分之一"
+   ],
+   1,
+   "归一化曲线固定，求一次时间导数就带来一个 1/T。加速度才按平方缩放。",
+   "A"
+  ],
+  [
+   "程序给出正交矩阵且行列式是 −1，能作为刚体的纯姿态吗？",
+   [
+    "可以",
+    "一定是半转",
+    "不能，它改变了手性"
+   ],
+   2,
+   "SO(3) 同时需要正交与行列式为 +1。半转的迹为 −1，行列式仍为 +1。",
+   "B"
+  ],
+  [
+   "ZYX 的 β=90°，α=30°、γ=10°。哪组外角能表示同一姿态？",
+   [
+    "α=45°、γ=25°",
+    "α=45°、γ=−5°",
+    "α=0°、γ=20°"
+   ],
+   0,
+   "β 为正直角时只剩 α−γ。第一组仍相差 20°。",
+   "B.1"
+  ],
+  [
+   "R₃₁=−0.5 且 cos β 为正。ZYX 提取的 β 是多少？",
+   [
+    "−30°",
+    "150°",
+    "30°"
+   ],
+   2,
+   "R₃₁=−sin β，限定余弦正后取 30°。150° 属于另一分支。",
+   "B.1.1"
+  ],
+  [
+   "ZYZ 中间角为零，α 与 γ 各增加 10°，姿态如何变化？",
+   [
+    "不变",
+    "绕 z 多转 20°",
+    "绕 y 多转 10°"
+   ],
+   1,
+   "中间因子为单位阵，两个 z 旋转按角度相加。",
+   "B.1.2"
+  ],
+  [
+   "按固定轴主动旋转，列向量 eᵧ 先绕 x 转 +90°，再绕 z 转 +90°，结果是什么？",
+   [
+    "e_z",
+    "−eₓ",
+    "−eᵧ"
+   ],
+   0,
+   "第一次得 e_z，第二次绕 z 旋转保持 e_z。",
+   "B.2"
+  ],
+  [
+   "绕 z 轴主动转 +90°，标量在前。哪个单位四元数正确？",
+   [
+    "(0,0,0,1)",
+    "(√2/2,0,0,√2/2)",
+    "(1,0,0,0)"
+   ],
+   1,
+   "标量和 z 分量分别是 45° 的余弦和正弦。第一项代表半转。",
+   "B.3"
+  ],
+  [
+   "为什么相邻单位四元数内积为负时，常先把后一个整体变号再插值？",
+   [
+    "改变目标姿态",
+    "消除传感器误差",
+    "选择较短的球面弧并保持终点姿态"
+   ],
+   2,
+   "整体变号不改变旋转，却将四维球面内积变为非负。若任务指定额外圈数则需另行处理。",
+   "B.3"
+  ],
+  [
+   "取正向半角正切参数，绕 z 转 +90° 时 r_z 为多少？",
+   [
+    "1",
+    "−1",
+    "0.5"
+   ],
+   0,
+   "tan 45°=1。用该符号代回旋转矩阵，eₓ 应变成 eᵧ。",
+   "B.4"
+  ],
+  [
+   "两个同轴的正 90° 旋转复合，参数合成分母为零。哪一步正确？",
+   [
+    "把分母强制设 1",
+    "切换到矩阵或四元数，结果为 180°",
+    "因此复合运动不存在"
+   ],
+   1,
+   "半角正切坐标在半转处失效。旋转本身仍然存在。",
+   "B.4"
+  ],
+  [
+   "本书的单行 D–H 变换从哪一对因子开始？",
+   [
+    "绕 z 转并沿 z 移",
+    "先绕 y 转",
+    "绕 x 转并沿 x 移"
+   ],
+   2,
+   "本书先处理上一个 x 轴上的 α 和 a，再处理 z 轴上的 d 和 φ。移植时检查采用的约定。",
+   "C"
+  ],
+  [
+   "相邻两关节轴相交且不平行，公法线长度是多少？",
+   [
+    "零",
+    "两轴夹角",
+    "必须由工具长度决定"
+   ],
+   0,
+   "最短连线退化为交点，公垂方向可由叉积确定，符号须与建系一致。",
+   "C.1"
+  ],
+  [
+   "给定工具标架破坏所选 D–H 建系条件，应当如何接入？",
+   [
+    "删除末关节",
+    "添加真实的固定工具变换",
+    "仅调整角度单位"
+   ],
+   1,
+   "四参数描述依赖特定建系约束。任意刚性工具偏置可用单独的齐次变换补齐。",
+   "C.2"
+  ],
+  [
+   "本书约定 α=90°，a=0.3 m，d=0.2 m，平移列是多少？",
+   [
+    "(0.3,0,0.2) m",
+    "(0.3,0.2,0) m",
+    "(0.3,−0.2,0) m"
+   ],
+   2,
+   "逐项代入 (a,−d sin α,d cos α)，最后的 z 轴旋转不改变平移列。",
+   "C.3"
+  ],
+  [
+   "固定上游关节及 α=90°、a=0.3 m、d=0.2 m，只改变末行转角 φ。沿局部 x 正向偏置 0.1 m 的工具点怎样运动？",
+   [
+    "必然不动",
+    "会绕该原点运动",
+    "只能沿 z 直线运动"
+   ],
+   1,
+   "末端坐标轴旋转，非零横向工具偏置也随之旋转。",
+   "C.3"
+  ],
+  [
+   "单独将一个理想移动关节正向增加 10 mm，其余关节固定，末端怎样改变？",
+   [
+    "姿态不变，沿当前关节轴移动 10 mm",
+    "一定沿世界 z 移动",
+    "姿态增加 10°"
+   ],
+   0,
+   "移动关节沿自身的轴线平移。该轴线在世界系的方向取决于上游关节。",
+   "C.4"
+  ],
+  [
+   "零位绕经过 (1,0,0) m 的 z 正轴转动，空间螺旋轴的线速度部分是什么？",
+   [
+    "(0,1,0)",
+    "(1,0,0)",
+    "(0,−1,0)"
+   ],
+   2,
+   "按单位角速度计算 −ω×q，得到负 y 方向。轴线上点的总速度为零。",
+   "C.5"
+  ],
+  [
+   "同一机械臂，两套模型在零位相同，下一步怎样检查？",
+   [
+    "只比较零位平移",
+    "逐轴小幅正向扰动，再比较多轴姿态",
+    "要求建系编号相同"
+   ],
+   1,
+   "零位检验常数积，逐轴检验实际旋量，多轴非零构型还会暴露相乘顺序差异。",
+   "C.6"
+  ],
+  [
+   "矩阵 A 列不满秩时，普通最小二乘一定有什么问题？",
+   [
+    "正规矩阵 AᵀA 不可逆",
+    "残差必为零",
+    "没有任何最小解"
+   ],
+   0,
+   "A 具有非零零空间，AᵀA 也具有同一零空间。可用奇异值分解求最小范数解。",
+   "D"
+  ],
+  [
+   "在 x+y=1 上最小化 (x²+y²)/2，最小点是？",
+   [
+    "(1,0)",
+    "(0,1)",
+    "(0.5,0.5)"
+   ],
+   2,
+   "沿直线代入 y=1−x，导数 2x−1 为零且二阶导数为正。",
+   "D"
+  ],
+  [
+   "最小化 (x²+y²)/2+x，约束为 x+y=1，最小点是？",
+   [
+    "(1,0)",
+    "(0,1)",
+    "(0.5,0.5)"
+   ],
+   1,
+   "代入约束后目标为 x²+0.5，最小值在 x=0 取得。此题可用于检查线性项的符号。",
+   "D"
+  ],
+  [
+   "最小化 f=(x²+y²)/2+x，约束 x+y=1。若取 f+λ(x+y−1)，最小点的乘子是多少？",
+   [
+    "−1",
+    "1",
+    "0"
+   ],
+   0,
+   "在 (0,1)，两个梯度分量都是 1，驻点要求 1+λ=0。",
+   "D"
+  ],
+  [
+   "光滑等式约束的一阶条件成立就必为最小值吗？",
+   [
+    "总是",
+    "只要约束线性就一定",
+    "还要检查目标在可行方向上的曲率等条件"
+   ],
+   2,
+   "例如把正二次目标取负，在同一条直线上驻点变成最大点。",
+   "D"
   ]
  ]
 };

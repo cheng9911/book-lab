@@ -199,6 +199,133 @@ for(const [id,fig] of Object.entries(figures)){
    assert.equal(/边界平衡|两点保持相容/.test(out),p>=0&&Math.abs(h)<=mu)
  }
 }
+// Chapter 13. Frame rotation, passive rollers, wheel constraints and actuator saturation.
+{
+  const at=(id,...args)=>figures[id].display(...args).join(' ')
+  const has=(id,args,values)=>{
+    const s=at(id,...args)
+    for(const v of values)assert.ok(s.includes(v),id+' '+args+' missing '+v)
+  }
+  const near=(a,b,tol=.000501)=>assert.ok(Math.abs(a-b)<tol,a+' != '+b)
+  has('bodyHeading',[90,1],['地图速度 (0, 1) m/s'])
+  has('bodyHeading',[-90,.5],['地图速度 (0, -0.5) m/s'])
+  for(let a=-180;a<=180;a+=5){
+    const [,x,y]=at('bodyHeading',a,.8).match(/地图速度 \(([-\d.]+), ([-\d.]+)\)/).map(Number)
+    near(x*Math.cos(a*Math.PI/180)+y*Math.sin(a*Math.PI/180),.8,.00072)
+    near(-x*Math.sin(a*Math.PI/180)+y*Math.cos(a*Math.PI/180),0,.00072)
+  }
+  for(const [a,u] of [[-45,2],[0,6],[45,10]])has('rollerSpeed',[a,.2],['电机角速度 '+u+' rad/s'])
+  for(let a=-45;a<=45;a+=15)for(const b of [-.2,-.1,0,.1,.2]){
+    const s=at('rollerSpeed',a,b)
+    const [,x,y]=s.match(/自由分量 \(([-\d.]+), ([-\d.]+)\)/).map(Number)
+    const u=+s.match(/电机角速度 ([-\d.]+)/)[1]
+    near(x+.05*u,.3,.00054);near(y,b)
+    near(x*Math.cos(a*Math.PI/180)+y*Math.sin(a*Math.PI/180),0)
+  }
+  has('mecanumBudget',[.5,.2],['请求 (-2, 14, 6, 6)','同比缩放后 (-1.429, 10, 4.286, 4.286)','相容差','-4 rad/s'])
+  has('mecanumBudget',[.5,0],['峰值 10 rad/s','原命令可用'])
+  for(let i=-20;i<=20;i++)for(let j=-6;j<=6;j++){
+    const w=i/20,y=j/20,out=at('mecanumBudget',w,y)
+    const u=out.match(/同比缩放后 \(([^)]+)/)[1].split(', ').map(Number)
+    const [u1,u2,u3,u4]=u,scale=Math.min(1,.5/(.3+Math.abs(y)+.4*Math.abs(w)))
+    assert.ok(Math.max(...u.map(Math.abs))<=10)
+    near(u1+u2-u3-u4,0,.00201)
+    near(.05*(-u1+u2+u3-u4)/1.6,w*scale,.00007)
+    near(.05*(u1+u2+u3+u4)/4,.3*scale,.00003)
+    near(.05*(-u1+u2-u3+u4)/4,y*scale,.00003)
+  }
+  has('baseTracking',[.5,2],['无需限速','实际落后 36.788 mm'])
+  has('baseTracking',[.5,4],['限速持续 0.25 s','实际落后 18.394 mm','不限速预测为 13.534 mm'])
+  has('baseTracking',[0,4],['请求 0.7 m/s','实现 0.5 m/s','实际落后 100 mm'])
+  for(const k of [1,2,3,4,5,6]){
+    let prev=100
+    for(let i=0;i<=100;i++){
+      const s=at('baseTracking',i/100,k)
+      const e=+s.match(/实际落后 ([\d.]+) mm/)[1]
+      const v=+s.match(/实现 ([\d.]+) m\/s/)[1]
+      assert.ok(e<=prev&&prev-e<=2.001&&e>=0)
+      near(v,Math.min(.5,.3+k*e/1000),.000504)
+      prev=e
+    }
+  }
+}
+// Chapter 13. Check signs, controllability windows and wheel-speed limits as well as regular cases.
+{
+  const at=(id,...args)=>figures[id].display(...args).join(' ')
+  const has=(id,args,expected)=>{
+    const out=at(id,...args)
+    for(const s of expected)assert.ok(out.includes(s),id+' '+args+' missing '+s)
+  }
+  const near=(a,b,tol=5.1e-5)=>assert.ok(Math.abs(a-b)<tol,a+' ≠ '+b)
+  has('diffArc',[2,4],['v = 0.3 m/s','ω = 0.5 rad/s','R = 0.6 m'])
+  has('diffArc',[3,3],['直线','(0.3, 0) m'])
+  has('diffArc',[-2,2],['原地转动','(0, 0) m'])
+  has('diffArc',[0,0],['静止'])
+  has('diffArc',[-2,-4],['ω = -0.5 rad/s','R = 0.6 m'])
+  has('ackermann',[0],['无有限瞬心','ω = 0 rad/s'])
+  has('ackermann',[30],['左轮 35.56°','右轮 25.83°','1.0392 m'])
+  has('ackermann',[-30],['左轮 -25.83°','右轮 -35.56°','ω = -0.2887 rad/s'])
+  for(const t of [10,15,20,25,30]){
+    const vals=Array.from(at('ackermann',t).matchAll(/(?:左轮|右轮) ([\d.]+)°/g),m=>+m[1])
+    assert.equal(vals.length,2)
+    const center=deg=>.6/Math.tan(deg*Math.PI/180)
+    near(center(vals[0])+.2,center(t),.0025)
+    near(center(vals[1])-.2,center(t),.0025)
+  }
+  has('cameraSpeed',[.2,.05],['-0.75 rad/s','1.25 rad/s','v = 0.025 m/s'])
+  has('cameraSpeed',[.05,0],['刚好限速','4 rad/s'])
+  has('cameraSpeed',[.02,0],['超出轮速','10 rad/s'])
+  has('cameraSpeed',[0,.05],['横向无解'])
+  has('cameraSpeed',[-.2,0],['ω = -0.5 rad/s'])
+  has('localReach',[0],['仅有起点'])
+  has('localReach',[.05],['[0, 0.05] m','[-0.05, 0.05] m'])
+  has('localReach',[1],['[-0.4, 0.4] m','空间窗口限制'])
+  has('bracketLoop',[.1,.1],['Δx = 0.4996','Δy = -9.9833'])
+  has('bracketLoop',[.05,.05],['Δx = 0.0625','Δy = -2.499'])
+  has('bracketLoop',[.1,-.1],['Δy = 9.9833'])
+  has('bracketLoop',[.1,0],['Δx = 0','Δy = 0'])
+  has('routeClock',[1,0],['LFR 5.10316 s','FRB 4.74889 s','FRB 更快','10.219 rad/s'])
+  has('routeClock',[1,.5],['LFR 更快','FRB 5.24889 s'])
+  has('routeClock',[10.21,0],['FRB 更快'])
+  has('routeClock',[10.22,0],['LFR 更快'])
+  has('routeClock',[10.218704460426936,0],['两者等时'])
+  has('odomArc',[90,0],['(0.63662, 0.63662) m','左 0.6858','右 1.3142'])
+  has('odomArc',[90,90],['(-0.63662, 0.63662) m'])
+  has('odomArc',[-90,0],['(0.63662, -0.63662) m'])
+  has('odomArc',[0,0],['(1, 0) m'])
+  // A circular chord points along the mean heading, with a signed arc angle.
+  for(const a of [-180,-90,-5,0,5,90,180])for(const h of [-90,0,60,165]){
+    const [,x,y]=at('odomArc',a,h).match(/世界系终点 \(([-\d.]+), ([-\d.]+)\)/)
+    const r=a*Math.PI/360,angle=(h+a/2)*Math.PI/180,len=a?Math.sin(r)/r:1
+    near(+x,len*Math.cos(angle),.0000051)
+    near(+y,len*Math.sin(angle),.0000051)
+  }
+  has('mobileTip',[.2,0],['0.005','底盘 0.35','臂 -0.25','(-1, 1) rad/s','关节速率 -0.5'])
+  has('mobileTip',[.2,90],['底盘 0.1','臂 0','合计 0.1'])
+  has('mobileTip',[0,90],['秩 2','无解'])
+  has('mobileTip',[-.2,45],['-0.005','(1, -1) rad/s'])
+  has('mobileTip',[.02,0],['(-10, 10) rad/s','超限'])
+}
+// Independent checks for frame origin, signed rotations and constrained optima.
+{
+ const show=(name,u)=>figures[name].display(u).join(' ')
+ const has=(name,u,s)=>assert(show(name,u).includes(s),name+' '+u+' '+s)
+ for(let i=-20;i<=40;i++)has('refMoment',i/100,'合计 8 W')
+ has('zyxChart',90,'>0°<')
+ has('zyxChart',-90,'>60°<')
+ has('doubleQuat',360,'w = -1')
+ has('doubleQuat',720,'w = 1')
+ has('halfTurn',90,'r_z = 1')
+ has('halfTurn',180,'无有限参数')
+ has('dhFrame',90,'z = 0.1 m')
+ has('dhFrame',-90,'z = -0.1 m')
+ for(let i=-30;i<=30;i++){
+   const c=i/20,z=show('projectCost',c)
+   const [,x,y]=z.match(/最小点 \(([-\d.]+), ([-\d.]+)\)/).map(Number)
+   const lambda=Number(z.match(/λ = ([-\d.]+)</)[1])
+   assert(Math.max(Math.abs(x+y-1),Math.abs(x+c+lambda),Math.abs(y+lambda))<1e-9)
+ }
+}
 const checks = [
   ['decayBand',.1,'36.788'],['decayBand',.391,'仍在带外'],['decayBand',.392,'持续在带内'],
   ['dampingThree',.4,'9.158%'],['dampingThree',.363,'-16.303%'],['rampError',.1,'36.788 mrad'],

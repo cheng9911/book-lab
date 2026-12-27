@@ -70,9 +70,10 @@ const catalog = [
  "authors": "Kevin M. Lynch · Frank C. Park",
  "year": "2019",
  "slug": "modern-robotics",
- "extraCards": 224,
- "readings": 238,
- "featured": ["第 1–12 章 · 从工具定位到物体抓取", "1"],
+ "edition": "逐节精读",
+ "extraCards": 264,
+ "readings": 278,
+ "featured": ["第 1–13 章与附录 A–D", "1"],
  "summary": "用同一套螺旋坐标推导运动、力和控制。沿着定位误差、关节限位、移动底盘三条线排查失败。依据 2019 年 12 月第一版更新预印本。",
  "skill": "solve-modern-robotics",
  "pub": "Cambridge University Press · 第一版更新预印本 2019-12-30 · ISBN 9781107156302",
@@ -91,6 +92,9 @@ const catalog = [
   ["绕柱避障","10"],
   ["接触控制","11"],
   ["抓取与操作","12"],
+  ["姿态表示","B"],
+  ["连杆建模","C"],
+  ["约束优化","D"],
   ["两杆正解","4/demo"],
   ["转台功率","3.4/demo"],
   ["刚体运动闪卡","quiz-extra"],
@@ -103,8 +107,8 @@ const catalog = [
    "9.2"
   ],
   [
-   "非完整底盘 · 摘要",
-   "13.3"
+   "轮式移动机器人",
+   "13"
   ],
   [
    "自测",

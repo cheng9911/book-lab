@@ -1,5 +1,17 @@
 # 附录C 连杆参数
 
+<!-- study:start -->
+## 按问题精读
+
+- [§C D–H 参数与一条可复算的位姿链](readings/C.md)
+- [§C.1 从两根关节轴确定连杆坐标系](readings/C.1.md)
+- [§C.2 四个 D–H 参数能表示哪些相邻位姿](readings/C.2.md)
+- [§C.3 从一行 D–H 参数算到整条手臂](readings/C.3.md)
+- [§C.4 三张空间机械臂参数表怎样逐轴验算](readings/C.4.md)
+- [§C.5 从 D–H 表提取指数积的关节轴](readings/C.5.md)
+- [§C.6 从图纸建模到实测标定，怎样选择表示法](readings/C.6.md)
+<!-- study:end -->
+
 ## §C.5 两种建模法
 
 怎样核对连杆表和螺旋轴模型？

@@ -32,7 +32,7 @@ progress{height:6px;display:block;margin:10px 0 16px;border:none;border-radius:1
 #view{max-width:864px;width:100%;padding:32px clamp(20px,3.3vw,52px) 76px;min-width:0;margin:auto;align-self:start;margin-top:0;outline:none}
 #view article{padding:1.2em;font-size:16px}
 .crumb{font-size:14px;color:var(--muted);margin:0 0 13px}
-.eyebrow span{margin-left:8px;color:var(--muted);font-size:12px;font-weight:400}
+.eyebrow span{display:inline-block;white-space:nowrap;margin-left:8px;color:var(--muted);font-size:12px;font-weight:400}
 h1{font-size:clamp(26px,2.55vw,37px);line-height:1.42;letter-spacing:-.018em;margin:.6rem 0 .9rem}
 h2{font-size:clamp(20px,1.65vw,24px);line-height:1.5;margin:2rem 0 .85rem}
 article h2{margin-top:.45rem}

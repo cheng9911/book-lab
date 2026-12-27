@@ -1,4 +1,4 @@
-"""Build independent chapters 3–12 Anki decks with Python 3.10+ and genanki==0.13.1.
+"""Build independent chapters 3–13 and appendices A–D Anki decks with Python 3.10+ and genanki==0.13.1.
 
 Edit chapter-specific *-cards.tsv files in books/modern-robotics by hand. For an
 updated chapter, advance its revision without changing the GUID namespace.
@@ -56,6 +56,16 @@ SPECS = (
          "工程书架::现代机器人学 · 机器人控制精读", datetime(2026, 12, 26, 16, 0, tzinfo=timezone.utc)),
     Spec("12", "grasp", 1926103445, 1926103446, "Book Lab Grasping v1",
          "工程书架::现代机器人学 · 抓取与操作精读", datetime(2026, 12, 27, 9, 0, tzinfo=timezone.utc)),
+    Spec("13", "mobile", 1926103447, 1926103448, "Book Lab Mobile Robotics v1",
+         "工程书架::现代机器人学 · 轮式移动机器人精读", datetime(2026, 12, 27, 10, 0, tzinfo=timezone.utc)),
+    Spec("A", "formulas", 1926103449, 1926103450, "Book Lab Appendix A v1",
+         "工程书架::现代机器人学 · 附录 A 公式选取", datetime(2026, 12, 27, 10, 1, tzinfo=timezone.utc)),
+    Spec("B", "orientation", 1926103451, 1926103452, "Book Lab Appendix B v1",
+         "工程书架::现代机器人学 · 附录 B 姿态表示", datetime(2026, 12, 27, 10, 2, tzinfo=timezone.utc)),
+    Spec("C", "dh", 1926103453, 1926103454, "Book Lab Appendix C v1",
+         "工程书架::现代机器人学 · 附录 C 连杆建模", datetime(2026, 12, 27, 10, 3, tzinfo=timezone.utc)),
+    Spec("D", "optimization", 1926103455, 1926103456, "Book Lab Appendix D v1",
+         "工程书架::现代机器人学 · 附录 D 约束优化", datetime(2026, 12, 27, 10, 4, tzinfo=timezone.utc)),
     Spec("8", "dynamics", 1926103431, 1926103432, "Book Lab Open Chain Dynamics v1",
          "工程书架::现代机器人学 · 开链动力学精读", datetime(2026, 12, 26, 12, 0, tzinfo=timezone.utc)),
 )
@@ -84,10 +94,15 @@ def rows(spec, data, route):
         # Use a separate namespace from the original 27 notes. Retain identifiers
         # across wording edits and reorderings. Each section owns two integers.
         guid = genanki.guid_for(f"book-lab-mr-{spec.key}-v1", sid)
-        slot = int(sid.replace(".", "").ljust(4, "0"))
-        if spec.chapter not in ("3", "4"):
+        if spec.chapter in ("3", "4"):
+            slot = int(sid.replace(".", "").ljust(4, "0"))
+        else:
+            # Reserve separate numeric namespaces for non-numeric IDs without changing published IDs.
+            parts = sid.split(".")
+            if parts[0] in ("A", "B", "C", "D"):
+                parts[0] = str(80 + "ABCD".index(parts[0]))
             # Use two digits per component to distinguish 8.1 from 8.10.
-            slot = int("".join(f"{int(v):02}" for v in sid.split(".")).ljust(8, "0"))
+            slot = int("".join(f"{int(v):02}" for v in parts).ljust(8, "0"))
         nid = 1798250000000 + slot * 2
         yield front, back, tag, guid, nid, nid + 1
 

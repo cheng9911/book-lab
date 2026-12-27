@@ -10,14 +10,14 @@
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | [自动机械与机器人轨迹规划](https://books.jcsun.cc/books/trajectory-planning/) | 69 | 79 | 0 | 0 | 0 | 0 | 0 | 69 | 148 |
 | [机器人操作的数学导论](https://books.jcsun.cc/books/robotic-manipulation/) | 0 | 0 | 1 | 0 | 26 | 10 | 147 | 27 | 184 |
-| [现代机器人学](https://books.jcsun.cc/books/modern-robotics/) | 0 | 0 | 238 | 8 | 7 | 3 | 22 | 245 | 278 |
+| [现代机器人学](https://books.jcsun.cc/books/modern-robotics/) | 0 | 0 | 278 | 0 | 0 | 0 | 0 | 278 | 278 |
 | [机器人学导论](https://books.jcsun.cc/books/craig-robotics/) | 0 | 0 | 1 | 18 | 24 | 13 | 71 | 25 | 127 |
 | [机器人学：建模、规划与控制](https://books.jcsun.cc/books/robotics-modelling/) | 0 | 0 | 1 | 0 | 28 | 17 | 209 | 29 | 255 |
 | [鲁棒控制精要](https://books.jcsun.cc/books/robust-control/) | 0 | 0 | 1 | 0 | 22 | 17 | 90 | 23 | 130 |
 | [系统与控制理论中的线性矩阵不等式](https://books.jcsun.cc/books/lmi-control/) | 0 | 0 | 1 | 0 | 17 | 10 | 28 | 18 | 56 |
 | [应用非线性控制](https://books.jcsun.cc/books/applied-nonlinear-control/) | 0 | 0 | 1 | 0 | 18 | 9 | 0 | 19 | 28 |
 | [时滞系统导论](https://books.jcsun.cc/books/time-delay-systems/) | 0 | 0 | 1 | 0 | 17 | 7 | 156 | 18 | 181 |
-| 合计 | 69 | 79 | 245 | 26 | 159 | 86 | 723 | 473 | 1387 |
+| 合计 | 69 | 79 | 285 | 18 | 152 | 83 | 701 | 506 | 1387 |
 
 ## 自动机械与机器人轨迹规划
 
@@ -603,46 +603,46 @@
 | [12.4](https://books.jcsun.cc/books/modern-robotics/#12.4) | Summary | 精读 | 503 | 523 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-12.4) |
 | [12.5](https://books.jcsun.cc/books/modern-robotics/#12.5) | Notes and References | 精读 | 505 | 525 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-12.5) |
 | [12.6](https://books.jcsun.cc/books/modern-robotics/#12.6) | Exercises | 精读 | 506 | 526 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-12.6) |
-| [13](https://books.jcsun.cc/books/modern-robotics/#13) | Wheeled Mobile Robots | 章导读 | 515 | 535 | — |
-| [13.1](https://books.jcsun.cc/books/modern-robotics/#13.1) | Types of Wheeled Mobile Robots | 仅定位 | 516 | 536 | — |
-| [13.2](https://books.jcsun.cc/books/modern-robotics/#13.2) | Omnidirectional Wheeled Mobile Robots | 仅定位 | 517 | 537 | — |
-| [13.2.1](https://books.jcsun.cc/books/modern-robotics/#13.2.1) | Modeling | 仅定位 | 517 | 537 | — |
-| [13.2.2](https://books.jcsun.cc/books/modern-robotics/#13.2.2) | Motion Planning | 仅定位 | 522 | 542 | — |
-| [13.2.3](https://books.jcsun.cc/books/modern-robotics/#13.2.3) | Feedback Control | 仅定位 | 522 | 542 | — |
-| [13.3](https://books.jcsun.cc/books/modern-robotics/#13.3) | Nonholonomic Wheeled Mobile Robots | 摘要卡 | 522 | 542 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-13.3) |
-| [13.3.1](https://books.jcsun.cc/books/modern-robotics/#13.3.1) | Modeling | 仅定位 | 523 | 543 | — |
-| [13.3.1.1](https://books.jcsun.cc/books/modern-robotics/#13.3.1.1) | The Unicycle | 补讲 | 523 | 543 | — |
-| [13.3.1.2](https://books.jcsun.cc/books/modern-robotics/#13.3.1.2) | The Differential-Drive Robot | 补讲 | 525 | 545 | — |
-| [13.3.1.3](https://books.jcsun.cc/books/modern-robotics/#13.3.1.3) | The Car-Like Robot | 补讲 | 526 | 546 | — |
-| [13.3.1.4](https://books.jcsun.cc/books/modern-robotics/#13.3.1.4) | Canonical Simplified Model for Nonholonomic Mobile Robots | 补讲 | 528 | 548 | — |
-| [13.3.2](https://books.jcsun.cc/books/modern-robotics/#13.3.2) | Controllability | 仅定位 | 530 | 550 | — |
-| [13.3.2.1](https://books.jcsun.cc/books/modern-robotics/#13.3.2.1) | Definitions of Controllability | 补讲 | 531 | 551 | — |
-| [13.3.2.2](https://books.jcsun.cc/books/modern-robotics/#13.3.2.2) | Controllability Tests | 补讲 | 533 | 553 | — |
-| [13.3.3](https://books.jcsun.cc/books/modern-robotics/#13.3.3) | Motion Planning | 仅定位 | 539 | 559 | — |
-| [13.3.3.1](https://books.jcsun.cc/books/modern-robotics/#13.3.3.1) | Obstacle-Free Plane | 补讲 | 539 | 559 | — |
-| [13.3.3.2](https://books.jcsun.cc/books/modern-robotics/#13.3.3.2) | With Obstacles | 补讲 | 543 | 563 | — |
-| [13.3.4](https://books.jcsun.cc/books/modern-robotics/#13.3.4) | Feedback Control | 仅定位 | 544 | 564 | — |
-| [13.4](https://books.jcsun.cc/books/modern-robotics/#13.4) | Odometry | 摘要卡 | 548 | 568 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-13.4) |
-| [13.5](https://books.jcsun.cc/books/modern-robotics/#13.5) | Mobile Manipulation | 摘要卡 | 550 | 570 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-13.5) |
-| [13.6](https://books.jcsun.cc/books/modern-robotics/#13.6) | Summary | 仅定位 | 554 | 574 | — |
-| [13.7](https://books.jcsun.cc/books/modern-robotics/#13.7) | Notes and References | 仅定位 | 556 | 576 | — |
-| [13.8](https://books.jcsun.cc/books/modern-robotics/#13.8) | Exercises | 仅定位 | 557 | 577 | — |
-| [A](https://books.jcsun.cc/books/modern-robotics/#A) | Summary of Useful Formulas | 摘要卡 | 567 | 587 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-A) |
-| [B](https://books.jcsun.cc/books/modern-robotics/#B) | Other Representations of Rotations | 章导读 | 577 | 597 | — |
-| [B.1](https://books.jcsun.cc/books/modern-robotics/#B.1) | Euler Angles | 仅定位 | 577 | 597 | — |
-| [B.1.1](https://books.jcsun.cc/books/modern-robotics/#B.1.1) | Algorithm for Computing the ZYX Euler Angles | 仅定位 | 579 | 599 | — |
-| [B.1.2](https://books.jcsun.cc/books/modern-robotics/#B.1.2) | Other Euler Angle Representations | 仅定位 | 579 | 599 | — |
-| [B.2](https://books.jcsun.cc/books/modern-robotics/#B.2) | Roll–Pitch–Yaw Angles | 仅定位 | 582 | 602 | — |
-| [B.3](https://books.jcsun.cc/books/modern-robotics/#B.3) | Unit Quaternions | 摘要卡 | 583 | 603 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-B.3) |
-| [B.4](https://books.jcsun.cc/books/modern-robotics/#B.4) | Cayley–Rodrigues Parameters | 仅定位 | 584 | 604 | — |
-| [C](https://books.jcsun.cc/books/modern-robotics/#C) | Denavit–Hartenberg Parameters | 章导读 | 587 | 607 | — |
-| [C.1](https://books.jcsun.cc/books/modern-robotics/#C.1) | Assigning Link Frames | 仅定位 | 587 | 607 | — |
-| [C.2](https://books.jcsun.cc/books/modern-robotics/#C.2) | Why Four Parameters are Sufficient | 仅定位 | 591 | 611 | — |
-| [C.3](https://books.jcsun.cc/books/modern-robotics/#C.3) | Manipulator Forward Kinematics | 仅定位 | 592 | 612 | — |
-| [C.4](https://books.jcsun.cc/books/modern-robotics/#C.4) | Examples | 仅定位 | 593 | 613 | — |
-| [C.5](https://books.jcsun.cc/books/modern-robotics/#C.5) | Relation Between the PoE and D–H Representations | 摘要卡 | 595 | 615 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-C.5) |
-| [C.6](https://books.jcsun.cc/books/modern-robotics/#C.6) | A Final Comparison | 仅定位 | 597 | 617 | — |
-| [D](https://books.jcsun.cc/books/modern-robotics/#D) | Optimization and Lagrange Multipliers | 摘要卡 | 599 | 619 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-D) |
+| [13](https://books.jcsun.cc/books/modern-robotics/#13) | Wheeled Mobile Robots | 精读 | 515 | 535 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-13) |
+| [13.1](https://books.jcsun.cc/books/modern-robotics/#13.1) | Types of Wheeled Mobile Robots | 精读 | 516 | 536 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-13.1) |
+| [13.2](https://books.jcsun.cc/books/modern-robotics/#13.2) | Omnidirectional Wheeled Mobile Robots | 精读 | 517 | 537 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-13.2) |
+| [13.2.1](https://books.jcsun.cc/books/modern-robotics/#13.2.1) | Modeling | 精读 | 517 | 537 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-13.2.1) |
+| [13.2.2](https://books.jcsun.cc/books/modern-robotics/#13.2.2) | Motion Planning | 精读 | 522 | 542 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-13.2.2) |
+| [13.2.3](https://books.jcsun.cc/books/modern-robotics/#13.2.3) | Feedback Control | 精读 | 522 | 542 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-13.2.3) |
+| [13.3](https://books.jcsun.cc/books/modern-robotics/#13.3) | Nonholonomic Wheeled Mobile Robots | 精读 | 522 | 542 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-13.3) |
+| [13.3.1](https://books.jcsun.cc/books/modern-robotics/#13.3.1) | Modeling | 精读 | 523 | 543 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-13.3.1) |
+| [13.3.1.1](https://books.jcsun.cc/books/modern-robotics/#13.3.1.1) | The Unicycle | 精读 | 523 | 543 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-13.3.1.1) |
+| [13.3.1.2](https://books.jcsun.cc/books/modern-robotics/#13.3.1.2) | The Differential-Drive Robot | 精读 | 525 | 545 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-13.3.1.2) |
+| [13.3.1.3](https://books.jcsun.cc/books/modern-robotics/#13.3.1.3) | The Car-Like Robot | 精读 | 526 | 546 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-13.3.1.3) |
+| [13.3.1.4](https://books.jcsun.cc/books/modern-robotics/#13.3.1.4) | Canonical Simplified Model for Nonholonomic Mobile Robots | 精读 | 528 | 548 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-13.3.1.4) |
+| [13.3.2](https://books.jcsun.cc/books/modern-robotics/#13.3.2) | Controllability | 精读 | 530 | 550 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-13.3.2) |
+| [13.3.2.1](https://books.jcsun.cc/books/modern-robotics/#13.3.2.1) | Definitions of Controllability | 精读 | 531 | 551 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-13.3.2.1) |
+| [13.3.2.2](https://books.jcsun.cc/books/modern-robotics/#13.3.2.2) | Controllability Tests | 精读 | 533 | 553 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-13.3.2.2) |
+| [13.3.3](https://books.jcsun.cc/books/modern-robotics/#13.3.3) | Motion Planning | 精读 | 539 | 559 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-13.3.3) |
+| [13.3.3.1](https://books.jcsun.cc/books/modern-robotics/#13.3.3.1) | Obstacle-Free Plane | 精读 | 539 | 559 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-13.3.3.1) |
+| [13.3.3.2](https://books.jcsun.cc/books/modern-robotics/#13.3.3.2) | With Obstacles | 精读 | 543 | 563 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-13.3.3.2) |
+| [13.3.4](https://books.jcsun.cc/books/modern-robotics/#13.3.4) | Feedback Control | 精读 | 544 | 564 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-13.3.4) |
+| [13.4](https://books.jcsun.cc/books/modern-robotics/#13.4) | Odometry | 精读 | 548 | 568 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-13.4) |
+| [13.5](https://books.jcsun.cc/books/modern-robotics/#13.5) | Mobile Manipulation | 精读 | 550 | 570 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-13.5) |
+| [13.6](https://books.jcsun.cc/books/modern-robotics/#13.6) | Summary | 精读 | 554 | 574 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-13.6) |
+| [13.7](https://books.jcsun.cc/books/modern-robotics/#13.7) | Notes and References | 精读 | 556 | 576 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-13.7) |
+| [13.8](https://books.jcsun.cc/books/modern-robotics/#13.8) | Exercises | 精读 | 557 | 577 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-13.8) |
+| [A](https://books.jcsun.cc/books/modern-robotics/#A) | Summary of Useful Formulas | 精读 | 567 | 587 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-A) |
+| [B](https://books.jcsun.cc/books/modern-robotics/#B) | Other Representations of Rotations | 精读 | 577 | 597 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-B) |
+| [B.1](https://books.jcsun.cc/books/modern-robotics/#B.1) | Euler Angles | 精读 | 577 | 597 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-B.1) |
+| [B.1.1](https://books.jcsun.cc/books/modern-robotics/#B.1.1) | Algorithm for Computing the ZYX Euler Angles | 精读 | 579 | 599 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-B.1.1) |
+| [B.1.2](https://books.jcsun.cc/books/modern-robotics/#B.1.2) | Other Euler Angle Representations | 精读 | 579 | 599 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-B.1.2) |
+| [B.2](https://books.jcsun.cc/books/modern-robotics/#B.2) | Roll–Pitch–Yaw Angles | 精读 | 582 | 602 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-B.2) |
+| [B.3](https://books.jcsun.cc/books/modern-robotics/#B.3) | Unit Quaternions | 精读 | 583 | 603 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-B.3) |
+| [B.4](https://books.jcsun.cc/books/modern-robotics/#B.4) | Cayley–Rodrigues Parameters | 精读 | 584 | 604 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-B.4) |
+| [C](https://books.jcsun.cc/books/modern-robotics/#C) | Denavit–Hartenberg Parameters | 精读 | 587 | 607 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-C) |
+| [C.1](https://books.jcsun.cc/books/modern-robotics/#C.1) | Assigning Link Frames | 精读 | 587 | 607 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-C.1) |
+| [C.2](https://books.jcsun.cc/books/modern-robotics/#C.2) | Why Four Parameters are Sufficient | 精读 | 591 | 611 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-C.2) |
+| [C.3](https://books.jcsun.cc/books/modern-robotics/#C.3) | Manipulator Forward Kinematics | 精读 | 592 | 612 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-C.3) |
+| [C.4](https://books.jcsun.cc/books/modern-robotics/#C.4) | Examples | 精读 | 593 | 613 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-C.4) |
+| [C.5](https://books.jcsun.cc/books/modern-robotics/#C.5) | Relation Between the PoE and D–H Representations | 精读 | 595 | 615 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-C.5) |
+| [C.6](https://books.jcsun.cc/books/modern-robotics/#C.6) | A Final Comparison | 精读 | 597 | 617 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-C.6) |
+| [D](https://books.jcsun.cc/books/modern-robotics/#D) | Optimization and Lagrange Multipliers | 精读 | 599 | 619 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-D) |
 
 ## 机器人学导论
 

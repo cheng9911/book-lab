@@ -78,6 +78,12 @@ def inject(path, body):
     save(path, f"{title}\n\n{begin}\n{body.strip()}\n{finish}\n\n{rest}")
 
 
+def chapter_note(notes, k):
+    prefix = f"第{k}节" if k.isdigit() else f"附录{k}"
+    note, = (notes / "01 章节精粹").glob(f"{prefix} *.md")
+    return note
+
+
 def readings(book, data, notes, skill):
     folder = book / "readings"
     plan = json.loads(read(folder / "route.json"))
@@ -85,7 +91,7 @@ def readings(book, data, notes, skill):
     per_chapter, sources = {}, set()
     for unit in plan["steps"]:
         sid = unit["id"]
-        assert re.fullmatch(r"\d+(\.\d+)*", sid)
+        assert re.fullmatch(r"(?:\d+|[A-D])(?:\.\d+)*", sid)
         k = sid.split(".")[0]
         title, body = read(folder / (sid + ".md")).strip().split("\n\n", 1)
         body = re.sub(r"<(?:/?details|/?summary|/?p)>", "", body)
@@ -109,7 +115,7 @@ def readings(book, data, notes, skill):
             inject(card, rec + "\n\n## 复习卡")
     maps, index = [], []
     for k, group in per_chapter.items():
-        note, = (notes / "01 章节精粹").glob(f"第{k}节 *.md")
+        note = chapter_note(notes, k)
         inject(note, "\n\n".join(v[2] for v in group) + "\n\n## 导读与复习")
         names = "、".join(v[1] for v in group)
         maps.append(f"- [[{note.stem}]]　{names}")
@@ -122,7 +128,7 @@ def readings(book, data, notes, skill):
         plan_md, plan_skill = [], []
         for idx, (sid, goal) in enumerate(zip(track["ids"], track["goals"], strict=True), 1):
             k, title = lookup[sid]
-            target, = (notes / "01 章节精粹").glob(f"第{k}节 *.md")
+            target = chapter_note(notes, k)
             plan_md.append(f"{idx}. [[{target.stem}#{title}|{goal}]]")
             plan_skill.append(f"{idx}. [{goal}](readings/{sid}.md)")
         header = "### " + track["name"] + "\n\n"
@@ -160,7 +166,7 @@ for slug in sorted((set(books) | pilots) - {"trajectory-planning"}):
         items = [item for item in info["items"] if item[1] == k]
         if not items and not chapter.get("supplements"):
             continue
-        note, = (notes / "01 章节精粹").glob(f"第{k}节 *.md")
+        note = chapter_note(notes, k)
         update(note, chapter, items)
         update(skill / "references" / f"chapter-{k}.md", chapter, items)
     if slug in pilots:

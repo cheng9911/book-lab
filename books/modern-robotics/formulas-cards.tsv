@@ -1,0 +1,4 @@
+#separator:tab
+#html:true
+#tags column:3
+为什么平移参考点后要重新计算力矩？	关于 O 点的力矩是作用点相对 O 的位置叉乘力。把参考点沿 d 移到 P，力不变，力矩减去 d×f。扭量的线速度部分也应改到同一点，才能核对功率。<br><br><a href="https://books.jcsun.cc/books/modern-robotics/#A">回到 §A 精读</a>	modern-robotics::formulas::A

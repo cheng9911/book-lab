@@ -1,0 +1,4 @@
+#separator:tab
+#html:true
+#tags column:3
+对等式约束 min f(x)，何时可要求存在 ∇f+Jᵀλ=0 的乘子？	在光滑的可行局部极小点，若约束雅可比 J 行满秩，就有该一阶必要条件。还要检查可行性及极值性质。正定二次目标配仿射等式时，可行驻点给唯一全局解。<br><br><a href="https://books.jcsun.cc/books/modern-robotics/#D">回到 §D 精读</a>	modern-robotics::optimization::D
