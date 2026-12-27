@@ -42,6 +42,9 @@ const url=slug=>new URL('books/'+slug+'/'+(file?'index.html':''),base).href
          for(const part of u.parts)if(!V.querySelector('#'+part.anchor))fail('missing '+part.anchor)
          if(!V.querySelector('#source').textContent.includes('PDF'))fail('source')
          if(V.querySelector('.check details').open||V.querySelector('.basics').open)fail('spoiler')
+         for(const el of V.querySelectorAll('[data-tex]')){
+           if(!el.querySelector('.katex')||!el.querySelector('annotation'))fail('formula')
+         }
          const range=V.querySelector('#demo input')
          if(range){
            const readings=[]
@@ -266,7 +269,7 @@ const url=slug=>new URL('books/'+slug+'/'+(file?'index.html':''),base).href
    await p.reload()
    assert.match(await p.innerText('.quiz'),/已掌握 28 张/)
    await fit()
-   for(const [k,expected] of Object.entries({5:10,6:10,7:10,9:10,10:15,11:15})){
+   for(const [k,expected] of Object.entries({5:10,6:10,7:10,9:10,10:15,11:15,12:15})){
      await p.goto(root+'#chapter-'+k)
      await p.waitForFunction(k=>activeUnit===k,k)
      const chapter=await p.evaluate(k=>sequence.filter(i=>units[i].k===k),k)
@@ -292,7 +295,7 @@ const url=slug=>new URL('books/'+slug+'/'+(file?'index.html':''),base).href
      assert((await p.innerText('.quiz')).includes('已掌握 '+chapter.length+' 张'))
      await fit()
    }
-   for(const id of ['5.6','6.2.1','7.2','9.4.1','10.5.2','11.4.2.2']){
+   for(const id of ['5.6','6.2.1','7.2','9.4.1','10.5.2','11.4.2.2','12.3']){
      await p.goto(root+'#'+id+'/code')
      await p.waitForSelector('#code[open]')
      assert.equal(await p.locator('[data-copy]').count(),3)
@@ -326,7 +329,19 @@ const url=slug=>new URL('books/'+slug+'/'+(file?'index.html':''),base).href
      await p.click('#demo button:has-text("'+name+'")')
      assert((await p.innerText('#demo')).includes('实际 '+force+' N'))
    }
-   await p.goto(root+'#12.2')
+   await p.goto(root+'#12.6')
+   await p.waitForFunction(()=>activeUnit==='12.6')
+   assert.equal(await p.locator('.lesson section:not(.check) details').count(),31)
+   assert.equal(await p.locator('.lesson section:not(.check) svg:not(.katex svg)').count(),15)
+   await p.click('#unfold')
+   await fit()
+   await p.goto(root+'#12.3/demo')
+   await p.waitForSelector('#demo button')
+   for(const [name,state] of [['静止','下指摩擦不足'],['下界','边界平衡'],['切力为零','两点保持相容'],['上界','边界平衡'],['超限','下指摩擦不足']]){
+     await p.click('#demo button:has-text("'+name+'")')
+     assert((await p.innerText('#demo')).includes(state))
+   }
+   await p.goto(root+'#13.3')
    await p.waitForSelector('.summary-card')
    assert.match(await p.innerText('.summary-card'),/摘要卡/)
    await fit()

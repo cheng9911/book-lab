@@ -117,7 +117,7 @@ function lesson(id){
  const prev=gap(last,id)?link('chapter-'+(+u.k-1),'上一章导读 →')+jump(last,'上篇精读'):last?jump(last,'上一节'):''
  const next=gap(id,after)?link('chapter-'+(+u.k+1),'下一章导读 →')+jump(after,'下篇精读'):after?jump(after,'下一节'):link('chapter-'+(full?String(+full+1):u.k),full?'下一章导读 →':'返回本章导读 →')
  const related=u.links.length?u.links: (c[id]?.l||[]).map(x=>[x,c[x].t+' · '+kind(x)])
- const refs=({power:'power',sampling:'sampling',four:'four-bar',closure:'four-bar',roll:'bracket'})[u.fig]
+ const refs=({power:'power',sampling:'sampling',four:'four-bar',closure:'four-bar',roll:'bracket',pushOnly:'grasp',dynamicHold:'grasp'})[u.fig]
  const figures=(m.slug==='modern-robotics'&&id==='7'?'<a class="also" href="../../checks/four-bar.html">延伸 · 完整四杆装配实验 →</a>':m.slug==='modern-robotics'&&id==='9.2.2.3'?'<a class="also" href="../trajectory-planning/index.html#3.4">跨书对照 · 轨迹规划 §3.4 的七段表和仿真 →</a>':'')+(refs?`<a class="also" href="../../checks/${refs}.html">${refs==='four-bar'?'延伸 · 用两圆交点核对装配分支':refs==='bracket'?'延伸 · 四步换向如何产生侧移':'进入完整交互复算'} →</a>`:'')
  const section=p=>{
    const key='id="'+p.anchor+'"'
@@ -326,6 +326,10 @@ function draw(){
  else if(type==='chapter'&&Object.hasOwn(ch,id))V.innerHTML=chapter(ch[id])
  else if(byId.has(hash))V.innerHTML=Object.hasOwn(ch,hash)?chapter(ch[hash]):reference(byId.get(hash))
  else V.innerHTML=routeList()
+ // Typeset only the visible page, including folded steps so bookmarks and print work.
+ if(typeof katex!=='undefined')for(const el of V.querySelectorAll('[data-tex]')){
+   katex.render(el.textContent,el,{displayMode:el.dataset.tex==='block',trust:false,strict:'error',throwOnError:false})
+ }
  lessonMenu(parent,mode==='map'?mapKey:current,mode)
  outline(activeUnit)
  document.title=(u?u.title+' · ':'')+m.title+' · 工程书架'

@@ -18,7 +18,8 @@ for(const [id,fig] of Object.entries(figures)){
   const [,lo,hi,value,step] = fig.param || ['',0,0,0,1]
   assert(lo<=value&&value<=hi&&step>0,id)
   const [,lo2,hi2,,step2]=fig.second||['',0,0,0,1]
-  for(let j=lo2;j<=hi2;j+=step2)for(let i=0;i<=Math.round((hi-lo)/step);i++){
+  for(let k=0;k<=Math.round((hi2-lo2)/step2);k++)for(let i=0;i<=Math.round((hi-lo)/step);i++){
+    const j=Number((lo2+k*step2).toFixed(8))
     const [svg,caption] = fig.display(Number((lo+i*step).toFixed(8)),j)
     assert(svg&&caption&&!/NaN|Infinity|undefined/.test(svg+caption),id+' step '+i)
     if(id==='pencil'){
@@ -169,6 +170,35 @@ for(const [id,fig] of Object.entries(figures)){
   has('jointCurrent',[2.2,2],['不足 1 N·m'])
 }
 
+// Contact boundaries and two independent balance equations.
+{
+ const at=(id,...x)=>figures[id].display(...x).join(' ')
+ const has=(id,x,s)=>assert(at(id,...x).includes(s),id+' '+x+' '+s)
+ has('pushOnly',[45],'需要拉力')
+ has('pushOnly',[225],'两者均可提供')
+ for(const [x,y,name] of [[2,-1,'无相对点速'],[0,-1,'滑动'],[0,0,'分离'],[2,-2,'穿透']])has('pointMode',[x,y],name)
+ has('contactSlice',[1,1],'全部非负')
+ has('contactSlice',[.5,1],'穿透')
+ has('pins',[0],'可以向下滑')
+ has('pins',[1],'正权')
+ has('graspQuality',[25],'4.714 N')
+ has('graspQuality',[75],'10 N')
+ has('dryFriction',[5,.5],'在边界上')
+ has('frictionDiamond',[45,4],'仅真锥允许')
+ has('lineMoment',[.5],'2.5 N·m')
+ has('supports',[100],'刚好卸载')
+ has('supports',[-110],'负反力')
+ has('pinchAngle',[30],'未达平面力封闭')
+ has('pinchAngle',[31],'满足平面力封闭')
+ has('pinchBudget',[.4,.6],'恰好用尽')
+ has('pinchBudget',[-.5,.6],'超过容量')
+ for(let i=-80;i<=140;i++)for(let j=0;j<=20;j++){
+   const u=i/20,mu=j/10,out=at('dynamicHold',u,mu)
+   const h=Number(out.match(/下指切力 (-?[0-9.]+)/)[1]),p=Number(out.match(/上指推力 (-?[0-9.]+)/)[1])
+   assert(Math.abs(h-p+u)<1e-8&&Math.abs(h+p-3)<1e-8)
+   assert.equal(/边界平衡|两点保持相容/.test(out),p>=0&&Math.abs(h)<=mu)
+ }
+}
 const checks = [
   ['decayBand',.1,'36.788'],['decayBand',.391,'仍在带外'],['decayBand',.392,'持续在带内'],
   ['dampingThree',.4,'9.158%'],['dampingThree',.363,'-16.303%'],['rampError',.1,'36.788 mrad'],

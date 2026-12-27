@@ -3,10 +3,14 @@ const fs=require('node:fs'), path=require('node:path'),assert=require('node:asse
 const {marked}=require('marked'),katex=require('katex')
 const root=path.resolve(__dirname,'..'),read=p=>fs.readFileSync(p,'utf8').replace(/\r/g,'')
 const write=(p,text)=>{fs.mkdirSync(path.dirname(p),{recursive:true});fs.writeFileSync(p,text.trim()+'\n')}
-function render(s){
+// Large books store checked TeX, not repeated KaTeX output for hundreds of unopened topics.
+function renderBlock(s,compact){
+ const escapeTex=t=>t.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
  const math=[]
  const raw=s.replace(/\$\$([\s\S]+?)\$\$|\$([^$\n]+)\$/g,(_,d,i)=>{
-   math.push(katex.renderToString((d||i).trim(),{displayMode:!!d,throwOnError:true,strict:'error',trust:false}))
+   const tex=(d||i).trim()
+   const html=katex.renderToString(tex,{displayMode:!!d,throwOnError:true,strict:'error',trust:false})
+   math.push(compact?'<span data-tex="'+(d?'block':'inline')+'">'+escapeTex(tex)+'</span>':html)
    return 'ZFORMULA'+(math.length-1)+'END'
  })
  assert(!raw.includes('$')&&!/<script|javascript:|<iframe/i.test(raw))
@@ -15,6 +19,13 @@ function render(s){
 for(const slug of fs.readdirSync(path.join(root,'books'))){
  const base=path.join(root,'books',slug),folder=path.join(base,'readings')
  if(!fs.existsSync(folder))continue
+ const compact=slug==='modern-robotics'
+ const render=s=>renderBlock(s,compact)
+ if(compact){
+   // Ship the same pinned runtime that validates every formula during compilation.
+   const src=path.join(path.dirname(require.resolve('katex')),'katex.min.js')
+   fs.copyFileSync(src,path.join(base,'katex.min.js'))
+ }
  const {ch}=JSON.parse(read(path.join(base,'data.js')).split(/^[^=]*=/)[1].trim().replace(/;$/,''))
  const plan=JSON.parse(read(path.join(folder,'route.json'))),units={}
  for(const step of plan.steps){
@@ -56,7 +67,7 @@ for(const slug of fs.readdirSync(path.join(root,'books'))){
  for(const row of plan.steps){
    for(const [to,t]of row.shortcuts||[]){
      const [id,anchor]=to.split('/')
-     assert(units[id]&&t&&(!anchor||anchor==='code'&&units[id].code))
+     assert(units[id]&&t&&(!anchor||anchor==='code'&&units[id].code||anchor==='demo'&&units[id].fig))
    }
    for(const [id,reason]of row.links||[])assert(units[id]&&reason&&row.id!==id)
  }

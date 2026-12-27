@@ -10,14 +10,14 @@
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | [自动机械与机器人轨迹规划](https://books.jcsun.cc/books/trajectory-planning/) | 69 | 79 | 0 | 0 | 0 | 0 | 0 | 69 | 148 |
 | [机器人操作的数学导论](https://books.jcsun.cc/books/robotic-manipulation/) | 0 | 0 | 1 | 0 | 26 | 10 | 147 | 27 | 184 |
-| [现代机器人学](https://books.jcsun.cc/books/modern-robotics/) | 0 | 0 | 212 | 16 | 8 | 4 | 38 | 220 | 278 |
+| [现代机器人学](https://books.jcsun.cc/books/modern-robotics/) | 0 | 0 | 238 | 8 | 7 | 3 | 22 | 245 | 278 |
 | [机器人学导论](https://books.jcsun.cc/books/craig-robotics/) | 0 | 0 | 1 | 18 | 24 | 13 | 71 | 25 | 127 |
 | [机器人学：建模、规划与控制](https://books.jcsun.cc/books/robotics-modelling/) | 0 | 0 | 1 | 0 | 28 | 17 | 209 | 29 | 255 |
 | [鲁棒控制精要](https://books.jcsun.cc/books/robust-control/) | 0 | 0 | 1 | 0 | 22 | 17 | 90 | 23 | 130 |
 | [系统与控制理论中的线性矩阵不等式](https://books.jcsun.cc/books/lmi-control/) | 0 | 0 | 1 | 0 | 17 | 10 | 28 | 18 | 56 |
 | [应用非线性控制](https://books.jcsun.cc/books/applied-nonlinear-control/) | 0 | 0 | 1 | 0 | 18 | 9 | 0 | 19 | 28 |
 | [时滞系统导论](https://books.jcsun.cc/books/time-delay-systems/) | 0 | 0 | 1 | 0 | 17 | 7 | 156 | 18 | 181 |
-| 合计 | 69 | 79 | 219 | 34 | 160 | 87 | 739 | 448 | 1387 |
+| 合计 | 69 | 79 | 245 | 26 | 159 | 86 | 723 | 473 | 1387 |
 
 ## 自动机械与机器人轨迹规划
 
@@ -577,32 +577,32 @@
 | [11.11](https://books.jcsun.cc/books/modern-robotics/#11.11) | Software | 精读 | 453 | 473 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-11.11) |
 | [11.12](https://books.jcsun.cc/books/modern-robotics/#11.12) | Notes and References | 精读 | 454 | 474 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-11.12) |
 | [11.13](https://books.jcsun.cc/books/modern-robotics/#11.13) | Exercises | 精读 | 455 | 475 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-11.13) |
-| [12](https://books.jcsun.cc/books/modern-robotics/#12) | Grasping and Manipulation | 章导读 | 463 | 483 | — |
-| [12.1](https://books.jcsun.cc/books/modern-robotics/#12.1) | Contact Kinematics | 仅定位 | 465 | 485 | — |
-| [12.1.1](https://books.jcsun.cc/books/modern-robotics/#12.1.1) | First-Order Analysis of a Single Contact | 仅定位 | 465 | 485 | — |
-| [12.1.2](https://books.jcsun.cc/books/modern-robotics/#12.1.2) | Contact Types: Rolling, Sliding, and Breaking Free | 仅定位 | 467 | 487 | — |
-| [12.1.3](https://books.jcsun.cc/books/modern-robotics/#12.1.3) | Multiple Contacts | 仅定位 | 470 | 490 | — |
-| [12.1.4](https://books.jcsun.cc/books/modern-robotics/#12.1.4) | Collections of Bodies | 仅定位 | 474 | 494 | — |
-| [12.1.5](https://books.jcsun.cc/books/modern-robotics/#12.1.5) | Other Types of Contacts | 仅定位 | 474 | 494 | — |
-| [12.1.6](https://books.jcsun.cc/books/modern-robotics/#12.1.6) | Planar Graphical Methods | 仅定位 | 475 | 495 | — |
-| [12.1.7](https://books.jcsun.cc/books/modern-robotics/#12.1.7) | Form Closure | 仅定位 | 480 | 500 | — |
-| [12.1.7.1](https://books.jcsun.cc/books/modern-robotics/#12.1.7.1) | Number of Contacts Needed for First-Order Form Closure | 补讲 | 480 | 500 | — |
-| [12.1.7.2](https://books.jcsun.cc/books/modern-robotics/#12.1.7.2) | A Linear Programming Test for First-Order Form Closure | 补讲 | 482 | 502 | — |
-| [12.1.7.3](https://books.jcsun.cc/books/modern-robotics/#12.1.7.3) | Measuring the Quality of a Form-Closure Grasp | 补讲 | 484 | 504 | — |
-| [12.1.7.4](https://books.jcsun.cc/books/modern-robotics/#12.1.7.4) | Choosing Contacts for Form Closure | 补讲 | 485 | 505 | — |
-| [12.2](https://books.jcsun.cc/books/modern-robotics/#12.2) | Contact Forces and Friction | 摘要卡 | 486 | 506 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-12.2) |
-| [12.2.1](https://books.jcsun.cc/books/modern-robotics/#12.2.1) | Friction | 仅定位 | 486 | 506 | — |
-| [12.2.2](https://books.jcsun.cc/books/modern-robotics/#12.2.2) | Planar Graphical Methods | 仅定位 | 489 | 509 | — |
-| [12.2.2.1](https://books.jcsun.cc/books/modern-robotics/#12.2.2.1) | Representing Wrenches | 补讲 | 489 | 509 | — |
-| [12.2.2.2](https://books.jcsun.cc/books/modern-robotics/#12.2.2.2) | Representing Wrench Cones | 补讲 | 490 | 510 | — |
-| [12.2.3](https://books.jcsun.cc/books/modern-robotics/#12.2.3) | Force Closure | 仅定位 | 491 | 511 | — |
-| [12.2.3.1](https://books.jcsun.cc/books/modern-robotics/#12.2.3.1) | Number of Contacts Needed for Force Closure | 补讲 | 492 | 512 | — |
-| [12.2.3.2](https://books.jcsun.cc/books/modern-robotics/#12.2.3.2) | Measuring the Quality of a Force-Closure Grasp | 补讲 | 496 | 516 | — |
-| [12.2.4](https://books.jcsun.cc/books/modern-robotics/#12.2.4) | Duality of Force and Motion Freedoms | 仅定位 | 496 | 516 | — |
-| [12.3](https://books.jcsun.cc/books/modern-robotics/#12.3) | Manipulation | 仅定位 | 496 | 516 | — |
-| [12.4](https://books.jcsun.cc/books/modern-robotics/#12.4) | Summary | 仅定位 | 503 | 523 | — |
-| [12.5](https://books.jcsun.cc/books/modern-robotics/#12.5) | Notes and References | 仅定位 | 505 | 525 | — |
-| [12.6](https://books.jcsun.cc/books/modern-robotics/#12.6) | Exercises | 仅定位 | 506 | 526 | — |
+| [12](https://books.jcsun.cc/books/modern-robotics/#12) | Grasping and Manipulation | 精读 | 463 | 483 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-12) |
+| [12.1](https://books.jcsun.cc/books/modern-robotics/#12.1) | Contact Kinematics | 精读 | 465 | 485 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-12.1) |
+| [12.1.1](https://books.jcsun.cc/books/modern-robotics/#12.1.1) | First-Order Analysis of a Single Contact | 精读 | 465 | 485 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-12.1.1) |
+| [12.1.2](https://books.jcsun.cc/books/modern-robotics/#12.1.2) | Contact Types: Rolling, Sliding, and Breaking Free | 精读 | 467 | 487 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-12.1.2) |
+| [12.1.3](https://books.jcsun.cc/books/modern-robotics/#12.1.3) | Multiple Contacts | 精读 | 470 | 490 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-12.1.3) |
+| [12.1.4](https://books.jcsun.cc/books/modern-robotics/#12.1.4) | Collections of Bodies | 精读 | 474 | 494 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-12.1.4) |
+| [12.1.5](https://books.jcsun.cc/books/modern-robotics/#12.1.5) | Other Types of Contacts | 精读 | 474 | 494 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-12.1.5) |
+| [12.1.6](https://books.jcsun.cc/books/modern-robotics/#12.1.6) | Planar Graphical Methods | 精读 | 475 | 495 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-12.1.6) |
+| [12.1.7](https://books.jcsun.cc/books/modern-robotics/#12.1.7) | Form Closure | 精读 | 480 | 500 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-12.1.7) |
+| [12.1.7.1](https://books.jcsun.cc/books/modern-robotics/#12.1.7.1) | Number of Contacts Needed for First-Order Form Closure | 精读 | 480 | 500 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-12.1.7.1) |
+| [12.1.7.2](https://books.jcsun.cc/books/modern-robotics/#12.1.7.2) | A Linear Programming Test for First-Order Form Closure | 精读 | 482 | 502 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-12.1.7.2) |
+| [12.1.7.3](https://books.jcsun.cc/books/modern-robotics/#12.1.7.3) | Measuring the Quality of a Form-Closure Grasp | 精读 | 484 | 504 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-12.1.7.3) |
+| [12.1.7.4](https://books.jcsun.cc/books/modern-robotics/#12.1.7.4) | Choosing Contacts for Form Closure | 精读 | 485 | 505 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-12.1.7.4) |
+| [12.2](https://books.jcsun.cc/books/modern-robotics/#12.2) | Contact Forces and Friction | 精读 | 486 | 506 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-12.2) |
+| [12.2.1](https://books.jcsun.cc/books/modern-robotics/#12.2.1) | Friction | 精读 | 486 | 506 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-12.2.1) |
+| [12.2.2](https://books.jcsun.cc/books/modern-robotics/#12.2.2) | Planar Graphical Methods | 精读 | 489 | 509 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-12.2.2) |
+| [12.2.2.1](https://books.jcsun.cc/books/modern-robotics/#12.2.2.1) | Representing Wrenches | 精读 | 489 | 509 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-12.2.2.1) |
+| [12.2.2.2](https://books.jcsun.cc/books/modern-robotics/#12.2.2.2) | Representing Wrench Cones | 精读 | 490 | 510 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-12.2.2.2) |
+| [12.2.3](https://books.jcsun.cc/books/modern-robotics/#12.2.3) | Force Closure | 精读 | 491 | 511 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-12.2.3) |
+| [12.2.3.1](https://books.jcsun.cc/books/modern-robotics/#12.2.3.1) | Number of Contacts Needed for Force Closure | 精读 | 492 | 512 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-12.2.3.1) |
+| [12.2.3.2](https://books.jcsun.cc/books/modern-robotics/#12.2.3.2) | Measuring the Quality of a Force-Closure Grasp | 精读 | 496 | 516 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-12.2.3.2) |
+| [12.2.4](https://books.jcsun.cc/books/modern-robotics/#12.2.4) | Duality of Force and Motion Freedoms | 精读 | 496 | 516 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-12.2.4) |
+| [12.3](https://books.jcsun.cc/books/modern-robotics/#12.3) | Manipulation | 精读 | 496 | 516 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-12.3) |
+| [12.4](https://books.jcsun.cc/books/modern-robotics/#12.4) | Summary | 精读 | 503 | 523 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-12.4) |
+| [12.5](https://books.jcsun.cc/books/modern-robotics/#12.5) | Notes and References | 精读 | 505 | 525 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-12.5) |
+| [12.6](https://books.jcsun.cc/books/modern-robotics/#12.6) | Exercises | 精读 | 506 | 526 | [图谱](https://books.jcsun.cc/books/modern-robotics/#map-12.6) |
 | [13](https://books.jcsun.cc/books/modern-robotics/#13) | Wheeled Mobile Robots | 章导读 | 515 | 535 | — |
 | [13.1](https://books.jcsun.cc/books/modern-robotics/#13.1) | Types of Wheeled Mobile Robots | 仅定位 | 516 | 536 | — |
 | [13.2](https://books.jcsun.cc/books/modern-robotics/#13.2) | Omnidirectional Wheeled Mobile Robots | 仅定位 | 517 | 537 | — |

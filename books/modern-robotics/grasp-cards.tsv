@@ -1,0 +1,29 @@
+#separator:tab
+#html:true
+#tags column:3
+什么样的三个方向能通过单向推力生成任意平面合力？	例如向右、向上和左下。合成 (x,y) 时用 (1,0)、(0,1)、(−1,−1)，系数 x+t、y+t、t，取 t=max(0,−x,−y)。未检查力矩和压力上限。<br><br><a href="https://books.jcsun.cc/books/modern-robotics/#12">回到 §12 精读</a>	modern-robotics::grasp::12
+碰在一起的两个点，在判定分离时为什么要相减？	间隙随相对运动改变。法线指入 A，算 A 点速度减 B 点速度在法线上的投影。二者一起平移时此项为零。<br><br><a href="https://books.jcsun.cc/books/modern-robotics/#12.1">回到 §12.1 精读</a>	modern-robotics::grasp::12.1
+物体刚好接触，间隙的一阶导数为零，能断定会保持接触吗？	不能。间隙按 t²、−t² 或恒零变化时，初值和初始斜率相同，之后却分别分离、穿透或保持接触。还要检查高阶项或有限位移。<br><br><a href="https://books.jcsun.cc/books/modern-robotics/#12.1.1">回到 §12.1.1 精读</a>	modern-robotics::grasp::12.1.1
+固定水平面上方物体的接触点为 (1,2) m，平面速度 (ω,vₓ,vᵧ) 为 (1,0,−1)，属于哪类？	接触点速度 (vₓ−2ω,vᵧ+ω)=(−2,0) m/s。法向为零而切向向左，属于滑动 S。若 vₓ 改为 2，瞬时相对点速为零。<br><br><a href="https://books.jcsun.cc/books/modern-robotics/#12.1.2">回到 §12.1.2 精读</a>	modern-robotics::grasp::12.1.2
+三个固定触点各给一个不穿透半空间，如何组合？	取交集。例 12.4 固定 vᵧ=2 m/s 后，按 SI 单位代入要求 |vₓ|≤ω≤1。只满足其中一条仍可能穿入另一个挡块。<br><br><a href="https://books.jcsun.cc/books/modern-robotics/#12.1.3">回到 §12.1.3 精读</a>	modern-robotics::grasp::12.1.3
+两个可动刚体共用一个接触点时，约束矩阵的两块如何排列？	若相对速度取 A 减 B，分别放对应法向力旋量的转置和相反数。两块都写正号会把共同平移误算为相对运动。<br><br><a href="https://books.jcsun.cc/books/modern-robotics/#12.1.4">回到 §12.1.4 精读</a>	modern-robotics::grasp::12.1.4
+接触线段的两端都不穿透，能否推出内部也不穿透？	对刚体、同一法向和一阶检查可以。法向速度随点位置仿射变化，内部是端点值的凸组合。曲面法向变化时需另查。<br><br><a href="https://books.jcsun.cc/books/modern-robotics/#12.1.5">回到 §12.1.5 精读</a>	modern-robotics::grasp::12.1.5
+平面速度 (1,2,−1) 按角速度在前的顺序排列，瞬心在哪里？	使两分量 vₓ−ωy 和 vᵧ+ωx 同时为零，得 (1,2) m。纯平移时没有有限瞬心，零速度时每个点都静止。<br><br><a href="https://books.jcsun.cc/books/modern-robotics/#12.1.6">回到 §12.1.6 精读</a>	modern-robotics::grasp::12.1.6
+一阶形封闭怎样从允许速度来定义？	固定接触的不穿透不等式仅容许零运动旋量。若存在非零一阶候选，仍须考虑曲率等高阶限制才能判断真实可动性。<br><br><a href="https://books.jcsun.cc/books/modern-robotics/#12.1.7">回到 §12.1.7 精读</a>	modern-robotics::grasp::12.1.7
+平面无摩擦点接触为何至少需要四条独立计数的单向法线？	平面力旋量空间是三维。三条线性独立射线只有一组表示，生成其中一条的反向需要负系数。正张成至少四条，仍要核对布置。<br><br><a href="https://books.jcsun.cc/books/modern-robotics/#12.1.7.1">回到 §12.1.7.1 精读</a>	modern-robotics::grasp::12.1.7.1
+例 12.7 中 F 满行秩为什么仍要找严格正权 k？	若 Fk=0 且每个权都为正，所有非负法向速度按 k 加权和为零，故各项只能为零。满行秩再排除未受限方向。秩本身没有检查单向性。<br><br><a href="https://books.jcsun.cc/books/modern-robotics/#12.1.7.2">回到 §12.1.7.2 精读</a>	modern-robotics::grasp::12.1.7.2
+把力和力矩放在一起算抓取质量，为什么要给特征长度？	牛顿与牛顿米不能直接按同一刻度比较。用特征长度 r 将力矩换成 M/r 后再比同一压力预算下可抵抗的扰动，换尺度可能换排序。<br><br><a href="https://books.jcsun.cc/books/modern-robotics/#12.1.7.3">回到 §12.1.7.3 精读</a>	modern-robotics::grasp::12.1.7.3
+单指最多推 10 N，四指偏心矩臂从 25 增到 50 mm，成对最大纯扭矩怎样改变？	两指等大反向的力构成力偶，最大纯扭矩 2aU 从 0.5 增至 1 N·m。其他扰动方向还可能被合力容量限制。<br><br><a href="https://books.jcsun.cc/books/modern-robotics/#12.1.7.4">回到 §12.1.7.4 精读</a>	modern-robotics::grasp::12.1.7.4
+法向 10 N、μ=0.5，物块承受 4 N 向右拉力且静止，摩擦力多大？	平衡需向左 4 N。5 N 是上限，余量 1 N。这里假定力矩也能平衡，没有先翻转。<br><br><a href="https://books.jcsun.cc/books/modern-robotics/#12.2">回到 §12.2 精读</a>	modern-robotics::grasp::12.2
+四棱锥内接半径 5 N 的摩擦圆，沿 45° 切向最多表示多少？	菱形要求两分量绝对值之和不超过 5 N，故上限 5/√2≈3.536 N。真实圆允许 4 N，内接近似却可能拒绝。<br><br><a href="https://books.jcsun.cc/books/modern-robotics/#12.2.1">回到 §12.2.1 精读</a>	modern-robotics::grasp::12.2.1
+平面合力为零且有非零力矩时，能画一根作用线吗？	这是纯力偶。单根零合力没有力矩，不能用普通作用线表示。可用等大反向且作用线错开的两力表示它。<br><br><a href="https://books.jcsun.cc/books/modern-robotics/#12.2.2">回到 §12.2.2 精读</a>	modern-robotics::grasp::12.2.2
+力旋量 (2.5,−1,2) 中力矩在前，离原点最近的作用线点在哪里？	作用线方程 2x+y=2.5。最近点沿法向 (2,1)，为 (1,0.5) m。沿力方向移动时关于原点的力矩不变。<br><br><a href="https://books.jcsun.cc/books/modern-robotics/#12.2.2.1">回到 §12.2.2.1 精读</a>	modern-robotics::grasp::12.2.2.1
+10 N 重力的作用线落在 x=0.12 m，两支点在 ±0.1 m，能静止吗？	左、右支持力解为 −1 N 和 11 N。左支点不能向下拉，当前双支撑平衡不可行。<br><br><a href="https://books.jcsun.cc/books/modern-robotics/#12.2.2.2">回到 §12.2.2.2 精读</a>	modern-robotics::grasp::12.2.2.2
+已经找到一组能平衡重力的接触力，可以宣布力封闭吗？	这只覆盖一个外载荷。力封闭要求在给定理想接触模型下，接触力旋量锥覆盖整个所需空间，包含任意方向的力和纯力矩。<br><br><a href="https://books.jcsun.cc/books/modern-robotics/#12.2.3">回到 §12.2.3 精读</a>	modern-robotics::grasp::12.2.3
+为什么两个普通空间摩擦点无法抵抗绕连线的纯扭矩？	在连线上取矩，两点的力臂都沿该线，叉积在连线上投影为零。增加点摩擦系数也不能改变这项几何限制。<br><br><a href="https://books.jcsun.cc/books/modern-robotics/#12.2.3.1">回到 §12.2.3.1 精读</a>	modern-robotics::grasp::12.2.3.1
+两侧各压 10 N、接触点横坐标 ±0.1 m，托重 8 N 还要抵消正 0.4 N·m 的力矩，最小摩擦系数是多少？	左右切力之和 8 N、差为 4 N，分别要 6 N 与 2 N。左指先到极限，需要 μ 至少 0.6。<br><br><a href="https://books.jcsun.cc/books/modern-robotics/#12.2.3.2">回到 §12.2.3.2 精读</a>	modern-robotics::grasp::12.2.3.2
+给定固定的无摩擦点并保持接触，哪些力不做虚功？	沿法向的接触反力与允许的切向点速正交。若放开接触，不穿透变成单侧不等式，不能继续把所有运动当成切向。<br><br><a href="https://books.jcsun.cc/books/modern-robotics/#12.2.4">回到 §12.2.4 精读</a>	modern-robotics::grasp::12.2.4
+例 12.9 下指 μ=1 时，向左加速度为什么存在上下两个边界？	令 u=−aₓ/g。下指水平力除以重量为 (3−u)/2，必须介于 −1 和 1。上指压力也须非负，合起来 1≤u≤5。两端对应相反的临界摩擦方向。<br><br><a href="https://books.jcsun.cc/books/modern-robotics/#12.3">回到 §12.3 精读</a>	modern-robotics::grasp::12.3
+静力平衡、力封闭和随手指加速，分别需要检查什么？	依次检查能否抵消当前外载、能否抵消任意外部力旋量、能否在接触条件下产生指定惯性需求。通过其中一个不保证另两个。<br><br><a href="https://books.jcsun.cc/books/modern-robotics/#12.4">回到 §12.4 精读</a>	modern-robotics::grasp::12.4
+比较两种封闭结论时，应先统一哪些模型条件？	核对平面或空间、刚体或可变形、无摩擦点或软指、是否限力、一阶判据或有限运动。任一条件不同都可能使两个结论同时成立。<br><br><a href="https://books.jcsun.cc/books/modern-robotics/#12.5">回到 §12.5 精读</a>	modern-robotics::grasp::12.5
+一个水平推力作用于高度 h，均匀箱体底宽 b，怎样快速比较先滑还是先翻？	准静态下滑动门槛为 μmg，绕前下角翻倒门槛为 bmg/(2h)。比较 μ 与 b/(2h)，前者小则先滑。近等号需考虑图面误差。<br><br><a href="https://books.jcsun.cc/books/modern-robotics/#12.6">回到 §12.6 精读</a>	modern-robotics::grasp::12.6

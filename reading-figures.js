@@ -888,6 +888,137 @@ const readingFigures=(()=>{
       '正向匀速时达到目标需 '+fmt((10+loss)/5)+' A。橙色只代表输出侧的转矩损失，此换算未计加速、反转或静摩擦。']
   }}
  }
+// Planar contacts: force and velocity signs refer to the object being held.
+ {
+  const red='#a03725',blue='#235a86'
+  const say=(y,s,c=ink)=>label(399,y,s,c,16)
+  const cell=(y,s,c=sea)=>panel(296,y,206,36,s,c)
+  const arrow=(a,b,c=sea,w=3)=>{
+    const [x,y]=b,t=atan2(y-a[1],x-a[0]),r=Math.min(8,.65*hypot(y-a[1],x-a[0]))
+    const wing=u=>[x-r*cos(t+u),y-r*sin(t+u)]
+    return r<.01?dot(a,c,3,c):line(a,b,c,w)+path([wing(.55),b,wing(-.55)],c,w)
+  }
+  data.pushOnly={title:'单侧挡块 · 想抵消外力，要推还是拉？',param:['外力方向',0,360,45,1,'°'],
+    presets:[['右上',45],['向左',180],['左下',225],['向下',270]],display:q=>{
+     const x=cos(q*rad),y=sin(q*rad),ok=x<1e-9&&y<1e-9,o=[143,112]
+     return [rect(96,65,94,94)+rect(79,83,12,59,muted)+rect(110,164,66,12,muted)+
+      arrow(o,[143+86*x,112-86*y],gold)+arrow(o,[143-86*x,112+86*y],blue)+dot(o,ink,4)+
+      label(143,215,'橙色为外力 · 蓝色为抵消力',muted,15)+say(37,'只查平移 · 外力 1 N')+
+      cell(55,'左挡块 '+fmt(-x)+' N',x>1e-9?gold:sea)+cell(101,'下挡块 '+fmt(-y)+' N',y>1e-9?gold:sea)+
+      say(180,ok?'两者均可提供':'需要拉力',ok?sea:red),
+      '从向右开始逆时针计角。挡块只能沿正 x、正 y 推。'+(ok?'可以平衡这个方向的外力，若允许转动还要查力矩。':'出现负的所需反力，该平衡无法由这两个挡块维持。')]
+   }}
+  data.pointMode={title:'同一点的法向和切向速度 · 分离、滚动还是滑动？',
+   param:['原点速度 vₓ',0,4,2,.1,' m/s'],second:['原点速度 vᵧ',-2,1,-1,.1,' m/s'],
+   presets:[['滚动或粘着',2,-1],['左滑',0,-1],['分离',1,0],['穿透',2,-2]],display:(x,y=-1)=>{
+    const a=x-2,b=y+1,ok=b>=0,c=ok?sea:red,O=[144,133],P=[144+48*a,133-48*b]
+    const msg=b<0?'穿透 · 不可行':b>0?'B · 分离':a?'S · 滑动':'R · 无相对点速'
+    return [rect(21,134,246,65,'#e6eae9')+line([21,133],[267,133],ink,2)+
+     line([144,23],[144,199],muted,1.5,'5 5')+line([144,133],[P[0],133],blue,3)+
+     line([P[0],133],P,gold,3)+arrow(O,P,c,4)+dot(O,ink,4)+label(143,220,'接触点 p = (1, 2) m')+
+     say(28,'角速度 +1 rad/s')+cell(45,'切向 '+fmt(a)+' m/s')+cell(90,'法向 '+fmt(b)+' m/s',ok?sea:gold)+say(164,msg,c)+say(197,'内法向朝上',muted),
+     '底面静止。转动给接触点增加 (−2, 1) m/s，叠加后为 '+vector(a,b)+' m/s。'+(b===0?'一阶法向速度为零，需检查后续间隙。':b<0?'必须更换候选运动。':'即将离开底面。')]
+   }}
+  data.contactSlice={title:'固定 vᵧ = 2 m/s · 三条约束能同时满足吗？',param:['角速度 ω',-.2,1.4,.5,.05,' rad/s'],second:['水平速度 vₓ',-1.3,1.3,.5,.05,' m/s'],
+   presets:[['内部',.7,.2],['两条取等',1,1],['被侧面挡住',.5,1],['角速度过大',1.2,0]],display:(w,x=.5)=>{
+    const q=(u,v)=>[63+136*u,113-73*v],s=[2-2*w,w-x,w+x],ok=s.every(v=>v>=-1e-9)
+    return ['<polygon points="'+[q(0,0),q(1,1),q(1,-1)].join(' ')+'" fill="#cdeadd" stroke="'+sea+'" stroke-width="2"/>'+
+     line(q(-.2,0),q(1.4,0),muted,1.2)+line(q(0,1.3),q(0,-1.3),muted,1.2)+dot(q(w,x),ok?sea:red,6)+
+     label(113,20,'vₓ / (m/s)',muted,14)+label(145,224,'ω / (rad/s)',muted,14)+label(44,118,'0')+label(234,44,'(1, 1)',ink,14)+label(234,192,'(1, −1)',ink,14)+
+     say(27,'各点法向速度 / (m/s)')+s.map((v,i)=>cell(39+42*i,'点 '+(i+1)+'　'+fmt(v),v < -1e-9?gold:sea)).join('')+
+     say(202,ok?'全部非负':'有接触点穿透',ok?sea:red),
+     '绿色三角形包括边界，要求 |vₓ| ≤ ω ≤ 1（按图中单位取数值）。'+(ok?'当前点满足三条一阶约束。':'至少违反了一条不穿透条件。')]
+   }}
+  data.pins={title:'同样四个法向 · 把右指从上角移到下角',param:['右指角位',0,1,1,1,''],
+   presets:[['右上角',1],['右下角',0]],display:up=>{
+    const A=[70,158],B=[226,up?80:158]
+    return [rect(49,59,198,120,'#cbdad6')+rect(70,80,156,78,'white')+
+     arrow(A,[17,158],sea)+arrow(A,[70,208],sea)+arrow(B,[279,B[1]],gold)+arrow(B,[226,B[1]+(up?-50:50)],gold)+
+     dot(A,ink,4)+dot(B,ink,4)+(up?label(148,125,'2 × 1 矩形孔',muted,14):arrow([148,98],[148,154],red,4))+
+     cell(15,'秩 = 3')+say(84,'试向下滑动 1 m/s')+say(117,up?'(0, 1, 0, −1)':'(0, 1, 0, 1)',up?red:sea)+
+     cell(148,up?'一阶形封闭':'可以向下滑',up?sea:gold),
+     '箭头表示两根手指对孔壁的四个法向，右侧按左、下、右、右指竖直方向列出法向速度。'+(up?'正权 (2, 1, 2, 1) 使合力与力矩全为零。满秩再加严格正权才排除全部非零一阶运动。':'下滑时两个接触分离，两个接触相对滑动，速度满足所有一阶约束。')]
+   }}
+  data.graspQuality={title:'四指移动 · 扭矩增大，最弱方向也会一直变强吗？',param:['偏心距 a',0,95,50,1,' mm'],presets:[['过中心',0],['25 mm',25],['50 mm',50],['75 mm',75]],display:a=>{
+    const h=a/100,r=72*h,rho=Math.min(10,20*h/sqrt(1+2*h*h))
+    const pts=[[78,109-r,1,0],[222,109+r,-1,0],[150+r,181,0,-1],[150-r,37,0,1]]
+    return [rect(78,37,144,144)+line([78,109],[222,109],pale,1,'4 4')+line([150,37],[150,181],pale,1,'4 4')+
+     pts.map(([x,y,i,j])=>arrow([x-31*i,y-31*j],[x,y],sea)).join('')+dot([150,109],ink,3)+
+     say(32,'每指上限 10 N')+cell(48,'纯扭矩 '+fmt(.02*a)+' N·m')+cell(94,'球半径 '+fmt(rho)+' N',gold)+
+     say(171,a===0?'力线共点':rho===10?'受合力上限约束':'偏心距仍有影响')+say(204,'力矩除以 0.1 m',muted),
+     '正方形半边长 100 mm。纯扭矩上限为 2aU。缩放后的中心球半径反映任意方向都能承受的扰动，约从 a = 70.71 mm 起达到 10 N。']
+   }}
+  data.dryFriction={title:'向右拉物块 · 先算需求，再查摩擦上限',param:['外力 P',-8,8,4,.1,' N'],second:['摩擦系数 μ',0,1,.5,.05,''],
+   presets:[['未到上限',4,.5],['临界',5,.5],['超过上限',6,.5],['反向',-4,.5]],display:(p,mu=.5)=>{
+    const lim=10*mu,r=lim-abs(p),x=146-10*p
+    return [rect(92,48,108,56)+line([21,105],[272,105],ink,2)+arrow([146,70],[146+12*p,70],gold)+
+     line([36,169],[256,169],pale,2)+line([146-10*lim,169],[146+10*lim,169],sea,9)+dot([x,169],r< -1e-9?red:ink,5)+
+     label(146,140,'所需静摩擦力 / N')+[-10,0,10].map(t=>label(146+10*t,197,t)).join('')+
+     say(34,'正压力 10 N')+cell(52,'需求 '+fmt(-p)+' N')+cell(102,'幅值上限 '+fmt(lim)+' N')+say(184,abs(r)<1e-9?'在边界上':r>0?'仍有余量':'不能保持静止',r<0?red:sea),
+     '橙色箭头是外力，点表示抵消外力所需的静摩擦。'+(r< -1e-9?'超出绿色区间，超出的需求量为 '+fmt(-r)+' N。未计算滑动后的加速度。':'静摩擦为 '+fmt(-p)+' N，余量 '+fmt(r)+' N。')]
+   }}
+  data.frictionDiamond={title:'同一摩擦锥 · 用四条棱近似会漏掉哪些力？',param:['切向方位角',0,90,45,1,'°'],second:['切力大小',0,6,4,.25,' N'],
+   presets:[['沿坐标轴',0,4],['沿对角线',45,4],['圆周上',45,5],['超过真锥',45,5.5]],display:(q,f=4)=>{
+     const c=cos(q*rad),s=sin(q*rad),lim=5/(abs(c)+abs(s)),o=[140,111],w=[140+16*f*c,111-16*f*s]
+     return [dot(o,sea,80,'#e0f0ed')+path([[60,111],[140,31],[220,111],[140,191],[60,111]],gold,3)+
+      line([39,111],[241,111],muted,1)+line([140,12],[140,210],muted,1)+arrow(o,w,ink)+dot(w,ink,4)+label(139,227,'切向力截面 · 两轴单位 N',muted,14)+
+      cell(28,'圆截面 5 N')+cell(80,'菱形 '+fmt(lim)+' N',gold)+say(158,f>5?'真锥也不允许':f>lim+1e-9?'仅真锥允许':'两者都允许'),
+      '正压力 10 N，μ = 0.5。沿此方向，内接近似最多表示 '+fmt(100*lim/5)+'% 的真实切力上限。菱形外、圆内的力会被误拒绝。']
+   }}
+  data.lineMoment={title:'沿作用线移动施力点 · 检查力矩有没有变',param:['沿力方向的参数 t',-.5,.5,0,.01,''],presets:[['下端',-.5],['最近点',0],['上端',.5]],display:t=>{
+    const q=t=>[53+91*(1-t),157-91*(.5+2*t)],o=[53,157],w=q(t),x=1-t,y=.5+2*t
+    return [line([28,157],[252,157],pale,1.5)+line([53,186],[53,13],pale,1.5)+line(q(-.74),q(.71),muted,2,'4 4')+
+     line(o,q(0),gold,2,'3 4')+line(o,w,ink,2)+arrow([w[0]+22,w[1]+44],w,sea,4)+dot(w,sea,4)+
+     label(33,180,'O')+label(242,177,'x / m',muted,14)+label(25,28,'y / m',muted,14)+
+     label(144,218,'虚线为作用线 · 点为施力位置',muted,14)+say(34,'力 (−1, 2) N')+cell(53,vector(x,y)+' m')+cell(105,'力矩 '+fmt(2*x+y)+' N·m')+
+     say(184,'力臂 '+fmt(2.5/sqrt(5))+' m'),
+     '关于 O 的力矩为 2 × '+fmt(x)+' + '+fmt(y)+' = '+fmt(2*x+y)+' N·m。与作用线垂直的力臂保持不变。']
+   }}
+  data.supports={title:'重力线越过支点以后，哪一侧先失去接触？',param:['重心横坐标',-150,150,40,1,' mm'],presets:[['左端',-100],['居中',0],['临界',100],['越界',120]],display:x=>{
+    const L=5-x/20,R=5+x/20,p=150+.82*x
+    return [rect(12,87,276,23)+arrow([p,19],[p,88],gold,4)+[L,R].map((n,i)=>{
+      const u=i?232:68
+      return arrow([u,169],[u,169-4.5*n],n<0?red:sea,4)+label(u,205,(i?'右':'左')+' '+fmt(n)+' N',n<0?red:sea,15)
+    }).join('')+say(35,'重力 10 N')+cell(53,'间距 200 mm')+
+     cell(104,abs(x)>100?'出现负反力':abs(x)===100?'一侧刚好卸载':'两侧都承重',abs(x)>=100?gold:sea)+say(183,'向上为正',muted),
+     '橙箭头标示重力位置。左右两支点位于 −100、100 mm。'+(abs(x)>100?'红箭头表示保持平衡所需的拉力，普通支点无法提供。':'两个支持力之和为 10 N，关于中心的合力矩为零。')]
+   }}
+  data.pinchAngle={title:'捏住等边三角形 · 摩擦半角恰好 30° 够吗？',param:['摩擦半角 α',0,55,30,1,'°'],presets:[['小于',20],['等于',30],['大于',40]],display:a=>{
+    const c=a>30?sea:gold
+    let svg=path([[35,194],[145,194-110*sqrt(3)],[255,194],[35,194]],pale,3)
+    for(const dir of [1,-1]){
+      const p=[145-55*dir,194-55*sqrt(3)]
+      const tip=ang=>[p[0]+dir*50*cos(ang*rad),p[1]+50*sin(ang*rad)]
+      svg+=line(p,tip(30+a),muted,2)+arrow(p,tip(30-a),c)+line(p,tip(30),ink,1.3,'3 4')+dot(p,ink,4)
+    }
+    return [svg+label(145,218,'虚线为法向 · 实线为锥边',muted,15)+say(30,'μ = '+fmt(Math.tan(rad*a)))+
+     cell(48,'最高方向 '+fmt(a-30)+'°',c)+say(122,a>30?'可合成向上分力':a===30?'上边缘恰好水平':'锥中方向均朝下')+
+     cell(145,a>30?'满足平面力封闭':'未达平面力封闭',c),
+     '两指在同高斜边中点，内法线分别向下偏 30°。'+(a>30?'接触点连线严格位于两摩擦锥内部。':a===30?'可产生相对的水平内力，却无法合成向上的合力。':'连线在两锥外，不能形成沿连线的内力。')]
+   }}
+  data.pinchBudget={title:'夹持力固定 · 外加扭矩如何耗尽摩擦余量？',param:['逆时针外力矩',-.8,.8,.4,.01,' N·m'],second:['摩擦系数 μ',0,1,.6,.05,''],
+    presets:[['无力矩',0,.6],['临界',.4,.6],['反向',-.4,.6],['超限',.6,.6]],display:(m,mu=.6)=>{
+     const f=[4+5*m,4-5*m],upper=10*mu,left=upper-Math.max(...f)
+     return [line([35,177],[264,177],muted,1.5)+f.map((v,i)=>rect(56+126*i,177-14*v,59,14*v,v>upper+1e-8?'#e6a277':'#8fcab8')+
+       label(85+126*i,207,(i?'右 ':'左 ')+fmt(v)+' N')).join('')+line([32,177-14*upper],[267,177-14*upper],gold,2,'6 4')+
+       label(144,23,'向上切向力 · 虚线为上限',ink,15)+cell(27,'上限 '+fmt(upper)+' N')+
+       cell(75,'所需 μ ≥ '+fmt(Math.max(...f)/10))+say(150,abs(left)<1e-8?'恰好用尽':left<0?'超过容量':'尚有余量',left<0?red:sea)+say(187,'余量 '+fmt(left)+' N'),
+       '两点在 x = ±0.1 m，各压紧 10 N。两侧切力之和抵消 8 N 重力，差值提供 '+fmt(.1*(f[1]-f[0]))+' N·m，抵消外力矩。只检查给定载荷。']
+   }}
+  data.dynamicHold={title:'两指同向加速 · 静止会滑，运动中能保持吗？',param:['向左加速度 u',-4,7,2,.05,' g'],second:['下指摩擦系数 μ',0,2,1,.1,''],
+    presets:[['静止',0,1],['下界',1,1],['可行',2,1],['切力为零',3,1],['上界',5,1],['超限',6,1]],display:(u,mu=1)=>{
+      const h=(3-u)/2,p=(3+u)/2,low=Math.max(-3,3-2*mu),high=3+2*mu
+      const ok=p>=0&&abs(h)<=mu+1e-9,border=Math.min(p,mu-abs(h))<1e-9
+      const x=v=>122+22*v,y=v=>108-22*v
+      return [rect(14,22,264,166,'#edf3f0')+line([x(0),y(3.8)],[x(0),y(-3.6)],pale,1.5)+line([x(-4),y(0)],[x(7),y(0)],pale,1.5)+
+       line([x(-4),y(mu)],[x(7),y(mu)],gold,1.5,'4 4')+line([x(-4),y(-mu)],[x(7),y(-mu)],gold,1.5,'4 4')+
+       line([x(-4),y(3.5)],[x(7),y(-2)],muted,2)+line([x(low),y((3-low)/2)],[x(high),y((3-high)/2)],sea,6)+
+       dot([x(u),y(h)],ok?sea:red,5)+label(147,18,'下指切力 / 重量',ink,14)+label(145,215,'u = −aₓ / g，从 −4 到 7',muted,15)+
+       say(26,'以重量为力的单位')+cell(42,'下指切力 '+fmt(h))+cell(86,'上指推力 '+fmt(p))+
+       say(157,'可行区间 ['+fmt(low)+', '+fmt(high)+']')+say(193,!ok?p<0?'上指不能拉':'下指摩擦不足':border?'边界平衡':'两点保持相容',ok?sea:red),
+       '下指支持力等于重量。虚线是正负摩擦极限，绿色段还要求上指只能推。当前 H − P = '+fmt(h-p)+'，H + P = 3。只检验此接触模式，未限制执行器能力。']
+   }}
+ }
  function draw(node,name,old){
   const item=data[name],params=[item.param,item.second].filter(Boolean)
   const values=Array.isArray(old)?old:[old]
