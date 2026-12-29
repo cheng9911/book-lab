@@ -9,7 +9,7 @@
 | 书名 | 教材课 | 章内短讲 | 精读 | 补讲 | 摘要卡 | 章导读 | 仅定位 | 图谱 | 目录 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | [自动机械与机器人轨迹规划](https://books.jcsun.cc/books/trajectory-planning/) | 69 | 79 | 0 | 0 | 0 | 0 | 0 | 69 | 148 |
-| [机器人操作的数学导论](https://books.jcsun.cc/books/robotic-manipulation/) | 0 | 0 | 144 | 0 | 5 | 3 | 32 | 149 | 184 |
+| [机器人操作的数学导论](https://books.jcsun.cc/books/robotic-manipulation/) | 0 | 0 | 166 | 0 | 2 | 1 | 15 | 168 | 184 |
 | [现代机器人学](https://books.jcsun.cc/books/modern-robotics/) | 0 | 0 | 278 | 0 | 0 | 0 | 0 | 278 | 278 |
 | [机器人学导论](https://books.jcsun.cc/books/craig-robotics/) | 0 | 0 | 1 | 18 | 24 | 13 | 71 | 25 | 127 |
 | [机器人学：建模、规划与控制](https://books.jcsun.cc/books/robotics-modelling/) | 0 | 0 | 1 | 0 | 28 | 17 | 209 | 29 | 255 |
@@ -17,7 +17,7 @@
 | [系统与控制理论中的线性矩阵不等式](https://books.jcsun.cc/books/lmi-control/) | 0 | 0 | 1 | 0 | 17 | 10 | 28 | 18 | 56 |
 | [应用非线性控制](https://books.jcsun.cc/books/applied-nonlinear-control/) | 0 | 0 | 1 | 0 | 18 | 9 | 0 | 19 | 28 |
 | [时滞系统导论](https://books.jcsun.cc/books/time-delay-systems/) | 0 | 0 | 1 | 0 | 17 | 7 | 156 | 18 | 181 |
-| 合计 | 69 | 79 | 428 | 18 | 131 | 76 | 586 | 628 | 1387 |
+| 合计 | 69 | 79 | 450 | 18 | 128 | 74 | 569 | 647 | 1387 |
 
 ## 自动机械与机器人轨迹规划
 
@@ -320,28 +320,28 @@
 | [7.5](https://books.jcsun.cc/books/robotic-manipulation/#7.5) | Summary | 精读 | 346 | 364 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-7.5) |
 | [7.6](https://books.jcsun.cc/books/robotic-manipulation/#7.6) | Bibliography | 精读 | 347 | 365 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-7.6) |
 | [7.7](https://books.jcsun.cc/books/robotic-manipulation/#7.7) | Exercises | 精读 | 349 | 367 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-7.7) |
-| [8](https://books.jcsun.cc/books/robotic-manipulation/#8) | Nonholonomic Motion Planning | 章导读 | 355 | 373 | — |
-| [8.1](https://books.jcsun.cc/books/robotic-manipulation/#8.1) | Introduction | 仅定位 | 355 | 373 | — |
-| [8.2](https://books.jcsun.cc/books/robotic-manipulation/#8.2) | Steering Model Control Systems Using Sinusoids | 仅定位 | 358 | 376 | — |
-| [8.2.1](https://books.jcsun.cc/books/robotic-manipulation/#8.2.1) | First-order controllable systems: Brockett’s system | 仅定位 | 358 | 376 | — |
-| [8.2.2](https://books.jcsun.cc/books/robotic-manipulation/#8.2.2) | Second-order controllable systems | 仅定位 | 361 | 379 | — |
-| [8.2.3](https://books.jcsun.cc/books/robotic-manipulation/#8.2.3) | Higher-order systems: chained form systems | 摘要卡 | 363 | 381 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-8.2.3) |
-| [8.3](https://books.jcsun.cc/books/robotic-manipulation/#8.3) | General Methods for Steering | 仅定位 | 366 | 384 | — |
-| [8.3.1](https://books.jcsun.cc/books/robotic-manipulation/#8.3.1) | Fourier techniques | 仅定位 | 367 | 385 | — |
-| [8.3.2](https://books.jcsun.cc/books/robotic-manipulation/#8.3.2) | Conversion to chained form | 仅定位 | 369 | 387 | — |
-| [8.3.3](https://books.jcsun.cc/books/robotic-manipulation/#8.3.3) | Optimal steering of nonholonomic systems | 仅定位 | 371 | 389 | — |
-| [8.3.4](https://books.jcsun.cc/books/robotic-manipulation/#8.3.4) | Steering with piecewise constant inputs | 仅定位 | 375 | 393 | — |
-| [8.4](https://books.jcsun.cc/books/robotic-manipulation/#8.4) | Dynamic Finger Repositioning | 仅定位 | 382 | 400 | — |
-| [8.4.1](https://books.jcsun.cc/books/robotic-manipulation/#8.4.1) | Problem description | 仅定位 | 382 | 400 | — |
-| [8.4.2](https://books.jcsun.cc/books/robotic-manipulation/#8.4.2) | Steering using sinusoids | 仅定位 | 383 | 401 | — |
-| [8.4.3](https://books.jcsun.cc/books/robotic-manipulation/#8.4.3) | Geometric phase algorithm | 摘要卡 | 385 | 403 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-8.4.3) |
-| [8.5](https://books.jcsun.cc/books/robotic-manipulation/#8.5) | Summary | 仅定位 | 389 | 407 | — |
-| [8.6](https://books.jcsun.cc/books/robotic-manipulation/#8.6) | Bibliography | 仅定位 | 390 | 408 | — |
-| [8.7](https://books.jcsun.cc/books/robotic-manipulation/#8.7) | Exercises | 仅定位 | 391 | 409 | — |
-| [9](https://books.jcsun.cc/books/robotic-manipulation/#9) | Future Prospects | 章导读 | 395 | 413 | — |
-| [9.1](https://books.jcsun.cc/books/robotic-manipulation/#9.1) | Robots in Hazardous Environments | 仅定位 | 396 | 414 | — |
-| [9.2](https://books.jcsun.cc/books/robotic-manipulation/#9.2) | Medical Applications for Multifingered Hands | 摘要卡 | 398 | 416 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-9.2) |
-| [9.3](https://books.jcsun.cc/books/robotic-manipulation/#9.3) | Robots on a Small Scale: Microrobotics | 仅定位 | 399 | 417 | — |
+| [8](https://books.jcsun.cc/books/robotic-manipulation/#8) | Nonholonomic Motion Planning | 精读 | 355 | 373 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-8) |
+| [8.1](https://books.jcsun.cc/books/robotic-manipulation/#8.1) | Introduction | 精读 | 355 | 373 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-8.1) |
+| [8.2](https://books.jcsun.cc/books/robotic-manipulation/#8.2) | Steering Model Control Systems Using Sinusoids | 精读 | 358 | 376 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-8.2) |
+| [8.2.1](https://books.jcsun.cc/books/robotic-manipulation/#8.2.1) | First-order controllable systems: Brockett’s system | 精读 | 358 | 376 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-8.2.1) |
+| [8.2.2](https://books.jcsun.cc/books/robotic-manipulation/#8.2.2) | Second-order controllable systems | 精读 | 361 | 379 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-8.2.2) |
+| [8.2.3](https://books.jcsun.cc/books/robotic-manipulation/#8.2.3) | Higher-order systems: chained form systems | 精读 | 363 | 381 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-8.2.3) |
+| [8.3](https://books.jcsun.cc/books/robotic-manipulation/#8.3) | General Methods for Steering | 精读 | 366 | 384 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-8.3) |
+| [8.3.1](https://books.jcsun.cc/books/robotic-manipulation/#8.3.1) | Fourier techniques | 精读 | 367 | 385 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-8.3.1) |
+| [8.3.2](https://books.jcsun.cc/books/robotic-manipulation/#8.3.2) | Conversion to chained form | 精读 | 369 | 387 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-8.3.2) |
+| [8.3.3](https://books.jcsun.cc/books/robotic-manipulation/#8.3.3) | Optimal steering of nonholonomic systems | 精读 | 371 | 389 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-8.3.3) |
+| [8.3.4](https://books.jcsun.cc/books/robotic-manipulation/#8.3.4) | Steering with piecewise constant inputs | 精读 | 375 | 393 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-8.3.4) |
+| [8.4](https://books.jcsun.cc/books/robotic-manipulation/#8.4) | Dynamic Finger Repositioning | 精读 | 382 | 400 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-8.4) |
+| [8.4.1](https://books.jcsun.cc/books/robotic-manipulation/#8.4.1) | Problem description | 精读 | 382 | 400 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-8.4.1) |
+| [8.4.2](https://books.jcsun.cc/books/robotic-manipulation/#8.4.2) | Steering using sinusoids | 精读 | 383 | 401 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-8.4.2) |
+| [8.4.3](https://books.jcsun.cc/books/robotic-manipulation/#8.4.3) | Geometric phase algorithm | 精读 | 385 | 403 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-8.4.3) |
+| [8.5](https://books.jcsun.cc/books/robotic-manipulation/#8.5) | Summary | 精读 | 389 | 407 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-8.5) |
+| [8.6](https://books.jcsun.cc/books/robotic-manipulation/#8.6) | Bibliography | 精读 | 390 | 408 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-8.6) |
+| [8.7](https://books.jcsun.cc/books/robotic-manipulation/#8.7) | Exercises | 精读 | 391 | 409 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-8.7) |
+| [9](https://books.jcsun.cc/books/robotic-manipulation/#9) | Future Prospects | 精读 | 395 | 413 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-9) |
+| [9.1](https://books.jcsun.cc/books/robotic-manipulation/#9.1) | Robots in Hazardous Environments | 精读 | 396 | 414 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-9.1) |
+| [9.2](https://books.jcsun.cc/books/robotic-manipulation/#9.2) | Medical Applications for Multifingered Hands | 精读 | 398 | 416 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-9.2) |
+| [9.3](https://books.jcsun.cc/books/robotic-manipulation/#9.3) | Robots on a Small Scale: Microrobotics | 精读 | 399 | 417 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-9.3) |
 | [A](https://books.jcsun.cc/books/robotic-manipulation/#A) | Lie Groups and Robot Kinematics | 章导读 | 403 | 421 | — |
 | [A.1](https://books.jcsun.cc/books/robotic-manipulation/#A.1) | Differentiable Manifolds | 仅定位 | 403 | 421 | — |
 | [A.1.1](https://books.jcsun.cc/books/robotic-manipulation/#A.1.1) | Manifolds and maps | 仅定位 | 403 | 421 | — |

@@ -1599,6 +1599,65 @@ const readingFigures=(()=>{
    return [axes(71,182)+path([[71,182],t,p])+dot(p,gold)+label(143,213,'橙点为终点')+vals('纵向 '+Number(x.toFixed(5))+' mm','侧移 '+fmt(y)+' mm','二阶 '+fmt(100*e*e)+' mm'),'侧移 '+fmt(y)+' mm。纵向偏差为 '+Number(x.toFixed(5))+' mm。']
   }}
  }
+ // Periodic steering and scale experiments.
+ {
+  const vals=(a,b,c)=>panel(280,32,224,39,a)+panel(280,93,224,39,b,gold)+panel(280,154,224,39,c)
+  const trace=(f,n=64,c=sea)=>path(Array.from({length:n+1},(_,i)=>f(i/n)),c)
+  const waves=(k,a=1,b=1)=>line([17,110],[258,110],pale,2)+trace(t=>[18+240*t,110-65*a*sin(2*PI*t)],120)+trace(t=>[18+240*t,110-65*b*cos(2*k*PI*t)],120,gold)+label(136,212,'一秒内的两个输入')
+  const precise=x=>Number(x.toPrecision(5))
+  data.rmGoal={title:'倒算单段路程 · 限制 15 mm',param:['转角',5,60,30,1,'°'],second:['目标侧移',5,30,20,1,' mm'],presets:[['超长',30,20],['缩短',45,20]],display:(q,d)=>{
+   const s=d/(2*sin(q*rad)),z=Math.min(6,208/s)
+   return [line([27,178],[27+z*s,178],pale,3)+line([27,178],[27+z*s*cos(q*rad),178-z*d/2],sea,5)+label(140,206,'斜边表示单段路程')+vals('侧移 '+d+' mm','单段 '+fmt(s)+' mm',s>15.000001?'超过 15 mm':'长度可行'),'单程 '+fmt(s)+' mm。还要核对航向是否可实现。']
+  }}
+  data.rmArea={title:'改变第二路相位 · x 速率为余弦',param:['相位差',-180,180,0,5,'°'],presets:[['正向',0],['退化',90],['反向',180]],display:q=>{
+   const p=q*rad,z=.2*cos(p)
+   return [trace(t=>[138+85*sin(2*PI*t),116+85*cos(2*PI*t+p)])+dot([138,116+85*cos(p)],gold)+vals('第二路 sin(2πt + δ)','单面积 '+fmt(z),'双面积 '+fmt(2*z)),'单面积 '+fmt(z)+'。画面按两轴各自幅度归一，橙点为起点。']
+  }}
+  data.rmBrockett={title:'同一目标绕几圈最省？',param:['目标增量',.01,.1,.04,.01,''],second:['完整圈数',1,4,1,1,''],presets:[['一圈',.04,1],['双圈',.04,2]],display:(z,n)=>{
+   const a=sqrt(2*PI*n*z),r=a/(2*PI*n)
+   return [dot([138,114],sea,700*r,'#e4f4ee')+line([138,114],[138+700*r,114],gold)+label(138,222,'每一圈的半径')+vals('半径 '+fmt(r),'幅值 '+fmt(a),'平方积分 '+fmt(a*a)),'幅值 '+fmt(a)+'，固定终点时平方积分与圈数成正比。']
+  }}
+  data.rmTwoFreq={title:'一倍频正弦与二倍频余弦',param:['一倍频系数 a/π',-2,2,2,.2,''],second:['二倍频幅值 b',-.8,.8,.4,.1,''],presets:[['原波形',2,.4],['反转 a',-2,.4],['反转 b',2,-.4]],display:(a,b)=>[waves(2,a/2,b/.8)+vals('前三级状态复位','原序 Δp '+precise(-a*a*b/16),'互换 Δq '+precise(a*a*b/32)),'原序 Δp '+precise(-a*a*b/16)+'。绿色和橙色按各自最大幅值归一。']}
+  data.rmChain={title:'单链选频 · a = 2π',param:['频率倍数 k',1,5,2,1,''],second:['第二路幅值',.1,1,.8,.1,''],presets:[['第三项',1,.8],['第四项',2,.8],['第五项',3,.8]],display:(k,b)=>{
+   const z=b*.5**k/[1,1,2,6,24,120][k]
+   return [waves(k,1,b)+vals('目标 q'+(k+2),'频率比 1 比 '+k,'增量 '+precise(z)),'目标增量 '+precise(z)+'。绿色幅值按 2π 归一。频率越高，深层调节量越小。']
+  }}
+  data.rmFourier={title:'腿长变化 · 直接积分与一阶估算',param:['伸缩幅值',0,.15,.02,.005,' m'],second:['摆速幅值',.5,2,1,.1,' rad/s'],presets:[['小幅',.02,1],['大幅',.15,1]],display:(b,a)=>{
+   let v=0
+   for(let j=0;j<256;j++){const t=sin(2*PI*j/256),r=.2+b*t;v-=a*t*r*r/(.2+r*r)/256}
+   if(!b)v=0
+   return [trace(t=>[18+240*t,111-500*b*sin(2*PI*t)])+line([18,111],[258,111],muted,1)+label(138,214,'中位长度 0.2 m')+vals('积分 '+precise(v)+' rad','一阶 '+precise(-a*b*25/36)+' rad','差值 '+fmt(1000*(v+a*b*25/36))+' mrad'),'一阶近似 '+fmt(-a*b*25/36)+' rad。完整模型使用 256 点周期求和。']
+  }}
+  data.rmSec={title:'原车速 1 m/s · 前轮角 45°',param:['车身航向',0,80,60,1,'°'],presets:[['直行方向',0],['斜行',60],['接近侧向',80]],display:q=>{
+   const c=cos(q*rad),x=44+150*c,y=182-150*sin(q*rad)
+   return [line([44,182],[x,182],gold,6)+line([x,182],[x,y],pale,2)+line([44,182],[x,y],sea,5)+label(140,211,'橙色为世界 x 速度')+vals('x 速度 '+fmt(c)+' m/s','z₂ '+fmt(.5/c**3)+' /m','z₃ 速率 '+fmt(.5/c**2)+' /s'),'z₃ 速率 '+fmt(.5/c**2)+' /s。用原模型计算，航向角速度始终为 0.5 rad/s。']
+  }}
+  data.rmRitz={title:'终点偏差惩罚会改变候选排序',param:['惩罚系数',0,60,20,1,''],presets:[['偏好低能耗',5],['代价相同',20],['偏好到达',40]],display:g=>{
+   const j=.5+.005*g
+   return [rect(54,185-180*j,58,180*j,'#b4dfcd')+rect(161,77,58,108,'#ffdbb9')+label(83,209,'甲')+label(190,209,'乙')+vals('甲 '+fmt(j),'乙 0.6',g===20?'相同':g>20?'乙较小':'甲较小'),'代价差 '+fmt(j-.6)+'。甲有 0.1 终点误差，乙终点准确。']
+  }}
+  data.rmPhase={title:'先北行再东行 · 单位球面的角矩形',param:['最高纬度',0,70,30,5,'°'],second:['经度跨度',.1,1,.4,.05,' rad'],presets:[['示例',30,.4],['赤道',0,.4]],display:(q,b)=>{
+   const z=sin(q*rad)*b
+   return [rect(37,175-2*q,204*b,2*q)+line([37,175],[247,175],ink,2)+line([37,175],[37,175-2*q],gold)+label(141,206,'坐标展开，非等面积')+vals('单位球面积 '+fmt(z),'相位 '+fmt(-z)+' rad','10 mm 球 '+fmt(100*z)+' mm²'),'相位 '+fmt(-z)+' rad。真实面积还需乘半径平方。']
+  }}
+  data.rmPolygon={title:'多边形与圆 · 双面积目标 0.04',param:['分段数',4,64,8,1,''],presets:[['八边形',8],['加密',32]],display:n=>{
+   const v=.04*sin(2*PI/n)/(2*PI/n)
+   return [dot([133,113],pale,90)+trace(t=>[133+90*sin(2*PI*t),113+90*cos(2*PI*t)],n)+vals('单面积 '+precise(v/2),'双面积 '+precise(v),'差值 '+precise(v-.04)),'双面积 '+precise(v)+'。增加段数，内接面积逐渐接近圆。']
+  }}
+  data.rmDelay={title:'滑台远程观测 · 时间差换成位置差',param:['滑台速度',0,40,20,1,' mm/s'],second:['合计延迟',0,400,200,10,' ms'],presets:[['原例',20,200],['延迟减半',20,100]],display:(v,t)=>{
+   const d=v*t/1000
+   return [line([24,118],[255,118],pale,4)+dot([29,118],gold,11)+dot([29+13*d,118],sea,7)+label(140,180,'橙色观测，绿色执行')+vals('速度 '+v+' mm/s','延迟 '+t+' ms','偏移 '+fmt(d)+' mm'),'位置差 '+fmt(d)+' mm。匀速假定，未计人为反应或制动。']
+  }}
+  data.rmBase={title:'基座转动，关节角不变',param:['基座转角',0,30,2,.5,'°'],second:['离轴距离',.1,.6,.4,.05,' m'],presets:[['桌面台架',2,.4],['减半半径',2,.2]],display:(q,r)=>{
+   const t=q*rad,x=[31+345*r,155],y=[31+345*r*cos(t),155-345*r*sin(t)],d=2000*r*sin(t/2)
+   return [line([31,155],x,pale)+line([31,155],y,sea)+line(x,y,gold,6)+label(139,201,'橙色为末端弦长')+vals('转角 '+q+'°','半径 '+r+' m','偏差 '+fmt(d)+' mm'),'弦长 '+fmt(d)+' mm。角度差不随离轴距离改变。']
+  }}
+  data.rmPivot={title:'理想孔心台架 · 横向分量与小角近似',param:['伸出量',20,150,100,5,' mm'],second:['角偏差',0,.5,.01,.01,' rad'],presets:[['小角',100,.01],['较大角度',100,.5]],display:(s,q)=>{
+   const x=42+1.4*s*cos(q),y=140-1.4*s*sin(q)
+   return [line([42,140],[253,140],pale,2)+line([42,140],[x,y],sea,5)+dot([42,140],ink)+line([x,140],[x,y],gold,4)+label(140,201,'橙色为横向变化')+vals('伸出 '+s+' mm','横移 '+fmt(s*sin(q))+' mm','线性 '+fmt(s*q)+' mm'),'横移 '+fmt(s*sin(q))+' mm。伸出量固定，未计轴向进给。']
+  }}
+  data.rmScale={title:'相似缩放 · 同形状同密度',param:['长度比例',.1,1,.5,.05,''],presets:[['原尺寸',1],['一半',.5],['十分之一',.1]],display:s=>[rect(46,35,160,160)+rect(46,195-160*s,160*s,160*s,'#69ae9f')+label(130,218,'同比例缩小的截面')+vals('质量比 '+precise(s**3),'重力矩比 '+precise(s**4),'惯量比 '+precise(s**5)),'惯量比 '+precise(s**5)+'。不包含材料、摩擦与驱动方式变化。']}
+ }
  function draw(node,name,old){
   const item=data[name],params=[item.param,item.second].filter(Boolean)
   const values=Array.isArray(old)?old:[old]

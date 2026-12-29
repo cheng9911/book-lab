@@ -1,0 +1,21 @@
+#separator:tab
+#html:true
+#tags column:3
+已知侧移 d 和转角 α，怎样求镜像回路的单段路程？	用 d 除以两倍的转角正弦，另查转向和单段上限。<br><br><a href="https://books.jcsun.cc/books/robotic-manipulation/#8">回到 §8 精读</a>	robotic-manipulation::steering::8
+局部近似拆小步有何代价？	高阶残差可能下降，但切换次数和总时长可能增加。<br><br><a href="https://books.jcsun.cc/books/robotic-manipulation/#8.1">回到 §8.1 精读</a>	robotic-manipulation::steering::8.1
+两个零均值输入为何能留下净面积？	某路位置与另一路速度相乘后可能含有非零平均项。<br><br><a href="https://books.jcsun.cc/books/robotic-manipulation/#8.2">回到 §8.2 精读</a>	robotic-manipulation::steering::8.2
+何时反对称面积是单面积两倍？	首尾乘积 xy 相同，特别是平面路径闭合时，边界项消失。<br><br><a href="https://books.jcsun.cc/books/robotic-manipulation/#8.2.1">回到 §8.2.1 精读</a>	robotic-manipulation::steering::8.2.1
+为何用二倍频可以调深层坐标？	一次乘积均值为零，位置平方却包含可匹配二倍频的谐波。<br><br><a href="https://books.jcsun.cc/books/robotic-manipulation/#8.2.2">回到 §8.2.2 精读</a>	robotic-manipulation::steering::8.2.2
+单链第 k+2 个坐标怎样选第二路频率？	选第一路的 k 倍频，整周期积分让前面各层恢复。<br><br><a href="https://books.jcsun.cc/books/robotic-manipulation/#8.2.3">回到 §8.2.3 精读</a>	robotic-manipulation::steering::8.2.3
+标准模型求得波形后还要查什么？	回到原模型检查各坐标误差、途中限制和输入峰值。<br><br><a href="https://books.jcsun.cc/books/robotic-manipulation/#8.3">回到 §8.3 精读</a>	robotic-manipulation::steering::8.3
+伸缩腿循环里哪部分系数决定净转角？	惯量比变化中与摆腿速度同频同相的分量。<br><br><a href="https://books.jcsun.cc/books/robotic-manipulation/#8.3.1">回到 §8.3.1 精读</a>	robotic-manipulation::steering::8.3.1
+从实际车速改用世界 x 速度要注意什么？	将所有涉及车速的方程统一代换，并避开航向余弦为零的位置。<br><br><a href="https://books.jcsun.cc/books/robotic-manipulation/#8.3.2">回到 §8.3.2 精读</a>	robotic-manipulation::steering::8.3.2
+为何无漂移最小平方正常极值的控制范数恒定？	控制导数是斜对称矩阵乘控制向量，两者内积为零。<br><br><a href="https://books.jcsun.cc/books/robotic-manipulation/#8.3.3">回到 §8.3.3 精读</a>	robotic-manipulation::steering::8.3.3
+怎样把基本四段动作精确倒放？	段次逆序，每段输入取反且时长对应，假定系统无漂移并允许反向。<br><br><a href="https://books.jcsun.cc/books/robotic-manipulation/#8.3.4">回到 §8.3.4 精读</a>	robotic-manipulation::steering::8.3.4
+指尖复位为何要核对不止一个点？	球面材料点、盒面接触位置、相对角和物体位姿可以独立留下偏差。<br><br><a href="https://books.jcsun.cc/books/robotic-manipulation/#8.4">回到 §8.4 精读</a>	robotic-manipulation::steering::8.4
+物体静止时，什么决定内部动作能否改变触点？	看触点输出对关节的导数乘手雅可比零空间基的结果。<br><br><a href="https://books.jcsun.cc/books/robotic-manipulation/#8.4.1">回到 §8.4.1 精读</a>	robotic-manipulation::steering::8.4.1
+为何近似链式指令仍需完整滚动复算？	截去的三角项会影响闭环净变化，可能与目标位移同阶。<br><br><a href="https://books.jcsun.cc/books/robotic-manipulation/#8.4.2">回到 §8.4.2 精读</a>	robotic-manipulation::steering::8.4.2
+实际面积怎样换算成相位幅值？	简单球面闭环的面积幅值除以半径平方，方向决定符号。<br><br><a href="https://books.jcsun.cc/books/robotic-manipulation/#8.4.3">回到 §8.4.3 精读</a>	robotic-manipulation::steering::8.4.3
+如何用离散点核对双面积？	沿闭合多边形累加相邻二维位置向量的叉积，不再除以二。<br><br><a href="https://books.jcsun.cc/books/robotic-manipulation/#8.5">回到 §8.5 精读</a>	robotic-manipulation::steering::8.5
+如何区分积分误差和面积定义错误？	加密积分网格看是否收敛到解析值，若始终差固定倍数则核对状态定义。<br><br><a href="https://books.jcsun.cc/books/robotic-manipulation/#8.6">回到 §8.6 精读</a>	robotic-manipulation::steering::8.6
+看到某个状态速率正好是位置函数的全导数，先查什么？	寻找相应守恒量，核对题面声称的全空间可控性。<br><br><a href="https://books.jcsun.cc/books/robotic-manipulation/#8.7">回到 §8.7 精读</a>	robotic-manipulation::steering::8.7

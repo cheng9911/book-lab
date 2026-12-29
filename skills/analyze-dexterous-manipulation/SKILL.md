@@ -9,6 +9,10 @@ description: 用《机器人操作的数学导论》的方法处理抓取平衡�
 
 ## 按任务选读
 
+- 设计非完整运动时，明确必须恢复的状态、允许改变的终点和输入限值。先辨别[单面积](references/readings/8.2.md)与[双面积](references/readings/8.2.1.md)，按[链深选择频率](references/readings/8.2.3.md)。变换后[回代真实车速](references/readings/8.3.2.md)，区分[驻值与全局最优](references/readings/8.3.3.md)。换指位时分别验收[两个接触点和相对角](references/readings/8.4.2.md)，以[曲面面积核对相位](references/readings/8.4.3.md)。报告[终点与过程余量](references/readings/8.5.md)。
+- 讨论应用设想时分别检查[采样时刻与基座状态](references/readings/9.1.md)、[固定孔限制的方向](references/readings/9.2.md)和[尺度效应](references/readings/9.3.md)。原书展望仅作历史背景。
+
+
 - 评审滚动、停车与浮动基座时先[由速度约束选输入](references/readings/7.1.md)，明确有无漂移、能否反向、状态是否含轮面角。写出[括号顺序与符号](references/readings/7.2.2.md)，在[局部可控条件](references/readings/7.2.3.md)下按[增长向量](references/readings/7.4.1.md)记录实际秩，分开报告一般构型与奇异点。用[精确回路和缩步残差](references/readings/7.5.md)核验，不把间接方向当成独立速度输入。遇到冗余末端闭合但关节未复位，排查[几何偏移](references/readings/7.6.md)。
 
 

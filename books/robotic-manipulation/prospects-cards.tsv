@@ -1,0 +1,7 @@
+#separator:tab
+#html:true
+#tags column:3
+为何提高帧率不能保证消除远程位置差？	帧间隔和采集至执行的端到端延迟是两个量。<br><br><a href="https://books.jcsun.cc/books/robotic-manipulation/#9">回到 §9 精读</a>	robotic-manipulation::prospects::9
+怎样在移动基座上还原世界系末端位姿？	用同一时刻的世界到基座与基座到末端变换按序相乘。<br><br><a href="https://books.jcsun.cc/books/robotic-manipulation/#9.1">回到 §9.1 精读</a>	robotic-manipulation::prospects::9.1
+刚杆穿过理想固定孔后还保留什么运动？	两个方向角、沿杆滑动和绕轴自转，正常位置共四个。<br><br><a href="https://books.jcsun.cc/books/robotic-manipulation/#9.2">回到 §9.2 精读</a>	robotic-manipulation::prospects::9.2
+几何相似缩放时惯量为何是五次方？	质量随长度三次方变，再乘距离平方。<br><br><a href="https://books.jcsun.cc/books/robotic-manipulation/#9.3">回到 §9.3 精读</a>	robotic-manipulation::prospects::9.3
