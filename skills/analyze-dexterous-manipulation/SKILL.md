@@ -9,6 +9,9 @@ description: 用《机器人操作的数学导论》的方法处理抓取平衡�
 
 ## 按任务选读
 
+- 评审滚动、停车与浮动基座时先[由速度约束选输入](references/readings/7.1.md)，明确有无漂移、能否反向、状态是否含轮面角。写出[括号顺序与符号](references/readings/7.2.2.md)，在[局部可控条件](references/readings/7.2.3.md)下按[增长向量](references/readings/7.4.1.md)记录实际秩，分开报告一般构型与奇异点。用[精确回路和缩步残差](references/readings/7.5.md)核验，不把间接方向当成独立速度输入。遇到冗余末端闭合但关节未复位，排查[几何偏移](references/readings/7.6.md)。
+
+
 - 多指系统启动打滑时，先列[各部件自由体方程](references/readings/6.1.md)，用[乘子恢复反力](references/readings/6.1.2.md)或[沿允许方向投影](references/readings/6.1.3.md)。检查[内部速度](references/readings/6.3.1.md)与[物体不可行方向](references/readings/6.3.2.md)。逐指扣除惯性和偏置，核对[实际接触力](references/readings/6.2.2.md)、[拉索预紧范围](references/readings/6.4.3.md)与[控制器的补偿分工](references/readings/6.5.2.md)。按[抬升验算](references/readings/6.6.md)同时报告合力、力矩残差和最紧摩擦余量，超界时重查接触模式。
 
 

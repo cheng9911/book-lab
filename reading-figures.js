@@ -1562,6 +1562,43 @@ const readingFigures=(()=>{
   }}
   data.rmLiftTest={title:'左图看实际切力，右栏看两侧驱动',param:['加速度',0,2,1,.05,' m/s²'],second:['单侧压力',8,12,10,.1,' N'],presets:[['超界',1,10],['加压',1,11],['减速启动',.2,10]],display:(a,n)=>lift(a,n,true)}
  }
+ // Bracket loops and their physical scales.
+ {
+  const vals=(a,b,c)=>panel(282,38,222,38,a)+panel(282,96,222,38,b,gold)+panel(282,154,222,38,c)
+  const axes=(x,y)=>line([15,y],[262,y],pale,2)+line([x,16],[x,201],pale,2)
+  const square=(a,b)=>axes(47,150)+path([[47,150],[47+350*a,150],[47+350*a,150-285*b],[47,150-285*b],[47,150]],sea)+dot([47+350*a,150],gold,5)+label(138,218,'橙点为第一步终点')
+  data.rmMirror={title:'两次镜像滚动 · 平面轨迹',param:['转角',0,45,30,1,'°'],second:['单程',.05,.25,.2,.01,' m'],presets:[['直行',0,.2],['镜像',30,.2],['大角度',45,.2]],display:(q,s)=>{
+   const x=cos(q*rad)*s,y=sin(q*rad)*s,p=(a,b)=>[143+450*a,190-450*b],mid=p(x-s,y),end=p(0,2*y)
+   return [axes(143,190)+path([p(0,0),p(x,y),mid])+path([mid,p(-s,2*y),end],gold)+dot(mid)+dot(end,gold)+label(141,218,'绿色第一遍，橙色第二遍')+vals('首段净 x '+fmt(1000*(x-s))+' mm','最终 x 0 mm','侧移 '+fmt(2000*y)+' mm'),'合计侧移 '+fmt(2000*y)+' mm。两段航向和自转变化量都回零。']
+  }}
+  data.rmAxle={title:'轮半径 0.1 m · 看世界坐标与局部坐标',param:['航向',-90,90,30,5,'°'],second:['自转速度',-3,3,2,.1,' rad/s'],presets:[['斜向滚动',30,2],['反转',30,-2]],display:(q,w)=>{
+   const x=.1*w*cos(q*rad),y=.1*w*sin(q*rad),p=[140+300*x,111-300*y]
+   return [axes(140,111)+line([140-65*sin(q*rad),111-65*cos(q*rad)],[140+65*sin(q*rad),111+65*cos(q*rad)],gold,3)+line([140,111],p,sea,6)+dot(p)+label(140,221,'橙色轮轴，绿色速度')+vals('世界 x '+fmt(x)+' m/s','世界 y '+fmt(y)+' m/s','轮轴分量 0 m/s'),'世界 y '+fmt(y)+' m/s。轮轴方向与平移速度垂直。']
+  }}
+  data.rmFlow={title:'同一个终点投影，不同的高度',param:['沿 x 的步长',0,.5,.2,.02,''],second:['沿 y 的步长',0,.5,.3,.02,''],presets:[['先后差异',.2,.3],['没有横边',0,.3]],display:(a,b)=>{
+   const x=48+365*a,y=175-290*b
+   return [axes(48,175)+path([[48,175],[x,175],[x,y]])+path([[48,175],[48,y],[x,y]],gold)+dot([x,y])+label(134,209,'绿色先走 x，橙色先走 y')+vals('先 x 后 y','先 y 后 x','高度差 '+fmt(a*b)),'高度差 '+fmt(a*b)+'。绿色路径的 y 段在 x = '+fmt(a)+' 处执行。']
+  }}
+  data.rmLoop={title:'沿矩形走一圈，高度增加多少？',param:['第一步',0,.5,.2,.02,''],second:['第二步',-.2,.4,.2,.02,''],presets:[['正向',.2,.2],['反向面积',.2,-.2],['步长减半',.1,.1]],display:(a,b)=>[square(a,b)+vals('回到 x = 0','回到 y = 0','高度变化 '+fmt(a*b)),'有向面积 '+fmt(a*b)+'，等于这一圈的净高度变化。']}
+  data.rmSTLC={title:'单位速率走四条等长边',param:['总时间',.08,1.6,.8,.04,' s'],presets:[['原时间',.8],['减半',.4]],display:t=>[square(t/4,t/4)+vals('单步 '+fmt(t/4)+' s','总时间 '+fmt(t)+' s','净变化 '+Number((t*t/16).toFixed(5))),'本回路净变化 '+Number((t*t/16).toFixed(5))+'。时间减半后只保留四分之一。']}
+  data.rmHopper={title:'零角动量下的摆腿回路',param:['第二次腿长',.1,.5,.4,.01,' m'],second:['第一次摆角',-.5,.5,.3,.05,' rad'],presets:[['伸长',.4,.3],['等长',.2,.3],['收短',.1,.3]],display:(r,q)=>{
+   const k=r*r/(.2+r*r),z=(k-1/6)*q
+   const leg=(x,h,a,c)=>rect(x-34,26,68,27)+line([x,52],[x+260*h*sin(a),52+260*h*cos(a)],c,5)+dot([x+260*h*sin(a),52+260*h*cos(a)],c,8)
+   return [leg(68,.2,q,sea)+leg(196,r,0,gold)+label(131,210,'示意仅显示相对腿角')+vals('先转 '+fmt(-q/6)+' rad','回摆 '+fmt(k*q)+' rad','净转 '+fmt(z)+' rad'),'躯干净转 '+fmt(z)+' rad。两次腿长相同则抵消。']
+  }}
+  data.rmThird={title:'镜像矩形消去二阶量，留下三阶量',param:['半宽 a',.05,.45,.2,.05,''],second:['高度 b',.05,.45,.2,.05,''],presets:[['初值',.2,.2],['同时减半',.1,.1]],display:(a,b)=>{
+   const h=265*b,w=243*a,z=Number((a*a*b).toFixed(6))
+   return [axes(138,174)+path([[138,174],[138+w,174],[138+w,174-h],[138,174-h],[138,174]])+path([[138,174],[138-w,174],[138-w,174-h],[138,174-h],[138,174]],gold)+label(138,214,'左右面积符号相反')+vals('右圈 z '+fmt(a*b),'左圈 z '+fmt(-a*b),'合计 w '+z),'二阶项抵消，三阶净变化 '+z+'。']
+  }}
+  data.rmCarRate={title:'汽车轴距 2 m · 与直立轮的转向比较',param:['前轮转角',-60,60,45,5,'°'],second:['后轴速度',-2,2,1,.1,' m/s'],presets:[['行驶',45,1],['停车',45,0],['倒车',45,-1]],display:(q,v)=>{
+   const x=42*cos(q*rad),y=42*sin(q*rad),w=v*Math.tan(q*rad)/2
+   return [rect(48,76,166,68)+line([24,110],[99,110],sea,10)+line([203-x,110+y],[203+x,110-y],gold,10)+label(140,198,'前轮角相对车身')+vals('轴距 2 m','前轮角 '+q+'°','航向 '+fmt(w)+' rad/s'),'车身转速 '+fmt(w)+' rad/s。停车打方向时车身不随之转动。']
+  }}
+  data.rmTiny={title:'四段回路的真实侧移与纵向残差',param:['步长',.05,.6,.2,.01,' rad'],presets:[['较大',.4],['减半',.2],['再减半',.1]],display:e=>{
+   const x=100*e*(cos(e)-1),y=100*e*sin(e),t=[71+300*e*cos(e),182-300*e*sin(e)],p=[71+x*3,182-3*y]
+   return [axes(71,182)+path([[71,182],t,p])+dot(p,gold)+label(143,213,'橙点为终点')+vals('纵向 '+Number(x.toFixed(5))+' mm','侧移 '+fmt(y)+' mm','二阶 '+fmt(100*e*e)+' mm'),'侧移 '+fmt(y)+' mm。纵向偏差为 '+Number(x.toFixed(5))+' mm。']
+  }}
+ }
  function draw(node,name,old){
   const item=data[name],params=[item.param,item.second].filter(Boolean)
   const values=Array.isArray(old)?old:[old]

@@ -1,0 +1,17 @@
+#separator:tab
+#html:true
+#tags column:3
+轮面标记回到原位为何还有净平移？	在不同航向走相反的路程，滚动角抵消，世界坐标中的位移不一定抵消。<br><br><a href="https://books.jcsun.cc/books/robotic-manipulation/#7">回到 §7 精读</a>	robotic-manipulation::brackets::7
+怎样把速度约束变成输入方向？	求约束矩阵的零空间基，以基方向的系数为输入。<br><br><a href="https://books.jcsun.cc/books/robotic-manipulation/#7.1">回到 §7.1 精读</a>	robotic-manipulation::brackets::7.1
+为什么位置不变量也必须消去所有括号？	两个允许方向对不变量的导数都为零，再作方向导数并相减仍为零。<br><br><a href="https://books.jcsun.cc/books/robotic-manipulation/#7.2">回到 §7.2 精读</a>	robotic-manipulation::brackets::7.2
+自治向量场的流表示什么？	将起点映到按该场运动指定时间后的终点，在共同存在区间可按时间相加。<br><br><a href="https://books.jcsun.cc/books/robotic-manipulation/#7.2.1">回到 §7.2.1 精读</a>	robotic-manipulation::brackets::7.2.1
+本章先 f、g、负 f、负 g 的二阶方向是什么？	g 的导数作用在 f 上，减去 f 的导数作用在 g 上。<br><br><a href="https://books.jcsun.cc/books/robotic-manipulation/#7.2.2">回到 §7.2.2 精读</a>	robotic-manipulation::brackets::7.2.2
+小时间局部可控的邻域随时间怎样变化？	每个正时间允许不同的起点邻域，时间缩短时邻域可缩小。<br><br><a href="https://books.jcsun.cc/books/robotic-manipulation/#7.2.3">回到 §7.2.3 精读</a>	robotic-manipulation::brackets::7.2.3
+普通汽车和直立轮在静止时转向有何区别？	汽车可改变前轮转角但车身航向不变，理想直立轮可独立改航向。<br><br><a href="https://books.jcsun.cc/books/robotic-manipulation/#7.3">回到 §7.3 精读</a>	robotic-manipulation::brackets::7.3
+怎样用两个镜像矩形隔离三阶变量？	保持 y 步长，反转 x 步长，二阶面积抵消而含 x 平方的项相加。<br><br><a href="https://books.jcsun.cc/books/robotic-manipulation/#7.4">回到 §7.4 精读</a>	robotic-manipulation::brackets::7.4
+相对增长向量如何计算？	逐层累计秩减前层累计秩，第一层减零。<br><br><a href="https://books.jcsun.cc/books/robotic-manipulation/#7.4.1">回到 §7.4.1 精读</a>	robotic-manipulation::brackets::7.4.1
+汽车和球指滚动的第三层各新增几维？	普通汽车新增一维，无滑无扭球指在平面滚动新增两维。<br><br><a href="https://books.jcsun.cc/books/robotic-manipulation/#7.4.2">回到 §7.4.2 精读</a>	robotic-manipulation::brackets::7.4.2
+为什么自由 Hall 基的项数不是实际可达维数？	代入具体机器人后还可能出现零列和新的线性相关。<br><br><a href="https://books.jcsun.cc/books/robotic-manipulation/#7.4.3">回到 §7.4.3 精读</a>	robotic-manipulation::brackets::7.4.3
+怎样区分纵向三阶残差与二阶侧移？	将转角和滚动角同时减半，残差约缩至八分之一，侧移约缩至四分之一。<br><br><a href="https://books.jcsun.cc/books/robotic-manipulation/#7.5">回到 §7.5 精读</a>	robotic-manipulation::brackets::7.5
+末端闭合、关节未回原位，先怎样做几何对照？	反向运行同一回路，再改变尺度和时间，比较内部偏差的符号与量级。<br><br><a href="https://books.jcsun.cc/books/robotic-manipulation/#7.6">回到 §7.6 精读</a>	robotic-manipulation::brackets::7.6
+怎样把 T 秒无漂移输入改成单位区间输入？	在 s 时刻用 T 乘原输入在 Ts 时刻的值，另查幅值限制。<br><br><a href="https://books.jcsun.cc/books/robotic-manipulation/#7.7">回到 §7.7 精读</a>	robotic-manipulation::brackets::7.7

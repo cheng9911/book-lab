@@ -9,7 +9,7 @@
 | 书名 | 教材课 | 章内短讲 | 精读 | 补讲 | 摘要卡 | 章导读 | 仅定位 | 图谱 | 目录 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | [自动机械与机器人轨迹规划](https://books.jcsun.cc/books/trajectory-planning/) | 69 | 79 | 0 | 0 | 0 | 0 | 0 | 69 | 148 |
-| [机器人操作的数学导论](https://books.jcsun.cc/books/robotic-manipulation/) | 0 | 0 | 130 | 0 | 7 | 4 | 43 | 137 | 184 |
+| [机器人操作的数学导论](https://books.jcsun.cc/books/robotic-manipulation/) | 0 | 0 | 144 | 0 | 5 | 3 | 32 | 149 | 184 |
 | [现代机器人学](https://books.jcsun.cc/books/modern-robotics/) | 0 | 0 | 278 | 0 | 0 | 0 | 0 | 278 | 278 |
 | [机器人学导论](https://books.jcsun.cc/books/craig-robotics/) | 0 | 0 | 1 | 18 | 24 | 13 | 71 | 25 | 127 |
 | [机器人学：建模、规划与控制](https://books.jcsun.cc/books/robotics-modelling/) | 0 | 0 | 1 | 0 | 28 | 17 | 209 | 29 | 255 |
@@ -17,7 +17,7 @@
 | [系统与控制理论中的线性矩阵不等式](https://books.jcsun.cc/books/lmi-control/) | 0 | 0 | 1 | 0 | 17 | 10 | 28 | 18 | 56 |
 | [应用非线性控制](https://books.jcsun.cc/books/applied-nonlinear-control/) | 0 | 0 | 1 | 0 | 18 | 9 | 0 | 19 | 28 |
 | [时滞系统导论](https://books.jcsun.cc/books/time-delay-systems/) | 0 | 0 | 1 | 0 | 17 | 7 | 156 | 18 | 181 |
-| 合计 | 69 | 79 | 414 | 18 | 133 | 77 | 597 | 616 | 1387 |
+| 合计 | 69 | 79 | 428 | 18 | 131 | 76 | 586 | 628 | 1387 |
 
 ## 自动机械与机器人轨迹规划
 
@@ -306,20 +306,20 @@
 | [6.6](https://books.jcsun.cc/books/robotic-manipulation/#6.6) | Summary | 精读 | 311 | 329 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-6.6) |
 | [6.7](https://books.jcsun.cc/books/robotic-manipulation/#6.7) | Bibliography | 精读 | 313 | 331 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-6.7) |
 | [6.8](https://books.jcsun.cc/books/robotic-manipulation/#6.8) | Exercises | 精读 | 314 | 332 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-6.8) |
-| [7](https://books.jcsun.cc/books/robotic-manipulation/#7) | Nonholonomic Behavior in Robotic Systems | 章导读 | 317 | 335 | — |
-| [7.1](https://books.jcsun.cc/books/robotic-manipulation/#7.1) | Introduction | 仅定位 | 317 | 335 | — |
-| [7.2](https://books.jcsun.cc/books/robotic-manipulation/#7.2) | Controllability and Frobenius’ Theorem | 仅定位 | 321 | 339 | — |
-| [7.2.1](https://books.jcsun.cc/books/robotic-manipulation/#7.2.1) | Vector fields and flows | 仅定位 | 322 | 340 | — |
-| [7.2.2](https://books.jcsun.cc/books/robotic-manipulation/#7.2.2) | Lie brackets and Frobenius’ theorem | 摘要卡 | 323 | 341 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-7.2.2) |
-| [7.2.3](https://books.jcsun.cc/books/robotic-manipulation/#7.2.3) | Nonlinear controllability | 摘要卡 | 328 | 346 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-7.2.3) |
-| [7.3](https://books.jcsun.cc/books/robotic-manipulation/#7.3) | Examples of Nonholonomic Systems | 仅定位 | 332 | 350 | — |
-| [7.4](https://books.jcsun.cc/books/robotic-manipulation/#7.4) | Structure of Nonholonomic Systems | 仅定位 | 339 | 357 | — |
-| [7.4.1](https://books.jcsun.cc/books/robotic-manipulation/#7.4.1) | Classification of nonholonomic distributions | 仅定位 | 340 | 358 | — |
-| [7.4.2](https://books.jcsun.cc/books/robotic-manipulation/#7.4.2) | Examples of nonholonomic systems, continued | 仅定位 | 341 | 359 | — |
-| [7.4.3](https://books.jcsun.cc/books/robotic-manipulation/#7.4.3) | Philip Hall basis | 仅定位 | 344 | 362 | — |
-| [7.5](https://books.jcsun.cc/books/robotic-manipulation/#7.5) | Summary | 仅定位 | 346 | 364 | — |
-| [7.6](https://books.jcsun.cc/books/robotic-manipulation/#7.6) | Bibliography | 仅定位 | 347 | 365 | — |
-| [7.7](https://books.jcsun.cc/books/robotic-manipulation/#7.7) | Exercises | 仅定位 | 349 | 367 | — |
+| [7](https://books.jcsun.cc/books/robotic-manipulation/#7) | Nonholonomic Behavior in Robotic Systems | 精读 | 317 | 335 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-7) |
+| [7.1](https://books.jcsun.cc/books/robotic-manipulation/#7.1) | Introduction | 精读 | 317 | 335 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-7.1) |
+| [7.2](https://books.jcsun.cc/books/robotic-manipulation/#7.2) | Controllability and Frobenius’ Theorem | 精读 | 321 | 339 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-7.2) |
+| [7.2.1](https://books.jcsun.cc/books/robotic-manipulation/#7.2.1) | Vector fields and flows | 精读 | 322 | 340 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-7.2.1) |
+| [7.2.2](https://books.jcsun.cc/books/robotic-manipulation/#7.2.2) | Lie brackets and Frobenius’ theorem | 精读 | 323 | 341 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-7.2.2) |
+| [7.2.3](https://books.jcsun.cc/books/robotic-manipulation/#7.2.3) | Nonlinear controllability | 精读 | 328 | 346 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-7.2.3) |
+| [7.3](https://books.jcsun.cc/books/robotic-manipulation/#7.3) | Examples of Nonholonomic Systems | 精读 | 332 | 350 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-7.3) |
+| [7.4](https://books.jcsun.cc/books/robotic-manipulation/#7.4) | Structure of Nonholonomic Systems | 精读 | 339 | 357 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-7.4) |
+| [7.4.1](https://books.jcsun.cc/books/robotic-manipulation/#7.4.1) | Classification of nonholonomic distributions | 精读 | 340 | 358 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-7.4.1) |
+| [7.4.2](https://books.jcsun.cc/books/robotic-manipulation/#7.4.2) | Examples of nonholonomic systems, continued | 精读 | 341 | 359 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-7.4.2) |
+| [7.4.3](https://books.jcsun.cc/books/robotic-manipulation/#7.4.3) | Philip Hall basis | 精读 | 344 | 362 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-7.4.3) |
+| [7.5](https://books.jcsun.cc/books/robotic-manipulation/#7.5) | Summary | 精读 | 346 | 364 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-7.5) |
+| [7.6](https://books.jcsun.cc/books/robotic-manipulation/#7.6) | Bibliography | 精读 | 347 | 365 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-7.6) |
+| [7.7](https://books.jcsun.cc/books/robotic-manipulation/#7.7) | Exercises | 精读 | 349 | 367 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-7.7) |
 | [8](https://books.jcsun.cc/books/robotic-manipulation/#8) | Nonholonomic Motion Planning | 章导读 | 355 | 373 | — |
 | [8.1](https://books.jcsun.cc/books/robotic-manipulation/#8.1) | Introduction | 仅定位 | 355 | 373 | — |
 | [8.2](https://books.jcsun.cc/books/robotic-manipulation/#8.2) | Steering Model Control Systems Using Sinusoids | 仅定位 | 358 | 376 | — |
