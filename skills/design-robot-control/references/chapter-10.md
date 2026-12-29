@@ -1,5 +1,11 @@
 # 第10节 视觉伺服
 
+<!-- study:start -->
+## 按问题精读
+
+- [§10.4.4 从平面单应性恢复哪些三维信息](readings/10.4.4.md)
+<!-- study:end -->
+
 ## §10.4 双目深度
 
 远处目标的深度为何难估？
@@ -48,6 +54,7 @@
 | 10.4.1 | Epipolar Geometry | 433 | 449 |
 | 10.4.2 | Triangulation | 435 | 451 |
 | 10.4.3 | Absolute Orientation | 436 | 452 |
+| 10.4.4 | 3D Reconstruction from Planar Homography | 438 | 454 |
 | 10.5 | Camera Calibration | 440 | 456 |
 | 10.6 | The Visual Servoing Problem | 443 | 459 |
 | 10.7 | Position-based Visual Servoing | 445 | 461 |

@@ -469,7 +469,39 @@ const url=slug=>new URL('books/'+slug+'/'+(file?'index.html':''),base).href
    await p.waitForSelector('#demo input')
    assert.equal(await p.evaluate(()=>activeUnit),'9.3')
    await fit()
-   await p.goto(url('robotics-modelling'))
+   const si=url('robotics-modelling')
+   await p.goto(si+'#route')
+   await p.waitForSelector('.route-row')
+   assert.deepEqual(await p.evaluate(()=>[sequence.length,standalone,covered]),[15,['5.1','10.4.4'],['1']])
+   for(const id of ['5.1','10.4.4']){
+     assert.equal(await p.locator('#view .route-row[href="#'+id+'"]').count(),1)
+     await p.goto(si+'#'+id+'/demo')
+     await p.waitForSelector('#demo input')
+     assert.equal(await p.evaluate(()=>activeUnit),id)
+     await fit()
+     await p.goto(si+'#route')
+     await p.waitForSelector('.route-row')
+   }
+   await p.goto(si+'#test-1')
+   await p.waitForSelector('#assessment')
+   assert.equal(await p.locator('fieldset').count(),13)
+   await p.goto(si+'#quiz-extra')
+   await p.waitForSelector('#flip')
+   assert.equal(await p.evaluate(()=>{
+     for(const x of deck.rows){
+       $('#flip').click()
+       if(!$('#back').textContent.includes(x.a)||!$('#back a[href="#'+x.i+'"]'))throw Error('Siciliano card '+x.i)
+       $('#ok').click()
+     }
+     return deck.rows.length
+   }),13)
+   for(const id of ['1.2.2','1.5.2','10.4.4']){
+     await p.goto(si+'#'+id+'/code')
+     await p.waitForSelector('#code[open]')
+     assert.equal(await p.locator('[data-copy]').count(),3)
+     await fit()
+   }
+   await p.goto(si)
    await p.waitForFunction(()=>typeof c!=='undefined'&&typeof kind==='function')
    const summary=await p.evaluate(()=>Object.keys(c).find(i=>kind(i)==='摘要卡'))
    assert(summary)

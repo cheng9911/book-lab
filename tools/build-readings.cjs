@@ -19,7 +19,7 @@ function renderBlock(s,compact){
 for(const slug of fs.readdirSync(path.join(root,'books'))){
  const base=path.join(root,'books',slug),folder=path.join(base,'readings')
  if(!fs.existsSync(folder))continue
- const compact=['modern-robotics','robotic-manipulation','craig-robotics'].includes(slug)
+ const compact=['modern-robotics','robotic-manipulation','craig-robotics','robotics-modelling'].includes(slug)
  const render=s=>renderBlock(s,compact)
  if(compact){
    // Ship the same pinned runtime that validates every formula during compilation.

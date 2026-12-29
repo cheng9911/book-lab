@@ -96,6 +96,11 @@ RM_SPECS = (
 )
 
 
+SIC_SPECS = (
+    Spec("1", "sic-system", 1926103701, 1926103702, "Book Lab Siciliano system v1",
+         "工程书架::机器人学建模规划与控制 · 机器人系统", datetime(2026, 12, 29, 20, tzinfo=timezone.utc)),
+)
+
 CRAIG_SPECS = (
     Spec("10", "craig-nonlinear", 1926103619, 1926103620, "Book Lab Craig nonlinear v1",
          "工程书架::机器人学导论 · 非线性控制", datetime(2026, 12, 29, 12, tzinfo=timezone.utc)),
@@ -135,7 +140,7 @@ CRAIG_SPECS = (
 def rows(spec, data, route, book):
     slug = book.name
     url = f"https://books.jcsun.cc/books/{slug}/#"
-    namespace = {"modern-robotics": "mr", "robotic-manipulation": "rm", "craig-robotics": "cr"}[slug]
+    namespace = {"modern-robotics": "mr", "robotic-manipulation": "rm", "craig-robotics": "cr", "robotics-modelling": "si"}[slug]
     sections = list(data["ch"][spec.chapter]["toc"])
     decks = [route["deck"], *route.get("moreDecks", [])]
     entry, = [d for d in decks if d["prefix"] == spec.prefix]
@@ -167,7 +172,7 @@ def rows(spec, data, route, book):
                 parts[0] = str(80 + "ABCD".index(parts[0]))
             # Use two digits per component to distinguish 8.1 from 8.10.
             slot = int("".join(f"{int(v):02}" for v in parts).ljust(8, "0"))
-        nid = 1798250000000 + slot * 2 + {"mr": 0, "rm": 300000000, "cr": 600000000}[namespace]
+        nid = 1798250000000 + slot * 2 + {"mr": 0, "rm": 300000000, "cr": 600000000, "si": 900000000}[namespace]
         yield front, back, tag, guid, nid, nid + 1
 
 
@@ -265,3 +270,4 @@ if __name__ == "__main__":
     build("modern-robotics", SPECS)
     build("robotic-manipulation", RM_SPECS)
     build("craig-robotics", CRAIG_SPECS)
+    build("robotics-modelling", SIC_SPECS)

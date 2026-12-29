@@ -12,12 +12,12 @@
 | [机器人操作的数学导论](https://books.jcsun.cc/books/robotic-manipulation/) | 0 | 0 | 184 | 0 | 0 | 0 | 0 | 184 | 184 |
 | [现代机器人学](https://books.jcsun.cc/books/modern-robotics/) | 0 | 0 | 278 | 0 | 0 | 0 | 0 | 278 | 278 |
 | [机器人学导论](https://books.jcsun.cc/books/craig-robotics/) | 0 | 0 | 127 | 0 | 0 | 0 | 0 | 127 | 127 |
-| [机器人学：建模、规划与控制](https://books.jcsun.cc/books/robotics-modelling/) | 0 | 0 | 1 | 0 | 28 | 17 | 209 | 29 | 255 |
+| [机器人学：建模、规划与控制](https://books.jcsun.cc/books/robotics-modelling/) | 0 | 0 | 15 | 0 | 27 | 16 | 198 | 42 | 256 |
 | [鲁棒控制精要](https://books.jcsun.cc/books/robust-control/) | 0 | 0 | 1 | 0 | 22 | 17 | 90 | 23 | 130 |
 | [系统与控制理论中的线性矩阵不等式](https://books.jcsun.cc/books/lmi-control/) | 0 | 0 | 1 | 0 | 17 | 10 | 28 | 18 | 56 |
 | [应用非线性控制](https://books.jcsun.cc/books/applied-nonlinear-control/) | 0 | 0 | 1 | 0 | 18 | 9 | 0 | 19 | 28 |
 | [时滞系统导论](https://books.jcsun.cc/books/time-delay-systems/) | 0 | 0 | 1 | 0 | 17 | 7 | 156 | 18 | 181 |
-| 合计 | 69 | 79 | 594 | 0 | 102 | 60 | 483 | 765 | 1387 |
+| 合计 | 69 | 79 | 608 | 0 | 101 | 59 | 472 | 778 | 1388 |
 
 ## 自动机械与机器人轨迹规划
 
@@ -780,19 +780,19 @@
 
 | 节号 | 原书标题 | 现有内容 | 书页 | PDF 页 | 图谱 |
 | --- | --- | --- | ---: | ---: | --- |
-| [1](https://books.jcsun.cc/books/robotics-modelling/#1) | Introduction | 章导读 | 1 | 23 | — |
-| [1.1](https://books.jcsun.cc/books/robotics-modelling/#1.1) | Robotics | 仅定位 | 1 | 23 | — |
-| [1.2](https://books.jcsun.cc/books/robotics-modelling/#1.2) | Robot Mechanical Structure | 仅定位 | 3 | 25 | — |
-| [1.2.1](https://books.jcsun.cc/books/robotics-modelling/#1.2.1) | Robot Manipulators | 仅定位 | 4 | 26 | — |
-| [1.2.2](https://books.jcsun.cc/books/robotics-modelling/#1.2.2) | Mobile Robots | 仅定位 | 10 | 32 | — |
-| [1.3](https://books.jcsun.cc/books/robotics-modelling/#1.3) | Industrial Robotics | 仅定位 | 15 | 37 | — |
-| [1.4](https://books.jcsun.cc/books/robotics-modelling/#1.4) | Advanced Robotics | 仅定位 | 25 | 47 | — |
-| [1.4.1](https://books.jcsun.cc/books/robotics-modelling/#1.4.1) | Field Robots | 仅定位 | 26 | 48 | — |
-| [1.4.2](https://books.jcsun.cc/books/robotics-modelling/#1.4.2) | Service Robots | 仅定位 | 27 | 49 | — |
-| [1.5](https://books.jcsun.cc/books/robotics-modelling/#1.5) | Robot Modelling, Planning and Control | 摘要卡 | 29 | 51 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-1.5) |
-| [1.5.1](https://books.jcsun.cc/books/robotics-modelling/#1.5.1) | Modelling | 仅定位 | 30 | 52 | — |
-| [1.5.2](https://books.jcsun.cc/books/robotics-modelling/#1.5.2) | Planning | 仅定位 | 32 | 54 | — |
-| [1.5.3](https://books.jcsun.cc/books/robotics-modelling/#1.5.3) | Control | 仅定位 | 32 | 54 | — |
+| [1](https://books.jcsun.cc/books/robotics-modelling/#1) | Introduction | 精读 | 1 | 23 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-1) |
+| [1.1](https://books.jcsun.cc/books/robotics-modelling/#1.1) | Robotics | 精读 | 1 | 23 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-1.1) |
+| [1.2](https://books.jcsun.cc/books/robotics-modelling/#1.2) | Robot Mechanical Structure | 精读 | 3 | 25 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-1.2) |
+| [1.2.1](https://books.jcsun.cc/books/robotics-modelling/#1.2.1) | Robot Manipulators | 精读 | 4 | 26 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-1.2.1) |
+| [1.2.2](https://books.jcsun.cc/books/robotics-modelling/#1.2.2) | Mobile Robots | 精读 | 10 | 32 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-1.2.2) |
+| [1.3](https://books.jcsun.cc/books/robotics-modelling/#1.3) | Industrial Robotics | 精读 | 15 | 37 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-1.3) |
+| [1.4](https://books.jcsun.cc/books/robotics-modelling/#1.4) | Advanced Robotics | 精读 | 25 | 47 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-1.4) |
+| [1.4.1](https://books.jcsun.cc/books/robotics-modelling/#1.4.1) | Field Robots | 精读 | 26 | 48 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-1.4.1) |
+| [1.4.2](https://books.jcsun.cc/books/robotics-modelling/#1.4.2) | Service Robots | 精读 | 27 | 49 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-1.4.2) |
+| [1.5](https://books.jcsun.cc/books/robotics-modelling/#1.5) | Robot Modelling, Planning and Control | 精读 | 29 | 51 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-1.5) |
+| [1.5.1](https://books.jcsun.cc/books/robotics-modelling/#1.5.1) | Modelling | 精读 | 30 | 52 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-1.5.1) |
+| [1.5.2](https://books.jcsun.cc/books/robotics-modelling/#1.5.2) | Planning | 精读 | 32 | 54 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-1.5.2) |
+| [1.5.3](https://books.jcsun.cc/books/robotics-modelling/#1.5.3) | Control | 精读 | 32 | 54 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-1.5.3) |
 | [2](https://books.jcsun.cc/books/robotics-modelling/#2) | Kinematics | 章导读 | 39 | 60 | — |
 | [2.1](https://books.jcsun.cc/books/robotics-modelling/#2.1) | Pose of a Rigid Body | 仅定位 | 39 | 60 | — |
 | [2.2](https://books.jcsun.cc/books/robotics-modelling/#2.2) | Rotation Matrix | 仅定位 | 40 | 61 | — |
@@ -962,6 +962,7 @@
 | [10.4.1](https://books.jcsun.cc/books/robotics-modelling/#10.4.1) | Epipolar Geometry | 仅定位 | 433 | 449 | — |
 | [10.4.2](https://books.jcsun.cc/books/robotics-modelling/#10.4.2) | Triangulation | 仅定位 | 435 | 451 | — |
 | [10.4.3](https://books.jcsun.cc/books/robotics-modelling/#10.4.3) | Absolute Orientation | 仅定位 | 436 | 452 | — |
+| [10.4.4](https://books.jcsun.cc/books/robotics-modelling/#10.4.4) | 3D Reconstruction from Planar Homography | 精读 | 438 | 454 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-10.4.4) |
 | [10.5](https://books.jcsun.cc/books/robotics-modelling/#10.5) | Camera Calibration | 仅定位 | 440 | 456 | — |
 | [10.6](https://books.jcsun.cc/books/robotics-modelling/#10.6) | The Visual Servoing Problem | 仅定位 | 443 | 459 | — |
 | [10.7](https://books.jcsun.cc/books/robotics-modelling/#10.7) | Position-based Visual Servoing | 摘要卡 | 445 | 461 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-10.7) |

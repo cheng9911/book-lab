@@ -17,6 +17,52 @@ const readingFigures=(()=>{
  }
  // Desktop and compact diagrams share the same viewBox.
  const data={
+ siDelay:{title:'小车未停 · 旧位置与闭爪时的零件',param:['曝光到闭爪',0,150,75,1,' ms'],display:t=>{
+   const x=70+2.5*t
+   return [rect(20,80,100,66)+line([40,112],[480,112],pale,3)+line([70,65],[70,157],sea,4)+dot([x,112],gold,10)+label(100,40,'夹爪 300 mm',sea)+label(260,194,'零件 '+fmt(300+.08*t)+' mm',gold),'延迟 '+t+' ms，落后 '+fmt(.08*t)+' mm。'+(t<=25?'在 ±2 mm 范围内。':'超出 ±2 mm。')+' 仅考虑 80 mm/s 匀速。']
+ }},
+ siBase:{title:'伸长量不变 · 底座朝向与工具位置',param:['底座航向',0,180,90,1,'°'],display:t=>{
+   const p=[260+145*cos(t*rad),176-145*sin(t*rad)]
+   return [line([40,176],[480,176],pale,2)+line([260,18],[260,200],pale,2)+line([260,176],p,sea,8)+dot([260,176],ink,9)+dot(p,gold,7)+label(430,205,'厂房 x')+label(159,38,'厂房 y 向上'),'航向 '+t+'°，尖端 ('+fmt(400+300*cos(t*rad))+', '+fmt(200+300*sin(t*rad))+') mm，距底座始终 300 mm。']
+ }},
+ siReach:{title:'两杆臂 · 目标半径与两支肘角',param:['目标半径',0,550,60,5,' mm'],display:d=>{
+   const c=(d*d-130000)/120000,q=abs(c)<=1?Math.acos(c):null,O=[135,110],P=[135+.19*d,110]
+   let s=dot(O,sea,95,'#e5f3ee')+dot(O,pale,19,'white')
+   if(q!==null){const x=(d*d+50000)/(2*d),y=sqrt(Math.max(0,90000-x*x));for(const a of [1,-1])s+=path([O,[135+.19*x,110+a*.19*y],P],a===1?gold:ink,3)}
+   return [s+dot(P,gold,4)+label(371,76,'内半径 100 mm')+label(371,119,'外半径 500 mm')+label(371,164,'不计关节限位',muted),'半径 '+d+' mm，余弦值 '+fmt(c)+'，'+(q===null?'几何不可达。':d===100||d===500?'两支合并，处于奇异边界。':'肘角 ±'+fmt(q/rad)+'°。')]
+ }},
+ siWheel:{title:'左轮固定 2 rad/s · 谁在外圈？',param:['右轮角速度',-6,8,6,.5,' rad/s'],display:w=>{
+   const v=.025*(w+2),a=.125*(w-2)
+   return [line([115,105],[325,105],pale,10)+rect(99,70,32,70,ink)+rect(309,70,32,70,ink)+line([115,105],[115,85],sea,10)+line([325,105],[325,105-10*w],gold,10)+label(115,180,'左轮 0.1 m/s',sea)+label(345,180,'右轮 '+fmt(w*.05)+' m/s',gold)+label(180,26,'前进方向向上'),'中点 '+fmt(v)+' m/s，角速度 '+fmt(a)+' rad/s。'+(a===0?'直行。':v===0?'原地转向。':'有符号半径 '+fmt(v/a)+' m。')]
+ }},
+ siBatch:{title:'批量变化如何抵消准备时间',param:['每批件数',1,180,30,1,' 件'],display:n=>{
+   const A=120+4*n,B=30+5*n,P=(q,t)=>[45+q*2.35,178-.16*t]
+   return [line(P(0,120),P(180,840),sea,3)+line(P(0,30),P(180,930),gold,3)+dot(P(n,A))+dot(P(n,B),gold)+label(128,40,'甲 '+A+' s',sea)+label(128,72,'乙 '+B+' s',gold)+label(260,208,'每批 1 至 180 件 · 纵轴为总用时'),'批量 '+n+'，甲比乙'+(A===B?'用时相同。':A>B?'多用 '+(A-B)+' s。':'少用 '+(B-A)+' s。')]
+ }},
+ siAge:{title:'误差预算 · 已知运动已扣除',param:['图像年龄',0,200,100,5,' ms'],display:t=>{
+   const e=1+.01*t
+   return [rect(48,91,84,38,sea)+rect(132,91,56,38,ink)+rect(188,91,1.4*t,38,gold)+line([328,68],[328,148],ink,3)+label(328,47,'上限 2 mm')+label(260,187,'定位 0.6 + 跟踪 0.4 + 未知运动 (mm)'),'年龄 '+t+' ms，误差上界 '+fmt(e)+' mm。'+(e>2?'无法保证达标。':'仍满足误差预算。')]
+ }},
+ siCompare:{title:'同样落后 6 mm · 切换三组记录',param:['记录编号',1,3,1,1,''],display:i=>{
+   const r=[[300,300,300],[306,300,300],[306,306,300]][i-1]
+   return [r.map((x,j)=>panel(13+j*167,46,159,54,['估计','参考','实际'][j]+' '+x+' mm',x===300?gold:sea)).join('')+label(260,158,'真实目标 306 mm，夹爪落后 6 mm'),'记录 '+i+'，跟踪差 '+(r[2]-r[1])+' mm，参考与估计差 '+(r[1]-r[0])+' mm，估计差 '+(r[0]-306)+' mm。']
+ }},
+ siLoad:{title:'竖直平面单杆 · 起动与静止力矩',param:['杆角',0,180,60,1,'°'],display:t=>{
+   const p=[260+130*cos(t*rad),151-130*sin(t*rad)],m=7.848*cos(t*rad)
+   return [line([260,151],p,sea,7)+dot([260,151],ink)+line(p,[p[0],p[1]+44],gold,5)+dot(p,gold,8)+label(260,211,'线段向下表示重力方向'),'角度 '+t+'°，托举 '+fmt(m)+' N·m，正向加速 2 rad/s² 需 '+fmt(m+.64)+' N·m。差值保持 0.64 N·m。']
+ }},
+ siTime:{title:'同走 120 mm · 峰值占各自上限的比例',param:['总时长',.4,1,.6,.001,' s'],display:t=>{
+   const v=180/t,a=720/(t*t),bar=(y,k)=>rect(28,y,205*k,28,k>1.0000001?gold:sea)
+   return [bar(42,v/350)+bar(132,a/2000)+line([233,34],[233,174],ink,2)+label(175,26,'速度 '+fmt(v)+' mm/s')+label(175,115,'加速度 '+fmt(a)+' mm/s²')+label(233,203,'竖线为各自上限'),'用时 '+fmt(t)+' s，峰速 '+fmt(v)+' mm/s，峰值加速度 '+fmt(a)+' mm/s²。'+(t>=.6?'满足两项运动学限制。':'至少一项超限。')]
+ }},
+ siPush:{title:'增加负载后，0.6 s 还能完成吗？',param:['实际总质量',1,5,3,.1,' kg'],display:m=>{
+   const f=2*m+1,T=Math.max(.6,sqrt(.72*m/5))
+   return [panel(35,25,450,58,'加速端需要 '+fmt(f)+' N，最多 6 N',f>6?gold:sea)+panel(35,120,450,58,'时长下界 '+Math.ceil(1000*T-1e-8)+' ms'),'质量 '+fmt(m)+' kg，推力允许正向加速度 '+fmt(5/m)+' m/s²。仅合并速度、加速度与正向推力限制，毫秒向上取整。']
+ }},
+ siPlane:{title:'同样的 32 px 像移 · 能判断移动距离吗？',param:['平面距离',250,1250,500,10,' mm'],display:d=>{
+   const x=.04*d
+   return [line([100,44],[100,174],ink,2)+line([100,44],[100+d*.28,174])+line([100,174],[100+d*.28,174],gold,5)+label(363,52,'像移固定 32 px')+label(363,91,'平移 '+fmt(x)+' mm',gold)+label(260,209,'横向长度表示深度，示意图非等比'),'距离 '+d+' mm，平移 '+fmt(x)+' mm，二者之比为 0.04。相同相机内参，正视平面且只沿 x 移动。']
+ }},
  crRadius:{title:'伸直手臂后，同一力矩能加速多快？',param:['负载半径',.2,.5,.25,.01,' m'],display:r=>{
    const I=2*r*r
    return [line([40,75],[40+800*r,75],sea,10)+dot([40,75],ink,9)+dot([40+800*r,75],gold,18,'#ffce99')+panel(60,125,400,51,'2 kg 负载惯量 '+fmt(I)+' kg·m²'),'半径 '+fmt(r)+' m，1 N·m 产生 '+fmt(1/I)+' rad/s²。仅计算工件。']

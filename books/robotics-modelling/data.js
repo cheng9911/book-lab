@@ -1090,6 +1090,11 @@ const bookData = {
      436,
      452
     ],
+    "10.4.4": [
+     "3D Reconstruction from Planar Homography",
+     438,
+     454
+    ],
     "10.5": [
      "Camera Calibration",
      440,

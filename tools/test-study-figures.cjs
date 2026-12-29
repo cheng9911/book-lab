@@ -377,6 +377,10 @@ for(const [id,fig] of Object.entries(figures)){
  }
 }
 const checks = [
+  ['siDelay',75,'落后 6 mm'],['siBase',90,'(400, 500)'],['siReach',60,'不可达'],['siReach',400,'75.522°'],['siReach',500,'两支合并'],
+  ['siWheel',6,'角速度 0.5 rad/s'],['siWheel',2,'直行'],['siWheel',-2,'原地转向'],['siBatch',90,'用时相同'],['siAge',150,'2.5 mm'],
+  ['siCompare',1,'估计差 -6 mm'],['siLoad',90,'0.64 N·m'],['siTime',.6,'加速度 2000 mm/s²'],['siTime',.4,'4500 mm/s²'],
+  ['siPush',3,'658 ms'],['siPlane',500,'平移 20 mm'],['siPlane',1000,'平移 40 mm'],
   ['crRadius',.25,'8 rad/s²'],['crSpring',.1,'-0.1 m/s²'],['crPair',1,'肘加速度 0 rad/s²'],['crLag',10,'0.4 N·m'],['crIdentify',.2,'无法分辨'],
   ['crSurface',-.2,'14 N'],['crSurface',.6,'存在间隙'],['crFit',.04,'0.0566 mm'],['crSlope',30,'17.321, 10'],['crForceLoop',1000,'阻尼比 0.632'],['crSelect',2,'(3, 6, -2)'],
   ['crCycle',3,'27 s'],['crApproach',90,'42.426 mm'],['crEntry',80,'120 mm/s'],['crCost',125,'持平'],['crWrist',80,'第六轴 20°'],['crWait',10,'平均需 10 次'],['crLayout',3,'最快为乙'],
