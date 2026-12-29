@@ -9,6 +9,10 @@ description: 用《机器人操作的数学导论》的方法处理抓取平衡�
 
 ## 按任务选读
 
+- 规划机械臂构型时，先将目标[退回腕心](references/readings/3.2.4.md)，写出[零位与空间轴](references/readings/3.2.2.md)，用[两杆分支](references/readings/3.3.1.md)或[轴线子问题](references/readings/3.3.2.md)求解。逐支回代并报告位置、姿态、限位与连续性，不能以某个初值不收敛断言无解。
+- 评审可动方向时，写明[雅可比的任务、单位和参考点](references/readings/3.4.1.md)。以[几何力臂与位置差分](references/readings/3.6.md)独立对账。对[并联支链](references/readings/3.5.2.md)分开报告自由状态可动方向、锁驱动残余运动和每条支链的秩。
+
+
 - 先定位装配失败发生在几何、驱动还是接触。对[销孔配合](references/readings/1.md)比较径向间隙与偏心，对[两指夹持](references/readings/1.2.md)分别算两侧剩余摩擦容量。对[移动底盘](references/readings/1.3.3.md)区分瞬时约束和有限位移。
 - 审核程序时写出变换的起止坐标系、参考点、单位和分量顺序。本书速度与力均将线量放在前面。用[空间与本体速度](references/readings/2.4.2.md)还原同一材料点的速度，按[力矩换点](references/readings/2.5.1.md)移动参考点。最后[改变平移与力偶](references/readings/2.6.md)，同时报告功率差、力矩和线速度。只核对总功率可能漏掉成对符号错误。
 

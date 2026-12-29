@@ -1,0 +1,28 @@
+#separator:tab
+#html:true
+#tags column:3
+尖端能到某点，指定方向一定可行吗？	沿指定方向退去工具长度，再检查腕心。腕心可能超出两杆可达圆环。<br><br><a href="https://books.jcsun.cc/books/robotic-manipulation/#3">回到 §3 精读</a>	robotic-manipulation::kinematics::3
+圆柱副与给定导程的螺纹副相差什么？	前者转角和位移可独立，后者受导程约束。<br><br><a href="https://books.jcsun.cc/books/robotic-manipulation/#3.1">回到 §3.1 精读</a>	robotic-manipulation::kinematics::3.1
+为什么第二杆要用肩角加肘角？	肘角相对第一杆，换到基座需再加第一杆的绝对方向。<br><br><a href="https://books.jcsun.cc/books/robotic-manipulation/#3.2">回到 §3.2 精读</a>	robotic-manipulation::kinematics::3.2
+转轴相差整圈什么时候不可直接等同？	若有机械挡块、圈数记录或线缆约束，位姿相同仍可能对应不同状态。<br><br><a href="https://books.jcsun.cc/books/robotic-manipulation/#3.2.1">回到 §3.2.1 精读</a>	robotic-manipulation::kinematics::3.2.1
+指数积右侧的零位矩阵有什么作用？	各指数在零位归一，工具的初始朝向和偏置全由零位矩阵保留。<br><br><a href="https://books.jcsun.cc/books/robotic-manipulation/#3.2.2">回到 §3.2.2 精读</a>	robotic-manipulation::kinematics::3.2.2
+相邻坐标系中的局部轴怎样变成零位空间轴？	逐级乘到该轴前的零位变换，再用它的伴随搬移局部轴。<br><br><a href="https://books.jcsun.cc/books/robotic-manipulation/#3.2.3">回到 §3.2.3 精读</a>	robotic-manipulation::kinematics::3.2.3
+如何判定带工具的平面灵巧位置？	让工具朝向转一圈，所需全部腕心位置都要可达。<br><br><a href="https://books.jcsun.cc/books/robotic-manipulation/#3.2.4">回到 §3.2.4 精读</a>	robotic-manipulation::kinematics::3.2.4
+局部逆解停住能证明什么？	只能说明当前求解过程没有继续前进，须另查几何可达性与当前秩。<br><br><a href="https://books.jcsun.cc/books/robotic-manipulation/#3.3">回到 §3.3 精读</a>	robotic-manipulation::kinematics::3.3
+余弦定理后为什么还要列两种正弦？	腕心距离不区分肘在肩腕连线哪侧，正弦的符号区分两条分支。<br><br><a href="https://books.jcsun.cc/books/robotic-manipulation/#3.3.1">回到 §3.3.1 精读</a>	robotic-manipulation::kinematics::3.3.1
+双轴子问题如何判中间点？	两轴交点作原点，用两个轴向投影约束求直线，再与等半径球相交。<br><br><a href="https://books.jcsun.cc/books/robotic-manipulation/#3.3.2">回到 §3.3.2 精读</a>	robotic-manipulation::kinematics::3.3.2
+球腕的三角为何可暂时消去？	共同交点在三次腕部旋转中不变，先用它求前部关节。<br><br><a href="https://books.jcsun.cc/books/robotic-manipulation/#3.3.3">回到 §3.3.3 精读</a>	robotic-manipulation::kinematics::3.3.3
+半角正切代换要单查什么角？	π 模整圈处没有有限的半角正切值，需要单查或切换参数。<br><br><a href="https://books.jcsun.cc/books/robotic-manipulation/#3.3.4">回到 §3.3.4 精读</a>	robotic-manipulation::kinematics::3.3.4
+位置雅可比每一列有什么几何含义？	只给对应关节单位速率时，任务点的实际速度。<br><br><a href="https://books.jcsun.cc/books/robotic-manipulation/#3.4">回到 §3.4 精读</a>	robotic-manipulation::kinematics::3.4
+第 i 个空间速度列受哪些关节影响？	由零位轴经过上游各关节运动的伴随作用得到，下游因子求导后抵消。<br><br><a href="https://books.jcsun.cc/books/robotic-manipulation/#3.4.1">回到 §3.4.1 精读</a>	robotic-manipulation::kinematics::3.4.1
+为什么外广义力用雅可比转置求？	任意虚速度下外扳手功率等于关节功率，比较系数得到转置。<br><br><a href="https://books.jcsun.cc/books/robotic-manipulation/#3.4.2">回到 §3.4.2 精读</a>	robotic-manipulation::kinematics::3.4.2
+满伸时点任务与完整旋量的秩是否必然相同？	不一定。两根转轴仍能区分角速度与平移组合，点速度却只有一维。<br><br><a href="https://books.jcsun.cc/books/robotic-manipulation/#3.4.3">回到 §3.4.3 精读</a>	robotic-manipulation::kinematics::3.4.3
+为什么相同速度椭圆面积不代表相同灵活性？	面积只看主轴乘积，最弱方向还要看最小奇异值和左奇异向量。<br><br><a href="https://books.jcsun.cc/books/robotic-manipulation/#3.4.4">回到 §3.4.4 精读</a>	robotic-manipulation::kinematics::3.4.4
+串联多加一列与并联多接一支链如何区别？	前者增加速度组合，后者需要形成共同速度，取各支链允许方向的交集。<br><br><a href="https://books.jcsun.cc/books/robotic-manipulation/#3.5">回到 §3.5 精读</a>	robotic-manipulation::kinematics::3.5
+怎样验证一条自运动方向？	代入当前任务雅可比应得到零，走有限步还要重算雅可比并查位置漂移。<br><br><a href="https://books.jcsun.cc/books/robotic-manipulation/#3.5.1">回到 §3.5.1 精读</a>	robotic-manipulation::kinematics::3.5.1
+为什么放开所有关节和锁住所有驱动要分别检查？	前者查几何允许的运动，后者查有没有驱动器看不见的残余平台运动。<br><br><a href="https://books.jcsun.cc/books/robotic-manipulation/#3.5.2">回到 §3.5.2 精读</a>	robotic-manipulation::kinematics::3.5.2
+给定左输入时四杆何时难以求出被动速度？	中杆与输出杆共线时两未知速度列相关，不能唯一反解。<br><br><a href="https://books.jcsun.cc/books/robotic-manipulation/#3.5.3">回到 §3.5.3 精读</a>	robotic-manipulation::kinematics::3.5.3
+所有平台腿都竖直时，哪些瞬时平移测不出？	水平平移。每条腿的长度速率只包含上铰速度的竖直分量。<br><br><a href="https://books.jcsun.cc/books/robotic-manipulation/#3.5.4">回到 §3.5.4 精读</a>	robotic-manipulation::kinematics::3.5.4
+用同一个 J 同时算速度和力矩，功率相等能证明模型正确吗？	不能。转置等式对任意同一矩阵成立，另用力臂或位置差分检查。<br><br><a href="https://books.jcsun.cc/books/robotic-manipulation/#3.6">回到 §3.6 精读</a>	robotic-manipulation::kinematics::3.6
+比较两篇论文报告的逆解数之前查什么？	先对齐轴系、任务、关节范围和角度去重规则，再分清理论上限与有效解。<br><br><a href="https://books.jcsun.cc/books/robotic-manipulation/#3.7">回到 §3.7 精读</a>	robotic-manipulation::kinematics::3.7
+若速度像集包含于大小由 β 决定的椭球，怎样求最紧外包？	取最小可行 β，即归一化雅可比最大奇异值的平方。更大的 β 都满足包含。<br><br><a href="https://books.jcsun.cc/books/robotic-manipulation/#3.8">回到 §3.8 精读</a>	robotic-manipulation::kinematics::3.8

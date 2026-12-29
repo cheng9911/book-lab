@@ -1357,6 +1357,71 @@ const readingFigures=(()=>{
     return [line(o,p)+line(p,q)+dot(o)+dot(p)+line(q,[165+200*x,90-200*y],gold)+dot(q,gold)+label(136,210,'橙线为末端点速度')+head('线速度 / m/s')+row(48,'末端 '+point([x,y]),gold)+row(98,'空间 '+point([0,-.3*b]))+row(148,'本体 '+point([y,-x])),'世界点速度 '+point([x,y])+' m/s。总角速度 '+fmt(a+b)+' rad/s。令两关节等速反向，观察纯平移。']
   }}
  }
+ // Position tasks use metres, world x to the right, world y upward.
+ {
+  const pt=(x,y)=>[143+190*x,115-190*y],pair=(x,y)=>'('+fmt(x)+', '+fmt(y)+')'
+  const row=(y,t,c=sea)=>panel(290,y,214,36,t,c),head=t=>label(397,31,t)
+  const axes=line([8,115],[278,115],pale,1)+line([143,6],[143,224],pale,1)
+  const wrist=(u,v)=>{
+   const x=.4*cos(u),y=.4*sin(u),p=x+.2*cos(u+v),q=y+.2*sin(u+v)
+   return [axes+line(pt(0,0),pt(x,y))+line(pt(x,y),pt(p,q),gold)+dot(pt(0,0))+dot(pt(x,y))+dot(pt(p,q),gold),p,q]
+  }
+  const target=['尖端半径',.1,.7,.55,.01,' m']
+  data.rmTarget={title:'固定尖端 · 转动工具，反求腕心',param:target,second:['工具方向',0,180,180,5,'°'],presets:[['向外',.55,0],['向内',.55,180],['外边界',.7,0]],display:(r,t)=>{
+   const p=[38+285*r,115],x=r-.1*cos(t*rad),y=-.1*sin(t*rad),a=[38+285*x,115-285*y],h=hypot(x,y),ok=h>=.2-1e-9&&h<=.6+1e-9
+   return [line([38,115],[267,115],pale)+line([95,115],[209,115],sea,8)+dot([38,115])+dot(p,pale,28,'none')+line(a,p,gold)+dot(a,ink)+dot(p,gold)+label(143,50,'黑点腕心 · 橙点尖端')+label(143,205,'绿线为可达半径区间')+head('所需腕心半径')+row(48,fmt(h)+' m')+row(98,ok?'此方向可达':'腕心越界',ok?sea:gold)+row(148,'允许 0.2～0.6 m'),'腕心半径 '+fmt(h)+' m。工具长 0.1 m，尖端位于正 x 轴。'+(ok?'可继续求肩肘角。':'先换工具朝向或改变尖端位置。')]
+  }}
+  data.rmFK={title:'把肘的相对角换成第二杆的绝对角',param:['肩角',-180,180,0,5,'°'],second:['肘角',-180,180,90,5,'°'],presets:[['两杆向上',90,0],['完全折叠',90,180],['直角',0,90]],display:(a,b)=>{
+   const [,x,y]=wrist(a*rad,b*rad),p=[144+164*x,115-164*y],e=[144+65.6*cos(a*rad),115-65.6*sin(a*rad)]
+   return [axes+line([144,115],e)+line(e,p,gold)+dot([144,115])+dot(e)+dot(p,gold)+head('腕心位置 / m')+row(48,pair(x,y))+row(98,'第二杆 '+(a+b)+'°',gold)+row(148,'半径 '+fmt(hypot(x,y))+' m'),'腕心 '+pair(x,y)+' m。锁定肘角再转肩，观察半径是否改变。']
+  }}
+  data.rmRing={title:'腕心圆环与全部所需方向 · 俯视图',param:target,presets:[['内侧',.2],['全方向',.4],['外侧',.55]],display:r=>{
+   const all=r>=.3&&r<=.5,p=[130+140*r,115]
+   return [dot([130,115],sea,84,'#deeee9')+dot([130,115],sea,28)+dot([130,115],ink,3)+dot(p,gold,14,'none')+dot(p,gold,3)+head('所需腕心半径 / m')+row(48,fmt(r-.1)+' ～ '+fmt(r+.1))+row(98,all?'任意方向':'部分方向',all?sea:gold)+row(148,'工具长 0.1 m'),'所需范围 '+fmt(r-.1)+' 至 '+fmt(r+.1)+' m。橙圈完整落在绿色圆环内，才支持所有平面朝向。']
+  }}
+  data.rmIK={title:'固定腕心高度 0.2 m · 同一点的两条解支',param:['腕心 x',0,.6,.4,.01,' m'],second:['肘形编号',1,2,1,1,''],presets:[['正肘',.4,1],['负肘',.4,2],['越界',.6,1]],display:(x,k)=>{
+   const c=(x*x-.16)/.16
+   if(c>1+1e-10)return [axes+dot(pt(x,.2),gold)+head('超出两杆总长')+row(75,'半径 '+fmt(hypot(x,.2))+' m',gold),'腕心过远，不能将余弦直接截成 1。']
+   const v=(k===1?1:-1)*Math.acos(Math.min(1,Math.max(-1,c))),u=atan2(.2,x)-atan2(.2*sin(v),.4+.2*cos(v))
+   const [svg,p,q]=wrist(u,v)
+   return [svg+head('肩角与相对肘角')+row(48,'肩 '+fmt(u/rad)+'°')+row(98,'肘 '+fmt(v/rad)+'°',gold)+row(148,'方向 '+fmt((u+v)/rad)+'°'),'代回腕心 '+pair(p,q)+' m。切换肘形观察关节位置和第二杆朝向。']
+  }}
+  data.rmLoad={title:'肩 0°，肘 90° · 改变腕心外力的两个分量',param:['向右力',-10,10,3,1,' N'],second:['向上力',-10,10,4,1,' N'],presets:[['竖直',0,10],['水平',10,0],['组合',3,4]],display:(x,y)=>{
+   const m=.4*y-.2*x,n=-.2*x
+   return [line([25,177],[155,177])+line([155,177],[155,112])+line([155,112],[155+9*x,112-9*y],gold,6)+dot([25,177])+dot([155,177])+dot([155,112],gold)+head('外力矩 / N·m')+row(48,'肩 '+fmt(m))+row(98,'肘 '+fmt(n),gold)+row(148,'功率 '+fmt(m-.5*n)+' W'),'功率 '+fmt(m-.5*n)+' W。关节速率固定为 1 与 −0.5 rad/s。橙线为施加给机器人的力。']
+  }}
+  data.rmNear={title:'肩角为零，腕心目标向右 0.01 m/s',param:['相对肘角',0,90,1,1,'°'],presets:[['弯曲',90],['接近伸直',1],['伸直',0]],display:t=>{
+   const [svg]=wrist(0,t*rad),u=t?.025*cos(t*rad)/sin(t*rad):0,v=t?-.05/sin(t*rad)-u:0
+   return [svg+head('所需角速度 / rad/s')+(t?row(48,'肩 '+fmt(u))+row(98,'肘 '+fmt(v),gold):row(75,'水平速度不可达',gold))+row(148,'行列式 '+fmt(.08*sin(t*rad))),t?'肘速 '+fmt(v)+' rad/s。检查水平和竖直两个速度方程，角度越小所需速率越大。':'完全伸直，瞬时只能竖直运动。']
+  }}
+  data.rmEllipse={title:'单位关节速度圆的像 · 肩角为零',param:['肘角',0,180,90,1,'°'],display:t=>{
+    const c=.2*cos(t*rad),s=.2*sin(t*rad),h=.24+.8*c,d=.4*s
+    const major=sqrt((h+sqrt(Math.max(0,h*h-4*d*d)))/2),minor=d/major
+    const curve=Array.from({length:181},(_,k)=>{
+      const a=cos(k*2*rad),b=sin(k*2*rad)
+      return [143-152*s*(a+b),115-152*(.4*a+c*(a+b))]
+    })
+    return [axes+path(curve)+head('速度半轴 / m/s')+row(48,'最长 '+fmt(major))+row(98,'最短 '+fmt(minor),gold)+row(148,'逆条件数 '+fmt(minor/major)),'最短半轴 '+fmt(minor)+' m/s。横轴为水平速度，纵轴为竖直速度。退化的线段表示只剩一个独立方向。']
+  }}
+  data.rmNull={title:'三轴平面臂 · 尖端能否瞬时静止',param:['肩速',-.3,.3,.1,.01,' rad/s'],second:['腕速',-1.2,1.2,-.4,.1,' rad/s'],presets:[['只抵消前两角',.1,0],['位置不变',.1,-.4],['反向',-.2,.8]],display:(a,b)=>{
+    const v=.4*a+.1*b
+    return [line([23,158],[155,158])+line([155,158],[155,92])+line([155,92],[188,92])+line([188,92],[188,92-340*v],gold,6)+dot([23,158])+dot([155,158])+dot([155,92])+dot([188,92],gold)+head('肘速自动取肩速反号')+row(48,'水平 0 m/s')+row(98,'竖直 '+fmt(v)+' m/s',gold)+row(148,'角速 '+fmt(b)+' rad/s'),'竖直速度 '+fmt(v)+' m/s。调整腕速使橙线消失，观察工具角速度。']
+  }}
+  data.rmLink={title:'四杆闭合 · 两圆交点与装配分支',param:['左输入角',0,95,0,.01,'°'],second:['分支',1,2,1,1,''],presets:[['上支',0,1],['下支',0,2],['近外切',80.4,1],['不能闭合',90,1]],display:(a,k)=>{
+    const x=.2*cos(a*rad),y=.2*sin(a*rad),d=hypot(.6-x,y),h2=.09-d*d/4
+    const f=(x,y)=>[42+285*x,132-285*y],A=f(x,y),D=f(.6,0),O=f(0,0)
+    let svg=line(O,D,pale)+line(O,A)+line(A,D,muted,2,'5 4')+dot(A)+dot(D)+dot(O)
+    if(h2>=0){
+     const z=(k===1?1:-1)*sqrt(h2)/d,B=f((.6+x)/2+z*y,y/2+z*(.6-x))
+     svg+=line(A,B,gold)+line(B,D)+dot(B,gold)
+    }
+    return [svg+head('两根待闭合杆各 0.3 m')+row(48,'间距 '+fmt(d)+' m')+row(98,h2<0?'无装配解':'分支 '+k,gold)+row(148,'余量 '+fmt(.6-d)+' m'),'中心距 '+fmt(d)+' m。'+(h2<0?'两端相距超过两杆总长。':'虚线为圆心连线，交点离线 '+fmt(sqrt(h2))+' m。')]
+  }}
+  data.rmLeg={title:'平台侧视 · 比较左右两根竖直腿的伸缩率',param:['平台升速',-.04,.04,.01,.005,' m/s'],second:['绕正 y 角速',-.2,.2,.1,.01,' rad/s'],presets:[['右腿静止',.02,.1],['纯转动',0,.1],['纯平移',.02,0]],display:(v,w)=>{
+   const l=v+.2*w,r=v-.2*w
+   return [line([33,188],[252,188],pale)+line([65,188],[65,95])+line([220,188],[220,95])+line([65,95],[220,95],ink)+line([65,95],[65,95-910*l],gold,6)+line([220,95],[220,95-910*r],gold,6)+dot([65,95])+dot([220,95])+label(140,217,'左 −0.2 m          右 +0.2 m')+head('伸缩率 / m/s')+row(48,'左 '+fmt(l))+row(98,'右 '+fmt(r),gold)+row(148,'均值 '+fmt(v)),'右腿 '+fmt(r)+' m/s。对称两腿的平均速率为平台升速，差值反映绕 y 的转动。']
+  }}
+ }
  function draw(node,name,old){
   const item=data[name],params=[item.param,item.second].filter(Boolean)
   const values=Array.isArray(old)?old:[old]

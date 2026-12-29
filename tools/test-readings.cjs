@@ -369,7 +369,7 @@ const url=slug=>new URL('books/'+slug+'/'+(file?'index.html':''),base).href
    assert.equal(await p.locator('.chapter-list').count(),17)
    await p.goto(url('robotic-manipulation'))
    const rm=url('robotic-manipulation')
-   for(const [k,deckId,total,expected] of [['1','extra',8,8],['2','2',22,16]]){
+   for(const [k,deckId,total,expected] of [['1','extra',8,8],['2','2',22,16],['3','3',25,25]]){
      const track=await p.evaluate(k=>tracks.find(t=>t.ids[0]===k),k)
      await p.goto(rm+'#'+k)
      for(const i of track.ids){
@@ -391,6 +391,12 @@ const url=slug=>new URL('books/'+slug+'/'+(file?'index.html':''),base).href
        return group.rows.length
      },k),total)
    }
+   await p.goto(rm+'#3.8')
+   await p.waitForFunction(()=>activeUnit==='3.8')
+   assert.equal(await p.locator('.lesson section:not(.check) details').count(),22)
+   await p.goto(rm+'#3.6/code')
+   await p.waitForSelector('#code[open]')
+   await fit()
    await p.goto(rm+'#2.8')
    await p.waitForFunction(()=>activeUnit==='2.8')
    assert.equal(await p.locator('.lesson section:not(.check) details').count(),18)

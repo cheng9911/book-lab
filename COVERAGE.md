@@ -9,7 +9,7 @@
 | 书名 | 教材课 | 章内短讲 | 精读 | 补讲 | 摘要卡 | 章导读 | 仅定位 | 图谱 | 目录 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | [自动机械与机器人轨迹规划](https://books.jcsun.cc/books/trajectory-planning/) | 69 | 79 | 0 | 0 | 0 | 0 | 0 | 69 | 148 |
-| [机器人操作的数学导论](https://books.jcsun.cc/books/robotic-manipulation/) | 0 | 0 | 30 | 0 | 22 | 8 | 124 | 52 | 184 |
+| [机器人操作的数学导论](https://books.jcsun.cc/books/robotic-manipulation/) | 0 | 0 | 55 | 0 | 18 | 7 | 104 | 73 | 184 |
 | [现代机器人学](https://books.jcsun.cc/books/modern-robotics/) | 0 | 0 | 278 | 0 | 0 | 0 | 0 | 278 | 278 |
 | [机器人学导论](https://books.jcsun.cc/books/craig-robotics/) | 0 | 0 | 1 | 18 | 24 | 13 | 71 | 25 | 127 |
 | [机器人学：建模、规划与控制](https://books.jcsun.cc/books/robotics-modelling/) | 0 | 0 | 1 | 0 | 28 | 17 | 209 | 29 | 255 |
@@ -17,7 +17,7 @@
 | [系统与控制理论中的线性矩阵不等式](https://books.jcsun.cc/books/lmi-control/) | 0 | 0 | 1 | 0 | 17 | 10 | 28 | 18 | 56 |
 | [应用非线性控制](https://books.jcsun.cc/books/applied-nonlinear-control/) | 0 | 0 | 1 | 0 | 18 | 9 | 0 | 19 | 28 |
 | [时滞系统导论](https://books.jcsun.cc/books/time-delay-systems/) | 0 | 0 | 1 | 0 | 17 | 7 | 156 | 18 | 181 |
-| 合计 | 69 | 79 | 314 | 18 | 148 | 81 | 678 | 531 | 1387 |
+| 合计 | 69 | 79 | 339 | 18 | 144 | 80 | 658 | 552 | 1387 |
 
 ## 自动机械与机器人轨迹规划
 
@@ -206,31 +206,31 @@
 | [2.6](https://books.jcsun.cc/books/robotic-manipulation/#2.6) | Summary | 精读 | 70 | 88 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-2.6) |
 | [2.7](https://books.jcsun.cc/books/robotic-manipulation/#2.7) | Bibliography | 精读 | 72 | 90 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-2.7) |
 | [2.8](https://books.jcsun.cc/books/robotic-manipulation/#2.8) | Exercises | 精读 | 73 | 91 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-2.8) |
-| [3](https://books.jcsun.cc/books/robotic-manipulation/#3) | Manipulator Kinematics | 章导读 | 81 | 99 | — |
-| [3.1](https://books.jcsun.cc/books/robotic-manipulation/#3.1) | Introduction | 仅定位 | 81 | 99 | — |
-| [3.2](https://books.jcsun.cc/books/robotic-manipulation/#3.2) | Forward Kinematics | 仅定位 | 83 | 101 | — |
-| [3.2.1](https://books.jcsun.cc/books/robotic-manipulation/#3.2.1) | Problem statement | 仅定位 | 83 | 101 | — |
-| [3.2.2](https://books.jcsun.cc/books/robotic-manipulation/#3.2.2) | The product of exponentials formula | 摘要卡 | 85 | 103 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-3.2.2) |
-| [3.2.3](https://books.jcsun.cc/books/robotic-manipulation/#3.2.3) | Parameterization of manipulators via twists | 仅定位 | 91 | 109 | — |
-| [3.2.4](https://books.jcsun.cc/books/robotic-manipulation/#3.2.4) | Manipulator workspace | 仅定位 | 95 | 113 | — |
-| [3.3](https://books.jcsun.cc/books/robotic-manipulation/#3.3) | Inverse Kinematics | 仅定位 | 97 | 115 | — |
-| [3.3.1](https://books.jcsun.cc/books/robotic-manipulation/#3.3.1) | A planar example | 仅定位 | 97 | 115 | — |
-| [3.3.2](https://books.jcsun.cc/books/robotic-manipulation/#3.3.2) | Paden-Kahan subproblems | 摘要卡 | 99 | 117 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-3.3.2) |
-| [3.3.3](https://books.jcsun.cc/books/robotic-manipulation/#3.3.3) | Solving inverse kinematics using subproblems | 仅定位 | 104 | 122 | — |
-| [3.3.4](https://books.jcsun.cc/books/robotic-manipulation/#3.3.4) | General solutions to inverse kinematics problems | 仅定位 | 108 | 126 | — |
-| [3.4](https://books.jcsun.cc/books/robotic-manipulation/#3.4) | The Manipulator Jacobian | 仅定位 | 115 | 133 | — |
-| [3.4.1](https://books.jcsun.cc/books/robotic-manipulation/#3.4.1) | End-effector velocity | 仅定位 | 115 | 133 | — |
-| [3.4.2](https://books.jcsun.cc/books/robotic-manipulation/#3.4.2) | End-effector forces | 摘要卡 | 121 | 139 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-3.4.2) |
-| [3.4.3](https://books.jcsun.cc/books/robotic-manipulation/#3.4.3) | Singularities | 仅定位 | 123 | 141 | — |
-| [3.4.4](https://books.jcsun.cc/books/robotic-manipulation/#3.4.4) | Manipulability | 仅定位 | 127 | 145 | — |
-| [3.5](https://books.jcsun.cc/books/robotic-manipulation/#3.5) | Redundant and Parallel Manipulators | 仅定位 | 129 | 147 | — |
-| [3.5.1](https://books.jcsun.cc/books/robotic-manipulation/#3.5.1) | Redundant manipulators | 摘要卡 | 129 | 147 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-3.5.1) |
-| [3.5.2](https://books.jcsun.cc/books/robotic-manipulation/#3.5.2) | Parallel manipulators | 仅定位 | 132 | 150 | — |
-| [3.5.3](https://books.jcsun.cc/books/robotic-manipulation/#3.5.3) | Four-bar linkage | 仅定位 | 135 | 153 | — |
-| [3.5.4](https://books.jcsun.cc/books/robotic-manipulation/#3.5.4) | Stewart platform | 仅定位 | 138 | 156 | — |
-| [3.6](https://books.jcsun.cc/books/robotic-manipulation/#3.6) | Summary | 仅定位 | 143 | 161 | — |
-| [3.7](https://books.jcsun.cc/books/robotic-manipulation/#3.7) | Bibliography | 仅定位 | 144 | 162 | — |
-| [3.8](https://books.jcsun.cc/books/robotic-manipulation/#3.8) | Exercises | 仅定位 | 146 | 164 | — |
+| [3](https://books.jcsun.cc/books/robotic-manipulation/#3) | Manipulator Kinematics | 精读 | 81 | 99 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-3) |
+| [3.1](https://books.jcsun.cc/books/robotic-manipulation/#3.1) | Introduction | 精读 | 81 | 99 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-3.1) |
+| [3.2](https://books.jcsun.cc/books/robotic-manipulation/#3.2) | Forward Kinematics | 精读 | 83 | 101 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-3.2) |
+| [3.2.1](https://books.jcsun.cc/books/robotic-manipulation/#3.2.1) | Problem statement | 精读 | 83 | 101 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-3.2.1) |
+| [3.2.2](https://books.jcsun.cc/books/robotic-manipulation/#3.2.2) | The product of exponentials formula | 精读 | 85 | 103 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-3.2.2) |
+| [3.2.3](https://books.jcsun.cc/books/robotic-manipulation/#3.2.3) | Parameterization of manipulators via twists | 精读 | 91 | 109 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-3.2.3) |
+| [3.2.4](https://books.jcsun.cc/books/robotic-manipulation/#3.2.4) | Manipulator workspace | 精读 | 95 | 113 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-3.2.4) |
+| [3.3](https://books.jcsun.cc/books/robotic-manipulation/#3.3) | Inverse Kinematics | 精读 | 97 | 115 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-3.3) |
+| [3.3.1](https://books.jcsun.cc/books/robotic-manipulation/#3.3.1) | A planar example | 精读 | 97 | 115 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-3.3.1) |
+| [3.3.2](https://books.jcsun.cc/books/robotic-manipulation/#3.3.2) | Paden-Kahan subproblems | 精读 | 99 | 117 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-3.3.2) |
+| [3.3.3](https://books.jcsun.cc/books/robotic-manipulation/#3.3.3) | Solving inverse kinematics using subproblems | 精读 | 104 | 122 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-3.3.3) |
+| [3.3.4](https://books.jcsun.cc/books/robotic-manipulation/#3.3.4) | General solutions to inverse kinematics problems | 精读 | 108 | 126 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-3.3.4) |
+| [3.4](https://books.jcsun.cc/books/robotic-manipulation/#3.4) | The Manipulator Jacobian | 精读 | 115 | 133 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-3.4) |
+| [3.4.1](https://books.jcsun.cc/books/robotic-manipulation/#3.4.1) | End-effector velocity | 精读 | 115 | 133 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-3.4.1) |
+| [3.4.2](https://books.jcsun.cc/books/robotic-manipulation/#3.4.2) | End-effector forces | 精读 | 121 | 139 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-3.4.2) |
+| [3.4.3](https://books.jcsun.cc/books/robotic-manipulation/#3.4.3) | Singularities | 精读 | 123 | 141 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-3.4.3) |
+| [3.4.4](https://books.jcsun.cc/books/robotic-manipulation/#3.4.4) | Manipulability | 精读 | 127 | 145 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-3.4.4) |
+| [3.5](https://books.jcsun.cc/books/robotic-manipulation/#3.5) | Redundant and Parallel Manipulators | 精读 | 129 | 147 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-3.5) |
+| [3.5.1](https://books.jcsun.cc/books/robotic-manipulation/#3.5.1) | Redundant manipulators | 精读 | 129 | 147 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-3.5.1) |
+| [3.5.2](https://books.jcsun.cc/books/robotic-manipulation/#3.5.2) | Parallel manipulators | 精读 | 132 | 150 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-3.5.2) |
+| [3.5.3](https://books.jcsun.cc/books/robotic-manipulation/#3.5.3) | Four-bar linkage | 精读 | 135 | 153 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-3.5.3) |
+| [3.5.4](https://books.jcsun.cc/books/robotic-manipulation/#3.5.4) | Stewart platform | 精读 | 138 | 156 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-3.5.4) |
+| [3.6](https://books.jcsun.cc/books/robotic-manipulation/#3.6) | Summary | 精读 | 143 | 161 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-3.6) |
+| [3.7](https://books.jcsun.cc/books/robotic-manipulation/#3.7) | Bibliography | 精读 | 144 | 162 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-3.7) |
+| [3.8](https://books.jcsun.cc/books/robotic-manipulation/#3.8) | Exercises | 精读 | 146 | 164 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-3.8) |
 | [4](https://books.jcsun.cc/books/robotic-manipulation/#4) | Robot Dynamics and Control | 章导读 | 155 | 173 | — |
 | [4.1](https://books.jcsun.cc/books/robotic-manipulation/#4.1) | Introduction | 仅定位 | 155 | 173 | — |
 | [4.2](https://books.jcsun.cc/books/robotic-manipulation/#4.2) | Lagrange’s Equations | 摘要卡 | 156 | 174 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-4.2) |
