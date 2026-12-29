@@ -16,6 +16,7 @@ const tracks=[track,...(readingBook.moreTracks||[])].filter(Boolean)
 const decks=[deck,...(readingBook.moreDecks||[])].filter(Boolean)
 const deckAnchor=d=>d===deck?'quiz-extra':'quiz-'+d.chapter
 const full=covered.at(-1)
+const standalone=full?sequence.filter(i=>!covered.includes(units[i].k)):[]
 const chapterLabel=k=>/^\d+$/.test(k)?'第 '+k+' 章':'附录 '+k
 const allIndexed=covered.length===chapters.length && sequence.length===chapters.reduce((n,a)=>n+Object.keys(a.toc).length,0)
 const scope=allIndexed?'全目录 '+sequence.length+' 篇':covered.map(chapterLabel).join('、')
@@ -102,7 +103,7 @@ const lessonMenu=(k,current,mode)=>{
  const lessons=covered.length?covered.map(key=>{
    const ids=sequence.filter(id=>units[id].k===key)
    return '<details class="chapter-menu" '+(key===k?'open':'')+'><summary>'+chapterLabel(key)+'　'+esc(ch[key].t)+' <small>'+ids.filter(i=>checked(i)).length+'/'+ids.length+'</small></summary>'+ids.map(menuItem).join('')+'</details>'
- }).join(''):sequence.map(menuItem).join('')
+ }).join('')+standalone.map(menuItem).join(''):sequence.map(menuItem).join('')
  col.innerHTML=`<small>BOOK LAB　 /　${edition}</small><h3>${esc(m.title)}</h3>
  <a href="#route" class="route-link">${full?scope+'精读':'本书精读'}<span>${nDone()} / ${sequence.length} →</span></a>
  <progress value="${nDone()}" max="${sequence.length}"></progress>
@@ -146,14 +147,14 @@ function lesson(id){
  <div class="mobile-list"><details><summary>本页目录</summary>${outlineLinks(id)}</details></div>
  ${u.shortcuts?'<div class="nearby">'+u.shortcuts.map(([id,t])=>link(id,t)).join('')+'</div>':''}
  ${section(u.parts[0])}
- ${u.fig?'<figure id="demo"></figure>'+figures:''}
+ ${u.fig?'<figure id="demo"></figure>':''}${figures}
  ${u.parts.slice(1).filter(p=>p.kind!=='source').map(section).join('')}
  ${u.code?codeBlock(u):''}
  ${quickReview(id)}
  <div class="related"><h2>关联阅读</h2>${related.map(([key,reason])=>`<a href="#${key}">§${key}　${esc(reason)} →</a>`).join('')}</div>
  ${section(u.parts.at(-1))}
  <div class="done"><button class="primary" id="done">${checked(id)?'✓ 已学完 · 撤销':'标记已学完'}</button>
- <a href="#${testLink(u.k)}">${full?'章末测试':'随堂测试'} →</a></div>
+ <a href="#${testLink(u.k)}">${covered.includes(u.k)?'章末测试':full?'综合测试':'随堂测试'} →</a></div>
  ${pathLink(id)}
  <div class="nextpair">${prev}${next}</div></div>`
 }
@@ -170,7 +171,7 @@ function outlineLinks(id){
 function outline(id){
  const u=units[id]
  $('#outline').innerHTML=(u?'<h3>本节阅读</h3>'+outlineLinks(id):'')+
- '<h3>学习工具</h3>'+link('route','精读路线')+link(testLink(u?.k),u&&full?'章末测试':'随堂测试')+
+ '<h3>学习工具</h3>'+link('route','精读路线')+link(testLink(u?.k),u&&covered.includes(u.k)?'章末测试':full?'综合测试':'随堂测试')+
  (reviewed?`<a href="../../checks/#${m.slug}">交互复算 · ${reviewed.items.length} 个专题 ↗</a>`:'')+
  decks.filter(d=>d.chapter===u?.k).map(d=>link(deckAnchor(d),'本章闪卡自测')).join('')+
  '<a href="#downloads">笔记与 Skill ↓</a><button data-pdf>关联本机 PDF</button>'
@@ -198,7 +199,7 @@ function routeList(){
    return '<div class="chapter-list"><h2>'+link(k,chapterLabel(k)+' · '+ch[k].t+' →')+'</h2>'+
      '<p>读完 '+ids.filter(id=>checked(id)).length+' / '+ids.length+'　'+link(testLink(k),'章末测试'+(last?' · 上次 '+last:''))+'</p>'+
      ids.map(stepRow).join('')+'</div>'
- }).join(''):sequence.map(stepRow).join('')
+ }).join('')+(standalone.length?'<h2>专题精读</h2>'+standalone.map(stepRow).join(''):''):sequence.map(stepRow).join('')
  return `<div class="crumb">学习路线　/　${esc(m.title)}</div><h1>${full?esc(routeTitle):units[start].title}</h1>
  <p>${full?esc(routeIntro):'本书先展开一个核心专题。其余章节仍保留原书导读、知识图谱与练习。'}</p>
  <p>已学 ${nDone()} / ${sequence.length}　·　${state.score==null?'还未提交综合测试':'上次综合测试 '+state.score+(state.total?' / '+state.total:'（旧版题组）')}</p>
@@ -287,7 +288,7 @@ function search(q){
 function downloads(){
  return `<h1>下载与原书定位</h1><p>${esc(m.original)}<br>${esc(m.authors)}　·　${esc(m.pub)}</p>
  <button data-pdf>关联本机 PDF</button><p>本版共 ${m.pages} 页。选择自己的文件后，正文的 PDF 页码可以直接打开。文件留在当前页面。</p>
- <h2>带走本书笔记</h2><p>本书提供${edition}，包含${full?scope+'精读路线':'专题精读《'+units[start].title+'》'}。Anki 与 TSV 二选一。</p>
+ <h2>带走本书笔记</h2><p>本书提供${edition}，包含${full?scope+'精读路线'+(standalone.length?'，另有 '+standalone.map(i=>'§'+i).join('、')+' 专题':''):'专题精读《'+units[start].title+'》'}。Anki 与 TSV 二选一。</p>
  <div class="bar">${[['notes.zip','Obsidian 笔记'],['skill.zip','AI Skill'],['cards.apkg','Anki 牌组'],['cards.tsv','TSV 闪卡'],...(sequence.some(k=>units[k].code)?[['codes.zip','三语言算例']]:[])].map(([f,t])=>`<a class="pill" download href="${f}">${t} ↓</a>`).join('')}</div>
  ${decks.map(deck=>'<h2>'+esc(deck.name)+' · '+deck.count+' 张增补卡</h2><a href="#'+deckAnchor(deck)+'">在网页上逐张练习 →</a><p>与原牌组分开。每个编号对应一张卡，可从卡背回到正文。</p><div class="bar"><a download class="pill" href="'+deck.prefix+'.apkg">Anki 增补包 ↓</a><a download class="pill" href="'+deck.prefix+'.tsv">TSV 增补卡 ↓</a></div>').join('')}
  <p>Skill 解压后按需调用 <code>$${m.skill}</code>。</p><p><a href="../../sources/">返回来源目录 →</a></p>`

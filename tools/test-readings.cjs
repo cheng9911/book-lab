@@ -437,7 +437,38 @@ const url=slug=>new URL('books/'+slug+'/'+(file?'index.html':''),base).href
    await p.waitForSelector('.route-row')
    assert.equal(await p.locator('.chapter-list').count(),11)
    assert(await p.evaluate(()=>allIndexed&&sequence.length===184&&sequence.every(i=>kind(i)==='精读')))
-   await p.goto(url('craig-robotics'))
+   await p.goto(url('craig-robotics')+'#route')
+   await p.waitForSelector('.route-row')
+   assert.deepEqual(await p.evaluate(()=>[sequence.length,standalone,covered]),[39,['9.3'],['1','2','3','4']])
+   assert.equal(await p.locator('#view .route-row[href="#9.3"]').count(),1)
+   assert.equal(await p.locator('#catalog .steps [href="#9.3"]').count(),1)
+   for(const [i,size] of [[1,4],[2,11],[3,11],[4,12]]){
+     await p.goto(url('craig-robotics')+'#test-'+i)
+     await p.waitForSelector('#assessment')
+     assert.equal(await p.locator('fieldset').count(),size)
+     await p.goto(url('craig-robotics')+'#quiz-'+(i===1?'extra':i))
+     await p.waitForSelector('#flip')
+     assert.equal(await p.evaluate(i=>{
+       const rows=decks[i-1].rows
+       for(const x of rows){
+         $('#flip').click()
+         if(!$('#back').textContent.includes(x.a)||!$('#back a[href="#'+x.i+'"]'))throw Error('card '+x.i)
+         $('#ok').click()
+       }
+       return rows.length
+     },i),size)
+     await fit()
+   }
+   for(const id of ['1.2','2.3','3.5','4.4']){
+     await p.goto(url('craig-robotics')+'#'+id+'/code')
+     await p.waitForSelector('#code[open]')
+     assert.equal(await p.locator('[data-copy]').count(),3)
+     await fit()
+   }
+   await p.goto(url('craig-robotics')+'#9.3/demo')
+   await p.waitForSelector('#demo input')
+   assert.equal(await p.evaluate(()=>activeUnit),'9.3')
+   await fit()
    const summary=await p.evaluate(()=>Object.keys(c).find(i=>kind(i)==='摘要卡'))
    assert(summary)
    await p.goto(url('craig-robotics')+'#'+summary)

@@ -377,6 +377,15 @@ for(const [id,fig] of Object.entries(figures)){
  }
 }
 const checks = [
+  ['crReach',-90,'腕距 580 mm'],['crAnnulus',100,'1 支位置解'],['crAnnulus',80,'0 支位置解'],
+  ['crBranch',1,'超出腕限'],['crSphere',90,'腕心 (320, 100, 300)'],['crResidual',-90,'位置差 70.711 mm'],
+  ['crTeach',2,'回放偏差 0 mm'],['crWrap',180,'角差 -358°'],['crWrap',181,'角差 2°'],
+  ['crBias',-5,'±2 mm 内有 3 件'],['crYield',65,'382.2 件'],['crForce',.5,'峰力 4.8 N'],
+  ['crMap',90,'(280, 140)'],['crOrder',90,'相距 42.426 mm'],['crTool',60,'(280, 80)'],
+  ['crPitch',90,'首尾角不能分开'],['crOps',3,'持平'],['crArm',180,'(100, 0)'],
+  ['crTwist',90,'(300, -40, 0)'],['crAbs',30,'(459.808, 150)'],['crCylinder',80,'无法闭合'],
+  ['crCylinder',500,'内角 90°'],['crWhere',90,'离孔 0 mm'],['crWhere',0,'(-10, -30)'],
+  ['crError',.1,'上界 0.611 mm'],
   ['rmHalfAngle',360,'q₀ = -1'],['rmHalfAngle',720,'q₀ = 1'],
   ['chordSpeed',.01,'差分模 0.6'],
   ['decayBand',.1,'36.788'],['decayBand',.391,'仍在带外'],['decayBand',.392,'持续在带内'],

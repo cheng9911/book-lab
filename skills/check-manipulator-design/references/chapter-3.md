@@ -1,5 +1,21 @@
 # 第3节 机械臂运动学
 
+<!-- study:start -->
+## 按问题精读
+
+- [§3 编码器到笔尖的三段链](readings/3.md)
+- [§3.1 正运动学到底求什么](readings/3.1.md)
+- [§3.2 连杆长度量哪一段](readings/3.2.md)
+- [§3.3 四个参数谁在变化](readings/3.3.md)
+- [§3.4 画出 Craig 改进 DH 标架](readings/3.4.md)
+- [§3.5 从四步变换得到矩阵](readings/3.5.md)
+- [§3.6 电机角、关节角与工具位姿](readings/3.6.md)
+- [§3.7 PUMA 与连杆驱动的差别](readings/3.7.md)
+- [§3.8 给五个标架分工](readings/3.8.md)
+- [§3.9 在工位中找到工具尖](readings/3.9.md)
+- [§3.10 快速计算与误差预算](readings/3.10.md)
+<!-- study:end -->
+
 ## §3.4 改进 DH
 
 Craig 表中的 a 和 α 属于哪一段？

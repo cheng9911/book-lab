@@ -5,6 +5,84 @@
 
 只读与当前问题相关的条目。先核对适用条件，再检查边界与反例。
 
+### 机器人能否按时做好一个工件？
+
+1. [分清散布和偏移](readings/1.md)
+2. [把停机计入产出](readings/1.1.md)
+3. [反求运动时间](readings/1.2.md)
+4. [对齐传感器坐标](readings/1.3.md)
+
+### 相机看到了孔，如何让笔尖对准它？
+
+1. [画出测量轴](readings/2.md)
+2. [检查右手系](readings/2.2.md)
+3. [改写孔坐标](readings/2.3.md)
+4. [反算测量值](readings/2.6.md)
+5. [解出工具偏移](readings/2.7.md)
+6. [检查姿态跳变](readings/2.8.md)
+7. [复核两孔间距](readings/2.9.md)
+
+### 从电机读数算出工位中的笔尖
+
+1. [辨认模型终点](readings/3.md)
+2. [量两轴距离](readings/3.2.md)
+3. [画改进DH标架](readings/3.4.md)
+4. [复核偏移符号](readings/3.5.md)
+5. [拆解耦合传动](readings/3.6.md)
+6. [列出标定项](readings/3.8.md)
+7. [换回工位坐标](readings/3.9.md)
+8. [估算量化误差](readings/3.10.md)
+
+### 同一个孔位，哪一支关节解可以用？
+
+1. [扣除工具](readings/4.md)
+2. [检查内孔](readings/4.2.md)
+3. [恢复两肘形](readings/4.4.md)
+4. [分离腕姿](readings/4.6.md)
+5. [识别耦合限位](readings/4.7.md)
+6. [回算误差](readings/4.9.md)
+7. [选择展开角](readings/4.11.md)
+
+### 按节查阅
+
+- [§1 从贴标看机器人系统](readings/1.md)
+- [§1.1 机械臂值得上产线吗](readings/1.1.md)
+- [§1.2 从点位到执行力矩](readings/1.2.md)
+- [§1.3 下标是坐标的单位标签](readings/1.3.md)
+- [§2 从相机读数到机器人目标](readings/2.md)
+- [§2.1 把抓取要求写完整](readings/2.1.md)
+- [§2.2 用三根轴构造姿态](readings/2.2.md)
+- [§2.3 同一点换两种坐标](readings/2.3.md)
+- [§2.4 真正移动一个点](readings/2.4.md)
+- [§2.5 同一矩阵的三种读法](readings/2.5.md)
+- [§2.6 变换连乘与求逆](readings/2.6.md)
+- [§2.7 用闭环求工具偏置](readings/2.7.md)
+- [§2.8 欧拉角、轴角与四元数](readings/2.8.md)
+- [§2.9 点和自由向量](readings/2.9.md)
+- [§2.10 先合矩阵还是先转点](readings/2.10.md)
+- [§3 编码器到笔尖的三段链](readings/3.md)
+- [§3.1 正运动学到底求什么](readings/3.1.md)
+- [§3.2 连杆长度量哪一段](readings/3.2.md)
+- [§3.3 四个参数谁在变化](readings/3.3.md)
+- [§3.4 画出 Craig 改进 DH 标架](readings/3.4.md)
+- [§3.5 从四步变换得到矩阵](readings/3.5.md)
+- [§3.6 电机角、关节角与工具位姿](readings/3.6.md)
+- [§3.7 PUMA 与连杆驱动的差别](readings/3.7.md)
+- [§3.8 给五个标架分工](readings/3.8.md)
+- [§3.9 在工位中找到工具尖](readings/3.9.md)
+- [§3.10 快速计算与误差预算](readings/3.10.md)
+- [§4 从孔位反求关节角](readings/4.md)
+- [§4.1 位姿方程为什么难倒推](readings/4.1.md)
+- [§4.2 工作空间的内孔和外沿](readings/4.2.md)
+- [§4.3 机构允许的任务子空间](readings/4.3.md)
+- [§4.4 同一道题用两种方法求解](readings/4.4.md)
+- [§4.5 半角代换漏掉的解](readings/4.5.md)
+- [§4.6 球腕如何分开位置与姿态](readings/4.6.md)
+- [§4.7 工业臂的分支与限位](readings/4.7.md)
+- [§4.8 把工件目标交给腕部](readings/4.8.md)
+- [§4.9 SOLVE 与 WHERE 互查](readings/4.9.md)
+- [§4.10 重复性与绝对准确度](readings/4.10.md)
+- [§4.11 从候选解到连续指令](readings/4.11.md)
 - [§9.3 二阶响应与初值复核](readings/9.3.md)
 
 ## 版本与导读

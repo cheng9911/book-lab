@@ -11,13 +11,13 @@
 | [自动机械与机器人轨迹规划](https://books.jcsun.cc/books/trajectory-planning/) | 69 | 79 | 0 | 0 | 0 | 0 | 0 | 69 | 148 |
 | [机器人操作的数学导论](https://books.jcsun.cc/books/robotic-manipulation/) | 0 | 0 | 184 | 0 | 0 | 0 | 0 | 184 | 184 |
 | [现代机器人学](https://books.jcsun.cc/books/modern-robotics/) | 0 | 0 | 278 | 0 | 0 | 0 | 0 | 278 | 278 |
-| [机器人学导论](https://books.jcsun.cc/books/craig-robotics/) | 0 | 0 | 1 | 18 | 24 | 13 | 71 | 25 | 127 |
+| [机器人学导论](https://books.jcsun.cc/books/craig-robotics/) | 0 | 0 | 39 | 10 | 16 | 9 | 53 | 55 | 127 |
 | [机器人学：建模、规划与控制](https://books.jcsun.cc/books/robotics-modelling/) | 0 | 0 | 1 | 0 | 28 | 17 | 209 | 29 | 255 |
 | [鲁棒控制精要](https://books.jcsun.cc/books/robust-control/) | 0 | 0 | 1 | 0 | 22 | 17 | 90 | 23 | 130 |
 | [系统与控制理论中的线性矩阵不等式](https://books.jcsun.cc/books/lmi-control/) | 0 | 0 | 1 | 0 | 17 | 10 | 28 | 18 | 56 |
 | [应用非线性控制](https://books.jcsun.cc/books/applied-nonlinear-control/) | 0 | 0 | 1 | 0 | 18 | 9 | 0 | 19 | 28 |
 | [时滞系统导论](https://books.jcsun.cc/books/time-delay-systems/) | 0 | 0 | 1 | 0 | 17 | 7 | 156 | 18 | 181 |
-| 合计 | 69 | 79 | 468 | 18 | 126 | 73 | 554 | 663 | 1387 |
+| 合计 | 69 | 79 | 506 | 10 | 118 | 69 | 536 | 693 | 1387 |
 
 ## 自动机械与机器人轨迹规划
 
@@ -648,44 +648,44 @@
 
 | 节号 | 原书标题 | 现有内容 | 书页 | PDF 页 | 图谱 |
 | --- | --- | --- | ---: | ---: | --- |
-| [1](https://books.jcsun.cc/books/craig-robotics/#1) | Introduction | 章导读 | 1 | 9 | — |
-| [1.1](https://books.jcsun.cc/books/craig-robotics/#1.1) | Background | 仅定位 | 1 | 9 | — |
-| [1.2](https://books.jcsun.cc/books/craig-robotics/#1.2) | The Mechanics and Control of Mechanical Manipulators | 补讲 | 4 | 12 | — |
-| [1.3](https://books.jcsun.cc/books/craig-robotics/#1.3) | Notation | 摘要卡 | 16 | 24 | [图谱](https://books.jcsun.cc/books/craig-robotics/#map-1.3) |
-| [2](https://books.jcsun.cc/books/craig-robotics/#2) | Spatial descriptions and transformations | 章导读 | 19 | 27 | — |
-| [2.1](https://books.jcsun.cc/books/craig-robotics/#2.1) | Introduction | 仅定位 | 19 | 27 | — |
-| [2.2](https://books.jcsun.cc/books/craig-robotics/#2.2) | Descriptions: Positions, Orientations, and Frames | 补讲 | 19 | 27 | — |
-| [2.3](https://books.jcsun.cc/books/craig-robotics/#2.3) | Mappings: Changing Descriptions From Frame To Frame | 摘要卡 | 24 | 32 | [图谱](https://books.jcsun.cc/books/craig-robotics/#map-2.3) |
-| [2.4](https://books.jcsun.cc/books/craig-robotics/#2.4) | Operators: Translations, Rotations, And Transformations | 仅定位 | 30 | 38 | — |
-| [2.5](https://books.jcsun.cc/books/craig-robotics/#2.5) | Summary Of Interpretations | 仅定位 | 34 | 42 | — |
-| [2.6](https://books.jcsun.cc/books/craig-robotics/#2.6) | Transformation Arithmetic | 仅定位 | 34 | 42 | — |
-| [2.7](https://books.jcsun.cc/books/craig-robotics/#2.7) | Transform Equations | 摘要卡 | 37 | 45 | [图谱](https://books.jcsun.cc/books/craig-robotics/#map-2.7) |
-| [2.8](https://books.jcsun.cc/books/craig-robotics/#2.8) | More On Representation Of Orientation | 摘要卡 | 39 | 47 | [图谱](https://books.jcsun.cc/books/craig-robotics/#map-2.8) |
-| [2.9](https://books.jcsun.cc/books/craig-robotics/#2.9) | Transformation Of Free Vectors | 仅定位 | 51 | 59 | — |
-| [2.10](https://books.jcsun.cc/books/craig-robotics/#2.10) | Computational Considerations | 仅定位 | 52 | 60 | — |
-| [3](https://books.jcsun.cc/books/craig-robotics/#3) | Manipulator kinematics | 章导读 | 62 | 70 | — |
-| [3.1](https://books.jcsun.cc/books/craig-robotics/#3.1) | Introduction | 仅定位 | 62 | 70 | — |
-| [3.2](https://books.jcsun.cc/books/craig-robotics/#3.2) | Link Description | 补讲 | 62 | 70 | — |
-| [3.3](https://books.jcsun.cc/books/craig-robotics/#3.3) | Link-Connection Description | 仅定位 | 65 | 73 | — |
-| [3.4](https://books.jcsun.cc/books/craig-robotics/#3.4) | Convention For Affixing Frames To Links | 摘要卡 | 67 | 75 | [图谱](https://books.jcsun.cc/books/craig-robotics/#map-3.4) |
-| [3.5](https://books.jcsun.cc/books/craig-robotics/#3.5) | Manipulator Kinematics | 仅定位 | 73 | 81 | — |
-| [3.6](https://books.jcsun.cc/books/craig-robotics/#3.6) | Actuator Space, Joint Space, And Cartesian Space | 摘要卡 | 76 | 84 | [图谱](https://books.jcsun.cc/books/craig-robotics/#map-3.6) |
-| [3.7](https://books.jcsun.cc/books/craig-robotics/#3.7) | Examples: Kinematics Of Two Industrial Robots | 仅定位 | 77 | 85 | — |
-| [3.8](https://books.jcsun.cc/books/craig-robotics/#3.8) | Frames With Standard Names | 仅定位 | 89 | 97 | — |
-| [3.9](https://books.jcsun.cc/books/craig-robotics/#3.9) | Where Is the Tool? | 补讲 | 91 | 99 | — |
-| [3.10](https://books.jcsun.cc/books/craig-robotics/#3.10) | Computational Considerations | 仅定位 | 91 | 99 | — |
-| [4](https://books.jcsun.cc/books/craig-robotics/#4) | Inverse manipulator kinematics | 章导读 | 101 | 109 | — |
-| [4.1](https://books.jcsun.cc/books/craig-robotics/#4.1) | Introduction | 仅定位 | 101 | 109 | — |
-| [4.2](https://books.jcsun.cc/books/craig-robotics/#4.2) | Solvability | 补讲 | 101 | 109 | — |
-| [4.3](https://books.jcsun.cc/books/craig-robotics/#4.3) | The Notion of Manipulator Subspace When n < 6 | 补讲 | 107 | 115 | — |
-| [4.4](https://books.jcsun.cc/books/craig-robotics/#4.4) | Algebraic vs. Geometric | 补讲 | 109 | 117 | — |
-| [4.5](https://books.jcsun.cc/books/craig-robotics/#4.5) | Algebraic Solution By Reduction To Polynomial | 摘要卡 | 113 | 121 | [图谱](https://books.jcsun.cc/books/craig-robotics/#map-4.5) |
-| [4.6](https://books.jcsun.cc/books/craig-robotics/#4.6) | Pieper's Solution When Three Axes Intersect | 补讲 | 114 | 122 | — |
-| [4.7](https://books.jcsun.cc/books/craig-robotics/#4.7) | Examples Of Inverse Manipulator Kinematics | 仅定位 | 117 | 125 | — |
-| [4.8](https://books.jcsun.cc/books/craig-robotics/#4.8) | The Standard Frames | 仅定位 | 125 | 133 | — |
-| [4.9](https://books.jcsun.cc/books/craig-robotics/#4.9) | Solving A Manipulator | 仅定位 | 126 | 134 | — |
-| [4.10](https://books.jcsun.cc/books/craig-robotics/#4.10) | Repeatability And Accuracy | 摘要卡 | 127 | 135 | [图谱](https://books.jcsun.cc/books/craig-robotics/#map-4.10) |
-| [4.11](https://books.jcsun.cc/books/craig-robotics/#4.11) | Computational Considerations | 仅定位 | 127 | 135 | — |
+| [1](https://books.jcsun.cc/books/craig-robotics/#1) | Introduction | 精读 | 1 | 9 | [图谱](https://books.jcsun.cc/books/craig-robotics/#map-1) |
+| [1.1](https://books.jcsun.cc/books/craig-robotics/#1.1) | Background | 精读 | 1 | 9 | [图谱](https://books.jcsun.cc/books/craig-robotics/#map-1.1) |
+| [1.2](https://books.jcsun.cc/books/craig-robotics/#1.2) | The Mechanics and Control of Mechanical Manipulators | 精读 | 4 | 12 | [图谱](https://books.jcsun.cc/books/craig-robotics/#map-1.2) |
+| [1.3](https://books.jcsun.cc/books/craig-robotics/#1.3) | Notation | 精读 | 16 | 24 | [图谱](https://books.jcsun.cc/books/craig-robotics/#map-1.3) |
+| [2](https://books.jcsun.cc/books/craig-robotics/#2) | Spatial descriptions and transformations | 精读 | 19 | 27 | [图谱](https://books.jcsun.cc/books/craig-robotics/#map-2) |
+| [2.1](https://books.jcsun.cc/books/craig-robotics/#2.1) | Introduction | 精读 | 19 | 27 | [图谱](https://books.jcsun.cc/books/craig-robotics/#map-2.1) |
+| [2.2](https://books.jcsun.cc/books/craig-robotics/#2.2) | Descriptions: Positions, Orientations, and Frames | 精读 | 19 | 27 | [图谱](https://books.jcsun.cc/books/craig-robotics/#map-2.2) |
+| [2.3](https://books.jcsun.cc/books/craig-robotics/#2.3) | Mappings: Changing Descriptions From Frame To Frame | 精读 | 24 | 32 | [图谱](https://books.jcsun.cc/books/craig-robotics/#map-2.3) |
+| [2.4](https://books.jcsun.cc/books/craig-robotics/#2.4) | Operators: Translations, Rotations, And Transformations | 精读 | 30 | 38 | [图谱](https://books.jcsun.cc/books/craig-robotics/#map-2.4) |
+| [2.5](https://books.jcsun.cc/books/craig-robotics/#2.5) | Summary Of Interpretations | 精读 | 34 | 42 | [图谱](https://books.jcsun.cc/books/craig-robotics/#map-2.5) |
+| [2.6](https://books.jcsun.cc/books/craig-robotics/#2.6) | Transformation Arithmetic | 精读 | 34 | 42 | [图谱](https://books.jcsun.cc/books/craig-robotics/#map-2.6) |
+| [2.7](https://books.jcsun.cc/books/craig-robotics/#2.7) | Transform Equations | 精读 | 37 | 45 | [图谱](https://books.jcsun.cc/books/craig-robotics/#map-2.7) |
+| [2.8](https://books.jcsun.cc/books/craig-robotics/#2.8) | More On Representation Of Orientation | 精读 | 39 | 47 | [图谱](https://books.jcsun.cc/books/craig-robotics/#map-2.8) |
+| [2.9](https://books.jcsun.cc/books/craig-robotics/#2.9) | Transformation Of Free Vectors | 精读 | 51 | 59 | [图谱](https://books.jcsun.cc/books/craig-robotics/#map-2.9) |
+| [2.10](https://books.jcsun.cc/books/craig-robotics/#2.10) | Computational Considerations | 精读 | 52 | 60 | [图谱](https://books.jcsun.cc/books/craig-robotics/#map-2.10) |
+| [3](https://books.jcsun.cc/books/craig-robotics/#3) | Manipulator kinematics | 精读 | 62 | 70 | [图谱](https://books.jcsun.cc/books/craig-robotics/#map-3) |
+| [3.1](https://books.jcsun.cc/books/craig-robotics/#3.1) | Introduction | 精读 | 62 | 70 | [图谱](https://books.jcsun.cc/books/craig-robotics/#map-3.1) |
+| [3.2](https://books.jcsun.cc/books/craig-robotics/#3.2) | Link Description | 精读 | 62 | 70 | [图谱](https://books.jcsun.cc/books/craig-robotics/#map-3.2) |
+| [3.3](https://books.jcsun.cc/books/craig-robotics/#3.3) | Link-Connection Description | 精读 | 65 | 73 | [图谱](https://books.jcsun.cc/books/craig-robotics/#map-3.3) |
+| [3.4](https://books.jcsun.cc/books/craig-robotics/#3.4) | Convention For Affixing Frames To Links | 精读 | 67 | 75 | [图谱](https://books.jcsun.cc/books/craig-robotics/#map-3.4) |
+| [3.5](https://books.jcsun.cc/books/craig-robotics/#3.5) | Manipulator Kinematics | 精读 | 73 | 81 | [图谱](https://books.jcsun.cc/books/craig-robotics/#map-3.5) |
+| [3.6](https://books.jcsun.cc/books/craig-robotics/#3.6) | Actuator Space, Joint Space, And Cartesian Space | 精读 | 76 | 84 | [图谱](https://books.jcsun.cc/books/craig-robotics/#map-3.6) |
+| [3.7](https://books.jcsun.cc/books/craig-robotics/#3.7) | Examples: Kinematics Of Two Industrial Robots | 精读 | 77 | 85 | [图谱](https://books.jcsun.cc/books/craig-robotics/#map-3.7) |
+| [3.8](https://books.jcsun.cc/books/craig-robotics/#3.8) | Frames With Standard Names | 精读 | 89 | 97 | [图谱](https://books.jcsun.cc/books/craig-robotics/#map-3.8) |
+| [3.9](https://books.jcsun.cc/books/craig-robotics/#3.9) | Where Is the Tool? | 精读 | 91 | 99 | [图谱](https://books.jcsun.cc/books/craig-robotics/#map-3.9) |
+| [3.10](https://books.jcsun.cc/books/craig-robotics/#3.10) | Computational Considerations | 精读 | 91 | 99 | [图谱](https://books.jcsun.cc/books/craig-robotics/#map-3.10) |
+| [4](https://books.jcsun.cc/books/craig-robotics/#4) | Inverse manipulator kinematics | 精读 | 101 | 109 | [图谱](https://books.jcsun.cc/books/craig-robotics/#map-4) |
+| [4.1](https://books.jcsun.cc/books/craig-robotics/#4.1) | Introduction | 精读 | 101 | 109 | [图谱](https://books.jcsun.cc/books/craig-robotics/#map-4.1) |
+| [4.2](https://books.jcsun.cc/books/craig-robotics/#4.2) | Solvability | 精读 | 101 | 109 | [图谱](https://books.jcsun.cc/books/craig-robotics/#map-4.2) |
+| [4.3](https://books.jcsun.cc/books/craig-robotics/#4.3) | The Notion of Manipulator Subspace When n < 6 | 精读 | 107 | 115 | [图谱](https://books.jcsun.cc/books/craig-robotics/#map-4.3) |
+| [4.4](https://books.jcsun.cc/books/craig-robotics/#4.4) | Algebraic vs. Geometric | 精读 | 109 | 117 | [图谱](https://books.jcsun.cc/books/craig-robotics/#map-4.4) |
+| [4.5](https://books.jcsun.cc/books/craig-robotics/#4.5) | Algebraic Solution By Reduction To Polynomial | 精读 | 113 | 121 | [图谱](https://books.jcsun.cc/books/craig-robotics/#map-4.5) |
+| [4.6](https://books.jcsun.cc/books/craig-robotics/#4.6) | Pieper's Solution When Three Axes Intersect | 精读 | 114 | 122 | [图谱](https://books.jcsun.cc/books/craig-robotics/#map-4.6) |
+| [4.7](https://books.jcsun.cc/books/craig-robotics/#4.7) | Examples Of Inverse Manipulator Kinematics | 精读 | 117 | 125 | [图谱](https://books.jcsun.cc/books/craig-robotics/#map-4.7) |
+| [4.8](https://books.jcsun.cc/books/craig-robotics/#4.8) | The Standard Frames | 精读 | 125 | 133 | [图谱](https://books.jcsun.cc/books/craig-robotics/#map-4.8) |
+| [4.9](https://books.jcsun.cc/books/craig-robotics/#4.9) | Solving A Manipulator | 精读 | 126 | 134 | [图谱](https://books.jcsun.cc/books/craig-robotics/#map-4.9) |
+| [4.10](https://books.jcsun.cc/books/craig-robotics/#4.10) | Repeatability And Accuracy | 精读 | 127 | 135 | [图谱](https://books.jcsun.cc/books/craig-robotics/#map-4.10) |
+| [4.11](https://books.jcsun.cc/books/craig-robotics/#4.11) | Computational Considerations | 精读 | 127 | 135 | [图谱](https://books.jcsun.cc/books/craig-robotics/#map-4.11) |
 | [5](https://books.jcsun.cc/books/craig-robotics/#5) | Jacobians: velocities and static forces | 章导读 | 135 | 143 | — |
 | [5.1](https://books.jcsun.cc/books/craig-robotics/#5.1) | Introduction | 仅定位 | 135 | 143 | — |
 | [5.2](https://books.jcsun.cc/books/craig-robotics/#5.2) | Notation for Time-Varying Position and Orientation | 补讲 | 135 | 143 | — |

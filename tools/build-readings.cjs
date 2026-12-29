@@ -19,7 +19,7 @@ function renderBlock(s,compact){
 for(const slug of fs.readdirSync(path.join(root,'books'))){
  const base=path.join(root,'books',slug),folder=path.join(base,'readings')
  if(!fs.existsSync(folder))continue
- const compact=['modern-robotics','robotic-manipulation'].includes(slug)
+ const compact=['modern-robotics','robotic-manipulation','craig-robotics'].includes(slug)
  const render=s=>renderBlock(s,compact)
  if(compact){
    // Ship the same pinned runtime that validates every formula during compilation.
@@ -71,7 +71,11 @@ for(const slug of fs.readdirSync(path.join(root,'books'))){
    }
    for(const [id,reason]of row.links||[])assert(units[id]&&reason&&row.id!==id)
  }
- if(plan.chapters)assert.deepEqual(plan.chapters.flatMap(k=>Object.keys(ch[k].toc)),plan.steps.map(x=>x.id))
+ if(plan.chapters){
+   const solo=plan.standalone||[]
+   assert(solo.every(i=>!plan.chapters.includes(i.split('.')[0])))
+   assert.deepEqual([...plan.chapters.flatMap(k=>Object.keys(ch[k].toc)),...solo],plan.steps.map(x=>x.id))
+ }
  for(const {ids,goals} of [plan.track,...(plan.moreTracks||[])].filter(Boolean)){
    assert.equal(ids.length,goals.length)
    assert(ids.length&&new Set(ids).size===ids.length&&ids.every((id,i)=>units[id]&&goals[i]))

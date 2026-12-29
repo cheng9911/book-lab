@@ -1,0 +1,14 @@
+#separator:tab
+#html:true
+#tags column:3
+换系时怎样分别检查原点和轴方向？	先输入零向量检查原点，再输入单位点并减去原点，检查旋转的三列。<br><br><a href="https://books.jcsun.cc/books/craig-robotics/#2">回到 §2 精读</a>	craig-robotics::craig-frames::2
+给位置和单位轴向后还剩哪个姿态自由度？	绕该轴的自转。轴对称任务可能容许它，带键任务通常还要限定它。<br><br><a href="https://books.jcsun.cc/books/craig-robotics/#2.1">回到 §2.1 精读</a>	craig-robotics::craig-frames::2.1
+三列两两正交且为单位向量，为何仍要验行列式？	正交矩阵也可能含反射。右手旋转要求行列式为正一。<br><br><a href="https://books.jcsun.cc/books/craig-robotics/#2.2">回到 §2.2 精读</a>	craig-robotics::craig-frames::2.2
+将 B 中点坐标改写到 A 中，平移项用哪个系表达？	用目标表达系 A。先按 B 的三根轴重组局部分量，再加 B 原点在 A 的位置。<br><br><a href="https://books.jcsun.cc/books/craig-robotics/#2.3">回到 §2.3 精读</a>	craig-robotics::craig-frames::2.3
+固定平移何时与指定旋转可交换？	平移向量经旋转保持不变。普通三维非平凡旋转对应沿轴方向的平移。<br><br><a href="https://books.jcsun.cc/books/craig-robotics/#2.4">回到 §2.4 精读</a>	craig-robotics::craig-frames::2.4
+数值相同的坐标映射和运动算子怎样区分？	看物理点是否改变、输入输出是否在同一标架，给每个量写清时间与坐标标签。<br><br><a href="https://books.jcsun.cc/books/craig-robotics/#2.5">回到 §2.5 精读</a>	craig-robotics::craig-frames::2.5
+变换 (R,t) 的逆平移为何不是简单的负 t？	负 t 仍用原输出系表示，要再乘 R 的转置，把它写进逆变换的输出系。<br><br><a href="https://books.jcsun.cc/books/craig-robotics/#2.6">回到 §2.6 精读</a>	craig-robotics::craig-frames::2.6
+已知工具目标，如何从右端消掉腕到工具的变换？	在目标变换右侧乘腕到工具变换的逆。下标依次相接，得到腕部目标。<br><br><a href="https://books.jcsun.cc/books/craig-robotics/#2.7">回到 §2.7 精读</a>	craig-robotics::craig-frames::2.7
+旋转矩阵转轴角，遇到半圈怎么办？	不要除以趋零的正弦。用旋转矩阵加单位阵后除以二，得到轴向量的外积，再恢复轴。<br><br><a href="https://books.jcsun.cc/books/craig-robotics/#2.8">回到 §2.8 精读</a>	craig-robotics::craig-frames::2.8
+齐次位移向量最后一项为何写零？	位移是两点之差，末项一减一为零，平移列因而不参与。<br><br><a href="https://books.jcsun.cc/books/craig-robotics/#2.9">回到 §2.9 精读</a>	craig-robotics::craig-frames::2.9
+三次普通稠密三维旋转在哪个批量持平？	同一组三个矩阵作用于三个点时持平。超过三个点，预先合成节省标量乘法。<br><br><a href="https://books.jcsun.cc/books/craig-robotics/#2.10">回到 §2.10 精读</a>	craig-robotics::craig-frames::2.10

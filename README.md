@@ -44,7 +44,9 @@
 
 《机器人操作的数学导论》已覆盖第 1–9 章和附录 A、B，共 184 篇精读、178 道测验与 184 张增补闪卡。[从装配到非完整运动规划](https://books.jcsun.cc/books/robotic-manipulation/#route)提供十一条学习路线，[第 2 章习题](https://books.jcsun.cc/books/robotic-manipulation/#2.8)按原书题号提供 18 份推演。[第 3 章习题](https://books.jcsun.cc/books/robotic-manipulation/#3.8)含 22 道解题指引，部分多机构题只给构造与判据。[第 4 章习题](https://books.jcsun.cc/books/robotic-manipulation/#4.9)含 12 题推演，配套[双杆功率核对](https://books.jcsun.cc/books/robotic-manipulation/#4.7)。[第 5 章](https://books.jcsun.cc/books/robotic-manipulation/#5)从双指夹盒讲到滚动接触，提供 19 题解题指引，部分曲面题采用局部推导。[第 6 章](https://books.jcsun.cc/books/robotic-manipulation/#6)从启动打滑讲到抓取控制，逐题推演 7 道习题，区分原书与本站核算。[第 7 章](https://books.jcsun.cc/books/robotic-manipulation/#7)从无滑侧移讲到李括号与增长向量，含 17 题推演。拖车队取直列构型作复算。[第 8 章](https://books.jcsun.cc/books/robotic-manipulation/#8)讲解面积、倍频、坐标变换、最优输入与几何相位，含 14 道原题推演。[第 9 章](https://books.jcsun.cc/books/robotic-manipulation/#9)用机械台架理解原书的历史展望。[附录 A](https://books.jcsun.cc/books/robotic-manipulation/#A)用旋转杆、功率与体积解释李群和换架，[附录 B](https://books.jcsun.cc/books/robotic-manipulation/#B)按 SCARA 工具点复核螺旋计算。正文与附录均已写入站内目录，尚待整书人工验收。
 
-其余六本各精读一个专题，仍按导读版标识。Siciliano 一书现有提取文本，原页图待复核。各书精读正文、来源和答案同步到本书的 notes.zip 与 skill.zip。三语言示例未执行。
+Craig《机器人学导论》第 1–4 章共 38 篇精读，另保留 §9.3 专题。[四条学习路线](https://books.jcsun.cc/books/craig-robotics/#route)从生产节拍进入测量换系，再由改进 DH 推到双杆逆解。全书当前有 39 篇精读、22 幅交互图、39 道测试题、25 张原有卡和 38 张新增卡。可以先[转动测量系](https://books.jcsun.cc/books/craig-robotics/#2.3/demo)，再[核对工具尖](https://books.jcsun.cc/books/craig-robotics/#3.9/demo)，最后[比较两种肘形](https://books.jcsun.cc/books/craig-robotics/#4.4/demo)。书 124 式 (4.106) 的驱动上下界存在矛盾，详见 [§4.7](https://books.jcsun.cc/books/craig-robotics/#4.7) 的独立复核，未获出版方确认。
+
+其余五本各精读一个专题，仍按导读版标识。Siciliano 一书现有提取文本，原页图待复核。各书精读正文、来源和答案同步到本书的 notes.zip 与 skill.zip。三语言示例未执行。
 
 | 书名 | 专题 | 学完能回答的问题 |
 |---|---|---|
@@ -94,7 +96,7 @@ python skills/plan-robot-trajectories/scripts/profile.py 0 100 200 500 5000 --ki
 
 ## 分批入库
 
-以下 8 本共用同一阅读器。《现代机器人学》和《机器人操作的数学导论》提供逐节精读，其余六本提供导读和单个精读专题。表中闪卡数包含原牌组和各章独立增补牌组。
+以下 8 本共用同一阅读器。《现代机器人学》和《机器人操作的数学导论》提供逐节精读，Craig《机器人学导论》有四章精读和一篇独立专题，其余五本提供导读和单个精读专题。表中闪卡数包含原牌组和各章独立增补牌组。
 
 [上游分类与文件清单](sources/README.md) · [检索全部来源](https://books.jcsun.cc/sources/)
 
@@ -102,7 +104,7 @@ python skills/plan-robot-trajectories/scripts/profile.py 0 100 200 500 5000 --ki
 |---|---|---|---:|---:|
 | [机器人操作的数学导论](https://books.jcsun.cc/books/robotic-manipulation/) | [章节与概念](notes/robotic-manipulation/) | [analyze-dexterous-manipulation](skills/analyze-dexterous-manipulation/SKILL.md) | 211 | 3 |
 | [现代机器人学](https://books.jcsun.cc/books/modern-robotics/) | [章节与概念](notes/modern-robotics/) | [solve-modern-robotics](skills/solve-modern-robotics/SKILL.md) | 291 | 3 |
-| [机器人学导论](https://books.jcsun.cc/books/craig-robotics/) | [章节与概念](notes/craig-robotics/) | [check-manipulator-design](skills/check-manipulator-design/SKILL.md) | 25 | 3 |
+| [机器人学导论](https://books.jcsun.cc/books/craig-robotics/) | [章节与概念](notes/craig-robotics/) | [check-manipulator-design](skills/check-manipulator-design/SKILL.md) | 63 | 3 |
 | [机器人学：建模、规划与控制](https://books.jcsun.cc/books/robotics-modelling/) | [章节与概念](notes/robotics-modelling/) | [design-robot-control](skills/design-robot-control/SKILL.md) | 29 | 3 |
 | [鲁棒控制精要](https://books.jcsun.cc/books/robust-control/) | [章节与概念](notes/robust-control/) | [review-robust-control](skills/review-robust-control/SKILL.md) | 23 | 3 |
 | [系统与控制理论中的线性矩阵不等式](https://books.jcsun.cc/books/lmi-control/) | [章节与概念](notes/lmi-control/) | [formulate-control-lmis](skills/formulate-control-lmis/SKILL.md) | 18 | 3 |

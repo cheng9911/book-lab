@@ -1,0 +1,15 @@
+#separator:tab
+#html:true
+#tags column:3
+已知销尖位置和方向，怎样找腕点？	从销尖减去已经按目标朝向转到基座中的腕到尖端向量。<br><br><a href="https://books.jcsun.cc/books/craig-robotics/#4">回到 §4 精读</a>	craig-robotics::craig-inverse::4
+旋转矩阵九个数为何仅有三个局部自由度？	单位长度和两两正交给出六个独立等式，右手性再排除反射分支。<br><br><a href="https://books.jcsun.cc/books/craig-robotics/#4.1">回到 §4.1 精读</a>	craig-robotics::craig-inverse::4.1
+无限位平面两杆的最小和最大腕距分别是多少？	最小为两杆长之差的绝对值，最大为两杆长之和。加入限位后要重算。<br><br><a href="https://books.jcsun.cc/books/craig-robotics/#4.2">回到 §4.2 精读</a>	craig-robotics::craig-inverse::4.2
+目标属于机构的任务子空间，就必然可达吗？	还要检查杆长、关节行程、装配分支及干涉，子空间只描述允许的位姿形式。<br><br><a href="https://books.jcsun.cc/books/craig-robotics/#4.3">回到 §4.3 精读</a>	craig-robotics::craig-inverse::4.3
+如何避免余弦定理只留下一个肘形？	对正弦保留正负平方根，分别用双参数反正切求角，逐支恢复其余角并回代。<br><br><a href="https://books.jcsun.cc/books/craig-robotics/#4.4">回到 §4.4 精读</a>	craig-robotics::craig-inverse::4.4
+半角正切代换后怎样检查丢失的无穷远根？	将 180° 单独代回原三角方程，另检查降次、恒等式和无解情况。<br><br><a href="https://books.jcsun.cc/books/craig-robotics/#4.5">回到 §4.5 精读</a>	craig-robotics::craig-inverse::4.5
+球腕逆解能先求位置的几何依据是什么？	最后三根轴共点，改变腕角不移动交点。必须先将工具的有向偏移从目标中扣除。<br><br><a href="https://books.jcsun.cc/books/craig-robotics/#4.6">回到 §4.6 精读</a>	craig-robotics::craig-inverse::4.6
+五轴机构的目标方向落在允许平面之外时怎么办？	先报告偏角。仅在任务允许时投影并归一化，之后仍需重算位姿、关节和驱动行程。<br><br><a href="https://books.jcsun.cc/books/craig-robotics/#4.7">回到 §4.7 精读</a>	craig-robotics::craig-inverse::4.7
+为什么从工位目标求腕目标要右乘工具变换的逆？	工具是从腕到实际尖端的末端因子。右乘其逆才能把末端目标退到腕部。<br><br><a href="https://books.jcsun.cc/books/craig-robotics/#4.8">回到 §4.8 精读</a>	craig-robotics::craig-inverse::4.8
+为什么逆解验证要回到工位中的工具位姿？	单看腕心会漏掉腕姿态和工具偏置错误。完整回算后还要用独立测量排查共享的错误标定。<br><br><a href="https://books.jcsun.cc/books/craig-robotics/#4.9">回到 §4.9 精读</a>	craig-robotics::craig-inverse::4.9
+为什么示教回放可能掩盖固定的零偏？	人工对准时存下的关节读数已经吸收了偏置。用模型反求新点时，未标定的偏置会重新出现。<br><br><a href="https://books.jcsun.cc/books/craig-robotics/#4.10">回到 §4.10 精读</a>	craig-robotics::craig-inverse::4.10
+连续关节和有机械挡块的关节能共用角差折返规则吗？	有挡块时要先枚举合法展开角和可行路径。最小模角差可能要求穿越挡块。<br><br><a href="https://books.jcsun.cc/books/craig-robotics/#4.11">回到 §4.11 精读</a>	craig-robotics::craig-inverse::4.11

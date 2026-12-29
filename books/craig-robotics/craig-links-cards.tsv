@@ -1,0 +1,14 @@
+#separator:tab
+#html:true
+#tags column:3
+末关节系原点一定就是工具尖吗？	不一定。检查最后一个坐标系的位置，再乘固定的工具变换。<br><br><a href="https://books.jcsun.cc/books/craig-robotics/#3">回到 §3 精读</a>	craig-robotics::craig-links::3
+正运动学单值和逆运动学多解是否冲突？	不冲突。一个输入有确定输出，多个不同输入仍可映到同一任务结果。<br><br><a href="https://books.jcsun.cc/books/craig-robotics/#3.1">回到 §3.1 精读</a>	craig-robotics::craig-links::3.1
+两轴相交，哪些 DH 参数一定为零？	两轴之间的公法线长度为零。扭角和沿轴偏移仍须按标架确定。<br><br><a href="https://books.jcsun.cc/books/craig-robotics/#3.2">回到 §3.2 精读</a>	craig-robotics::craig-links::3.2
+如何判断关节量应填在角度列还是偏移列？	单独运动该关节。绕本轴转动改变关节角，沿本轴伸缩改变关节偏移。<br><br><a href="https://books.jcsun.cc/books/craig-robotics/#3.3">回到 §3.3 精读</a>	craig-robotics::craig-links::3.3
+Craig 改进 DH 中，连接轴 1 与轴 2 的长度放在哪行？	在从 1 到 2 的变换中用 a₁，即第二行。末轴到工具的偏移需另外核对。<br><br><a href="https://books.jcsun.cc/books/craig-robotics/#3.4">回到 §3.4 精读</a>	craig-robotics::craig-links::3.4
+改进 DH 平移列为何与本行转角无关？	沿 z 的偏移不受绕 z 旋转影响，沿 x 的固定距离位于该旋转左侧。<br><br><a href="https://books.jcsun.cc/books/craig-robotics/#3.5">回到 §3.5 精读</a>	craig-robotics::craig-links::3.5
+两个绝对杆角怎样转换成第二关节的相对角？	第二杆绝对角减第一杆绝对角，前提是两者共用同一参考方向和正向。<br><br><a href="https://books.jcsun.cc/books/craig-robotics/#3.6">回到 §3.6 精读</a>	craig-robotics::craig-links::3.6
+缸长反求夹角前要检查哪两件事？	三角形边长是否可行，机构处于哪一装配侧。内角还需按参考线换成关节角。<br><br><a href="https://books.jcsun.cc/books/craig-robotics/#3.7">回到 §3.7 精读</a>	craig-robotics::craig-links::3.7
+换工具但任务相同时，哪个标定要更新？	腕到工具的变换。保留工位中的任务目标，再反求腕目标。<br><br><a href="https://books.jcsun.cc/books/craig-robotics/#3.8">回到 §3.8 精读</a>	craig-robotics::craig-links::3.8
+如何把腕的正运动学结果改成工位中的工具位姿？	左乘工位相对基座变换的逆，右乘腕到工具的固定变换。<br><br><a href="https://books.jcsun.cc/books/craig-robotics/#3.9">回到 §3.9 精读</a>	craig-robotics::craig-links::3.9
+角度查表的步长如何换成笔尖位移上界？	最近取整先取半步并化成弧度，乘各关节到尖端的最大半径，再保守求和。<br><br><a href="https://books.jcsun.cc/books/craig-robotics/#3.10">回到 §3.10 精读</a>	craig-robotics::craig-links::3.10

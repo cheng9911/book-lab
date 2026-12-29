@@ -1,4 +1,4 @@
-"""Build independent robotics and manipulation Anki decks with Python 3.10+ and genanki==0.13.1.
+"""Build independent chapter Anki decks with Python 3.10+ and genanki==0.13.1.
 
 Edit chapter-specific *-cards.tsv files in each book folder by hand. For an
 updated chapter, advance its revision without changing the GUID namespace.
@@ -96,10 +96,22 @@ RM_SPECS = (
 )
 
 
+CRAIG_SPECS = (
+    Spec("4", "craig-inverse", 1926103607, 1926103608, "Book Lab Craig Inverse v1",
+         "工程书架::机器人学导论 · 逆运动学", datetime(2026, 12, 29, 10, tzinfo=timezone.utc)),
+    Spec("1", "craig-tasks", 1926103601, 1926103602, "Book Lab Craig Tasks v1",
+         "工程书架::机器人学导论 · 从任务到执行", datetime(2026, 12, 29, 10, tzinfo=timezone.utc)),
+    Spec("2", "craig-frames", 1926103603, 1926103604, "Book Lab Craig Frames v1",
+         "工程书架::机器人学导论 · 空间变换", datetime(2026, 12, 29, 10, tzinfo=timezone.utc)),
+    Spec("3", "craig-links", 1926103605, 1926103606, "Book Lab Craig Links v1",
+         "工程书架::机器人学导论 · 正运动学", datetime(2026, 12, 29, 10, tzinfo=timezone.utc)),
+)
+
+
 def rows(spec, data, route, book):
     slug = book.name
     url = f"https://books.jcsun.cc/books/{slug}/#"
-    namespace = "mr" if slug == "modern-robotics" else "rm"
+    namespace = {"modern-robotics": "mr", "robotic-manipulation": "rm", "craig-robotics": "cr"}[slug]
     sections = list(data["ch"][spec.chapter]["toc"])
     decks = [route["deck"], *route.get("moreDecks", [])]
     entry, = [d for d in decks if d["prefix"] == spec.prefix]
@@ -131,7 +143,7 @@ def rows(spec, data, route, book):
                 parts[0] = str(80 + "ABCD".index(parts[0]))
             # Use two digits per component to distinguish 8.1 from 8.10.
             slot = int("".join(f"{int(v):02}" for v in parts).ljust(8, "0"))
-        nid = 1798250000000 + slot * 2 + (300000000 if namespace == "rm" else 0)
+        nid = 1798250000000 + slot * 2 + {"mr": 0, "rm": 300000000, "cr": 600000000}[namespace]
         yield front, back, tag, guid, nid, nid + 1
 
 
@@ -228,3 +240,4 @@ def build(slug, specs):
 if __name__ == "__main__":
     build("modern-robotics", SPECS)
     build("robotic-manipulation", RM_SPECS)
+    build("craig-robotics", CRAIG_SPECS)

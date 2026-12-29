@@ -17,6 +17,137 @@ const readingFigures=(()=>{
  }
  // Desktop and compact diagrams share the same viewBox.
  const data={
+ crReach:{title:'固定目标高度 530 mm，转动工具方向',param:['工具朝向',-90,90,90,5,'°'],display:a=>{
+   const x=-50*cos(a*rad),y=530-50*sin(a*rad),r=hypot(x,y),w=[192+x*.95,95+(530-y)*.95]
+   return [line([30,123.5],[284,123.5],pale,1,'4 4')+path(Array.from({length:101},(_,i)=>{const x=3*i-180;return [192+.95*x,95+.95*(530-sqrt(500**2-x*x))]}),sea,3)+
+     line(w,[192,95],gold,6)+dot(w,ink)+dot([192,95],gold)+label(148,196,'绿色弧线为 500 mm 外沿')+
+     panel(299,50,202,46,'腕距 '+fmt(r)+' mm')+panel(299,108,202,46,r<=500?'腕距合格':'超出臂展',r<=500?sea:gold),
+     '腕心 ('+fmt(x)+', '+fmt(y)+') mm。固定销尖，腕绕尖端移动。只核对前两杆的几何范围。']
+ }},
+ crAnnulus:{title:'两杆长 300 与 200 mm，腕点经过内孔',param:['腕距',0,560,100,10,' mm'],display:r=>{
+   const n=r<100||r>500?0:r===100||r===500?1:2
+   return ['<circle cx="131" cy="108" r="97" fill="#e2f1ea" stroke="#00695f"/><circle cx="131" cy="108" r="19.4" fill="white" stroke="#00695f"/>'+
+     line([131,108],[131+r*.194,108],gold,3)+dot([131,108],ink,3)+dot([131+r*.194,108],gold,5)+
+     panel(256,46,245,49,'腕距 '+r+' mm')+panel(256,109,245,49,n+' 支位置解',n?sea:gold),
+     '可达半径 100 至 500 mm。'+(n===1?'两肘形在边界合并。':n?'有两种肘形，仍须检查角度行程。':'落在可达圆环之外。')]
+ }},
+ crBranch:{title:'同一个孔，两种肘形',param:['肘角符号分支',0,1,0,1,''],display:b=>{
+   const O=[46,187],W=[199,85],P=[199,59.5],E=b?[46+.51*1500/13,187-.51*3600/13]:[199,187]
+   return [line(O,E,sea,8)+line(E,W,gold,8)+line(W,P,ink,5)+dot(O,ink)+dot(E)+dot(W,gold)+dot(P,ink,4)+
+     panel(258,34,242,42,'肘角 '+(b?-90:90)+'°')+panel(258,89,242,42,'腕角 '+(b?112.62:0)+'°')+label(380,172,b?'超出腕限 ±100°':'满足腕限 ±100°',b?gold:sea),
+     '肩角 '+(b?67.38:0)+'°，肘点 '+(b?'(115.385, 276.923)':'(300, 0)')+' mm。两支都让尖端落到 (300, 250) mm。']
+ }},
+ crSphere:{title:'80 mm 工具 · 尖端不动，腕心如何改变？',param:['从正 z 朝正 x 倾斜',0,180,90,5,'°'],display:a=>{
+   const x=400-80*sin(a*rad),z=300-80*cos(a*rad),w=[196+x-400,110-z+300]
+   return [path(Array.from({length:91},(_,i)=>[196-80*sin(i*2*rad),110+80*cos(i*2*rad)]),pale,2)+line(w,[196,110],gold,6)+dot(w)+dot([196,110],ink)+label(225,115,'尖端')+
+     panel(270,48,228,46,'腕 x = '+fmt(x)+' mm')+panel(270,110,228,46,'腕 z = '+fmt(z)+' mm'),
+     '腕心 ('+fmt(x)+', 100, '+fmt(z)+') mm。图示 x-z 平面，绿色圆点表示腕心。']
+ }},
+ crResidual:{title:'腕心一直正确，观察尖端残差',param:['第三关节角',-90,90,-90,5,'°'],display:a=>{
+   const x=-50*sin(a*rad),y=50*cos(a*rad),p=[134+1.75*x,152-1.75*y]
+   return [line([134,152],[134,64.5],pale,5)+line([134,64.5],p,ink,2,'3 4')+line([134,152],p,gold,6)+dot([134,152],ink)+dot([134,64.5],sea,9)+dot(p,gold,4)+label(134,189,'腕心 (300, 200)')+
+    panel(264,43,237,45,'位置差 '+fmt(hypot(x,y-50))+' mm',gold)+panel(264,102,237,45,'方向差 '+abs(a)+'°'),
+    '尖端 ('+fmt(300+x)+', '+fmt(200+y)+') mm。绿色圆圈是目标，虚线标出位置误差。']
+ }},
+ crTeach:{title:'回放旧点与计算新点 · 改变实际零偏',param:['实际零偏',0,4,2,.1,' mm'],display:b=>{
+   const x=z=>183+69*z
+   return [label(50,60,'旧点')+label(50,151,'新点')+line([83,55],[478,55],pale,2)+line([83,146],[478,146],pale,2)+line([183,20],[183,178],ink,2,'3 4')+
+    dot([x(b-2),55],sea,7)+dot([x(b),146],gold,7)+label(260,206,'虚线代表各自目标，向右为正偏差'),
+    '回放偏差 '+fmt(b-2)+' mm，计算点偏差 '+b+' mm。示教时的零偏为 2 mm，计算点按零偏为零生成。']
+ }},
+ crWrap:{title:'是否允许跨过正 180°？',param:['对称行程半宽',180,270,180,1,'°'],display:h=>{
+   const x=q=>254+.82*q,ok=h>=181
+   return [rect(x(-h),84,x(h)-x(-h),36)+line([x(179),102],[x(-179),102],gold,4)+dot([x(-179),102],gold)+dot([x(179),102],ink)+
+    label(x(-179),67,'−179°')+label(x(179),67,'179°')+panel(100,148,310,45,ok?'允许走到 181°':'181° 超限',ok?sea:gold),
+    '最短合法角差 '+(ok?2:-358)+'°，仅按 60°/s 限速需至少 '+fmt((ok?2:358)/60)+' s。橙线标出长路。']
+ }},
+ // Craig chapters 1–3. The coordinates shown on the right are in physical units.
+ crBias:{title:'平移标定值，观察三个样本的间隔',param:['补偿',-10,0,-5,1,' mm'],display:b=>{
+   const x=e=>202+22*e, es=[4+b,5+b,6+b]
+   return [rect(x(-2),34,88,120)+line([x(0),25],[x(0),164],sea,2,'4 4')+
+     es.map((e,i)=>line([x(0),56+37*i],[x(e),56+37*i],pale)+dot([x(e),56+37*i],abs(e)>2?gold:sea)).join('')+
+     [-6,-4,-2,0,2,4,6].map(e=>label(x(e),187,e)).join('')+label(202,211,'相对目标 / mm')+
+     panel(365,42,135,48,'均值 '+(5+b))+panel(365,106,135,48,'极差 2',gold),
+     '偏差 '+es.join('、')+' mm。±2 mm 内有 '+es.filter(e=>abs(e)<=2).length+' 件。平移中心不会缩小散布。']
+ }},
+ crYield:{title:'按排班小时比较两座工位',param:['新工位运行占比',40,100,65,1,'%'],display:p=>{
+   const y=p*5.88
+   return [label(30,28,'合格件 / 小时',ink,16,'start')+label(54,80,'原工位')+label(54,144,'新工位')+
+     rect(100,53,.55*388.8,39,sea)+rect(100,117,.55*y,39,gold)+line([314,39],[314,168],muted,1,'3 3')+
+     label(351,79,388.8)+label(141+.55*y,143,fmt(y))+label(259,198,'虚线为原工位产量'),
+     '新工位 '+fmt(y)+' 件/小时，相差 '+fmt(y-388.8)+' 件/小时。运行占比至少约 66.12% 才能持平。']
+ }},
+ crForce:{title:'移动 100 mm，峰值水平力能否压在 3 N 内？',param:['用时',.4,1.2,.5,.05,' s'],display:t=>{
+   const F=1.2/t**2,y=f=>109-11*f
+   return [line([32,109],[306,109],pale,2)+[3,-3].map(f=>line([32,y(f)],[306,y(f)],gold,2,'4 4')+label(18,y(f)+5,f,gold,14)).join('')+
+     line([32,y(F)],[306,y(-F)])+dot([32,y(F)])+dot([306,y(-F)])+label(170,211,'时间从 0 到 '+t+' s')+
+     panel(324,47,182,45,'峰力 '+fmt(F)+' N',F>3?gold:sea)+panel(324,104,182,45,F>3?'超出限制':'满足力限',F>3?gold:sea),
+     '峰速 '+fmt(.15/t)+' m/s。线段给出驱动力，虚线是正负 3 N 限制。端点处还需考虑与静止段的连接。']
+ }},
+ crMap:{title:'固定 B 中的 (40, 20)，转动测量系',param:['测量系转角',-180,180,90,5,'°'],display:a=>{
+   const c=cos(a*rad),s=sin(a*rad),O=[140,108],pt=(x,y)=>[140+1.7*(x*c-y*s),108-1.7*(x*s+y*c)],P=pt(40,20)
+   return [line([22,108],[258,108],pale,2)+line([140,10],[140,206],pale,2)+line(O,pt(55,0),sea)+line(O,pt(0,55),gold)+line(pt(40,0),P,gold,2,'3 3')+dot(O,ink)+dot(P,ink,6,'white')+
+     panel(283,29,215,40,'绿色 · B 的 x 轴')+panel(283,81,215,40,'橙色 · B 的 y 轴',gold)+label(391,164,'基准原点 (300, 100)'),
+     '孔在工作台为 ('+fmt(300+40*c-20*s)+', '+fmt(100+40*s+20*c)+') mm。空心端点是孔，灰线为固定轴方向。']
+ }},
+ crOrder:{title:'同一笔尖，交换旋转和平移的次序',param:['旋转角',-180,180,90,5,'°'],display:a=>{
+   const c=cos(a*rad),s=sin(a*rad),o=[137,110],p=[137+88*c,110-88*s],q=[203+22*c,110-22*s]
+   return [line([30,110],[247,110],pale,2)+line([137,10],[137,210],pale,2)+line(o,p)+line(o,q,gold)+dot(p)+dot(q,gold,4)+
+     panel(264,37,239,49,'先移 ('+fmt(40*c)+', '+fmt(40*s)+')')+panel(264,106,239,49,'先转 ('+fmt(30+10*c)+', '+fmt(10*s)+')',gold),
+     '两终点相距 '+fmt(60*abs(sin(a*rad/2)))+' mm。图中从原点引线指向终点，平移固定向右 30 mm。']
+ }},
+ crTool:{title:'固定孔位，反求腕原点',param:['工具长度',10,80,50,5,' mm'],display:l=>{
+   const w=34+1.9*l
+   return [line([52,34],[241,34],ink,3)+line([147,w],[147,34],gold,8)+dot([147,34],gold)+dot([147,w],sea,9)+label(97,25,'孔心')+label(196,w+6,'腕')+
+     panel(267,48,218,48,'腕 y = '+(140-l)+' mm')+panel(267,112,218,48,'孔 y = 140 mm',gold),
+     '腕位置 (280, '+(140-l)+') mm。工具沿工作台正 y 伸出。每增加 1 mm，腕原点都要退 1 mm。']
+ }},
+ crPitch:{title:'第一根轴投影变短时，方位角越来越难读',param:['俯仰角',-90,90,75,1,'°'],display:a=>{
+   const h=cos(a*rad),p=[74+179*h,110+91*sin(a*rad)]
+   return [line([74,12],[74,208],pale,2)+line([74,110],[260,110],pale,2)+line([p[0],110],p,muted,2,'4 5')+line([74,110],p,sea,4)+line([74,110],[p[0],110],gold,5)+dot(p)+
+     panel(284,40,212,46,'投影长度 '+fmt(h),gold)+panel(284,100,212,46,abs(a)===90?'首尾角不能分开':'可取主值'),
+     '纵向表示 z，橙线是水平投影，横纵比例不同。h = '+fmt(h)+'。'+(abs(a)===90?'两个 atan2 输入都为零。':'水平分量的误差越接近奇异处越容易放大。')]
+ }},
+ crOps:{title:'三次稠密旋转的标量乘法次数',param:['每批点数',1,12,3,1,''],display:n=>{
+   const a=27*n,b=54+9*n
+   return [label(68,70,'逐点旋转')+label(68,139,'预先合成')+rect(122,43,a,40,sea)+rect(122,112,b,40,gold)+label(150+a,70,a)+label(150+b,139,b)+label(252,193,'同一批使用相同旋转'),
+     '逐点 '+a+' 乘，合成 '+b+' 乘。'+(a===b?'两种方案持平。':(a>b?'合成':'逐点')+'少 '+abs(a-b)+' 次标量乘法。')]
+ }},
+ crArm:{title:'肩固定，只有笔尖绕肘画圆',param:['肘相对角',-180,180,90,5,'°'],display:a=>{
+   const O=[36,108],E=[165,108],P=[165+86*cos(a*rad),108-86*sin(a*rad)]
+   return ['<circle cx="165" cy="108" r="86" fill="none" stroke="#b6cdc6" stroke-dasharray="4 5"/>'+line(O,E,sea,9)+line(E,P,gold,7)+dot(O,ink)+dot(E)+dot(P,gold)+
+     panel(278,41,216,48,'肘 (300, 0)')+panel(278,108,216,48,'笔尖半径 200 mm',gold),
+     '笔尖 ('+fmt(300+200*cos(a*rad))+', '+fmt(200*sin(a*rad))+') mm。折回时离肩 100 mm，伸直时 500 mm。']
+ }},
+ crTwist:{title:'沿关节轴走 40 mm，从上一系看偏移',param:['扭角',-180,180,90,5,'°'],display:a=>{
+   const y=fmt(-40*sin(a*rad)),z=fmt(40*cos(a*rad)),p=[133+2*y,113-2*z]
+   return [line([26,113],[237,113],pale,2)+line([133,21],[133,208],pale,2)+label(252,118,'y')+label(133,16,'z')+line([133,113],p)+dot(p)+line(p,[p[0],113],gold,2,'4 4')+
+     panel(275,40,212,48,'y = '+y+' mm',gold)+panel(275,103,212,48,'z = '+z+' mm'),
+     '原点 (300, '+y+', '+z+') mm。图示 y-z 投影，正扭角将正 z 转向负 y。']
+ }},
+ crAbs:{title:'第二驱动角锁定为零',param:['上臂绝对角',0,90,30,5,'°'],display:a=>{
+   const E=[43+145*cos(a*rad),187-145*sin(a*rad)],P=[E[0]+145*2/3,E[1]]
+   return [line([43,187],[299,187],pale,2)+line([43,187],E,sea,8)+line(E,P,gold,8)+dot([43,187],ink)+dot(E)+dot(P,gold)+
+     panel(317,40,186,46,'肩角 '+a+'°')+panel(317,100,186,46,'相对肘角 '+(-a)+'°',gold),
+     '笔尖 ('+fmt(300*cos(a*rad)+200)+', '+fmt(300*sin(a*rad))+') mm。前臂绝对方向始终水平向右。']
+ }},
+ crCylinder:{title:'三条边闭合后才能读夹角',param:['缸长',80,720,500,10,' mm'],display:l=>{
+   const ok=l>=100&&l<=700,u=(250000-l*l)/240000,O=[145,120],K=[145,8],P=ok?[145+84*sqrt(Math.max(0,1-u*u)),120-84*u]:null
+   const a=ok?fmt(Math.acos(u)/rad):null
+   return [line(O,K,sea,6)+(ok?line(O,P,sea,6)+line(P,K,gold,4)+dot(P,gold):'')+dot(O)+dot(K)+panel(280,52,221,48,ok?'夹角 '+a+'°':'无法闭合',ok?sea:gold)+panel(280,116,221,48,'缸长 '+l+' mm',gold),
+     ok?'三角形内角 '+a+'°。'+(l===100||l===700?'此处是退化三角形。':'另一侧装配仍需机构图确认。'):'缸长超出 [100, 700] mm，停止反算。']
+ }},
+ crWhere:{title:'工位固定在正 90°，只转腕部',param:['腕角',-180,180,90,5,'°'],display:a=>{
+   const x=-10+50*sin(a*rad),y=20-50*cos(a*rad),p=[153+1.36*x,135-1.36*y]
+   return [line([22,135],[265,135],pale,2)+line([153,15],[153,205],pale,2)+dot([207.4,107.8],sea,11)+line([139.4,107.8],p,gold,6)+dot([139.4,107.8],ink)+dot(p,gold,4)+
+     panel(279,43,220,48,'目标 (40, 20)')+panel(279,107,220,48,'腕 (−10, 20)',gold),
+     '工位中笔尖 ('+fmt(x)+', '+fmt(y)+') mm，离孔 '+fmt(hypot(x-40,y-20))+' mm。绿色圆圈为目标，橙线为工具。']
+ }},
+ crError:{title:'用 0.2 mm 的位置预算选择角度步长',param:['步长',.01,.15,.1,.01,'°'],display:h=>{
+   const b=350*h*rad
+   return [rect(46,81,423*b,38,b>.2?gold:sea)+line([130.6,46],[130.6,152],ink,2,'4 3')+label(130.6,34,'预算 0.2 mm')+label(250,183,'肩和肘同时量化的保守上界'),
+     '上界 '+fmt(b)+' mm。'+(b<=.2?'角度量化这一项满足预算。':'当前上界不足以保证精度。')]
+ }},
  tool:{title:'销轴向右 · 改变销长，腕心与肘点一起后移',param:['销长 L',0,60,20,1,' mm'],display:l=>{
    const O=[122,176],P=[264,34],W=[264-1.42*l,34],E=[W[0]-142,34]
    const d=hypot(l,100)
