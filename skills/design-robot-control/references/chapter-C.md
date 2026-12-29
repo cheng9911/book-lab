@@ -1,5 +1,14 @@
 # 附录C 反馈控制
 
+<!-- study:start -->
+## 按问题精读
+
+- [§C 反馈究竟改变了什么](readings/C.md)
+- [§C.1 单输入单输出闭环](readings/C.1.md)
+- [§C.2 非线性机械系统的反馈](readings/C.2.md)
+- [§C.3 李雅普诺夫直接法](readings/C.3.md)
+<!-- study:end -->
+
 ## §C.3 稳定性区域
 
 局部 Lyapunov 证明能否推广到全空间？

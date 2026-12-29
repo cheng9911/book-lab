@@ -472,7 +472,7 @@ const url=slug=>new URL('books/'+slug+'/'+(file?'index.html':''),base).href
    const si=url('robotics-modelling')
    await p.goto(si+'#route')
    await p.waitForSelector('.route-row')
-   assert.deepEqual(await p.evaluate(()=>[sequence.length,standalone,covered]),[15,['5.1','10.4.4'],['1']])
+   assert.deepEqual(await p.evaluate(()=>[sequence.length,standalone,covered]),[256,[],["1","2","3","4","5","6","7","8","9","10","11","12","A","B","C","D","E"]])
    for(const id of ['5.1','10.4.4']){
      assert.equal(await p.locator('#view .route-row[href="#'+id+'"]').count(),1)
      await p.goto(si+'#'+id+'/demo')
@@ -482,30 +482,34 @@ const url=slug=>new URL('books/'+slug+'/'+(file?'index.html':''),base).href
      await p.goto(si+'#route')
      await p.waitForSelector('.route-row')
    }
-   await p.goto(si+'#test-1')
-   await p.waitForSelector('#assessment')
-   assert.equal(await p.locator('fieldset').count(),13)
-   await p.goto(si+'#quiz-extra')
-   await p.waitForSelector('#flip')
-   assert.equal(await p.evaluate(()=>{
-     for(const x of deck.rows){
-       $('#flip').click()
-       if(!$('#back').textContent.includes(x.a)||!$('#back a[href="#'+x.i+'"]'))throw Error('Siciliano card '+x.i)
-       $('#ok').click()
-     }
-     return deck.rows.length
-   }),13)
-   for(const id of ['1.2.2','1.5.2','10.4.4']){
+   for(const [i,size] of [[1,13],[2,37],[3,29],[4,9],[5,18],[6,6],[7,21],[8,17],[9,18],[10,25],[11,18],[12,20],["A",9],["B",5],["C",4],["D",3],["E",4]]){
+     await p.goto(si+'#test-'+i)
+     await p.waitForSelector('#assessment')
+     assert.equal(await p.locator('fieldset').count(),size)
+     await p.goto(si+'#quiz-'+(i===1?'extra':i))
+     await p.waitForSelector('#flip')
+     assert.equal(await p.evaluate(i=>{
+       const rows=decks.find(d=>d.chapter===String(i)).rows
+       for(const x of rows){
+         $('#flip').click()
+         if(!$('#back').textContent.includes(x.a)||!$('#back a[href="#'+x.i+'"]'))throw Error('card '+x.i)
+         $('#ok').click()
+       }
+       return rows.length
+     },i),size)
+     await fit()
+   }
+   for(const id of ["1.2.2","1.5.2","2.9.1","3.5.2","4.2.1","5.1.2","6.3","7.5.3","7.7","8.5.2","9.4.1","10.4.2","10.4.4","11.7","12.2","12.5"]){
      await p.goto(si+'#'+id+'/code')
      await p.waitForSelector('#code[open]')
      assert.equal(await p.locator('[data-copy]').count(),3)
      await fit()
    }
-   await p.goto(si)
+   await p.goto(url('robust-control'))
    await p.waitForFunction(()=>typeof c!=='undefined'&&typeof kind==='function')
    const summary=await p.evaluate(()=>Object.keys(c).find(i=>kind(i)==='摘要卡'))
    assert(summary)
-   await p.goto(url('robotics-modelling')+'#'+summary)
+   await p.goto(url('robust-control')+'#'+summary)
    await p.waitForSelector('.summary-card')
    assert.match(await p.innerText('.summary-card'),/摘要卡/)
    await fit()

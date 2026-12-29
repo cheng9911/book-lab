@@ -1,0 +1,9 @@
+#separator:tab
+#html:true
+#tags column:3
+相机每秒只出 25 帧，关节能按 1 ms 的周期控制吗？	不同层可以按各自周期运行。快速伺服读取带时间戳的参考并插补，视觉层独立更新目标。关键是限定数据年龄、约定旧数据处理方式并检查最坏响应时间。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#6">回到 §6 精读</a>	robotics-modelling::sic-architecture::6
+抓取流程里，谁决定可以从合爪转到搬运？	任务层检查动作完成条件，轨迹层负责产生可执行参考，伺服层跟踪参考。发出合爪命令和确认抓牢是不同事件，必须让状态转换依赖有效反馈。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#6.1">回到 §6.1 精读</a>	robotics-modelling::sic-architecture::6.1
+托盘整体挪动后，为什么有的程序只改一个坐标系就够了？	把工位几何、动作逻辑和驱动细节分开保存，抓取点用托盘局部坐标表达。托盘刚性移动时只需更新它在基座中的位姿，并重新检查可达性。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#6.2">回到 §6.2 精读</a>	robotics-modelling::sic-architecture::6.2
+示教两个端点都避开了夹具，重放中间为什么仍可能碰撞？	示教点只约束被保存的状态，中间轨迹由重放模式、速度与过渡半径决定。需要保存工艺相关的中间条件，按实际插补方式检查整段扫过的空间。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#6.2.1">回到 §6.2.1 精读</a>	robotics-modelling::sic-architecture::6.2.1
+码放 24 个零件需要逐个重新示教吗？	规则阵列可以由一个局部基准点、行列间距和循环生成。接近、抓取、退回与异常恢复仍需明确顺序，特别要区分已执行动作和已确认完成动作。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#6.2.2">回到 §6.2.2 精读</a>	robotics-modelling::sic-architecture::6.2.2
+平均计算只用半个周期，为什么还会偶发丢帧？	硬件调度要核算最坏计算、通信、同步等待和抢占时间。平均负载低仍可能在多个任务同时到达时超过截止时间，尤其要检查共享总线和缓冲区。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#6.3">回到 §6.3 精读</a>	robotics-modelling::sic-architecture::6.3

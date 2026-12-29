@@ -1,0 +1,32 @@
+#separator:tab
+#html:true
+#tags column:3
+为什么知道手臂能到达某一点，还无法保证笔尖能沿直线通过它？	位置方程只要求存在一组构型，连续跟踪还要求每一刻存在可实现的关节速度。把相邻位置的微小变化写出来，就能在路径执行前发现缺失的方向。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#3">回到 §3 精读</a>	robotics-modelling::sic-differential::3
+六行速度中，前三行与后三行分别控制什么？	本书几何雅可比按参考点线速度在前、刚体角速度在后排列。换用另一套软件时既要确认排列，也要确认参考点和表达坐标系，单纯交换行可能不够。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#3.1">回到 §3.1 精读</a>	robotics-modelling::sic-differential::3.1
+为什么把旋转矩阵逐元素求导后，不能直接拿其中三项当角速度？	旋转矩阵的导数还携带当前姿态。先乘回逆姿态，得到描述纯瞬时转动的反对称矩阵。乘在不同侧会改变角速度的表达轴。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#3.1.1">回到 §3.1.1 精读</a>	robotics-modelling::sic-differential::3.1.1
+一个完全锁死的腕关节为什么仍有明显的绝对速度？	锁住关节只消掉相邻构件的相对运动。上游刚体平移和转动都会把下游的点带走，点离上游转轴越远，转动贡献通常越大。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#3.1.2">回到 §3.1.2 精读</a>	robotics-modelling::sic-differential::3.1.2
+怎样不对整张正运动学公式求导，就能写出每根轴的速度贡献？	先做一次正解，保存关节轴在统一标架中的方向和轴上一点。转动副的线速度来自轴与杠杆的叉乘，移动副直接沿轴平移。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#3.1.3">回到 §3.1.3 精读</a>	robotics-modelling::sic-differential::3.1.3
+同样有三根定位轴，为什么平面臂、拟人臂和伸缩臂的雅可比不能直接套用？	决定每一列的是关节种类、轴线和工具点。平面臂常取两个位置和一个转角，拟人臂常只看三维腕心，伸缩臂还混有不同单位的关节输入。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#3.2">回到 §3.2 精读</a>	robotics-modelling::sic-differential::3.2
+为什么第一列要算到末端的所有杆，最后一列却只剩最后一根？	近端关节改变所有下游杆的绝对角，远端关节不改变上游构件。每列就是该关节到笔尖的总杠杆逆时针转直角，再附上方向变化率。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#3.2.1">回到 §3.2.1 精读</a>	robotics-modelling::sic-differential::3.2.1
+为什么底座转得很快，腕心有时却几乎不移动？	底座只改变水平投影的方向。腕心离底座轴越近，每弧度扫过的弧长越短。肩肘的运动则主要改变径向长度与高度。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#3.2.2">回到 §3.2.2 精读</a>	robotics-modelling::sic-differential::3.2.2
+如何从速度矩阵判断第三轴被误写成旋转关节？	Stanford 臂的伸缩轴产生沿轴的单位平移，单独动作不改变工具朝向。若第三列角速度部分非零，或线速度随工具杠杆长度倍增，应先核对关节类型。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#3.2.3">回到 §3.2.3 精读</a>	robotics-modelling::sic-differential::3.2.3
+行列式很小，能否直接宣布机器人处于奇异构型？	应先明确任务和正常情况下的最大秩。奇异指当前位置的秩下降。行列式只适合方阵，数值大小还受单位和尺度影响，接近奇异应结合奇异值与实际任务方向判断。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#3.3">回到 §3.3 精读</a>	robotics-modelling::sic-differential::3.3
+为什么检查六轴球腕时，常把一个六阶行列式拆成两个三阶行列式？	把线速度的参考点放到三根腕轴的交点，后三轴对它不产生线速度。此时右上角的块为零，使位置部分和腕部定向部分的秩可以分别检查。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#3.3.1">回到 §3.3.1 精读</a>	robotics-modelling::sic-differential::3.3.1
+第五轴伸直时，第四和第六轴为什么可能高速反转而工具几乎不动？	当两根外轴同向重合，它们对工具角速度的贡献相同，等速反转会互相抵消。接近重合时，想在两轴之间很弱的方向产生角速度需要很大的关节速率。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#3.3.2">回到 §3.3.2 精读</a>	robotics-modelling::sic-differential::3.3.2
+腕心既不在最远处也不在最近处，为什么仍可能出现定位奇异？	拟人臂除了两杆共线的肘奇异，还有腕心落在底座转轴上的肩奇异。前者损失截面内运动方向，后者使底座回转不再提供切向速度。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#3.3.3">回到 §3.3.3 精读</a>	robotics-modelling::sic-differential::3.3.3
+保持笔尖不动，肘还能动吗？	先明确要保持的任务，再数雅可比的独立列方向。多出的关节组合能在一阶近似下相互抵消，允许肘部改姿。把笔尖角度也锁住，余量可能就消失了。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#3.4">回到 §3.4 精读</a>	robotics-modelling::sic-differential::3.4
+同样要求向前走，何时用逆矩阵，何时要换求解方法？	先看目标速度是否落在雅可比的列空间内。方阵满秩才有普通逆，多解时可按轴速代价挑一个，无解时应明确报告残差。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#3.5">回到 §3.5 精读</a>	robotics-modelling::sic-differential::3.5
+怎样让快到限位的第一轴先退，同时让笔尖继续前进？	先求一组满足任务的轴速，再把远离限位的意图投到任务零空间中。投影会改变原意图的大小，最终仍要逐轴检查限速和余量。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#3.5.1">回到 §3.5.1 精读</a>	robotics-modelling::sic-differential::3.5.1
+狭窄方向的速度放大一百倍时如何换取可控轴速？	允许末端跟踪有一部分误差，在残差之外惩罚大轴速。阻尼主要压低弱方向增益，代价是该方向的实际进给会落后。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#3.5.2">回到 §3.5.2 精读</a>	robotics-modelling::sic-differential::3.5.2
+腕轴没有对齐，为什么姿态角速度解仍会爆大？	几何雅可比给物理角速度，解析雅可比给所选角度参数的变化率。角度坐标自身可能退化，此时先换表示，再判机构是否真的失去自由度。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#3.6">回到 §3.6 精读</a>	robotics-modelling::sic-differential::3.6
+每步都解对速度，为什么一圈之后笔尖还有误差？	有限时间步把曲线当直线，单靠速度前馈不会自动消除累积偏差。每次先用正运动学测出当前误差，再加一个指向目标的纠偏速度。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#3.7">回到 §3.7 精读</a>	robotics-modelling::sic-differential::3.7
+目标本身在走，纠偏项为什么不能代替前馈？	纠偏需要先有误差才能产生速度。加入目标速度的前馈后，满行秩且模型准确时各任务方向可独立消除误差，不必保留固定落后量。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#3.7.1">回到 §3.7.1 精读</a>	robotics-modelling::sic-differential::3.7.1
+不求逆，沿哪个关节方向走能降低位置误差？	固定目标下把误差平方当作高度，沿负梯度走就会局部下降。转置把任务误差投回关节，但弱方向可能收敛很慢，甚至停在非零误差处。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#3.7.2">回到 §3.7.2 精读</a>	robotics-modelling::sic-differential::3.7.2
+为什么实际差半圈，三个方向叉乘却都报零？	对应轴叉乘求和提取相对旋转的反对称部分，大小随转角正弦变化。半圈时正弦也为零，必须联合检查迹或用选好分支的旋转向量。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#3.7.3">回到 §3.7.3 精读</a>	robotics-modelling::sic-differential::3.7.3
+目标速度保持不变，轴加速度为什么不能直接设零？	机构构型在变，雅可比也在变。当前轴速本身会产生一项末端加速度，先扣掉它再求轴加速度，才能得到想要的运动。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#3.7.4">回到 §3.7.4 精读</a>	robotics-modelling::sic-differential::3.7.4
+两种算法末端误差都小，该看什么决定采用哪一种？	在相同构型、采样和轴限下同时比较跟踪残差、峰值轴速与收敛步数。尤其要把弱方向单独拿出来测，否则强方向的成绩会掩盖问题。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#3.7.5">回到 §3.7.5 精读</a>	robotics-modelling::sic-differential::3.7.5
+夹爪要向上托住重物，电机要提供多少附加力矩？	用工具对外施加的力和力矩组成载荷向量，按雅可比各列投影得到附加驱动力矩。若传感器给的是环境对手的反力，先反号。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#3.8">回到 §3.8 精读</a>	robotics-modelling::sic-differential::3.8
+伸直的臂沿杆方向推不动，为什么还能传递轴向力？	落在雅可比转置零空间中的外力对所有允许瞬时速度都不做功。这类载荷可由结构被动承受，驱动端读数无法单独反推出它。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#3.8.1">回到 §3.8.1 精读</a>	robotics-modelling::sic-differential::3.8.1
+力传感器装在腕部，为什么指尖的力不能只旋转一下就用？	换坐标轴要旋转分量，换参考点还要增加力产生的力矩。同步改变速度和载荷后，任一点算出的机械功率应相同。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#3.8.2">回到 §3.8.2 精读</a>	robotics-modelling::sic-differential::3.8.2
+两只手一起抬箱子，箱子不动能否说明夹紧力很小？	物体平衡约束的是接触合力与合矩。落在抓取映射零空间里的相互挤压力不改变合载荷，却会增加关节负担和接触变形。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#3.8.3">回到 §3.8.3 精读</a>	robotics-modelling::sic-differential::3.8.3
+两种构型的可操作度体积相同，沿焊缝的速度能力就一样吗？	体积把所有方向压成一个数。要判断能否沿焊缝进给，应看速度椭球在指定方向的半径，并分清单位球约束与真实的逐轴限速。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#3.9">回到 §3.9 精读</a>	robotics-modelling::sic-differential::3.9

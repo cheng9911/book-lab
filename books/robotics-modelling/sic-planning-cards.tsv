@@ -1,0 +1,23 @@
+#separator:tab
+#html:true
+#tags column:3
+机器人起点和终点都没有碰撞，为什么还需要规划？	两个构型无碰只说明端点有效。可执行运动要求中间每个构型都避开障碍，并满足机构约束。几何路径找到之后，还要分配速度、加速度和时间。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#12">回到 §12 精读</a>	robotics-modelling::sic-planning::12
+规划器搜索失败，能断言两个位置之间不存在任何路径吗？	先明确机器人几何、障碍、起终构型与允许的运动类型。只有在问题假设满足且算法具备相应完备性时，搜索失败才足以支持无路结论。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#12.1">回到 §12.1 精读</a>	robotics-modelling::sic-planning::12.1
+地图只有两维，为什么还要把姿态作为搜索维度？	构型要能唯一确定机器人占据的空间区域。圆盘在平面内旋转不改变轮廓，长方形却会随角度改变通行宽度。忽略方向可能漏掉碰撞或错失通路。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#12.2">回到 §12.2 精读</a>	robotics-modelling::sic-planning::12.2
+角度 179° 和 −179° 应算很近还是很远？	连续转轴应按圆周最短角差，有限行程轴要服从机械止挡。把平移与转角放进同一个距离时，还需用工具尺寸或任务代价统一尺度。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#12.2.1">回到 §12.2.1 精读</a>	robotics-modelling::sic-planning::12.2.1
+怎样把有尺寸的机器人变成一个可搜索的点？	固定姿态平移时，把所有会让机器人与障碍相交的参考点位置收集起来。数学上要用相对于参考点反射后的机器人形状去扩张障碍。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#12.2.2">回到 §12.2.2 精读</a>	robotics-modelling::sic-planning::12.2.2
+工作区里一个小圆，映到关节角度上会挡掉多大范围？	要把机器人各点与圆的距离写成关节角函数。工具端碰撞与整杆碰撞对应不同禁区，即便工具圆周碰不到障碍，杆身也可能穿过。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#12.2.3">回到 §12.2.3 精读</a>	robotics-modelling::sic-planning::12.2.3
+想让车尽量远离墙，为什么会沿通道中线走？	在障碍之间选取到最近几处边界等距的点，可形成自由空间骨架。把起终点无碰地接到骨架上，在骨架图中找路，再接回终点。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#12.3">回到 §12.3 精读</a>	robotics-modelling::sic-planning::12.3
+怎样把连续的空地变成一个图搜索问题？	先把自由区域分成内部容易连接的单元，再把能通过公共边界互达的单元相连。图上找到的是单元序列，还需要通过边界入口恢复连续路径。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#12.4">回到 §12.4 精读</a>	robotics-modelling::sic-planning::12.4
+多边形地图里，怎样避免窄门恰好被网格漏掉？	可沿障碍顶点作分割，把自由区域准确拆成梯形或三角形。只要边界与邻接判定准确，窄门仍然会以真实入口保留在分解中。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#12.4.1">回到 §12.4.1 精读</a>	robotics-modelling::sic-planning::12.4.1
+网格越细越准确，为什么不直接把全图都切得很细？	规则网格在高维空间增长极快。可先把单元标成全自由、全占据或边界混合，只对混合部分继续细分，并诚实标明分辨率带来的遗漏。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#12.4.2">回到 §12.4.2 精读</a>	robotics-modelling::sic-planning::12.4.2
+连续尝试很多次都没穿过窄通道，为什么还不能直接宣布无解？	随机规划只探查有限样本和连接。可行区域很小或局部连接器不合适时，有限次试验可能完全错过关键通道。概率完备性谈的是特定假设下的极限。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#12.5">回到 §12.5 精读</a>	robotics-modelling::sic-planning::12.5
+同一座仓库反复查询不同起终点，哪些计算可以复用？	先在静态自由空间采样并尝试连接近邻，把通过连续碰撞检查的边保存成路网。每次查询只需接入起终点并搜索，环境或机器人轮廓改变后需重新验证相关边。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#12.5.1">回到 §12.5.1 精读</a>	robotics-modelling::sic-planning::12.5.1
+为什么从起点和终点同时长树，仍然可能接不上？	两棵树交替朝样本扩展，并尝试连接对方的新节点。距离很近不保证中间无碰，也不保证满足车辆方向约束，最终连接仍需局部规划器确认。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#12.5.2">回到 §12.5.2 精读</a>	robotics-modelling::sic-planning::12.5.2
+为什么把目标当引力源、障碍当斥力源就能生成局部运动？	把位置映射为一个标量势能，沿负梯度移动会局部降低势能。计算只需当前位置附近的几何信息，代价是下降方向可能停在非目标的平衡点。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#12.6">回到 §12.6 精读</a>	robotics-modelling::sic-planning::12.6
+距离目标很远时，为什么不一直按距离成比例地加大吸引力？	二次势在目标附近能给平滑的线性恢复力，远处却可能产生过大指令。可在阈值外改为线性增长的势能，使吸引力幅值封顶。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#12.6.1">回到 §12.6.1 精读</a>	robotics-modelling::sic-planning::12.6.1
+离墙越来越近，斥力为什么增长得特别快？	常见斥力势使用净距离倒数，让影响范围外的斥力为零，靠近边界时迅速增大。距离应从机器人外轮廓计算，不能只量中心到墙的距离。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#12.6.2">回到 §12.6.2 精读</a>	robotics-modelling::sic-planning::12.6.2
+目标明明还在右边，机器人为什么在墙前停住了？	多个势能相加后，各梯度向量也相加。吸引与排斥可以恰好抵消，合力为零只说明到了驻点，需要另外比较目标误差和局部曲率。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#12.6.3">回到 §12.6.3 精读</a>	robotics-modelling::sic-planning::12.6.3
+沿下降方向走一步，怎样判断这一步值得接受？	候选步应让势能下降、整条连接留在自由空间并满足步长限制。遇到越界或势能上升时可缩短试步，接近零梯度时必须先核对目标距离。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#12.6.4">回到 §12.6.4 精读</a>	robotics-modelling::sic-planning::12.6.4
+势场法在 U 形障碍里停下，反复降低步长有用吗？	若合梯度为零，缩小步长仍停在原处。可以检测停滞并切换到路网、栅格搜索或中间目标，引导路径暂时离开低势区域，同时继续检查碰撞。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#12.6.5">回到 §12.6.5 精读</a>	robotics-modelling::sic-planning::12.6.5
+工具离墙很远，为什么肘部却会擦墙？	末端只代表整条机械臂的一个点。应在连杆、关节和工具上检查几何距离，把各处避障作用通过对应点的雅可比映射到关节空间。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#12.7">回到 §12.7 精读</a>	robotics-modelling::sic-planning::12.7

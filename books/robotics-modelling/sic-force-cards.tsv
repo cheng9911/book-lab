@@ -1,0 +1,21 @@
+#separator:tab
+#html:true
+#tags column:3
+自由空间定位越准，压到工件上就越好吗？	一旦接触，微小位置偏差会通过环境刚度变成很大的力。先分出沿表面运动和向表面施力的方向，再决定哪些量要跟踪、哪些量应允许调整。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#9">回到 §9 精读</a>	robotics-modelling::sic-force::9
+工具向墙内多指令 1 mm，为什么墙实际只被压入一小部分？	机器人闭环和环境都会变形，指令位移由双方共同承担。静态接触时两侧传递同一大小的力，较软的一侧承担更多位移。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#9.1">回到 §9.1 精读</a>	robotics-modelling::sic-force::9.1
+为什么装配时希望工具横向让步，轴向却维持支撑？	柔顺描述外力改变位置的程度。不同方向可有不同柔顺度，让孔口接触力修正横向偏差，同时保留推进方向的承载能力。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#9.2">回到 §9.2 精读</a>	robotics-modelling::sic-force::9.2
+为什么在夹具里加弹簧也能帮助插孔对中？	机械柔性会直接响应接触力，无需等待测量与计算。柔顺中心的位置决定横向力同时引起多少转角，设计合适时能减少孔口误差引起的卡滞。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#9.2.1">回到 §9.2.1 精读</a>	robotics-modelling::sic-force::9.2.1
+关节控制增益固定，为什么工具换个姿态就变软了？	外力通过雅可比转置变为关节力矩，关节变形再通过雅可比变回工具位移。映射出现两次，杠杆比变化会显著改变端部柔顺。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#9.2.2">回到 §9.2.2 精读</a>	robotics-modelling::sic-force::9.2.2
+两种控制器静止时都让开 5 mm，为什么碰上去的感觉不同？	静态让位主要由刚度决定，刚接触时的加速度取决于等效质量，振荡衰减由阻尼决定。阻抗控制指定外力与运动偏差之间的动态关系。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#9.3">回到 §9.3 精读</a>	robotics-modelling::sic-force::9.3
+已设定弹簧刚度，为什么还要专门测接触力？	柔顺规定受力后让多少，直接力控制则把实测力与目标比较并修正动作。表面位置或材料刚度未知时，单靠预设位置很难维持指定压力。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#9.4">回到 §9.4 精读</a>	robotics-modelling::sic-force::9.4
+每次按力差改一点位置，步子多大才不会越改越偏？	位置内环充分稳定后，外环可把每次位置修正看成一次静态试探。修正增益必须随环境刚度降低，过大时力误差会交替放大。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#9.4.1">回到 §9.4.1 精读</a>	robotics-modelling::sic-force::9.4.1
+把力差直接变成法向速度，接触力如何接近目标？	速度在时间上积分成位移，位移又通过弹性环境形成力。持续接触且内环足够快时，比例速度反馈能产生一阶力误差衰减。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#9.4.2">回到 §9.4.2 精读</a>	robotics-modelling::sic-force::9.4.2
+位置目标与力目标不一致时，两个反馈会互相抵消吗？	同一方向并联的两个反馈会在驱动端相加。若目标与环境不兼容，纯比例项通常形成折中，带积分的力环可在一定条件下消除力差并留下位置偏差。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#9.4.3">回到 §9.4.3 精读</a>	robotics-modelling::sic-force::9.4.3
+沿着光滑曲面滑动，法向速度为零意味着法向加速度也为零吗？	切平面本身会随位置转动。速度必须沿当前切面，但加速度还要提供曲率需要的法向分量。法向约束力可改变运动方向而不做功。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#9.5">回到 §9.5 精读</a>	robotics-modelling::sic-force::9.5
+工具压着理想硬墙不发生位移，压力从哪里算出来？	理想刚性接触直接限制运动，接触力由维持该约束所需的动力学平衡确定。不能用无限刚度乘零位移的形式计算压力。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#9.5.1">回到 §9.5.1 精读</a>	robotics-modelling::sic-force::9.5.1
+软垫和硬板用同一套参数，为什么接触振荡频率不同？	柔性环境允许压入，压力随变形与速度变化。接触后环境刚度加入系统，改变固有频率和阻尼比，刚接触时还可能发生分离与再次碰撞。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#9.5.2">回到 §9.5.2 精读</a>	robotics-modelling::sic-force::9.5.2
+沿无摩擦平面擦拭，哪些量由环境决定，哪些由控制器指定？	环境禁止穿透并且不给切向摩擦力，这些是接触自身的限制。任务可以指定切向运动和法向压力，两套条件共同确定动作。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#9.6">回到 §9.6 精读</a>	robotics-modelling::sic-force::9.6
+拧螺钉时为什么不能独立指定任意的转速和下压速度？	啮合后螺纹把旋转与轴向进给耦合。任务分析应先列自由运动方向、接触关系和允许的力，再为各阶段分配参考值。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#9.6.1">回到 §9.6.1 精读</a>	robotics-modelling::sic-force::9.6.1
+斜面上的法向力和切向速度，怎样分给两个控制器？	在接触标架里把任务拆成互补方向。法向由力反馈负责，切平面由运动反馈负责。变回基座前先确认输出都已经换成可相加的同种物理量。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#9.7">回到 §9.7 精读</a>	robotics-modelling::sic-force::9.7
+沿软表面匀速擦拭，目标压力不变时法向位置能否固定？	软表面的高度和刚度都可能变化。切向可以继续跟轨迹，法向位置必须根据压力误差调整，且调整速度受接触动态与内环带宽限制。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#9.7.1">回到 §9.7.1 精读</a>	robotics-modelling::sic-force::9.7.1
+理想硬约束下，法向力可以靠继续往里走来调吗？	刚性接触的法向运动由几何条件决定。应在允许的切向空间安排加速度，在约束方向通过力平衡调节反力，并检查反力是否仍满足单边接触。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#9.7.2">回到 §9.7.2 精读</a>	robotics-modelling::sic-force::9.7.2

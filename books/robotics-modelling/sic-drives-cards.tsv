@@ -1,0 +1,21 @@
+#separator:tab
+#html:true
+#tags column:3
+末端要持续推 40 N，怎样从工艺要求一路查到电源？	先把工具的力和速度换到关节，再按传动比与效率换到电机，最后检查电压、电流和散热。沿途用功率是否守恒或减少查出换算方向错误。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#5">回到 §5 精读</a>	robotics-modelling::sic-drives::5
+同一台电机换上更大的减速器，负载为什么可能反而加速更慢？	减速比加大，输出力矩会被放大。但要让关节以同样的加速度起步，转子也必须加速得更快。减速器前面的转子需要分走一部分电机力矩，减速比过大时，留给负载的加速能力反而下降。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#5.1">回到 §5.1 精读</a>	robotics-modelling::sic-drives::5.1
+编码器显示电机已经反转，为什么输出轴还没有动？	齿面换向时可能先走完间隙，受力后传动件还会弹性扭转。减速比只给理想位移关系，反馈装在哪一侧决定这些误差能否被观测。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#5.1.1">回到 §5.1.1 精读</a>	robotics-modelling::sic-drives::5.1.1
+同样的电流指令，为什么高速段推力会下降？	永磁直流电机在磁通近似不变时由电流产生转矩，旋转同时产生反电势。转速越高，电源留给绕组建立电流的电压越少。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#5.1.2">回到 §5.1.2 精读</a>	robotics-modelling::sic-drives::5.1.2
+控制器输出一个占空比，电机端得到多少平均电压？	先确认功率桥在两种开关状态各输出什么电压，再按周期加权平均。同一个占空比在单极性和双极性调制下可能对应不同大小甚至不同方向。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#5.1.3">回到 §5.1.3 精读</a>	robotics-modelling::sic-drives::5.1.3
+减速时电源几乎不取电，为什么母线电压反而升高？	减速释放的机械能可通过驱动器回流。若前级不能回馈且没有足够耗能通路，电容暂时接收能量，电压就会上升。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#5.1.4">回到 §5.1.4 精读</a>	robotics-modelling::sic-drives::5.1.4
+为什么额定推力够大，快速换向时仍然跟不上？	电压或阀口先改变电流或流量，随后才建立力并推动惯量。要区分建立驱动力的时间、机械加速时间和反馈延迟，才能知道瓶颈在哪里。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#5.2">回到 §5.2 精读</a>	robotics-modelling::sic-drives::5.2
+电机刚起动和匀速时，哪一项限制电流？	电感限制起动时电流变化率，反电势随转速上升抵消输入。把电气与机械方程联立，才能解释负载突然增加后速度下降、电流上升的过程。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#5.2.1">回到 §5.2.1 精读</a>	robotics-modelling::sic-drives::5.2.1
+加大活塞面积，为什么同样的泵反而推得更慢？	压差与有效面积决定推力，流量与面积决定速度。面积增大能换来更大的静推力，却需要更多液体才能移动同样的距离。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#5.2.2">回到 §5.2.2 精读</a>	robotics-modelling::sic-drives::5.2.2
+减速比越大，电机加速负载就越轻松吗？	增加减速比会减小负载在电机侧的折算惯量，但为取得相同输出加速度，电机自身必须加速得更快。这两个趋势会产生折中。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#5.2.3">回到 §5.2.3 精读</a>	robotics-modelling::sic-drives::5.2.3
+速度环已经很快，位置环还能无限加大增益吗？	位置误差产生速度指令，速度内环也有滞后。外环增益升高会让滞后更加明显，出现过冲甚至在采样与饱和参与后失稳。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#5.2.4">回到 §5.2.4 精读</a>	robotics-modelling::sic-drives::5.2.4
+电机角度完全一致，为什么夹爪实际位置还可能不同？	内部传感器直接测到安装点的状态。由电机角推算工具位置还依赖传动、几何和受力模型，回差与柔性造成的偏移可能在读数中完全看不到。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#5.3">回到 §5.3 精读</a>	robotics-modelling::sic-drives::5.3
+标称每转 1000 线的编码器，怎么算出关节的一格角度？	先确认厂家给的是信号周期数还是解码后的计数，再确认倍频与安装位置。增量计数还要有参考零点，绝对式也需确认是否记录多圈。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#5.3.1">回到 §5.3.1 精读</a>	robotics-modelling::sic-drives::5.3.1
+低速匀速转动时，为什么差分测速一会儿为零一会儿很大？	固定时间窗里通过的计数太少，位置量化除以短时间会放大成速度跳变。可延长窗口或测相邻脉冲的时间，但都要付出延迟。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#5.3.2">回到 §5.3.2 精读</a>	robotics-modelling::sic-drives::5.3.2
+测距仪与相机都很准，合起来的结果为什么偏了几毫米？	外部传感器分别在自己的坐标系和采样时刻观察环境。融合前需要统一标架、量纲和时间戳，尤其要区分曝光时刻与结果到达时刻。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#5.4">回到 §5.4 精读</a>	robotics-modelling::sic-drives::5.4
+腕部传感器翻转后读数变了，怎样区分接触力与工具自重？	先用标定矩阵把应变换成力和力矩，再把重力旋到传感器坐标系并计算质心偏置矩。固定姿态清零只在同一姿态附近有效。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#5.4.1">回到 §5.4.1 精读</a>	robotics-modelling::sic-drives::5.4.1
+超声测距为什么要把传播时间除以二？	发射器与接收器近似同点时，回波走了去程和返程。先减去电子延迟，再按介质中的传播速度换距离。斜面、弱回波和多径会改变哪一个返回信号被选中。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#5.4.2">回到 §5.4.2 精读</a>	robotics-modelling::sic-drives::5.4.2
+图像上移动十个像素，实际移动了多少毫米？	针孔投影把横向位移按深度缩放。必须知道焦距的像素表示与目标深度，还要确认目标沿平行像面的方向运动，否则像移也可能由接近相机引起。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#5.4.3">回到 §5.4.3 精读</a>	robotics-modelling::sic-drives::5.4.3

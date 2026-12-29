@@ -1,5 +1,14 @@
 # 附录E 图搜索
 
+<!-- study:start -->
+## 按问题精读
+
+- [§E 把自由空间变成搜索图](readings/E.md)
+- [§E.1 搜索复杂度](readings/E.1.md)
+- [§E.2 广度与深度优先](readings/E.2.md)
+- [§E.3 A* 的估价与更新](readings/E.3.md)
+<!-- study:end -->
+
 ## §E.3 启发式搜索
 
 A* 如何给候选路径排序？

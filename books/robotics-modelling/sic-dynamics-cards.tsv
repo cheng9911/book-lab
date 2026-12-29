@@ -1,0 +1,24 @@
+#separator:tab
+#html:true
+#tags column:3
+同一条轨迹空手能走，抓住零件后为什么会跟丢？	位置和速度只说明动作怎样走。加上负载后惯性、重力和接触力都可能改变，原有电机力矩不足时，几何上可行的轨迹也无法按时完成。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#7">回到 §7 精读</a>	robotics-modelling::sic-dynamics::7
+能否不用逐个求铰链内部反力，就写出电机方程？	用独立广义坐标描述机构，把各部分动能和势能相加。理想约束反力不做允许虚功，拉格朗日方程可以直接给出各坐标需要的广义力。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#7.1">回到 §7.1 精读</a>	robotics-modelling::sic-dynamics::7.1
+把整根连杆的质量集中到质心，会少算什么？	质心平移只能解释一部分动能。连杆绕质心的转动和电机转子的运动也会储能，应把各部分速度统一写成关节速度的函数再相加。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#7.1.1">回到 §7.1.1 精读</a>	robotics-modelling::sic-dynamics::7.1.1
+选不同高度作势能零点，会改变电机保持力矩吗？	重力补偿由势能随坐标的变化率决定。改变零点只加入常数，改变角度起算方向却会改变导数的符号和函数形式。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#7.1.2">回到 §7.1.2 精读</a>	robotics-modelling::sic-dynamics::7.1.2
+惯量会随位置变，直接用惯量乘角加速度够吗？	广义动量求时间导数时，惯量自身也在变化。同时动能对位置的偏导会抵消一部分变化量，剩余部分形成速度二次项。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#7.1.3">回到 §7.1.3 精读</a>	robotics-modelling::sic-dynamics::7.1.3
+怎样快速发现一份看似复杂正确的动力学模型有错？	先查惯量矩阵是否对称、独立运动是否给出正动能，再查无耗散条件下的能量变化是否等于外部输入功率。最后检查可识别参数组合。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#7.2">回到 §7.2 精读</a>	robotics-modelling::sic-dynamics::7.2
+离心和科氏项看起来需要力矩，它们会凭空耗能吗？	速度项会在各轴间转移能量。采用标准克里斯托费尔构造时，它与惯量变化在总功率里恰好配平，不能把速度耦合都当作摩擦。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#7.2.1">回到 §7.2.1 精读</a>	robotics-modelling::sic-dynamics::7.2.1
+机器人方程包含三角函数，为什么还能用线性最小二乘辨识？	只要轨迹可测，三角函数与速度乘积都可当作已知系数。把质量、质心和惯量重新组合成常量后，方程对这些组合可以是线性的。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#7.2.2">回到 §7.2.2 精读</a>	robotics-modelling::sic-dynamics::7.2.2
+怎样逐步判断多轴耦合来自哪里？	先看每个质心受哪些关节影响，再把速度平方展开。若两个速度方向正交，交叉项消失。若方向夹角随构型变化，惯量和速度耦合通常都会变化。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#7.3">回到 §7.3 精读</a>	robotics-modelling::sic-dynamics::7.3
+水平电机为什么要连竖直滑台一起加速？	下层滑台承载上层全部部件。即使两个移动方向正交、方程里没有交叉速度项，下层轴仍然承担上层质量在水平方向的惯性。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#7.3.1">回到 §7.3.1 精读</a>	robotics-modelling::sic-dynamics::7.3.1
+第一关节锁定不动，第二轴加速时第一轴要出力吗？	第二轴加速会改变远端质量相对基座的动量。即使第一轴速度和加速度均为零，也可能需要保持力矩来抵抗第二轴的反作用。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#7.3.2">回到 §7.3.2 精读</a>	robotics-modelling::sic-dynamics::7.3.2
+闭链机构的从动杆没有电机，它的惯量能略去吗？	约束减少独立坐标数，却没有消除从动构件的质量。先把每个从动角写成独立角的函数，再把全部动能投影回独立坐标。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#7.3.3">回到 §7.3.3 精读</a>	robotics-modelling::sic-dynamics::7.3.3
+采了上千个点，为什么拟合出来的参数仍然乱跳？	样本多不代表参数受到独立激励。将回归矩阵按列缩放后检查秩与小奇异值，再用另一条轨迹核对预测力矩和残差结构。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#7.4">回到 §7.4 精读</a>	robotics-modelling::sic-dynamics::7.4
+已知每轴位置、速度、加速度，为什么先向外算再向内算？	子杆的运动依赖父杆，父关节的负担又包含所有下游载荷。先从基座递推刚体运动，再从工具端把惯性力和力矩逐级移回关节。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#7.5">回到 §7.5 精读</a>	robotics-modelling::sic-dynamics::7.5
+轴转速保持不变，质心为什么仍要受力？	角速度恒定只消除了切向加速，质心速度方向仍然不断转动。向心加速度与转速平方成正比，反转时也始终指向转轴。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#7.5.1">回到 §7.5.1 精读</a>	robotics-modelling::sic-dynamics::7.5.1
+程序输出所有关节力矩都反号，应从哪一步查起？	先核对末端边界究竟记录工具施力还是环境反力，再查相邻坐标变换、力臂方向和关节正轴。用零速度零加速度算例能把惯性项暂时排除。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#7.5.2">回到 §7.5.2 精读</a>	robotics-modelling::sic-dynamics::7.5.2
+怎样用同一个带载转臂算例发现惯量或重力重复计算？	从质心受力回传一次，再从转轴动能和势能求一次。两条路径应得到同一关节力矩。依次测试静止、加速和外载反向能定位重复项。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#7.5.3">回到 §7.5.3 精读</a>	robotics-modelling::sic-dynamics::7.5.3
+给定电机力矩预测动作，与给定动作求电机力矩差在哪？	逆动力学把当前运动代入方程求驱动需求。正动力学先扣除速度、重力、摩擦与接触项，再解惯量线性方程求加速度，之后才能积分推进状态。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#7.6">回到 §7.6 精读</a>	robotics-modelling::sic-dynamics::7.6
+把轨迹放慢一倍，电机力矩会全部减半吗？	在同一几何位置比较，惯性与速度二次项按速度倍率平方缩放，黏性项按一次方变化，重力和同向库仑摩擦基本不变。慢下来无法解决静态超载。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#7.7">回到 §7.7 精读</a>	robotics-modelling::sic-dynamics::7.7
+同一个工具沿不同方向推，为什么感觉质量不同？	关节惯量要通过当前雅可比映射到工具端。不同方向带动的轴和杠杆比不同，末端等效质量随姿态与方向改变。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#7.8">回到 §7.8 精读</a>	robotics-modelling::sic-dynamics::7.8
+速度椭球很圆，为什么向上加速仍然吃力？	速度能力取决于运动学，转矩受限时的加速度能力还取决于惯量和重力。若重力未被额外补偿，整个加速度可达集会发生偏移。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#7.9">回到 §7.9 精读</a>	robotics-modelling::sic-dynamics::7.9

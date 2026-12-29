@@ -1,0 +1,7 @@
+#separator:tab
+#html:true
+#tags column:3
+传感器有固定偏差，增大反馈增益会把真实误差也消掉吗？	负反馈使测到的输出接近参考。传感器偏置也被当成输出的一部分，因此高增益可能让显示非常准确，却把真实位置带到错误的地方。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#C">回到 §C 精读</a>	robotics-modelling::sic-stability::C
+如何从开环模型算出闭环快了多少、还剩多少静差？	对线性定常系统，把反馈路径代回前向方程得到闭环传递函数。看极点判断衰减速度，看零频增益估算稳定阶跃的最终输出。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#C.1">回到 §C.1 精读</a>	robotics-modelling::sic-stability::C.1
+摆角很大时，能否不用小角近似就指定误差动态？	如果惯量和重力模型可靠且能直接施加转矩，可按实测状态补偿非线性项，再把剩下的加速度当作新输入。执行器饱和或模型不准会留下残差。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#C.2">回到 §C.2 精读</a>	robotics-modelling::sic-stability::C.2
+找到一个一直不增的能量函数，就能证明最终到达目标吗？	正定函数不增通常先说明稳定。要证明渐近收敛，还要排除导数为零集合中的其他不变运动，并核对轨迹是否始终留在分析区域。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#C.3">回到 §C.3 精读</a>	robotics-modelling::sic-stability::C.3

@@ -1,0 +1,20 @@
+#separator:tab
+#html:true
+#tags column:3
+轨迹已经足够平滑，实际位置为什么还会落后？	参考轨迹只给目标，真实执行需要力矩推动惯量、克服摩擦和重力。先把跟踪误差按匀速、起停、换向和静止分段，再判断该改参考、前馈还是反馈。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#8">回到 §8 精读</a>	robotics-modelling::sic-feedback::8
+定位误差最终为零，能说明焊枪跟踪合格吗？	定点调节关注进入并保持在容差带内，轨迹跟踪要求运动全过程按时接近参考。工艺还可能单独限制垂直于路径的轮廓误差。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#8.1">回到 §8.1 精读</a>	robotics-modelling::sic-feedback::8.1
+各关节都满足相同角误差限，工具精度就处处相同吗？	关节误差通过当前构型的雅可比传到工具。长力臂会放大角偏差，同一组轴误差在不同构型也可能相互抵消或叠加。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#8.2">回到 §8.2 精读</a>	robotics-modelling::sic-feedback::8.2
+为什么许多机械臂可以先把每根轴当成独立系统？	高减速比和快速内环可减弱关节耦合相对电机自身动态的影响，于是把其他关节的作用当作扰动处理。直驱、重载或高速动作需要重新评估这个近似。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#8.3">回到 §8.3 精读</a>	robotics-modelling::sic-feedback::8.3
+位置增益越高，响应一定越平稳吗？	比例项提供恢复力，速度反馈提供阻尼。惯量与阻尼不变时只提高位置增益，会加快固有响应却降低阻尼比，甚至触发饱和与振动。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#8.3.1">回到 §8.3.1 精读</a>	robotics-modelling::sic-feedback::8.3.1
+为什么把期望速度和加速度送入驱动后，起步落后会减小？	反馈要等误差出现才纠偏。若已知本轴惯量与阻力，可以提前提供预计需要的转矩，让反馈只处理模型差异和外部扰动。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#8.3.2">回到 §8.3.2 精读</a>	robotics-modelling::sic-feedback::8.3.2
+离线把整条轨迹的驱动力矩算好，为什么还要反馈？	离线逆动力学按期望状态计算全臂耦合和重力。实际偏离参考后，作用在当前构型上的重力与惯量也会不同，参考表无法感知这些偏差。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#8.4">回到 §8.4 精读</a>	robotics-modelling::sic-feedback::8.4
+什么时候值得让一根轴的指令同时依赖其他轴状态？	快速联动时，一轴加速会显著改变其他轴所需转矩。集中控制利用统一模型和同步测量，提前分配各轴负担，代价是需要可靠参数与一致的时间戳。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#8.5">回到 §8.5 精读</a>	robotics-modelling::sic-feedback::8.5
+准确补偿重力之后，怎样说明关节会停在目标？	把位置误差看成虚拟弹簧，把速度反馈看成阻尼。重力被抵消后，动能与误差储能之和只会通过阻尼下降，再检查零耗散集合里能否停在别处。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#8.5.1">回到 §8.5.1 精读</a>	robotics-modelling::sic-feedback::8.5.1
+怎样让惯量不同的轴得到相同的误差响应？	先按期望闭环动态计算虚拟加速度，再用当前状态的完整动力学把它换成驱动力矩。模型准确、驱动未饱和时，惯量和速度耦合在误差方程里消去。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#8.5.2">回到 §8.5.2 精读</a>	robotics-modelling::sic-feedback::8.5.2
+只知道模型误差的上界，怎样判断补偿方向和幅度？	先选能表征位置与速度偏差的组合量，把未知项对储能变化率最不利的贡献界住。附加控制要抵消这一上界，同时留意噪声、抖振和饱和。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#8.5.3">回到 §8.5.3 精读</a>	robotics-modelling::sic-feedback::8.5.3
+位置误差已经很小，在线估计的负载质量一定正确吗？	自适应律优先保证跟踪，多个参数可能在当前轨迹上产生相同作用。要把估计值当作物理参数，还需足够丰富的独立激励与正确模型。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#8.5.4">回到 §8.5.4 精读</a>	robotics-modelling::sic-feedback::8.5.4
+直线跟踪要优先压低横向误差，为什么适合在工具坐标里调节？	工具空间能直接指定进给与横向不同的反馈强度。随后把修正作用映射到关节，必须核对工具姿态、可控方向和奇异附近的轴速或力矩。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#8.6">回到 §8.6 精读</a>	robotics-modelling::sic-feedback::8.6
+工具误差应该先变成关节参考，还是直接变成关节力矩？	已有位置或速度接口时，可先做逆运动学再交给内环。开放力矩接口时可把任务反馈经转置映射。两条路线传递的物理量与单位不同。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#8.6.1">回到 §8.6.1 精读</a>	robotics-modelling::sic-feedback::8.6.1
+给工具一个指向目标的虚拟弹簧，为什么有时仍停在错误位置？	工具力通过雅可比转置作用到关节，若该力恰好沿机构无法运动的方向，关节感受不到纠偏力矩。收敛结论依赖任务雅可比的秩和可达范围。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#8.6.2">回到 §8.6.2 精读</a>	robotics-modelling::sic-feedback::8.6.2
+工具要保持恒速，为什么仍要给关节额外的加速指令？	任务速度到轴速的映射随构型变化。必须从目标任务加速度扣掉当前运动自带的几何项，再把求出的关节加速度换成力矩。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#8.6.3">回到 §8.6.3 精读</a>	robotics-modelling::sic-feedback::8.6.3
+误差曲线更低的算法一定更适合这台机器人吗？	只有在相同参考、采样、传感噪声、负载与输入限幅下才能比较。还要同时看峰值、均方根、控制代价和最坏计算时间，防止靠偶发过载取得低误差。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#8.7">回到 §8.7 精读</a>	robotics-modelling::sic-feedback::8.7

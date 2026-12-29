@@ -1,0 +1,7 @@
+#separator:tab
+#html:true
+#tags column:3
+路径搜索得到最小代价，为什么实际行驶还可能更长？	搜索的最优性由图的节点、边和代价决定。若连接没有反映真实转向、碰撞和时间约束，最优图路径也可能需要绕行，甚至无法执行。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#E">回到 §E 精读</a>	robotics-modelling::sic-search::E
+同样的节点数，为什么有的地图搜索明显更慢？	搜索成本还取决于边数、存储结构、优先队列操作与每条边的碰撞检测。只报访问节点数，容易遗漏高维规划中昂贵的邻接生成。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#E.1">回到 §E.1 精读</a>	robotics-modelling::sic-search::E.1
+为什么广度优先找到的路步数少，却可能很贵？	先进先出队列按边数分层，适合等代价最短路。深度优先沿一个分支探到底再回退，适合检查可达性。两者都不会自动按不同边权优化。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#E.2">回到 §E.2 精读</a>	robotics-modelling::sic-search::E.2
+搜索时只挑看起来离终点最近的点，为什么会错过便宜路线？	A* 同时考虑起点到当前点的已知最好代价和到终点的剩余估计。发现更便宜的到达方式要更新父边，目标首次入队也不代表已经最优。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#E.3">回到 §E.3 精读</a>	robotics-modelling::sic-search::E.3

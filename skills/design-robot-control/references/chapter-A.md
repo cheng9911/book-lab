@@ -1,5 +1,19 @@
 # 附录A 线性代数
 
+<!-- study:start -->
+## 按问题精读
+
+- [§A 用线性代数读机器人方程](readings/A.md)
+- [§A.1 维数、基与秩](readings/A.1.md)
+- [§A.2 矩阵运算与次序](readings/A.2.md)
+- [§A.3 投影、叉积与混合积](readings/A.3.md)
+- [§A.4 像空间与零空间](readings/A.4.md)
+- [§A.5 特征值与自然方向](readings/A.5.md)
+- [§A.6 二次型与椭球](readings/A.6.md)
+- [§A.7 广义逆与最小范数](readings/A.7.md)
+- [§A.8 奇异值与病态方向](readings/A.8.md)
+<!-- study:end -->
+
 ## §A.8 奇异值分解
 
 如何看一个任务方向是否昂贵？

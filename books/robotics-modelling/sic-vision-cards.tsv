@@ -1,0 +1,28 @@
+#separator:tab
+#html:true
+#tags column:3
+相机看到目标偏右 40 像素，手该往哪边走？	先辨认相机跟着手走还是固定在外面，再确认误差定义。静止目标在画面右侧时，平移手眼相机向右可使像点左移。固定相机观察移动物体时方向恰好相反。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#10">回到 §10 精读</a>	robotics-modelling::sic-vision::10
+单帧定位很准，为什么提高视觉反馈增益仍可能振荡？	视觉测量包含曝光、处理与通信延迟。反馈越快，旧画面与当前状态差异越显著。选择增益前要把采样保持和目标运动造成的偏差一起估算。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#10.1">回到 §10.1 精读</a>	robotics-modelling::sic-vision::10.1
+手腕转动而法兰中心没动，偏装的相机会看到平移吗？	手眼相机与法兰刚连，安装偏置会把法兰角速度变成光心线速度。固定外部相机则需要把观测目标的位置从相机系变换到基系。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#10.1.1">回到 §10.1.1 精读</a>	robotics-modelling::sic-vision::10.1.1
+为什么目标框看起来很稳，控制读到的中心却一直抖？	像素先经去噪、分割和区域筛选，再由目标区域提取特征。边界上少量像素变化，尤其远处误检，会显著移动质心。需要同时记录面积、形状和身份。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#10.2">回到 §10.2 精读</a>	robotics-modelling::sic-vision::10.2
+阈值只改了一点，为什么一个零件突然变成两个？	二值阈值按灰度决定前景归属，细连接处的一两个像素足以改变连通关系。边缘法则寻找局部变化，得到的轮廓还需闭合才能作为区域使用。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#10.2.1">回到 §10.2.1 精读</a>	robotics-modelling::sic-vision::10.2.1
+质心和面积都一致，能认定是同一个零件和朝向吗？	同样的面积和中心可以对应不同轮廓。利用中心矩可估计长轴方向，结合角点排列或非对称标记才能消除方向翻转与目标身份歧义。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#10.2.2">回到 §10.2.2 精读</a>	robotics-modelling::sic-vision::10.2.2
+知道一个角点在图像里的坐标，能恢复相机与零件的相对位置吗？	单个像点只能给一条视线，沿视线的深度仍未知。多个已知几何关系的点可以共同约束旋转和平移，再用重投影和正深度检验候选位姿。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#10.3">回到 §10.3 精读</a>	robotics-modelling::sic-vision::10.3
+怎样把投影里的除法变成可解的线性关系？	对已知三维点和归一化像点交叉相乘，可以消去未知深度分母。线性解通常只确定到比例，必须恢复旋转约束并检查正深度。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#10.3.1">回到 §10.3.1 精读</a>	robotics-modelling::sic-vision::10.3.1
+怎样预测相机一个小动作会把像点推向哪里？	把静止空间点在运动相机系里的速度代入透视投影导数，就能得到像点速度。平移贡献依赖深度，旋转贡献只依赖归一化坐标与角速度。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#10.3.2">回到 §10.3.2 精读</a>	robotics-modelling::sic-vision::10.3.2
+初始位姿不准，如何用像点残差一步步修正？	从当前猜测投影模型点，比较预测和观测，利用投影对小位姿变化的导数求最小二乘增量。更新后必须重新投影，若误差上升就缩步或检查对应。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#10.3.3">回到 §10.3.3 精读</a>	robotics-modelling::sic-vision::10.3.3
+双目为什么比单张照片多了测距能力？	同一点从两个已知间距的光心观察得到两条射线，视线夹角包含尺度信息。必须先完成内外参标定和正确匹配，远处射线近乎平行时深度很敏感。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#10.4">回到 §10.4 精读</a>	robotics-modelling::sic-vision::10.4
+在左图点一下，右图为什么只需沿一条线找？	两个光心和左图视线确定一个平面，空间点只能在该平面内。平面与右像面交线给出候选位置，仍要靠外观与几何一致性选择匹配。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#10.4.1">回到 §10.4.1 精读</a>	robotics-modelling::sic-vision::10.4.1
+同样差一个像素，为什么远处的深度会差得更多？	深度与视差成反比。视差很小时，微小像素误差会被放大成明显的距离误差。遇到零视差或符号错误要先检查匹配与标定。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#10.4.2">回到 §10.4.2 精读</a>	robotics-modelling::sic-vision::10.4.2
+双目已经给出三维点，怎么把它们对齐到工件模型？	先用两组对应点的质心消去平移，再求使中心化点集最吻合的正规旋转，最后恢复平移。镜像也可能给很小残差，因此必须检查行列式。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#10.4.3">回到 §10.4.3 精读</a>	robotics-modelling::sic-vision::10.4.3
+两张照片能把托盘四个角对得严丝合缝，为什么还不能确定相机移动了多少毫米？	平面上的对应点可以决定两幅图像之间的投影变换。但变换中的平移往往与相机到平面的距离成比。若没有已知长度、已知距离或其他尺度信息，平移和距离同时放大，会得到完全相同的投影。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#10.4.4">回到 §10.4.4 精读</a>	robotics-modelling::sic-vision::10.4.4
+标定板上平均误差很小，可以直接认定整个工作区都准确吗？	标定要同时估计成像内参和拍摄位姿，并检查畸变、尺度与数据覆盖。集中在画面中心的一组相似照片，可能让多组参数得到近似的像素误差。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#10.5">回到 §10.5 精读</a>	robotics-modelling::sic-vision::10.5
+六轴机械臂只追一个图像点，能唯一决定整个手腕姿态吗？	一个点只有两个像面坐标，许多相机运动会造成相同像移。控制前先检查特征对目标运动的可观测方向，再检查机器人能否实现这些方向。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#10.6">回到 §10.6 精读</a>	robotics-modelling::sic-vision::10.6
+为什么有些视觉控制器先把图像还原成毫米和角度？	估计相机与目标的相对位姿后，可在三维空间定义直观的平移与旋转误差。代价是标定、匹配和深度偏差会进入闭环，三维路径也未必保证特征留在画面内。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#10.7">回到 §10.7 精读</a>	robotics-modelling::sic-vision::10.7
+视觉得到三维位置差后，怎样形成带阻尼的关节控制？	将同一标架下的位置差转换成虚拟工具力，再用相机雅可比转置映射到关节。速度反馈提供阻尼，重力补偿负责支撑，三者作用不同。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#10.7.1">回到 §10.7.1 精读</a>	robotics-modelling::sic-vision::10.7.1
+只开放关节速度接口，怎样让相机按指定速率接近目标？	在统一标架中把位姿偏差换成目标相机速度，再解关节速度。若接近奇异点或触发限速，应记录实际相机响应并更新下一步误差。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#10.7.2">回到 §10.7.2 精读</a>	robotics-modelling::sic-vision::10.7.2
+能否不先求完整三维位姿，就把零件移回画面中央？	可直接控制图像特征与目标图像的差异。局部像移与相机运动由交互矩阵联系，仍要掌握深度近似和可控方向，并防止特征在运动中丢失。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#10.8">回到 §10.8 精读</a>	robotics-modelling::sic-vision::10.8
+直接用像素误差控制关节矩，负号应该放在哪里？	先把图像误差平方当作势能，沿关节坐标的负梯度输出纠偏力矩。交互矩阵中的成像符号已经算在梯度里，不能凭直觉再翻一次。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#10.8.1">回到 §10.8.1 精读</a>	robotics-modelling::sic-vision::10.8.1
+估计深度比真实值大一倍，横向纠偏会怎样？	纯横移时伪逆把像素变化乘估计深度换成相机速度。深度高估会使指令过大，实际像素下降更快，采样和延迟存在时可能过冲。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#10.8.2">回到 §10.8.2 精读</a>	robotics-modelling::sic-vision::10.8.2
+三维相机轨迹短，就一定更不容易丢目标吗？	空间路径和像面路径是不同指标。位姿控制应检查视野边界，图像控制还要检查深度、相机绕行与关节极限。比较时应使用相同初始位姿和可见特征。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#10.9">回到 §10.9 精读</a>	robotics-modelling::sic-vision::10.9
+怎样同时约束画面中心、深度和相机转角？	用图像中的方向特征保持可见性，再加入相对深度与旋转信息来约束沿光轴运动和姿态。混合特征仍要检查联合雅可比的秩与各量的尺度。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#10.10">回到 §10.10 精读</a>	robotics-modelling::sic-vision::10.10

@@ -97,6 +97,38 @@ RM_SPECS = (
 
 
 SIC_SPECS = (
+    Spec("2", "sic-frames", 1926103703, 1926103704, "Book Lab Siciliano frames v1",
+         "工程书架::机器人学建模规划与控制 · 位姿与逆解", datetime(2026, 12, 29, 20, 1, tzinfo=timezone.utc)),
+    Spec("3", "sic-differential", 1926103705, 1926103706, "Book Lab Siciliano differential v1",
+         "工程书架::机器人学建模规划与控制 · 速度与受力", datetime(2026, 12, 29, 20, 2, tzinfo=timezone.utc)),
+    Spec("4", "sic-motion", 1926103707, 1926103708, "Book Lab Siciliano motion v1",
+         "工程书架::机器人学建模规划与控制 · 轨迹与定时", datetime(2026, 12, 29, 20, 3, tzinfo=timezone.utc)),
+    Spec("5", "sic-drives", 1926103709, 1926103710, "Book Lab Siciliano drives v1",
+         "工程书架::机器人学建模规划与控制 · 执行与测量", datetime(2026, 12, 29, 20, 4, tzinfo=timezone.utc)),
+    Spec("6", "sic-architecture", 1926103711, 1926103712, "Book Lab Siciliano architecture v1",
+         "工程书架::机器人学建模规划与控制 · 分层与调度", datetime(2026, 12, 29, 20, 5, tzinfo=timezone.utc)),
+    Spec("7", "sic-dynamics", 1926103713, 1926103714, "Book Lab Siciliano dynamics v1",
+         "工程书架::机器人学建模规划与控制 · 动力学与验算", datetime(2026, 12, 29, 20, 6, tzinfo=timezone.utc)),
+    Spec("8", "sic-feedback", 1926103715, 1926103716, "Book Lab Siciliano feedback v1",
+         "工程书架::机器人学建模规划与控制 · 运动闭环", datetime(2026, 12, 29, 20, 7, tzinfo=timezone.utc)),
+    Spec("9", "sic-force", 1926103717, 1926103718, "Book Lab Siciliano force v1",
+         "工程书架::机器人学建模规划与控制 · 接触与柔顺", datetime(2026, 12, 29, 20, 8, tzinfo=timezone.utc)),
+    Spec("10", "sic-vision", 1926103719, 1926103720, "Book Lab Siciliano vision v1",
+         "工程书架::机器人学建模规划与控制 · 视觉伺服", datetime(2026, 12, 29, 20, 9, tzinfo=timezone.utc)),
+    Spec("11", "sic-mobile", 1926103721, 1926103722, "Book Lab Siciliano mobile v1",
+         "工程书架::机器人学建模规划与控制 · 移动底盘", datetime(2026, 12, 29, 20, 10, tzinfo=timezone.utc)),
+    Spec("12", "sic-planning", 1926103723, 1926103724, "Book Lab Siciliano planning v1",
+         "工程书架::机器人学建模规划与控制 · 无碰运动", datetime(2026, 12, 29, 20, 11, tzinfo=timezone.utc)),
+    Spec("A", "sic-algebra", 1926103725, 1926103726, "Book Lab Siciliano algebra v1",
+         "工程书架::机器人学建模规划与控制 · 线性代数", datetime(2026, 12, 29, 20, 12, tzinfo=timezone.utc)),
+    Spec("B", "sic-mechanics", 1926103727, 1926103728, "Book Lab Siciliano mechanics v1",
+         "工程书架::机器人学建模规划与控制 · 刚体力学", datetime(2026, 12, 29, 20, 13, tzinfo=timezone.utc)),
+    Spec("C", "sic-stability", 1926103729, 1926103730, "Book Lab Siciliano stability v1",
+         "工程书架::机器人学建模规划与控制 · 反馈与稳定性", datetime(2026, 12, 29, 20, 14, tzinfo=timezone.utc)),
+    Spec("D", "sic-geometry", 1926103731, 1926103732, "Book Lab Siciliano geometry v1",
+         "工程书架::机器人学建模规划与控制 · 微分几何", datetime(2026, 12, 29, 20, 15, tzinfo=timezone.utc)),
+    Spec("E", "sic-search", 1926103733, 1926103734, "Book Lab Siciliano search v1",
+         "工程书架::机器人学建模规划与控制 · 图搜索", datetime(2026, 12, 29, 20, 16, tzinfo=timezone.utc)),
     Spec("1", "sic-system", 1926103701, 1926103702, "Book Lab Siciliano system v1",
          "工程书架::机器人学建模规划与控制 · 机器人系统", datetime(2026, 12, 29, 20, tzinfo=timezone.utc)),
 )
@@ -168,8 +200,8 @@ def rows(spec, data, route, book):
         else:
             # Reserve separate numeric namespaces for non-numeric IDs without changing published IDs.
             parts = sid.split(".")
-            if parts[0] in ("A", "B", "C", "D"):
-                parts[0] = str(80 + "ABCD".index(parts[0]))
+            if parts[0] in ("A", "B", "C", "D", "E"):
+                parts[0] = str(80 + "ABCDE".index(parts[0]))
             # Use two digits per component to distinguish 8.1 from 8.10.
             slot = int("".join(f"{int(v):02}" for v in parts).ljust(8, "0"))
         nid = 1798250000000 + slot * 2 + {"mr": 0, "rm": 300000000, "cr": 600000000, "si": 900000000}[namespace]

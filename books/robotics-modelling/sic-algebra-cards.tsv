@@ -1,0 +1,12 @@
+#separator:tab
+#html:true
+#tags column:3
+面对一张雅可比矩阵，第一眼应该读什么？	先标出输入、输出、各行单位和各列的物理含义。列表示单独运动一个输入引起的响应，列的独立方向决定可达速度，转置则把对偶载荷映回输入侧。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#A">回到 §A 精读</a>	robotics-modelling::sic-algebra::A
+有三个方向向量就能描述三维空间吗？	只有三个向量线性独立时才能充当三维基。若某一向量已能由其他向量组合得到，增加它只增加表示方式，不增加可达方向。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#A.1">回到 §A.1 精读</a>	robotics-modelling::sic-algebra::A.1
+先转动再缩放，为什么与先缩放再转动不同？	矩阵乘法表示映射复合，列向量写法中最右边的算子最先作用。交换两个算子一般会改变结果，逆变换和转置都会颠倒乘积的次序。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#A.2">回到 §A.2 精读</a>	robotics-modelling::sic-algebra::A.2
+一股斜拉力中，哪部分真的让转轴转动？	点积提取沿给定方向的有符号分量，叉积由力臂和力给出力矩，再点乘关节轴得到该轴承担的转矩。三者必须在同一坐标系表达。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#A.3">回到 §A.3 精读</a>	robotics-modelling::sic-algebra::A.3
+怎样判断一条速度指令根本无法实现？	把目标向量与映射矩阵的列空间比较。目标不在列空间时无精确原像，在列空间时所有解只相差一个零空间向量。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#A.4">回到 §A.4 精读</a>	robotics-modelling::sic-algebra::A.4
+耦合矩阵里能否找到只改变大小、不改变轴线的输入？	特征向量经过矩阵后仍在原直线上，特征值给缩放与正反方向。对实对称矩阵可选正交特征基，将耦合二次型分成独立主方向。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#A.5">回到 §A.5 精读</a>	robotics-modelling::sic-algebra::A.5
+为什么能用一个矩阵定义能量，又能用它定义误差椭圆？	双线性形式把两个向量配成标量，二者相同得到二次型。对称正定矩阵让每个非零方向都具有正代价，固定代价的等值面就是椭球。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#A.6">回到 §A.6 精读</a>	robotics-modelling::sic-algebra::A.6
+两个关节可以共同完成一个位移，怎样选平方和最小的分配？	伪逆在可达时给欧氏范数最小的精确解。目标不可达时先最小化残差，再从所有最小残差解里选范数最小者。若轴代价不同，需要加权。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#A.7">回到 §A.7 精读</a>	robotics-modelling::sic-algebra::A.7
+一个矩阵可以求逆，为什么算出来的关节速度仍然很不可靠？	很小的奇异值表示对应输入方向几乎不产生输出。逆运算会把该方向的目标或测量误差按倒数放大，数值可逆并不保证工程可用。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#A.8">回到 §A.8 精读</a>	robotics-modelling::sic-algebra::A.8

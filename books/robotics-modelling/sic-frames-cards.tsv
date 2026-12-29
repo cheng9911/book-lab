@@ -1,0 +1,40 @@
+#separator:tab
+#html:true
+#tags column:3
+相机给了孔的位置，还差什么才能把销插进去？	还缺孔轴方向、工具如何安装、机器人基座与相机的关系，以及一组能到达该姿态的关节角。相同的尖端位置可以对应完全不同的插入方向。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#2">回到 §2 精读</a>	robotics-modelling::sic-frames::2
+三维空间中跟踪一个标记点能恢复整个夹爪的姿态吗？	单点只能确定自身位置。夹爪绕该点转动时，标记读数不变。两个点还留下绕连线的转动，第三个不共线的点才能给出平面朝向。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#2.1">回到 §2.1 精读</a>	robotics-modelling::sic-frames::2.1
+三根单位向量排在一起，一定能代表工具朝向吗？	作为旋转矩阵，三列还须两两正交并按右手顺序排列。长度正确只能排除缩放，不能排除剪切、重复轴或镜像。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#2.2">回到 §2.2 精读</a>	robotics-modelling::sic-frames::2.2
+绕正 y 轴转 90° 时，工具的正 x 为什么指向负 z？	右手正转的瞬时方向由轴向量叉乘原向量决定。绕 y 时，正 x 的切向就是负 z。用这一条可从几何恢复矩阵中容易写反的两个符号。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#2.2.1">回到 §2.2.1 精读</a>	robotics-modelling::sic-frames::2.2.1
+工具没动，只把基准轴转了 90°，为什么数值像是向反方向旋转？	分量是向量在各根基向量上的投影。新基轴转向后，同一物理向量的投影会改变。把新轴写在旧系中的矩阵取转置，就能逐行求这些投影。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#2.2.2">回到 §2.2.2 精读</a>	robotics-modelling::sic-frames::2.2.2
+同样一张旋转矩阵，什么时候要让物体真的跟着转？	若输入和输出都用同一固定坐标系表达，而要改变物理方向，矩阵就在执行主动旋转。若转的是一个点，还要知道旋转轴经过哪一点。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#2.2.3">回到 §2.2.3 精读</a>	robotics-modelling::sic-frames::2.2.3
+先沿工具自身的 x 转，再沿厂房 z 转，两个增量各乘在哪一侧？	局部转动先作用在工具坐标中，写在当前姿态右侧。固定轴转动作用在已经换到厂房的向量上，写在左侧。左右位置来自坐标的表达方式。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#2.3">回到 §2.3 精读</a>	robotics-modelling::sic-frames::2.3
+为什么只给三个角度无法让别人复现工具方向？	三个数字只有放进确定的轴序、参考轴、正转方向和角度单位后才有意义。相同矩阵可以由不止一组三角参数得到，反求时还要声明取值范围。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#2.4">回到 §2.4 精读</a>	robotics-modelling::sic-frames::2.4
+工具 z 轴已经确定，为什么还有一个角没有定下来？	先绕 z 选方位，再绕新的 y 选倾斜，第三次绕新的 z 旋转只改变工具横向两轴。只观察工具长轴就看不到最后这一步。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#2.4.1">回到 §2.4.1 精读</a>	robotics-modelling::sic-frames::2.4.1
+俯仰接近直角，偏航读数跳了半圈，工具也一定翻转了吗？	未必。姿态矩阵可以连续，分解出的外角却落到另一支。接近俯仰正负 90° 时，区分滚转与偏航的投影趋近于零，噪声会被放大。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#2.4.2">回到 §2.4.2 精读</a>	robotics-modelling::sic-frames::2.4.2
+一个复杂姿态变化能否用一次绕轴旋转说明？	对合法的三维旋转可以。固定方向是旋转轴，与它垂直的平面内发生二维转动。取主转角在零到半圈之间，两个端点需要专门处理。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#2.5">回到 §2.5 精读</a>	robotics-modelling::sic-frames::2.5
+姿态传感器的四个数突然全部变号，是不是发生了突变？	单位四元数与它的整体负号表示同一旋转。若直接把二者做逐项平均，会得到零向量，无法归一化。比较前应统一分量排列和乘法约定。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#2.6">回到 §2.6 精读</a>	robotics-modelling::sic-frames::2.6
+为什么求相机逆位姿时，不能直接把平移分量取负？	原平移向量是用原来的参考轴表达的。反过来观察时先反向，还要用新轴重新写出分量。齐次矩阵把这两步放在同一次乘法里。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#2.7">回到 §2.7 精读</a>	robotics-modelling::sic-frames::2.7
+为什么同一组编码器数值在两台仿真器里得到不同的工具位置？	正运动学还使用零位、关节方向、几何参数、基座安装和工具变换。先对齐从编码器到物理关节的映射，再比较同一参考系内的同一末端点。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#2.8">回到 §2.8 精读</a>	robotics-modelling::sic-frames::2.8
+两根杆各转 90°，第二根在基座里朝哪里？	要看第二个角相对谁测量。对同轴向的平面串联关节，第二杆的绝对方向是前两关节相对角之和。三维非平行转轴则必须逐级乘矩阵。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#2.8.1">回到 §2.8.1 精读</a>	robotics-modelling::sic-frames::2.8.1
+为什么把 Craig 的四列参数原样填进标准 DH 程序，零位正确，转一下却错了？	两种约定把标架分配在不同位置，也改变了单步变换中转动和平移的先后。零姿态可能使不交换的两步碰巧得到相同结果，换一个非零角就能暴露差异。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#2.8.2">回到 §2.8.2 精读</a>	robotics-modelling::sic-frames::2.8.2
+把闭环切开成两条链之后，可以让两边的全部关节独立运动吗？	不能。断口仍代表同一个物理连接，必须满足该关节允许的相对运动。独立变量给定后，要解出相容的被动变量，并确认装配支路。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#2.8.3">回到 §2.8.3 精读</a>	robotics-modelling::sic-frames::2.8.3
+面对一张陌生的机械臂图纸，怎样在写程序前先发现不合理的正解？	先预测每根轴单独运动时哪个点走圆、哪个点走直线、哪根方向不变。模型计算后逐项比较这些几何事实，比只核对一个初始姿态更有辨别力。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#2.9">回到 §2.9 精读</a>	robotics-modelling::sic-frames::2.9
+第三根杆的角度是夹爪朝向吗？	第三关节读数描述它相对前一杆的转角。夹爪沿末杆安装时，相对基座的方向才是三个角之和，若另有固定安装角还要把它加上。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#2.9.1">回到 §2.9.1 精读</a>	robotics-modelling::sic-frames::2.9.1
+两个电机都装在基座，为什么第二个读数不能照抄成串联肘角？	平行四边形能把某根杆的绝对方向传到远处。若电机给出两个相对基座的方向，串联模型所需的第二个量却是它们的差。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#2.9.2">回到 §2.9.2 精读</a>	robotics-modelling::sic-frames::2.9.2
+伸缩杆竖直时，工具在水平面上的投影一定落到底座中心吗？	只有侧向安装偏置为零才如此。绕底座转动的局部坐标中，一部分水平距离来自伸缩杆投影，另一部分沿切向，两部分要按正交向量相加。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#2.9.3">回到 §2.9.3 精读</a>	robotics-modelling::sic-frames::2.9.3
+三根转轴的空间定位，怎样化成一个平面三角形再加一次转动？	第一轴选定肩肘所在的竖直平面，后两根轴平行，负责平面中的两杆运动。把水平投影看成有正负的长度，才能保留伸到基座背后的可能。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#2.9.4">回到 §2.9.4 精读</a>	robotics-modelling::sic-frames::2.9.4
+三根腕轴交在一点，为什么腕部一转，笔尖仍会画出圆弧？	不动的是三轴交点。只要工具尖离交点有偏置，它就会随姿态改变位置。若偏置恰好沿末轴，单独转动最后一轴才不会移动该点。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#2.9.5">回到 §2.9.5 精读</a>	robotics-modelling::sic-frames::2.9.5
+怎样判断 Stanford 臂的第三个编码器应当按角度还是长度解释？	其前三轴构成转、转、移的定位机构。第三轴的变量是沿当前伸缩轴的长度。后三轴在腕心处定向。把第三个读数填进转角列会制造错误的旋转。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#2.9.6">回到 §2.9.6 精读</a>	robotics-modelling::sic-frames::2.9.6
+六轴臂可以把位置和姿态拆开求，为什么还不能把前三轴直接解到工具尖？	前三轴定位的是腕心。工具伸出方向随要求的末端姿态而变，即使工具尖固定，腕心目标也可能移动。分解成立需要腕轴共点，并正确处理所有固定安装偏置。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#2.9.7">回到 §2.9.7 精读</a>	robotics-modelling::sic-frames::2.9.7
+七轴机械臂多出来的一轴，能否简单固定成零再当六轴臂使用？	只有固定后剩余六轴仍能满足整条任务且不触及奇异与限位时才可以。冗余通常表现为多个关节协调变化形成的内部运动，未必对应一根可以任意冻结的轴。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#2.9.8">回到 §2.9.8 精读</a>	robotics-modelling::sic-frames::2.9.8
+两只手抓住同一个托盘时，为何不能给左右臂各自规划一套躯干运动？	两个运动链共享基座到躯干这一段。共用关节只能有一套状态。两手与同一刚性托盘固定后，两条到达托盘的路径还必须预测出同一个位姿。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#2.9.9">回到 §2.9.9 精读</a>	robotics-modelling::sic-frames::2.9.9
+同一台平面三轴臂，为什么有时说任务两维，有时又是三维？	关节空间记录机构内部构型，操作空间记录任务要控制的量。只要求笔尖落在一个点上需要两个坐标，若笔尖还要沿切线定向，就要再规定一个角。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#2.10">回到 §2.10 精读</a>	robotics-modelling::sic-frames::2.10
+机械臂能碰到一个位置，能否保证在那里任意调整工具角度？	可达只要求存在一种姿态。灵巧工作空间要求指定位置能覆盖全部所要求的方向。把工具偏置算进去后，前者取不同朝向可达域的并，后者取交。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#2.10.1">回到 §2.10.1 精读</a>	robotics-modelling::sic-frames::2.10.1
+六轴工业臂能否在保持焊枪位置和轴线的同时调整关节？	若绕焊枪自身轴线的转角不影响工艺，任务通常只有五个独立分量。六轴在这些分量局部满秩时留有一维内部运动，但关节限位和电缆扭转会限制它。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#2.10.2">回到 §2.10.2 精读</a>	robotics-modelling::sic-frames::2.10.2
+同一姿态测一百次，为什么仍分不清是杆长错了还是基座偏了？	重复测量能减小随机散布，却不会自动添加新的独立几何信息。只有改变姿态，让不同参数在测量上留下不同影响，才可能把误差来源拆开。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#2.11">回到 §2.11 精读</a>	robotics-modelling::sic-frames::2.11
+逆解程序已经返回一组角度，为什么还不能据此断言路径可执行？	逆问题可能无解、多解甚至有连续解集。返回的候选还要通过正解残差、限位、碰撞和与上一姿态的连续性检查。一个点能到达并不能保证整段可跟踪。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#2.12">回到 §2.12 精读</a>	robotics-modelling::sic-frames::2.12
+怎样从笔尖位置和朝向同时恢复肩、肘、腕三个角？	先沿给定朝向反退末杆，得到只由前两杆决定的腕点。由腕点距离求肘角的两支，再用方向差求肩角，最后用总角度补齐腕角。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#2.12.1">回到 §2.12.1 精读</a>	robotics-modelling::sic-frames::2.12.1
+腕心位置有两支解，能不能只求一次腕角然后复制给两支手臂？	每支手臂到达同一腕心时，第三级标架的方向可能不同。腕部要补足的是该分支相对目标的剩余旋转，必须分别计算。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#2.12.2">回到 §2.12.2 精读</a>	robotics-modelling::sic-frames::2.12.2
+有侧向偏置时，为什么不能直接把腕点方位当成第一关节角？	水平向量包含一段径向分量和一段固定切向偏置。腕点方位比径向轴多转了一个偏角。先从水平半径中分离这两部分，再求底座旋转。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#2.12.3">回到 §2.12.3 精读</a>	robotics-modelling::sic-frames::2.12.3
+为什么两杆平面问题只有两支，放进空间却可能出现四种肩肘构型？	除肘向上或向下外，同一腕点还可由底座反转半圈、平面臂向背后伸出。正负径向与肘角正负是两次独立选择，最后受机械限位约束。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#2.12.4">回到 §2.12.4 精读</a>	robotics-modelling::sic-frames::2.12.4
+腕部两个等价角组都能恢复目标方向，怎样挑出不会突然甩腕的一组？	在腕基准中分解 ZYZ 的两支，先按关节范围展开等价角，再比较相邻采样时刻所需的位移和速度。遇到中间角为零时，先保住能观测到的角和。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#2.12.5">回到 §2.12.5 精读</a>	robotics-modelling::sic-frames::2.12.5

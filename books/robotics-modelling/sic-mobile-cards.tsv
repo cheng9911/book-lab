@@ -1,0 +1,21 @@
+#separator:tab
+#html:true
+#tags column:3
+底盘有 x、y 和朝向三个量，为什么两只驱动轮也能停车入位？	轮速决定当前的前进速度和转向速度。虽然不能直接横移，车辆可以通过改变朝向再前进，经过一系列动作到达具有横向偏移的终点。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#11">回到 §11 精读</a>	robotics-modelling::sic-mobile::11
+车轮不能侧滑，为什么不能把 y 永远固定为常数？	滚动约束限制的是相对车身的瞬时速度。车身会转动，所以禁止方向也随姿态改变，通常不能用一个固定的位置方程替代。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#11.1">回到 §11.1 精读</a>	robotics-modelling::sic-mobile::11.1
+怎样证明禁止侧移的速度约束不能化成一条位置约束？	若允许方向始终贴在某一族约束曲面上，它们的李括号也应留在切平面里。前进和转向的括号产生新的侧向方向，说明该速度分布不可积。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#11.1.1">回到 §11.1.1 精读</a>	robotics-modelling::sic-mobile::11.1.1
+如何从若干只轮子的滚动条件推回底盘允许的速度？	先把每个轮心速度写成车体平移加绕参考点的转动，再分别投影到轮的滚动与侧向。组合各轮的独立约束，才能知道底盘还剩哪些瞬时运动。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#11.2">回到 §11.2 精读</a>	robotics-modelling::sic-mobile::11.2
+给定一条圆弧，怎样把前速和转向速度分给左右轮？	单轮车模型用一个前速和一个偏航角速表示底盘。对同轴差速轮，轮线速度的平均决定前进，差值除以轮距决定转向。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#11.2.1">回到 §11.2.1 精读</a>	robotics-modelling::sic-mobile::11.2.1
+汽车式底盘能像差速车一样原地调头吗？	无侧滑自行车模型中，前轮转角决定曲率，偏航速度还正比于后轴前进速度。有限转角下停车时不能仅靠打方向改变车身朝向。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#11.2.2">回到 §11.2.2 精读</a>	robotics-modelling::sic-mobile::11.2.2
+怎样把转向与侧移的非线性耦合写成便于规划的形式？	在车头不垂直于选定横轴的区域，用路径斜率代替航向，再把横向位移增量写成斜率乘纵向推进量。这样得到局部链式系统。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#11.3">回到 §11.3 精读</a>	robotics-modelling::sic-mobile::11.3
+运动学能给两只轮子的目标速度，为什么还需要动力学？	轮速变化需要驱动力和偏航力矩。质量、转动惯量与地面附着限制实际可达到的加速度，直接施加速度阶跃会隐藏这些约束。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#11.4">回到 §11.4 精读</a>	robotics-modelling::sic-mobile::11.4
+地图上存在无碰直线，车辆为什么可能沿它开不进去？	几何连通只说明中心点有路。车辆还受起终朝向、可用曲率、车身外廓和能否倒车约束，需要在构型与可实现运动上检查连接。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#11.5">回到 §11.5 精读</a>	robotics-modelling::sic-mobile::11.5
+同一条路上限制转向速度，应该改路线还是改车速？	曲率超过机械转角能力时必须改路线。若几何可行而角速度或轮速超限，可以调整沿路推进速度，同时检查加速与制动距离。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#11.5.1">回到 §11.5.1 精读</a>	robotics-modelling::sic-mobile::11.5.1
+只规划车体中心的 x 和 y，就能恢复航向和输入吗？	对持续正向且速度非零的单轮车，可以从位置的一阶导数恢复航向与速度，再由二阶导数恢复角速度。停车、倒车或尖点需要另外处理。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#11.5.2">回到 §11.5.2 精读</a>	robotics-modelling::sic-mobile::11.5.2
+两个车位方向都朝前，怎样画一条起终切向都水平的变道线？	把沿路横坐标作为参数，在两端指定侧向位置与斜率，用多项式连接。满足切线后还需要检查最大曲率和车身包络，端点条件不足以保证可开。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#11.5.3">回到 §11.5.3 精读</a>	robotics-modelling::sic-mobile::11.5.3
+中心速度没有超限，外侧车轮为什么仍会饱和？	转弯时外侧轮走的弧长大于中心。给路径分配时间后，应同时求出左右轮的速度与加速度，尤其检查入弯和出弯处的曲率变化。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#11.5.4">回到 §11.5.4 精读</a>	robotics-modelling::sic-mobile::11.5.4
+绕得更远的一条路，为什么反而可能先到？	时间代价由沿路速度上限和转向动作共同决定。紧弯、倒车、启停与原地转向都有时间代价，单看中心路径长度可能把转向时间当成零。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#11.5.5">回到 §11.5.5 精读</a>	robotics-modelling::sic-mobile::11.5.5
+目标在地图正北方，控制器应该让车前进还是左转？	方向指令要依据车头坐标中的前向和侧向误差。同一个地图位移，随当前航向变化会变成不同的车体误差。航向差还要处理角度接缝。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#11.6">回到 §11.6 精读</a>	robotics-modelling::sic-mobile::11.6
+参考车一直前进时，怎样用转向消除侧向误差？	用前速修正沿程落后，用航向调整制造逐渐消除横向偏差的运动。参考速度形成横向误差与航向误差之间的耦合，停车时这条校正通道会变弱。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#11.6.1">回到 §11.6.1 精读</a>	robotics-modelling::sic-mobile::11.6.1
+离目标位置已经很近，为什么车头还在左右摆？	指向目标点的方位角在距离趋零时对噪声极敏感。非完整底盘的定点调节还受连续静态反馈的限制，可用分阶段动作或时变策略处理最终朝向。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#11.6.2">回到 §11.6.2 精读</a>	robotics-modelling::sic-mobile::11.6.2
+左右轮各走了一段，怎样更新车位而不把圆弧当直线？	平均轮程给中心弧长，差值除以轮距给航向变化。假定这一小段曲率恒定，按中间航向和弦长更新位置。轮径误差与打滑会逐步积累。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#11.7">回到 §11.7 精读</a>	robotics-modelling::sic-mobile::11.7

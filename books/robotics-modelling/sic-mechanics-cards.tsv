@@ -1,0 +1,8 @@
+#separator:tab
+#html:true
+#tags column:3
+在机械臂末端装一只长工具，哪些量可以视为固定？	刚体假设固定各材料点之间的距离及其在固联系中的相对坐标。世界坐标下的位置、速度和惯量分量仍可能变化，明显挠曲时还需柔性模型。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#B">回到 §B 精读</a>	robotics-modelling::sic-mechanics::B
+固定在同一把工具上的两点，速度为何不同？	刚体各点共享角速度，线速度还取决于离参考点的偏置。换点时把参考点的平移和转动带来的切向速度相加，二者可能恰好抵消。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#B.1">回到 §B.1 精读</a>	robotics-modelling::sic-mechanics::B.1
+刚体角速度在自身坐标里恒定，外力矩一定为零吗？	角动量等于惯量张量乘角速度，两者不一定平行。即使固联系中的分量不变，固联系本身还在转，惯性系看到的角动量方向可能变化。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#B.2">回到 §B.2 精读</a>	robotics-modelling::sic-mechanics::B.2
+驱动器输出了很大力矩，为什么机械功率可能仍为零？	功率取决于力与速度在同一方向上的乘积。静态支撑时速度为零，机械功率为零，电机却仍可能耗电发热。对运动过程要积分功率才能得到做功。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#B.3">回到 §B.3 精读</a>	robotics-modelling::sic-mechanics::B.3
+为什么理想导轨反力可以从沿轨运动方程中消掉？	理想约束反力垂直于允许虚位移。将受力方程投影到允许方向时，反力贡献自动消失。要计算轴承或导轨实际负载，仍需回到完整平衡方程。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#B.4">回到 §B.4 精读</a>	robotics-modelling::sic-mechanics::B.4

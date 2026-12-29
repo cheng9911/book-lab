@@ -1,0 +1,12 @@
+#separator:tab
+#html:true
+#tags column:3
+搬运和涂胶都要走 120 mm，可以共用一条运动指令吗？	搬运可能只关心两端和避障，涂胶还要求工具沿指定曲线并控制进给。先写出必须保持的几何条件，再用轴速、加速度和工艺速度筛选时间律。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#4">回到 §4 精读</a>	robotics-modelling::sic-motion::4
+两个程序都走同一条直线并同时到达，中途也会重合吗？	路径只定义可经过的位置及顺序。时间律指定何时经过每一点，起步慢的程序可以在中间提速补回时间，因此端点与总时长相同仍可能碰到不同的移动障碍。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#4.1">回到 §4.1 精读</a>	robotics-modelling::sic-motion::4.1
+两根轴各自按最快时间运动，工具就会沿直线吗？	两轴独立到达会改变位移比例。对笛卡尔滑台可共用一条进度曲线并以最慢轴定时。旋转机械臂还要把关节插补结果送回正运动学检查工具路径。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#4.2">回到 §4.2 精读</a>	robotics-modelling::sic-motion::4.2
+轴能平稳停下，为什么刚接入静止段仍有冲击？	三次多项式可满足位置与速度的四个边界条件，却一般留有非零端点加速度。若还要求加速度接零，可增至五次或重新设计分段加减速律。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#4.2.1">回到 §4.2.1 精读</a>	robotics-modelling::sic-motion::4.2.1
+为什么逐段套用静止起停公式会在每个路点顿一下？	每段都把两端速度指定为零，相邻段就被迫在路点停车。先决定是否必须精确过点，再联合求节点速度或用过渡段换取连续性。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#4.2.2">回到 §4.2.2 精读</a>	robotics-modelling::sic-motion::4.2.2
+焊枪路径已画成直线，为什么执行前还要沿线逐点求逆？	工具空间插补直接保证参考几何形状，但机构可能有多组逆解、关节限位或奇异点。需要沿途连续选支，把工具速度要求换算为各轴负担。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#4.3">回到 §4.3 精读</a>	robotics-modelling::sic-motion::4.3
+给定圆心和起点，怎样选对工具转弯方向？	半径只定大小，圆面法向和带符号转角共同决定扫向。先构造平面内两个正交方向，再检查起点切向和终点，避免误走长弧。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#4.3.1">回到 §4.3.1 精读</a>	robotics-modelling::sic-motion::4.3.1
+沿圆弧匀速走，为什么加速度报警仍可能出现？	速度大小不变时方向仍在转。总加速度由沿路径的提速和垂直路径的转向两部分组成，弯道会占去可用加速度的一部分。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#4.3.2">回到 §4.3.2 精读</a>	robotics-modelling::sic-motion::4.3.2
+从 170° 转到 −170°，怎样避免机械腕绕远路？	先求起点到终点的相对旋转，按工艺选定旋转轴和转角，再用进度函数缩放角度。直接插值带接缝的角度会走长路，逐项插值矩阵还会破坏正交性。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#4.3.3">回到 §4.3.3 精读</a>	robotics-modelling::sic-motion::4.3.3

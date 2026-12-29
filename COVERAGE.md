@@ -12,12 +12,12 @@
 | [机器人操作的数学导论](https://books.jcsun.cc/books/robotic-manipulation/) | 0 | 0 | 184 | 0 | 0 | 0 | 0 | 184 | 184 |
 | [现代机器人学](https://books.jcsun.cc/books/modern-robotics/) | 0 | 0 | 278 | 0 | 0 | 0 | 0 | 278 | 278 |
 | [机器人学导论](https://books.jcsun.cc/books/craig-robotics/) | 0 | 0 | 127 | 0 | 0 | 0 | 0 | 127 | 127 |
-| [机器人学：建模、规划与控制](https://books.jcsun.cc/books/robotics-modelling/) | 0 | 0 | 15 | 0 | 27 | 16 | 198 | 42 | 256 |
+| [机器人学：建模、规划与控制](https://books.jcsun.cc/books/robotics-modelling/) | 0 | 0 | 256 | 0 | 0 | 0 | 0 | 256 | 256 |
 | [鲁棒控制精要](https://books.jcsun.cc/books/robust-control/) | 0 | 0 | 1 | 0 | 22 | 17 | 90 | 23 | 130 |
 | [系统与控制理论中的线性矩阵不等式](https://books.jcsun.cc/books/lmi-control/) | 0 | 0 | 1 | 0 | 17 | 10 | 28 | 18 | 56 |
 | [应用非线性控制](https://books.jcsun.cc/books/applied-nonlinear-control/) | 0 | 0 | 1 | 0 | 18 | 9 | 0 | 19 | 28 |
 | [时滞系统导论](https://books.jcsun.cc/books/time-delay-systems/) | 0 | 0 | 1 | 0 | 17 | 7 | 156 | 18 | 181 |
-| 合计 | 69 | 79 | 608 | 0 | 101 | 59 | 472 | 778 | 1388 |
+| 合计 | 69 | 79 | 849 | 0 | 74 | 43 | 274 | 992 | 1388 |
 
 ## 自动机械与机器人轨迹规划
 
@@ -793,249 +793,249 @@
 | [1.5.1](https://books.jcsun.cc/books/robotics-modelling/#1.5.1) | Modelling | 精读 | 30 | 52 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-1.5.1) |
 | [1.5.2](https://books.jcsun.cc/books/robotics-modelling/#1.5.2) | Planning | 精读 | 32 | 54 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-1.5.2) |
 | [1.5.3](https://books.jcsun.cc/books/robotics-modelling/#1.5.3) | Control | 精读 | 32 | 54 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-1.5.3) |
-| [2](https://books.jcsun.cc/books/robotics-modelling/#2) | Kinematics | 章导读 | 39 | 60 | — |
-| [2.1](https://books.jcsun.cc/books/robotics-modelling/#2.1) | Pose of a Rigid Body | 仅定位 | 39 | 60 | — |
-| [2.2](https://books.jcsun.cc/books/robotics-modelling/#2.2) | Rotation Matrix | 仅定位 | 40 | 61 | — |
-| [2.2.1](https://books.jcsun.cc/books/robotics-modelling/#2.2.1) | Elementary Rotations | 仅定位 | 41 | 62 | — |
-| [2.2.2](https://books.jcsun.cc/books/robotics-modelling/#2.2.2) | Representation of a Vector | 仅定位 | 42 | 63 | — |
-| [2.2.3](https://books.jcsun.cc/books/robotics-modelling/#2.2.3) | Rotation of a Vector | 仅定位 | 44 | 65 | — |
-| [2.3](https://books.jcsun.cc/books/robotics-modelling/#2.3) | Composition of Rotation Matrices | 仅定位 | 45 | 66 | — |
-| [2.4](https://books.jcsun.cc/books/robotics-modelling/#2.4) | Euler Angles | 仅定位 | 48 | 69 | — |
-| [2.4.1](https://books.jcsun.cc/books/robotics-modelling/#2.4.1) | ZYZ Angles | 仅定位 | 49 | 70 | — |
-| [2.4.2](https://books.jcsun.cc/books/robotics-modelling/#2.4.2) | RPY Angles | 仅定位 | 51 | 72 | — |
-| [2.5](https://books.jcsun.cc/books/robotics-modelling/#2.5) | Angle and Axis | 仅定位 | 52 | 73 | — |
-| [2.6](https://books.jcsun.cc/books/robotics-modelling/#2.6) | Unit Quaternion | 仅定位 | 54 | 75 | — |
-| [2.7](https://books.jcsun.cc/books/robotics-modelling/#2.7) | Homogeneous Transformations | 仅定位 | 56 | 77 | — |
-| [2.8](https://books.jcsun.cc/books/robotics-modelling/#2.8) | Direct Kinematics | 摘要卡 | 58 | 79 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-2.8) |
-| [2.8.1](https://books.jcsun.cc/books/robotics-modelling/#2.8.1) | Open Chain | 仅定位 | 60 | 81 | — |
-| [2.8.2](https://books.jcsun.cc/books/robotics-modelling/#2.8.2) | Denavit–Hartenberg Convention | 仅定位 | 61 | 82 | — |
-| [2.8.3](https://books.jcsun.cc/books/robotics-modelling/#2.8.3) | Closed Chain | 仅定位 | 65 | 86 | — |
-| [2.9](https://books.jcsun.cc/books/robotics-modelling/#2.9) | Kinematics of Typical Manipulator Structures | 仅定位 | 68 | 89 | — |
-| [2.9.1](https://books.jcsun.cc/books/robotics-modelling/#2.9.1) | Three-link Planar Arm | 仅定位 | 69 | 90 | — |
-| [2.9.2](https://books.jcsun.cc/books/robotics-modelling/#2.9.2) | Parallelogram Arm | 仅定位 | 70 | 91 | — |
-| [2.9.3](https://books.jcsun.cc/books/robotics-modelling/#2.9.3) | Spherical Arm | 仅定位 | 72 | 93 | — |
-| [2.9.4](https://books.jcsun.cc/books/robotics-modelling/#2.9.4) | Anthropomorphic Arm | 仅定位 | 73 | 94 | — |
-| [2.9.5](https://books.jcsun.cc/books/robotics-modelling/#2.9.5) | Spherical Wrist | 仅定位 | 75 | 96 | — |
-| [2.9.6](https://books.jcsun.cc/books/robotics-modelling/#2.9.6) | Stanford Manipulator | 仅定位 | 76 | 97 | — |
-| [2.9.7](https://books.jcsun.cc/books/robotics-modelling/#2.9.7) | Anthropomorphic Arm with Spherical Wrist | 仅定位 | 77 | 98 | — |
-| [2.9.8](https://books.jcsun.cc/books/robotics-modelling/#2.9.8) | DLR Manipulator | 仅定位 | 79 | 100 | — |
-| [2.9.9](https://books.jcsun.cc/books/robotics-modelling/#2.9.9) | Humanoid Manipulator | 仅定位 | 81 | 102 | — |
-| [2.10](https://books.jcsun.cc/books/robotics-modelling/#2.10) | Joint Space and Operational Space | 仅定位 | 83 | 104 | — |
-| [2.10.1](https://books.jcsun.cc/books/robotics-modelling/#2.10.1) | Workspace | 仅定位 | 85 | 106 | — |
-| [2.10.2](https://books.jcsun.cc/books/robotics-modelling/#2.10.2) | Kinematic Redundancy | 仅定位 | 87 | 108 | — |
-| [2.11](https://books.jcsun.cc/books/robotics-modelling/#2.11) | Kinematic Calibration | 摘要卡 | 88 | 109 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-2.11) |
-| [2.12](https://books.jcsun.cc/books/robotics-modelling/#2.12) | Inverse Kinematics Problem | 仅定位 | 90 | 111 | — |
-| [2.12.1](https://books.jcsun.cc/books/robotics-modelling/#2.12.1) | Solution of Three-link Planar Arm | 仅定位 | 91 | 112 | — |
-| [2.12.2](https://books.jcsun.cc/books/robotics-modelling/#2.12.2) | Solution of Manipulators with Spherical Wrist | 仅定位 | 94 | 115 | — |
-| [2.12.3](https://books.jcsun.cc/books/robotics-modelling/#2.12.3) | Solution of Spherical Arm | 仅定位 | 95 | 116 | — |
-| [2.12.4](https://books.jcsun.cc/books/robotics-modelling/#2.12.4) | Solution of Anthropomorphic Arm | 仅定位 | 96 | 117 | — |
-| [2.12.5](https://books.jcsun.cc/books/robotics-modelling/#2.12.5) | Solution of Spherical Wrist | 仅定位 | 99 | 120 | — |
-| [3](https://books.jcsun.cc/books/robotics-modelling/#3) | Differential Kinematics and Statics | 章导读 | 105 | 125 | — |
-| [3.1](https://books.jcsun.cc/books/robotics-modelling/#3.1) | Geometric Jacobian | 仅定位 | 105 | 125 | — |
-| [3.1.1](https://books.jcsun.cc/books/robotics-modelling/#3.1.1) | Derivative of a Rotation Matrix | 仅定位 | 106 | 126 | — |
-| [3.1.2](https://books.jcsun.cc/books/robotics-modelling/#3.1.2) | Link Velocities | 仅定位 | 108 | 128 | — |
-| [3.1.3](https://books.jcsun.cc/books/robotics-modelling/#3.1.3) | Jacobian Computation | 仅定位 | 111 | 131 | — |
-| [3.2](https://books.jcsun.cc/books/robotics-modelling/#3.2) | Jacobian of Typical Manipulator Structures | 仅定位 | 113 | 133 | — |
-| [3.2.1](https://books.jcsun.cc/books/robotics-modelling/#3.2.1) | Three-link Planar Arm | 仅定位 | 113 | 133 | — |
-| [3.2.2](https://books.jcsun.cc/books/robotics-modelling/#3.2.2) | Anthropomorphic Arm | 仅定位 | 114 | 134 | — |
-| [3.2.3](https://books.jcsun.cc/books/robotics-modelling/#3.2.3) | Stanford Manipulator | 仅定位 | 115 | 135 | — |
-| [3.3](https://books.jcsun.cc/books/robotics-modelling/#3.3) | Kinematic Singularities | 仅定位 | 116 | 136 | — |
-| [3.3.1](https://books.jcsun.cc/books/robotics-modelling/#3.3.1) | Singularity Decoupling | 仅定位 | 117 | 137 | — |
-| [3.3.2](https://books.jcsun.cc/books/robotics-modelling/#3.3.2) | Wrist Singularities | 仅定位 | 119 | 139 | — |
-| [3.3.3](https://books.jcsun.cc/books/robotics-modelling/#3.3.3) | Arm Singularities | 仅定位 | 119 | 139 | — |
-| [3.4](https://books.jcsun.cc/books/robotics-modelling/#3.4) | Analysis of Redundancy | 摘要卡 | 121 | 141 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-3.4) |
-| [3.5](https://books.jcsun.cc/books/robotics-modelling/#3.5) | Inverse Differential Kinematics | 仅定位 | 123 | 143 | — |
-| [3.5.1](https://books.jcsun.cc/books/robotics-modelling/#3.5.1) | Redundant Manipulators | 仅定位 | 124 | 144 | — |
-| [3.5.2](https://books.jcsun.cc/books/robotics-modelling/#3.5.2) | Kinematic Singularities | 仅定位 | 127 | 147 | — |
-| [3.6](https://books.jcsun.cc/books/robotics-modelling/#3.6) | Analytical Jacobian | 摘要卡 | 128 | 148 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-3.6) |
-| [3.7](https://books.jcsun.cc/books/robotics-modelling/#3.7) | Inverse Kinematics Algorithms | 摘要卡 | 132 | 152 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-3.7) |
-| [3.7.1](https://books.jcsun.cc/books/robotics-modelling/#3.7.1) | Jacobian (Pseudo-)inverse | 仅定位 | 133 | 153 | — |
-| [3.7.2](https://books.jcsun.cc/books/robotics-modelling/#3.7.2) | Jacobian Transpose | 仅定位 | 134 | 154 | — |
-| [3.7.3](https://books.jcsun.cc/books/robotics-modelling/#3.7.3) | Orientation Error | 仅定位 | 137 | 157 | — |
-| [3.7.4](https://books.jcsun.cc/books/robotics-modelling/#3.7.4) | Second-order Algorithms | 仅定位 | 141 | 161 | — |
-| [3.7.5](https://books.jcsun.cc/books/robotics-modelling/#3.7.5) | Comparison Among Inverse Kinematics Algorithms | 仅定位 | 143 | 163 | — |
-| [3.8](https://books.jcsun.cc/books/robotics-modelling/#3.8) | Statics | 仅定位 | 147 | 167 | — |
-| [3.8.1](https://books.jcsun.cc/books/robotics-modelling/#3.8.1) | Kineto-Statics Duality | 仅定位 | 148 | 168 | — |
-| [3.8.2](https://books.jcsun.cc/books/robotics-modelling/#3.8.2) | Velocity and Force Transformation | 仅定位 | 149 | 169 | — |
-| [3.8.3](https://books.jcsun.cc/books/robotics-modelling/#3.8.3) | Closed Chain | 仅定位 | 151 | 171 | — |
-| [3.9](https://books.jcsun.cc/books/robotics-modelling/#3.9) | Manipulability Ellipsoids | 仅定位 | 152 | 172 | — |
-| [4](https://books.jcsun.cc/books/robotics-modelling/#4) | Trajectory Planning | 章导读 | 161 | 181 | — |
-| [4.1](https://books.jcsun.cc/books/robotics-modelling/#4.1) | Path and Trajectory | 仅定位 | 161 | 181 | — |
-| [4.2](https://books.jcsun.cc/books/robotics-modelling/#4.2) | Joint Space Trajectories | 摘要卡 | 162 | 182 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-4.2) |
-| [4.2.1](https://books.jcsun.cc/books/robotics-modelling/#4.2.1) | Point-to-Point Motion | 仅定位 | 163 | 183 | — |
-| [4.2.2](https://books.jcsun.cc/books/robotics-modelling/#4.2.2) | Motion Through a Sequence of Points | 仅定位 | 168 | 188 | — |
-| [4.3](https://books.jcsun.cc/books/robotics-modelling/#4.3) | Operational Space Trajectories | 摘要卡 | 179 | 199 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-4.3) |
-| [4.3.1](https://books.jcsun.cc/books/robotics-modelling/#4.3.1) | Path Primitives | 仅定位 | 181 | 201 | — |
-| [4.3.2](https://books.jcsun.cc/books/robotics-modelling/#4.3.2) | Position | 仅定位 | 184 | 204 | — |
-| [4.3.3](https://books.jcsun.cc/books/robotics-modelling/#4.3.3) | Orientation | 仅定位 | 187 | 207 | — |
-| [5](https://books.jcsun.cc/books/robotics-modelling/#5) | Actuators and Sensors | 章导读 | 191 | 210 | — |
+| [2](https://books.jcsun.cc/books/robotics-modelling/#2) | Kinematics | 精读 | 39 | 60 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-2) |
+| [2.1](https://books.jcsun.cc/books/robotics-modelling/#2.1) | Pose of a Rigid Body | 精读 | 39 | 60 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-2.1) |
+| [2.2](https://books.jcsun.cc/books/robotics-modelling/#2.2) | Rotation Matrix | 精读 | 40 | 61 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-2.2) |
+| [2.2.1](https://books.jcsun.cc/books/robotics-modelling/#2.2.1) | Elementary Rotations | 精读 | 41 | 62 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-2.2.1) |
+| [2.2.2](https://books.jcsun.cc/books/robotics-modelling/#2.2.2) | Representation of a Vector | 精读 | 42 | 63 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-2.2.2) |
+| [2.2.3](https://books.jcsun.cc/books/robotics-modelling/#2.2.3) | Rotation of a Vector | 精读 | 44 | 65 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-2.2.3) |
+| [2.3](https://books.jcsun.cc/books/robotics-modelling/#2.3) | Composition of Rotation Matrices | 精读 | 45 | 66 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-2.3) |
+| [2.4](https://books.jcsun.cc/books/robotics-modelling/#2.4) | Euler Angles | 精读 | 48 | 69 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-2.4) |
+| [2.4.1](https://books.jcsun.cc/books/robotics-modelling/#2.4.1) | ZYZ Angles | 精读 | 49 | 70 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-2.4.1) |
+| [2.4.2](https://books.jcsun.cc/books/robotics-modelling/#2.4.2) | RPY Angles | 精读 | 51 | 72 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-2.4.2) |
+| [2.5](https://books.jcsun.cc/books/robotics-modelling/#2.5) | Angle and Axis | 精读 | 52 | 73 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-2.5) |
+| [2.6](https://books.jcsun.cc/books/robotics-modelling/#2.6) | Unit Quaternion | 精读 | 54 | 75 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-2.6) |
+| [2.7](https://books.jcsun.cc/books/robotics-modelling/#2.7) | Homogeneous Transformations | 精读 | 56 | 77 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-2.7) |
+| [2.8](https://books.jcsun.cc/books/robotics-modelling/#2.8) | Direct Kinematics | 精读 | 58 | 79 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-2.8) |
+| [2.8.1](https://books.jcsun.cc/books/robotics-modelling/#2.8.1) | Open Chain | 精读 | 60 | 81 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-2.8.1) |
+| [2.8.2](https://books.jcsun.cc/books/robotics-modelling/#2.8.2) | Denavit–Hartenberg Convention | 精读 | 61 | 82 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-2.8.2) |
+| [2.8.3](https://books.jcsun.cc/books/robotics-modelling/#2.8.3) | Closed Chain | 精读 | 65 | 86 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-2.8.3) |
+| [2.9](https://books.jcsun.cc/books/robotics-modelling/#2.9) | Kinematics of Typical Manipulator Structures | 精读 | 68 | 89 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-2.9) |
+| [2.9.1](https://books.jcsun.cc/books/robotics-modelling/#2.9.1) | Three-link Planar Arm | 精读 | 69 | 90 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-2.9.1) |
+| [2.9.2](https://books.jcsun.cc/books/robotics-modelling/#2.9.2) | Parallelogram Arm | 精读 | 70 | 91 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-2.9.2) |
+| [2.9.3](https://books.jcsun.cc/books/robotics-modelling/#2.9.3) | Spherical Arm | 精读 | 72 | 93 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-2.9.3) |
+| [2.9.4](https://books.jcsun.cc/books/robotics-modelling/#2.9.4) | Anthropomorphic Arm | 精读 | 73 | 94 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-2.9.4) |
+| [2.9.5](https://books.jcsun.cc/books/robotics-modelling/#2.9.5) | Spherical Wrist | 精读 | 75 | 96 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-2.9.5) |
+| [2.9.6](https://books.jcsun.cc/books/robotics-modelling/#2.9.6) | Stanford Manipulator | 精读 | 76 | 97 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-2.9.6) |
+| [2.9.7](https://books.jcsun.cc/books/robotics-modelling/#2.9.7) | Anthropomorphic Arm with Spherical Wrist | 精读 | 77 | 98 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-2.9.7) |
+| [2.9.8](https://books.jcsun.cc/books/robotics-modelling/#2.9.8) | DLR Manipulator | 精读 | 79 | 100 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-2.9.8) |
+| [2.9.9](https://books.jcsun.cc/books/robotics-modelling/#2.9.9) | Humanoid Manipulator | 精读 | 81 | 102 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-2.9.9) |
+| [2.10](https://books.jcsun.cc/books/robotics-modelling/#2.10) | Joint Space and Operational Space | 精读 | 83 | 104 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-2.10) |
+| [2.10.1](https://books.jcsun.cc/books/robotics-modelling/#2.10.1) | Workspace | 精读 | 85 | 106 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-2.10.1) |
+| [2.10.2](https://books.jcsun.cc/books/robotics-modelling/#2.10.2) | Kinematic Redundancy | 精读 | 87 | 108 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-2.10.2) |
+| [2.11](https://books.jcsun.cc/books/robotics-modelling/#2.11) | Kinematic Calibration | 精读 | 88 | 109 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-2.11) |
+| [2.12](https://books.jcsun.cc/books/robotics-modelling/#2.12) | Inverse Kinematics Problem | 精读 | 90 | 111 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-2.12) |
+| [2.12.1](https://books.jcsun.cc/books/robotics-modelling/#2.12.1) | Solution of Three-link Planar Arm | 精读 | 91 | 112 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-2.12.1) |
+| [2.12.2](https://books.jcsun.cc/books/robotics-modelling/#2.12.2) | Solution of Manipulators with Spherical Wrist | 精读 | 94 | 115 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-2.12.2) |
+| [2.12.3](https://books.jcsun.cc/books/robotics-modelling/#2.12.3) | Solution of Spherical Arm | 精读 | 95 | 116 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-2.12.3) |
+| [2.12.4](https://books.jcsun.cc/books/robotics-modelling/#2.12.4) | Solution of Anthropomorphic Arm | 精读 | 96 | 117 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-2.12.4) |
+| [2.12.5](https://books.jcsun.cc/books/robotics-modelling/#2.12.5) | Solution of Spherical Wrist | 精读 | 99 | 120 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-2.12.5) |
+| [3](https://books.jcsun.cc/books/robotics-modelling/#3) | Differential Kinematics and Statics | 精读 | 105 | 125 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-3) |
+| [3.1](https://books.jcsun.cc/books/robotics-modelling/#3.1) | Geometric Jacobian | 精读 | 105 | 125 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-3.1) |
+| [3.1.1](https://books.jcsun.cc/books/robotics-modelling/#3.1.1) | Derivative of a Rotation Matrix | 精读 | 106 | 126 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-3.1.1) |
+| [3.1.2](https://books.jcsun.cc/books/robotics-modelling/#3.1.2) | Link Velocities | 精读 | 108 | 128 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-3.1.2) |
+| [3.1.3](https://books.jcsun.cc/books/robotics-modelling/#3.1.3) | Jacobian Computation | 精读 | 111 | 131 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-3.1.3) |
+| [3.2](https://books.jcsun.cc/books/robotics-modelling/#3.2) | Jacobian of Typical Manipulator Structures | 精读 | 113 | 133 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-3.2) |
+| [3.2.1](https://books.jcsun.cc/books/robotics-modelling/#3.2.1) | Three-link Planar Arm | 精读 | 113 | 133 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-3.2.1) |
+| [3.2.2](https://books.jcsun.cc/books/robotics-modelling/#3.2.2) | Anthropomorphic Arm | 精读 | 114 | 134 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-3.2.2) |
+| [3.2.3](https://books.jcsun.cc/books/robotics-modelling/#3.2.3) | Stanford Manipulator | 精读 | 115 | 135 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-3.2.3) |
+| [3.3](https://books.jcsun.cc/books/robotics-modelling/#3.3) | Kinematic Singularities | 精读 | 116 | 136 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-3.3) |
+| [3.3.1](https://books.jcsun.cc/books/robotics-modelling/#3.3.1) | Singularity Decoupling | 精读 | 117 | 137 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-3.3.1) |
+| [3.3.2](https://books.jcsun.cc/books/robotics-modelling/#3.3.2) | Wrist Singularities | 精读 | 119 | 139 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-3.3.2) |
+| [3.3.3](https://books.jcsun.cc/books/robotics-modelling/#3.3.3) | Arm Singularities | 精读 | 119 | 139 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-3.3.3) |
+| [3.4](https://books.jcsun.cc/books/robotics-modelling/#3.4) | Analysis of Redundancy | 精读 | 121 | 141 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-3.4) |
+| [3.5](https://books.jcsun.cc/books/robotics-modelling/#3.5) | Inverse Differential Kinematics | 精读 | 123 | 143 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-3.5) |
+| [3.5.1](https://books.jcsun.cc/books/robotics-modelling/#3.5.1) | Redundant Manipulators | 精读 | 124 | 144 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-3.5.1) |
+| [3.5.2](https://books.jcsun.cc/books/robotics-modelling/#3.5.2) | Kinematic Singularities | 精读 | 127 | 147 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-3.5.2) |
+| [3.6](https://books.jcsun.cc/books/robotics-modelling/#3.6) | Analytical Jacobian | 精读 | 128 | 148 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-3.6) |
+| [3.7](https://books.jcsun.cc/books/robotics-modelling/#3.7) | Inverse Kinematics Algorithms | 精读 | 132 | 152 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-3.7) |
+| [3.7.1](https://books.jcsun.cc/books/robotics-modelling/#3.7.1) | Jacobian (Pseudo-)inverse | 精读 | 133 | 153 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-3.7.1) |
+| [3.7.2](https://books.jcsun.cc/books/robotics-modelling/#3.7.2) | Jacobian Transpose | 精读 | 134 | 154 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-3.7.2) |
+| [3.7.3](https://books.jcsun.cc/books/robotics-modelling/#3.7.3) | Orientation Error | 精读 | 137 | 157 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-3.7.3) |
+| [3.7.4](https://books.jcsun.cc/books/robotics-modelling/#3.7.4) | Second-order Algorithms | 精读 | 141 | 161 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-3.7.4) |
+| [3.7.5](https://books.jcsun.cc/books/robotics-modelling/#3.7.5) | Comparison Among Inverse Kinematics Algorithms | 精读 | 143 | 163 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-3.7.5) |
+| [3.8](https://books.jcsun.cc/books/robotics-modelling/#3.8) | Statics | 精读 | 147 | 167 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-3.8) |
+| [3.8.1](https://books.jcsun.cc/books/robotics-modelling/#3.8.1) | Kineto-Statics Duality | 精读 | 148 | 168 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-3.8.1) |
+| [3.8.2](https://books.jcsun.cc/books/robotics-modelling/#3.8.2) | Velocity and Force Transformation | 精读 | 149 | 169 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-3.8.2) |
+| [3.8.3](https://books.jcsun.cc/books/robotics-modelling/#3.8.3) | Closed Chain | 精读 | 151 | 171 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-3.8.3) |
+| [3.9](https://books.jcsun.cc/books/robotics-modelling/#3.9) | Manipulability Ellipsoids | 精读 | 152 | 172 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-3.9) |
+| [4](https://books.jcsun.cc/books/robotics-modelling/#4) | Trajectory Planning | 精读 | 161 | 181 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-4) |
+| [4.1](https://books.jcsun.cc/books/robotics-modelling/#4.1) | Path and Trajectory | 精读 | 161 | 181 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-4.1) |
+| [4.2](https://books.jcsun.cc/books/robotics-modelling/#4.2) | Joint Space Trajectories | 精读 | 162 | 182 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-4.2) |
+| [4.2.1](https://books.jcsun.cc/books/robotics-modelling/#4.2.1) | Point-to-Point Motion | 精读 | 163 | 183 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-4.2.1) |
+| [4.2.2](https://books.jcsun.cc/books/robotics-modelling/#4.2.2) | Motion Through a Sequence of Points | 精读 | 168 | 188 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-4.2.2) |
+| [4.3](https://books.jcsun.cc/books/robotics-modelling/#4.3) | Operational Space Trajectories | 精读 | 179 | 199 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-4.3) |
+| [4.3.1](https://books.jcsun.cc/books/robotics-modelling/#4.3.1) | Path Primitives | 精读 | 181 | 201 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-4.3.1) |
+| [4.3.2](https://books.jcsun.cc/books/robotics-modelling/#4.3.2) | Position | 精读 | 184 | 204 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-4.3.2) |
+| [4.3.3](https://books.jcsun.cc/books/robotics-modelling/#4.3.3) | Orientation | 精读 | 187 | 207 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-4.3.3) |
+| [5](https://books.jcsun.cc/books/robotics-modelling/#5) | Actuators and Sensors | 精读 | 191 | 210 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-5) |
 | [5.1](https://books.jcsun.cc/books/robotics-modelling/#5.1) | Joint Actuating System | 精读 | 191 | 210 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-5.1) |
-| [5.1.1](https://books.jcsun.cc/books/robotics-modelling/#5.1.1) | Transmissions | 仅定位 | 192 | 211 | — |
-| [5.1.2](https://books.jcsun.cc/books/robotics-modelling/#5.1.2) | Servomotors | 仅定位 | 193 | 212 | — |
-| [5.1.3](https://books.jcsun.cc/books/robotics-modelling/#5.1.3) | Power Amplifiers | 仅定位 | 197 | 216 | — |
-| [5.1.4](https://books.jcsun.cc/books/robotics-modelling/#5.1.4) | Power Supply | 仅定位 | 198 | 217 | — |
-| [5.2](https://books.jcsun.cc/books/robotics-modelling/#5.2) | Drives | 仅定位 | 198 | 217 | — |
-| [5.2.1](https://books.jcsun.cc/books/robotics-modelling/#5.2.1) | Electric Drives | 仅定位 | 198 | 217 | — |
-| [5.2.2](https://books.jcsun.cc/books/robotics-modelling/#5.2.2) | Hydraulic Drives | 仅定位 | 202 | 221 | — |
-| [5.2.3](https://books.jcsun.cc/books/robotics-modelling/#5.2.3) | Transmission Effects | 仅定位 | 204 | 223 | — |
-| [5.2.4](https://books.jcsun.cc/books/robotics-modelling/#5.2.4) | Position Control | 仅定位 | 206 | 225 | — |
-| [5.3](https://books.jcsun.cc/books/robotics-modelling/#5.3) | Proprioceptive Sensors | 摘要卡 | 209 | 228 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-5.3) |
-| [5.3.1](https://books.jcsun.cc/books/robotics-modelling/#5.3.1) | Position Transducers | 仅定位 | 210 | 229 | — |
-| [5.3.2](https://books.jcsun.cc/books/robotics-modelling/#5.3.2) | Velocity Transducers | 仅定位 | 214 | 233 | — |
-| [5.4](https://books.jcsun.cc/books/robotics-modelling/#5.4) | Exteroceptive Sensors | 仅定位 | 215 | 234 | — |
-| [5.4.1](https://books.jcsun.cc/books/robotics-modelling/#5.4.1) | Force Sensors | 仅定位 | 215 | 234 | — |
-| [5.4.2](https://books.jcsun.cc/books/robotics-modelling/#5.4.2) | Range Sensors | 仅定位 | 219 | 238 | — |
-| [5.4.3](https://books.jcsun.cc/books/robotics-modelling/#5.4.3) | Vision Sensors | 仅定位 | 225 | 244 | — |
-| [6](https://books.jcsun.cc/books/robotics-modelling/#6) | Control Architecture | 章导读 | 233 | 251 | — |
-| [6.1](https://books.jcsun.cc/books/robotics-modelling/#6.1) | Functional Architecture | 摘要卡 | 233 | 251 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-6.1) |
-| [6.2](https://books.jcsun.cc/books/robotics-modelling/#6.2) | Programming Environment | 仅定位 | 238 | 256 | — |
-| [6.2.1](https://books.jcsun.cc/books/robotics-modelling/#6.2.1) | Teaching-by-Showing | 仅定位 | 240 | 258 | — |
-| [6.2.2](https://books.jcsun.cc/books/robotics-modelling/#6.2.2) | Robot-oriented Programming | 仅定位 | 241 | 259 | — |
-| [6.3](https://books.jcsun.cc/books/robotics-modelling/#6.3) | Hardware Architecture | 仅定位 | 242 | 260 | — |
-| [7](https://books.jcsun.cc/books/robotics-modelling/#7) | Dynamics | 章导读 | 247 | 265 | — |
-| [7.1](https://books.jcsun.cc/books/robotics-modelling/#7.1) | Lagrange Formulation | 仅定位 | 247 | 265 | — |
-| [7.1.1](https://books.jcsun.cc/books/robotics-modelling/#7.1.1) | Computation of Kinetic Energy | 仅定位 | 249 | 267 | — |
-| [7.1.2](https://books.jcsun.cc/books/robotics-modelling/#7.1.2) | Computation of Potential Energy | 仅定位 | 255 | 273 | — |
-| [7.1.3](https://books.jcsun.cc/books/robotics-modelling/#7.1.3) | Equations of Motion | 仅定位 | 255 | 273 | — |
-| [7.2](https://books.jcsun.cc/books/robotics-modelling/#7.2) | Notable Properties of Dynamic Model | 摘要卡 | 257 | 275 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-7.2) |
-| [7.2.1](https://books.jcsun.cc/books/robotics-modelling/#7.2.1) | Skew-symmetry of Matrix Ḃ − 2C | 仅定位 | 257 | 275 | — |
-| [7.2.2](https://books.jcsun.cc/books/robotics-modelling/#7.2.2) | Linearity in the Dynamic Parameters | 仅定位 | 259 | 277 | — |
-| [7.3](https://books.jcsun.cc/books/robotics-modelling/#7.3) | Dynamic Model of Simple Manipulator Structures | 仅定位 | 264 | 282 | — |
-| [7.3.1](https://books.jcsun.cc/books/robotics-modelling/#7.3.1) | Two-link Cartesian Arm | 仅定位 | 264 | 282 | — |
-| [7.3.2](https://books.jcsun.cc/books/robotics-modelling/#7.3.2) | Two-link Planar Arm | 仅定位 | 265 | 283 | — |
-| [7.3.3](https://books.jcsun.cc/books/robotics-modelling/#7.3.3) | Parallelogram Arm | 仅定位 | 277 | 295 | — |
-| [7.4](https://books.jcsun.cc/books/robotics-modelling/#7.4) | Dynamic Parameter Identification | 摘要卡 | 280 | 298 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-7.4) |
-| [7.5](https://books.jcsun.cc/books/robotics-modelling/#7.5) | Newton–Euler Formulation | 仅定位 | 282 | 300 | — |
-| [7.5.1](https://books.jcsun.cc/books/robotics-modelling/#7.5.1) | Link Accelerations | 仅定位 | 285 | 303 | — |
-| [7.5.2](https://books.jcsun.cc/books/robotics-modelling/#7.5.2) | Recursive Algorithm | 仅定位 | 286 | 304 | — |
-| [7.5.3](https://books.jcsun.cc/books/robotics-modelling/#7.5.3) | Example | 仅定位 | 289 | 307 | — |
-| [7.6](https://books.jcsun.cc/books/robotics-modelling/#7.6) | Direct Dynamics and Inverse Dynamics | 仅定位 | 292 | 310 | — |
-| [7.7](https://books.jcsun.cc/books/robotics-modelling/#7.7) | Dynamic Scaling of Trajectories | 仅定位 | 294 | 312 | — |
-| [7.8](https://books.jcsun.cc/books/robotics-modelling/#7.8) | Operational Space Dynamic Model | 仅定位 | 296 | 314 | — |
-| [7.9](https://books.jcsun.cc/books/robotics-modelling/#7.9) | Dynamic Manipulability Ellipsoid | 仅定位 | 299 | 317 | — |
-| [8](https://books.jcsun.cc/books/robotics-modelling/#8) | Motion Control | 章导读 | 303 | 321 | — |
-| [8.1](https://books.jcsun.cc/books/robotics-modelling/#8.1) | The Control Problem | 仅定位 | 303 | 321 | — |
-| [8.2](https://books.jcsun.cc/books/robotics-modelling/#8.2) | Joint Space Control | 仅定位 | 305 | 323 | — |
-| [8.3](https://books.jcsun.cc/books/robotics-modelling/#8.3) | Decentralized Control | 仅定位 | 309 | 327 | — |
-| [8.3.1](https://books.jcsun.cc/books/robotics-modelling/#8.3.1) | Independent Joint Control | 仅定位 | 311 | 329 | — |
-| [8.3.2](https://books.jcsun.cc/books/robotics-modelling/#8.3.2) | Decentralized Feedforward Compensation | 仅定位 | 319 | 337 | — |
-| [8.4](https://books.jcsun.cc/books/robotics-modelling/#8.4) | Computed Torque Feedforward Control | 摘要卡 | 324 | 342 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-8.4) |
-| [8.5](https://books.jcsun.cc/books/robotics-modelling/#8.5) | Centralized Control | 摘要卡 | 327 | 345 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-8.5) |
-| [8.5.1](https://books.jcsun.cc/books/robotics-modelling/#8.5.1) | PD Control with Gravity Compensation | 仅定位 | 328 | 346 | — |
-| [8.5.2](https://books.jcsun.cc/books/robotics-modelling/#8.5.2) | Inverse Dynamics Control | 仅定位 | 330 | 348 | — |
-| [8.5.3](https://books.jcsun.cc/books/robotics-modelling/#8.5.3) | Robust Control | 仅定位 | 333 | 351 | — |
-| [8.5.4](https://books.jcsun.cc/books/robotics-modelling/#8.5.4) | Adaptive Control | 仅定位 | 338 | 356 | — |
-| [8.6](https://books.jcsun.cc/books/robotics-modelling/#8.6) | Operational Space Control | 仅定位 | 343 | 361 | — |
-| [8.6.1](https://books.jcsun.cc/books/robotics-modelling/#8.6.1) | General Schemes | 仅定位 | 344 | 362 | — |
-| [8.6.2](https://books.jcsun.cc/books/robotics-modelling/#8.6.2) | PD Control with Gravity Compensation | 仅定位 | 345 | 363 | — |
-| [8.6.3](https://books.jcsun.cc/books/robotics-modelling/#8.6.3) | Inverse Dynamics Control | 仅定位 | 347 | 365 | — |
-| [8.7](https://books.jcsun.cc/books/robotics-modelling/#8.7) | Comparison Among Various Control Schemes | 仅定位 | 349 | 367 | — |
-| [9](https://books.jcsun.cc/books/robotics-modelling/#9) | Force Control | 章导读 | 363 | 380 | — |
-| [9.1](https://books.jcsun.cc/books/robotics-modelling/#9.1) | Manipulator Interaction with Environment | 仅定位 | 363 | 380 | — |
-| [9.2](https://books.jcsun.cc/books/robotics-modelling/#9.2) | Compliance Control | 摘要卡 | 364 | 381 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-9.2) |
-| [9.2.1](https://books.jcsun.cc/books/robotics-modelling/#9.2.1) | Passive Compliance | 仅定位 | 366 | 383 | — |
-| [9.2.2](https://books.jcsun.cc/books/robotics-modelling/#9.2.2) | Active Compliance | 仅定位 | 367 | 384 | — |
-| [9.3](https://books.jcsun.cc/books/robotics-modelling/#9.3) | Impedance Control | 摘要卡 | 372 | 389 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-9.3) |
-| [9.4](https://books.jcsun.cc/books/robotics-modelling/#9.4) | Force Control | 仅定位 | 378 | 395 | — |
-| [9.4.1](https://books.jcsun.cc/books/robotics-modelling/#9.4.1) | Force Control with Inner Position Loop | 仅定位 | 379 | 396 | — |
-| [9.4.2](https://books.jcsun.cc/books/robotics-modelling/#9.4.2) | Force Control with Inner Velocity Loop | 仅定位 | 380 | 397 | — |
-| [9.4.3](https://books.jcsun.cc/books/robotics-modelling/#9.4.3) | Parallel Force/Position Control | 仅定位 | 381 | 398 | — |
-| [9.5](https://books.jcsun.cc/books/robotics-modelling/#9.5) | Constrained Motion | 仅定位 | 384 | 401 | — |
-| [9.5.1](https://books.jcsun.cc/books/robotics-modelling/#9.5.1) | Rigid Environment | 仅定位 | 385 | 402 | — |
-| [9.5.2](https://books.jcsun.cc/books/robotics-modelling/#9.5.2) | Compliant Environment | 仅定位 | 389 | 406 | — |
-| [9.6](https://books.jcsun.cc/books/robotics-modelling/#9.6) | Natural and Artificial Constraints | 仅定位 | 391 | 408 | — |
-| [9.6.1](https://books.jcsun.cc/books/robotics-modelling/#9.6.1) | Analysis of Tasks | 仅定位 | 392 | 409 | — |
-| [9.7](https://books.jcsun.cc/books/robotics-modelling/#9.7) | Hybrid Force/Motion Control | 仅定位 | 396 | 413 | — |
-| [9.7.1](https://books.jcsun.cc/books/robotics-modelling/#9.7.1) | Compliant Environment | 仅定位 | 397 | 414 | — |
-| [9.7.2](https://books.jcsun.cc/books/robotics-modelling/#9.7.2) | Rigid Environment | 仅定位 | 401 | 418 | — |
-| [10](https://books.jcsun.cc/books/robotics-modelling/#10) | Visual Servoing | 章导读 | 407 | 423 | — |
-| [10.1](https://books.jcsun.cc/books/robotics-modelling/#10.1) | Vision for Control | 仅定位 | 407 | 423 | — |
-| [10.1.1](https://books.jcsun.cc/books/robotics-modelling/#10.1.1) | Configuration of the Visual System | 仅定位 | 409 | 425 | — |
-| [10.2](https://books.jcsun.cc/books/robotics-modelling/#10.2) | Image Processing | 仅定位 | 410 | 426 | — |
-| [10.2.1](https://books.jcsun.cc/books/robotics-modelling/#10.2.1) | Image Segmentation | 仅定位 | 411 | 427 | — |
-| [10.2.2](https://books.jcsun.cc/books/robotics-modelling/#10.2.2) | Image Interpretation | 仅定位 | 416 | 432 | — |
-| [10.3](https://books.jcsun.cc/books/robotics-modelling/#10.3) | Pose Estimation | 仅定位 | 418 | 434 | — |
-| [10.3.1](https://books.jcsun.cc/books/robotics-modelling/#10.3.1) | Analytical Solution | 仅定位 | 419 | 435 | — |
-| [10.3.2](https://books.jcsun.cc/books/robotics-modelling/#10.3.2) | Interaction Matrix | 仅定位 | 424 | 440 | — |
-| [10.3.3](https://books.jcsun.cc/books/robotics-modelling/#10.3.3) | Algorithmic Solution | 仅定位 | 427 | 443 | — |
-| [10.4](https://books.jcsun.cc/books/robotics-modelling/#10.4) | Stereo Vision | 摘要卡 | 433 | 449 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-10.4) |
-| [10.4.1](https://books.jcsun.cc/books/robotics-modelling/#10.4.1) | Epipolar Geometry | 仅定位 | 433 | 449 | — |
-| [10.4.2](https://books.jcsun.cc/books/robotics-modelling/#10.4.2) | Triangulation | 仅定位 | 435 | 451 | — |
-| [10.4.3](https://books.jcsun.cc/books/robotics-modelling/#10.4.3) | Absolute Orientation | 仅定位 | 436 | 452 | — |
+| [5.1.1](https://books.jcsun.cc/books/robotics-modelling/#5.1.1) | Transmissions | 精读 | 192 | 211 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-5.1.1) |
+| [5.1.2](https://books.jcsun.cc/books/robotics-modelling/#5.1.2) | Servomotors | 精读 | 193 | 212 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-5.1.2) |
+| [5.1.3](https://books.jcsun.cc/books/robotics-modelling/#5.1.3) | Power Amplifiers | 精读 | 197 | 216 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-5.1.3) |
+| [5.1.4](https://books.jcsun.cc/books/robotics-modelling/#5.1.4) | Power Supply | 精读 | 198 | 217 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-5.1.4) |
+| [5.2](https://books.jcsun.cc/books/robotics-modelling/#5.2) | Drives | 精读 | 198 | 217 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-5.2) |
+| [5.2.1](https://books.jcsun.cc/books/robotics-modelling/#5.2.1) | Electric Drives | 精读 | 198 | 217 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-5.2.1) |
+| [5.2.2](https://books.jcsun.cc/books/robotics-modelling/#5.2.2) | Hydraulic Drives | 精读 | 202 | 221 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-5.2.2) |
+| [5.2.3](https://books.jcsun.cc/books/robotics-modelling/#5.2.3) | Transmission Effects | 精读 | 204 | 223 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-5.2.3) |
+| [5.2.4](https://books.jcsun.cc/books/robotics-modelling/#5.2.4) | Position Control | 精读 | 206 | 225 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-5.2.4) |
+| [5.3](https://books.jcsun.cc/books/robotics-modelling/#5.3) | Proprioceptive Sensors | 精读 | 209 | 228 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-5.3) |
+| [5.3.1](https://books.jcsun.cc/books/robotics-modelling/#5.3.1) | Position Transducers | 精读 | 210 | 229 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-5.3.1) |
+| [5.3.2](https://books.jcsun.cc/books/robotics-modelling/#5.3.2) | Velocity Transducers | 精读 | 214 | 233 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-5.3.2) |
+| [5.4](https://books.jcsun.cc/books/robotics-modelling/#5.4) | Exteroceptive Sensors | 精读 | 215 | 234 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-5.4) |
+| [5.4.1](https://books.jcsun.cc/books/robotics-modelling/#5.4.1) | Force Sensors | 精读 | 215 | 234 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-5.4.1) |
+| [5.4.2](https://books.jcsun.cc/books/robotics-modelling/#5.4.2) | Range Sensors | 精读 | 219 | 238 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-5.4.2) |
+| [5.4.3](https://books.jcsun.cc/books/robotics-modelling/#5.4.3) | Vision Sensors | 精读 | 225 | 244 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-5.4.3) |
+| [6](https://books.jcsun.cc/books/robotics-modelling/#6) | Control Architecture | 精读 | 233 | 251 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-6) |
+| [6.1](https://books.jcsun.cc/books/robotics-modelling/#6.1) | Functional Architecture | 精读 | 233 | 251 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-6.1) |
+| [6.2](https://books.jcsun.cc/books/robotics-modelling/#6.2) | Programming Environment | 精读 | 238 | 256 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-6.2) |
+| [6.2.1](https://books.jcsun.cc/books/robotics-modelling/#6.2.1) | Teaching-by-Showing | 精读 | 240 | 258 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-6.2.1) |
+| [6.2.2](https://books.jcsun.cc/books/robotics-modelling/#6.2.2) | Robot-oriented Programming | 精读 | 241 | 259 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-6.2.2) |
+| [6.3](https://books.jcsun.cc/books/robotics-modelling/#6.3) | Hardware Architecture | 精读 | 242 | 260 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-6.3) |
+| [7](https://books.jcsun.cc/books/robotics-modelling/#7) | Dynamics | 精读 | 247 | 265 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-7) |
+| [7.1](https://books.jcsun.cc/books/robotics-modelling/#7.1) | Lagrange Formulation | 精读 | 247 | 265 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-7.1) |
+| [7.1.1](https://books.jcsun.cc/books/robotics-modelling/#7.1.1) | Computation of Kinetic Energy | 精读 | 249 | 267 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-7.1.1) |
+| [7.1.2](https://books.jcsun.cc/books/robotics-modelling/#7.1.2) | Computation of Potential Energy | 精读 | 255 | 273 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-7.1.2) |
+| [7.1.3](https://books.jcsun.cc/books/robotics-modelling/#7.1.3) | Equations of Motion | 精读 | 255 | 273 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-7.1.3) |
+| [7.2](https://books.jcsun.cc/books/robotics-modelling/#7.2) | Notable Properties of Dynamic Model | 精读 | 257 | 275 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-7.2) |
+| [7.2.1](https://books.jcsun.cc/books/robotics-modelling/#7.2.1) | Skew-symmetry of Matrix Ḃ − 2C | 精读 | 257 | 275 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-7.2.1) |
+| [7.2.2](https://books.jcsun.cc/books/robotics-modelling/#7.2.2) | Linearity in the Dynamic Parameters | 精读 | 259 | 277 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-7.2.2) |
+| [7.3](https://books.jcsun.cc/books/robotics-modelling/#7.3) | Dynamic Model of Simple Manipulator Structures | 精读 | 264 | 282 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-7.3) |
+| [7.3.1](https://books.jcsun.cc/books/robotics-modelling/#7.3.1) | Two-link Cartesian Arm | 精读 | 264 | 282 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-7.3.1) |
+| [7.3.2](https://books.jcsun.cc/books/robotics-modelling/#7.3.2) | Two-link Planar Arm | 精读 | 265 | 283 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-7.3.2) |
+| [7.3.3](https://books.jcsun.cc/books/robotics-modelling/#7.3.3) | Parallelogram Arm | 精读 | 277 | 295 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-7.3.3) |
+| [7.4](https://books.jcsun.cc/books/robotics-modelling/#7.4) | Dynamic Parameter Identification | 精读 | 280 | 298 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-7.4) |
+| [7.5](https://books.jcsun.cc/books/robotics-modelling/#7.5) | Newton–Euler Formulation | 精读 | 282 | 300 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-7.5) |
+| [7.5.1](https://books.jcsun.cc/books/robotics-modelling/#7.5.1) | Link Accelerations | 精读 | 285 | 303 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-7.5.1) |
+| [7.5.2](https://books.jcsun.cc/books/robotics-modelling/#7.5.2) | Recursive Algorithm | 精读 | 286 | 304 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-7.5.2) |
+| [7.5.3](https://books.jcsun.cc/books/robotics-modelling/#7.5.3) | Example | 精读 | 289 | 307 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-7.5.3) |
+| [7.6](https://books.jcsun.cc/books/robotics-modelling/#7.6) | Direct Dynamics and Inverse Dynamics | 精读 | 292 | 310 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-7.6) |
+| [7.7](https://books.jcsun.cc/books/robotics-modelling/#7.7) | Dynamic Scaling of Trajectories | 精读 | 294 | 312 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-7.7) |
+| [7.8](https://books.jcsun.cc/books/robotics-modelling/#7.8) | Operational Space Dynamic Model | 精读 | 296 | 314 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-7.8) |
+| [7.9](https://books.jcsun.cc/books/robotics-modelling/#7.9) | Dynamic Manipulability Ellipsoid | 精读 | 299 | 317 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-7.9) |
+| [8](https://books.jcsun.cc/books/robotics-modelling/#8) | Motion Control | 精读 | 303 | 321 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-8) |
+| [8.1](https://books.jcsun.cc/books/robotics-modelling/#8.1) | The Control Problem | 精读 | 303 | 321 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-8.1) |
+| [8.2](https://books.jcsun.cc/books/robotics-modelling/#8.2) | Joint Space Control | 精读 | 305 | 323 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-8.2) |
+| [8.3](https://books.jcsun.cc/books/robotics-modelling/#8.3) | Decentralized Control | 精读 | 309 | 327 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-8.3) |
+| [8.3.1](https://books.jcsun.cc/books/robotics-modelling/#8.3.1) | Independent Joint Control | 精读 | 311 | 329 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-8.3.1) |
+| [8.3.2](https://books.jcsun.cc/books/robotics-modelling/#8.3.2) | Decentralized Feedforward Compensation | 精读 | 319 | 337 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-8.3.2) |
+| [8.4](https://books.jcsun.cc/books/robotics-modelling/#8.4) | Computed Torque Feedforward Control | 精读 | 324 | 342 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-8.4) |
+| [8.5](https://books.jcsun.cc/books/robotics-modelling/#8.5) | Centralized Control | 精读 | 327 | 345 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-8.5) |
+| [8.5.1](https://books.jcsun.cc/books/robotics-modelling/#8.5.1) | PD Control with Gravity Compensation | 精读 | 328 | 346 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-8.5.1) |
+| [8.5.2](https://books.jcsun.cc/books/robotics-modelling/#8.5.2) | Inverse Dynamics Control | 精读 | 330 | 348 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-8.5.2) |
+| [8.5.3](https://books.jcsun.cc/books/robotics-modelling/#8.5.3) | Robust Control | 精读 | 333 | 351 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-8.5.3) |
+| [8.5.4](https://books.jcsun.cc/books/robotics-modelling/#8.5.4) | Adaptive Control | 精读 | 338 | 356 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-8.5.4) |
+| [8.6](https://books.jcsun.cc/books/robotics-modelling/#8.6) | Operational Space Control | 精读 | 343 | 361 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-8.6) |
+| [8.6.1](https://books.jcsun.cc/books/robotics-modelling/#8.6.1) | General Schemes | 精读 | 344 | 362 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-8.6.1) |
+| [8.6.2](https://books.jcsun.cc/books/robotics-modelling/#8.6.2) | PD Control with Gravity Compensation | 精读 | 345 | 363 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-8.6.2) |
+| [8.6.3](https://books.jcsun.cc/books/robotics-modelling/#8.6.3) | Inverse Dynamics Control | 精读 | 347 | 365 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-8.6.3) |
+| [8.7](https://books.jcsun.cc/books/robotics-modelling/#8.7) | Comparison Among Various Control Schemes | 精读 | 349 | 367 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-8.7) |
+| [9](https://books.jcsun.cc/books/robotics-modelling/#9) | Force Control | 精读 | 363 | 380 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-9) |
+| [9.1](https://books.jcsun.cc/books/robotics-modelling/#9.1) | Manipulator Interaction with Environment | 精读 | 363 | 380 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-9.1) |
+| [9.2](https://books.jcsun.cc/books/robotics-modelling/#9.2) | Compliance Control | 精读 | 364 | 381 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-9.2) |
+| [9.2.1](https://books.jcsun.cc/books/robotics-modelling/#9.2.1) | Passive Compliance | 精读 | 366 | 383 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-9.2.1) |
+| [9.2.2](https://books.jcsun.cc/books/robotics-modelling/#9.2.2) | Active Compliance | 精读 | 367 | 384 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-9.2.2) |
+| [9.3](https://books.jcsun.cc/books/robotics-modelling/#9.3) | Impedance Control | 精读 | 372 | 389 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-9.3) |
+| [9.4](https://books.jcsun.cc/books/robotics-modelling/#9.4) | Force Control | 精读 | 378 | 395 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-9.4) |
+| [9.4.1](https://books.jcsun.cc/books/robotics-modelling/#9.4.1) | Force Control with Inner Position Loop | 精读 | 379 | 396 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-9.4.1) |
+| [9.4.2](https://books.jcsun.cc/books/robotics-modelling/#9.4.2) | Force Control with Inner Velocity Loop | 精读 | 380 | 397 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-9.4.2) |
+| [9.4.3](https://books.jcsun.cc/books/robotics-modelling/#9.4.3) | Parallel Force/Position Control | 精读 | 381 | 398 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-9.4.3) |
+| [9.5](https://books.jcsun.cc/books/robotics-modelling/#9.5) | Constrained Motion | 精读 | 384 | 401 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-9.5) |
+| [9.5.1](https://books.jcsun.cc/books/robotics-modelling/#9.5.1) | Rigid Environment | 精读 | 385 | 402 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-9.5.1) |
+| [9.5.2](https://books.jcsun.cc/books/robotics-modelling/#9.5.2) | Compliant Environment | 精读 | 389 | 406 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-9.5.2) |
+| [9.6](https://books.jcsun.cc/books/robotics-modelling/#9.6) | Natural and Artificial Constraints | 精读 | 391 | 408 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-9.6) |
+| [9.6.1](https://books.jcsun.cc/books/robotics-modelling/#9.6.1) | Analysis of Tasks | 精读 | 392 | 409 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-9.6.1) |
+| [9.7](https://books.jcsun.cc/books/robotics-modelling/#9.7) | Hybrid Force/Motion Control | 精读 | 396 | 413 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-9.7) |
+| [9.7.1](https://books.jcsun.cc/books/robotics-modelling/#9.7.1) | Compliant Environment | 精读 | 397 | 414 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-9.7.1) |
+| [9.7.2](https://books.jcsun.cc/books/robotics-modelling/#9.7.2) | Rigid Environment | 精读 | 401 | 418 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-9.7.2) |
+| [10](https://books.jcsun.cc/books/robotics-modelling/#10) | Visual Servoing | 精读 | 407 | 423 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-10) |
+| [10.1](https://books.jcsun.cc/books/robotics-modelling/#10.1) | Vision for Control | 精读 | 407 | 423 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-10.1) |
+| [10.1.1](https://books.jcsun.cc/books/robotics-modelling/#10.1.1) | Configuration of the Visual System | 精读 | 409 | 425 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-10.1.1) |
+| [10.2](https://books.jcsun.cc/books/robotics-modelling/#10.2) | Image Processing | 精读 | 410 | 426 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-10.2) |
+| [10.2.1](https://books.jcsun.cc/books/robotics-modelling/#10.2.1) | Image Segmentation | 精读 | 411 | 427 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-10.2.1) |
+| [10.2.2](https://books.jcsun.cc/books/robotics-modelling/#10.2.2) | Image Interpretation | 精读 | 416 | 432 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-10.2.2) |
+| [10.3](https://books.jcsun.cc/books/robotics-modelling/#10.3) | Pose Estimation | 精读 | 418 | 434 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-10.3) |
+| [10.3.1](https://books.jcsun.cc/books/robotics-modelling/#10.3.1) | Analytical Solution | 精读 | 419 | 435 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-10.3.1) |
+| [10.3.2](https://books.jcsun.cc/books/robotics-modelling/#10.3.2) | Interaction Matrix | 精读 | 424 | 440 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-10.3.2) |
+| [10.3.3](https://books.jcsun.cc/books/robotics-modelling/#10.3.3) | Algorithmic Solution | 精读 | 427 | 443 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-10.3.3) |
+| [10.4](https://books.jcsun.cc/books/robotics-modelling/#10.4) | Stereo Vision | 精读 | 433 | 449 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-10.4) |
+| [10.4.1](https://books.jcsun.cc/books/robotics-modelling/#10.4.1) | Epipolar Geometry | 精读 | 433 | 449 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-10.4.1) |
+| [10.4.2](https://books.jcsun.cc/books/robotics-modelling/#10.4.2) | Triangulation | 精读 | 435 | 451 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-10.4.2) |
+| [10.4.3](https://books.jcsun.cc/books/robotics-modelling/#10.4.3) | Absolute Orientation | 精读 | 436 | 452 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-10.4.3) |
 | [10.4.4](https://books.jcsun.cc/books/robotics-modelling/#10.4.4) | 3D Reconstruction from Planar Homography | 精读 | 438 | 454 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-10.4.4) |
-| [10.5](https://books.jcsun.cc/books/robotics-modelling/#10.5) | Camera Calibration | 仅定位 | 440 | 456 | — |
-| [10.6](https://books.jcsun.cc/books/robotics-modelling/#10.6) | The Visual Servoing Problem | 仅定位 | 443 | 459 | — |
-| [10.7](https://books.jcsun.cc/books/robotics-modelling/#10.7) | Position-based Visual Servoing | 摘要卡 | 445 | 461 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-10.7) |
-| [10.7.1](https://books.jcsun.cc/books/robotics-modelling/#10.7.1) | PD Control with Gravity Compensation | 仅定位 | 446 | 462 | — |
-| [10.7.2](https://books.jcsun.cc/books/robotics-modelling/#10.7.2) | Resolved-velocity Control | 仅定位 | 447 | 463 | — |
-| [10.8](https://books.jcsun.cc/books/robotics-modelling/#10.8) | Image-based Visual Servoing | 摘要卡 | 449 | 465 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-10.8) |
-| [10.8.1](https://books.jcsun.cc/books/robotics-modelling/#10.8.1) | PD Control with Gravity Compensation | 仅定位 | 449 | 465 | — |
-| [10.8.2](https://books.jcsun.cc/books/robotics-modelling/#10.8.2) | Resolved-velocity Control | 仅定位 | 451 | 467 | — |
-| [10.9](https://books.jcsun.cc/books/robotics-modelling/#10.9) | Comparison Among Various Control Schemes | 仅定位 | 453 | 469 | — |
-| [10.10](https://books.jcsun.cc/books/robotics-modelling/#10.10) | Hybrid Visual Servoing | 仅定位 | 460 | 476 | — |
-| [11](https://books.jcsun.cc/books/robotics-modelling/#11) | Mobile Robots | 章导读 | 469 | 484 | — |
-| [11.1](https://books.jcsun.cc/books/robotics-modelling/#11.1) | Nonholonomic Constraints | 仅定位 | 469 | 484 | — |
-| [11.1.1](https://books.jcsun.cc/books/robotics-modelling/#11.1.1) | Integrability Conditions | 仅定位 | 473 | 488 | — |
-| [11.2](https://books.jcsun.cc/books/robotics-modelling/#11.2) | Kinematic Model | 摘要卡 | 476 | 491 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-11.2) |
-| [11.2.1](https://books.jcsun.cc/books/robotics-modelling/#11.2.1) | Unicycle | 仅定位 | 478 | 493 | — |
-| [11.2.2](https://books.jcsun.cc/books/robotics-modelling/#11.2.2) | Bicycle | 仅定位 | 479 | 494 | — |
-| [11.3](https://books.jcsun.cc/books/robotics-modelling/#11.3) | Chained Form | 仅定位 | 482 | 497 | — |
-| [11.4](https://books.jcsun.cc/books/robotics-modelling/#11.4) | Dynamic Model | 仅定位 | 485 | 500 | — |
-| [11.5](https://books.jcsun.cc/books/robotics-modelling/#11.5) | Planning | 仅定位 | 489 | 504 | — |
-| [11.5.1](https://books.jcsun.cc/books/robotics-modelling/#11.5.1) | Path and Timing Law | 仅定位 | 489 | 504 | — |
-| [11.5.2](https://books.jcsun.cc/books/robotics-modelling/#11.5.2) | Flat Outputs | 仅定位 | 491 | 506 | — |
-| [11.5.3](https://books.jcsun.cc/books/robotics-modelling/#11.5.3) | Path Planning | 仅定位 | 492 | 507 | — |
-| [11.5.4](https://books.jcsun.cc/books/robotics-modelling/#11.5.4) | Trajectory Planning | 仅定位 | 498 | 513 | — |
-| [11.5.5](https://books.jcsun.cc/books/robotics-modelling/#11.5.5) | Optimal Trajectories | 仅定位 | 499 | 514 | — |
-| [11.6](https://books.jcsun.cc/books/robotics-modelling/#11.6) | Motion Control | 仅定位 | 502 | 517 | — |
-| [11.6.1](https://books.jcsun.cc/books/robotics-modelling/#11.6.1) | Trajectory Tracking | 仅定位 | 503 | 518 | — |
-| [11.6.2](https://books.jcsun.cc/books/robotics-modelling/#11.6.2) | Regulation | 仅定位 | 510 | 525 | — |
-| [11.7](https://books.jcsun.cc/books/robotics-modelling/#11.7) | Odometric Localization | 摘要卡 | 514 | 529 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-11.7) |
-| [12](https://books.jcsun.cc/books/robotics-modelling/#12) | Motion Planning | 章导读 | 523 | 537 | — |
-| [12.1](https://books.jcsun.cc/books/robotics-modelling/#12.1) | The Canonical Problem | 仅定位 | 523 | 537 | — |
-| [12.2](https://books.jcsun.cc/books/robotics-modelling/#12.2) | Configuration Space | 仅定位 | 525 | 539 | — |
-| [12.2.1](https://books.jcsun.cc/books/robotics-modelling/#12.2.1) | Distance | 仅定位 | 527 | 541 | — |
-| [12.2.2](https://books.jcsun.cc/books/robotics-modelling/#12.2.2) | Obstacles | 仅定位 | 527 | 541 | — |
-| [12.2.3](https://books.jcsun.cc/books/robotics-modelling/#12.2.3) | Examples of Obstacles | 仅定位 | 528 | 542 | — |
-| [12.3](https://books.jcsun.cc/books/robotics-modelling/#12.3) | Planning via Retraction | 仅定位 | 532 | 546 | — |
-| [12.4](https://books.jcsun.cc/books/robotics-modelling/#12.4) | Planning via Cell Decomposition | 摘要卡 | 536 | 550 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-12.4) |
-| [12.4.1](https://books.jcsun.cc/books/robotics-modelling/#12.4.1) | Exact Decomposition | 仅定位 | 536 | 550 | — |
-| [12.4.2](https://books.jcsun.cc/books/robotics-modelling/#12.4.2) | Approximate Decomposition | 仅定位 | 539 | 553 | — |
-| [12.5](https://books.jcsun.cc/books/robotics-modelling/#12.5) | Probabilistic Planning | 仅定位 | 541 | 555 | — |
-| [12.5.1](https://books.jcsun.cc/books/robotics-modelling/#12.5.1) | PRM Method | 仅定位 | 541 | 555 | — |
-| [12.5.2](https://books.jcsun.cc/books/robotics-modelling/#12.5.2) | Bidirectional RRT Method | 仅定位 | 543 | 557 | — |
-| [12.6](https://books.jcsun.cc/books/robotics-modelling/#12.6) | Planning via Artificial Potentials | 摘要卡 | 546 | 560 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-12.6) |
-| [12.6.1](https://books.jcsun.cc/books/robotics-modelling/#12.6.1) | Attractive Potential | 仅定位 | 546 | 560 | — |
-| [12.6.2](https://books.jcsun.cc/books/robotics-modelling/#12.6.2) | Repulsive Potential | 仅定位 | 547 | 561 | — |
-| [12.6.3](https://books.jcsun.cc/books/robotics-modelling/#12.6.3) | Total Potential | 仅定位 | 549 | 563 | — |
-| [12.6.4](https://books.jcsun.cc/books/robotics-modelling/#12.6.4) | Planning Techniques | 仅定位 | 550 | 564 | — |
-| [12.6.5](https://books.jcsun.cc/books/robotics-modelling/#12.6.5) | The Local Minima Problem | 仅定位 | 551 | 565 | — |
-| [12.7](https://books.jcsun.cc/books/robotics-modelling/#12.7) | The Robot Manipulator Case | 仅定位 | 554 | 568 | — |
-| [A](https://books.jcsun.cc/books/robotics-modelling/#A) | Linear Algebra | 章导读 | 563 | 575 | — |
-| [A.1](https://books.jcsun.cc/books/robotics-modelling/#A.1) | Definitions | 仅定位 | 563 | 575 | — |
-| [A.2](https://books.jcsun.cc/books/robotics-modelling/#A.2) | Matrix Operations | 仅定位 | 565 | 577 | — |
-| [A.3](https://books.jcsun.cc/books/robotics-modelling/#A.3) | Vector Operations | 仅定位 | 569 | 581 | — |
-| [A.4](https://books.jcsun.cc/books/robotics-modelling/#A.4) | Linear Transformation | 仅定位 | 572 | 584 | — |
-| [A.5](https://books.jcsun.cc/books/robotics-modelling/#A.5) | Eigenvalues and Eigenvectors | 仅定位 | 573 | 585 | — |
-| [A.6](https://books.jcsun.cc/books/robotics-modelling/#A.6) | Bilinear Forms and Quadratic Forms | 仅定位 | 574 | 586 | — |
-| [A.7](https://books.jcsun.cc/books/robotics-modelling/#A.7) | Pseudo-inverse | 仅定位 | 575 | 587 | — |
-| [A.8](https://books.jcsun.cc/books/robotics-modelling/#A.8) | Singular Value Decomposition | 摘要卡 | 577 | 589 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-A.8) |
-| [B](https://books.jcsun.cc/books/robotics-modelling/#B) | Rigid-body Mechanics | 章导读 | 579 | 591 | — |
-| [B.1](https://books.jcsun.cc/books/robotics-modelling/#B.1) | Kinematics | 仅定位 | 579 | 591 | — |
-| [B.2](https://books.jcsun.cc/books/robotics-modelling/#B.2) | Dynamics | 仅定位 | 581 | 593 | — |
-| [B.3](https://books.jcsun.cc/books/robotics-modelling/#B.3) | Work and Energy | 摘要卡 | 584 | 596 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-B.3) |
-| [B.4](https://books.jcsun.cc/books/robotics-modelling/#B.4) | Constrained Systems | 仅定位 | 585 | 597 | — |
-| [C](https://books.jcsun.cc/books/robotics-modelling/#C) | Feedback Control | 章导读 | 589 | 601 | — |
-| [C.1](https://books.jcsun.cc/books/robotics-modelling/#C.1) | Control of Single-input/Single-output Linear Systems | 仅定位 | 589 | 601 | — |
-| [C.2](https://books.jcsun.cc/books/robotics-modelling/#C.2) | Control of Nonlinear Mechanical Systems | 仅定位 | 594 | 606 | — |
-| [C.3](https://books.jcsun.cc/books/robotics-modelling/#C.3) | Lyapunov Direct Method | 摘要卡 | 596 | 608 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-C.3) |
-| [D](https://books.jcsun.cc/books/robotics-modelling/#D) | Differential Geometry | 章导读 | 599 | 611 | — |
-| [D.1](https://books.jcsun.cc/books/robotics-modelling/#D.1) | Vector Fields and Lie Brackets | 摘要卡 | 599 | 611 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-D.1) |
-| [D.2](https://books.jcsun.cc/books/robotics-modelling/#D.2) | Nonlinear Controllability | 仅定位 | 603 | 615 | — |
-| [E](https://books.jcsun.cc/books/robotics-modelling/#E) | Graph Search Algorithms | 章导读 | 605 | 617 | — |
-| [E.1](https://books.jcsun.cc/books/robotics-modelling/#E.1) | Complexity | 仅定位 | 605 | 617 | — |
-| [E.2](https://books.jcsun.cc/books/robotics-modelling/#E.2) | Breadth-first and Depth-first Search | 仅定位 | 606 | 618 | — |
-| [E.3](https://books.jcsun.cc/books/robotics-modelling/#E.3) | A* Algorithm | 摘要卡 | 607 | 619 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-E.3) |
+| [10.5](https://books.jcsun.cc/books/robotics-modelling/#10.5) | Camera Calibration | 精读 | 440 | 456 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-10.5) |
+| [10.6](https://books.jcsun.cc/books/robotics-modelling/#10.6) | The Visual Servoing Problem | 精读 | 443 | 459 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-10.6) |
+| [10.7](https://books.jcsun.cc/books/robotics-modelling/#10.7) | Position-based Visual Servoing | 精读 | 445 | 461 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-10.7) |
+| [10.7.1](https://books.jcsun.cc/books/robotics-modelling/#10.7.1) | PD Control with Gravity Compensation | 精读 | 446 | 462 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-10.7.1) |
+| [10.7.2](https://books.jcsun.cc/books/robotics-modelling/#10.7.2) | Resolved-velocity Control | 精读 | 447 | 463 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-10.7.2) |
+| [10.8](https://books.jcsun.cc/books/robotics-modelling/#10.8) | Image-based Visual Servoing | 精读 | 449 | 465 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-10.8) |
+| [10.8.1](https://books.jcsun.cc/books/robotics-modelling/#10.8.1) | PD Control with Gravity Compensation | 精读 | 449 | 465 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-10.8.1) |
+| [10.8.2](https://books.jcsun.cc/books/robotics-modelling/#10.8.2) | Resolved-velocity Control | 精读 | 451 | 467 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-10.8.2) |
+| [10.9](https://books.jcsun.cc/books/robotics-modelling/#10.9) | Comparison Among Various Control Schemes | 精读 | 453 | 469 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-10.9) |
+| [10.10](https://books.jcsun.cc/books/robotics-modelling/#10.10) | Hybrid Visual Servoing | 精读 | 460 | 476 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-10.10) |
+| [11](https://books.jcsun.cc/books/robotics-modelling/#11) | Mobile Robots | 精读 | 469 | 484 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-11) |
+| [11.1](https://books.jcsun.cc/books/robotics-modelling/#11.1) | Nonholonomic Constraints | 精读 | 469 | 484 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-11.1) |
+| [11.1.1](https://books.jcsun.cc/books/robotics-modelling/#11.1.1) | Integrability Conditions | 精读 | 473 | 488 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-11.1.1) |
+| [11.2](https://books.jcsun.cc/books/robotics-modelling/#11.2) | Kinematic Model | 精读 | 476 | 491 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-11.2) |
+| [11.2.1](https://books.jcsun.cc/books/robotics-modelling/#11.2.1) | Unicycle | 精读 | 478 | 493 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-11.2.1) |
+| [11.2.2](https://books.jcsun.cc/books/robotics-modelling/#11.2.2) | Bicycle | 精读 | 479 | 494 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-11.2.2) |
+| [11.3](https://books.jcsun.cc/books/robotics-modelling/#11.3) | Chained Form | 精读 | 482 | 497 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-11.3) |
+| [11.4](https://books.jcsun.cc/books/robotics-modelling/#11.4) | Dynamic Model | 精读 | 485 | 500 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-11.4) |
+| [11.5](https://books.jcsun.cc/books/robotics-modelling/#11.5) | Planning | 精读 | 489 | 504 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-11.5) |
+| [11.5.1](https://books.jcsun.cc/books/robotics-modelling/#11.5.1) | Path and Timing Law | 精读 | 489 | 504 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-11.5.1) |
+| [11.5.2](https://books.jcsun.cc/books/robotics-modelling/#11.5.2) | Flat Outputs | 精读 | 491 | 506 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-11.5.2) |
+| [11.5.3](https://books.jcsun.cc/books/robotics-modelling/#11.5.3) | Path Planning | 精读 | 492 | 507 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-11.5.3) |
+| [11.5.4](https://books.jcsun.cc/books/robotics-modelling/#11.5.4) | Trajectory Planning | 精读 | 498 | 513 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-11.5.4) |
+| [11.5.5](https://books.jcsun.cc/books/robotics-modelling/#11.5.5) | Optimal Trajectories | 精读 | 499 | 514 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-11.5.5) |
+| [11.6](https://books.jcsun.cc/books/robotics-modelling/#11.6) | Motion Control | 精读 | 502 | 517 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-11.6) |
+| [11.6.1](https://books.jcsun.cc/books/robotics-modelling/#11.6.1) | Trajectory Tracking | 精读 | 503 | 518 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-11.6.1) |
+| [11.6.2](https://books.jcsun.cc/books/robotics-modelling/#11.6.2) | Regulation | 精读 | 510 | 525 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-11.6.2) |
+| [11.7](https://books.jcsun.cc/books/robotics-modelling/#11.7) | Odometric Localization | 精读 | 514 | 529 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-11.7) |
+| [12](https://books.jcsun.cc/books/robotics-modelling/#12) | Motion Planning | 精读 | 523 | 537 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-12) |
+| [12.1](https://books.jcsun.cc/books/robotics-modelling/#12.1) | The Canonical Problem | 精读 | 523 | 537 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-12.1) |
+| [12.2](https://books.jcsun.cc/books/robotics-modelling/#12.2) | Configuration Space | 精读 | 525 | 539 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-12.2) |
+| [12.2.1](https://books.jcsun.cc/books/robotics-modelling/#12.2.1) | Distance | 精读 | 527 | 541 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-12.2.1) |
+| [12.2.2](https://books.jcsun.cc/books/robotics-modelling/#12.2.2) | Obstacles | 精读 | 527 | 541 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-12.2.2) |
+| [12.2.3](https://books.jcsun.cc/books/robotics-modelling/#12.2.3) | Examples of Obstacles | 精读 | 528 | 542 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-12.2.3) |
+| [12.3](https://books.jcsun.cc/books/robotics-modelling/#12.3) | Planning via Retraction | 精读 | 532 | 546 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-12.3) |
+| [12.4](https://books.jcsun.cc/books/robotics-modelling/#12.4) | Planning via Cell Decomposition | 精读 | 536 | 550 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-12.4) |
+| [12.4.1](https://books.jcsun.cc/books/robotics-modelling/#12.4.1) | Exact Decomposition | 精读 | 536 | 550 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-12.4.1) |
+| [12.4.2](https://books.jcsun.cc/books/robotics-modelling/#12.4.2) | Approximate Decomposition | 精读 | 539 | 553 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-12.4.2) |
+| [12.5](https://books.jcsun.cc/books/robotics-modelling/#12.5) | Probabilistic Planning | 精读 | 541 | 555 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-12.5) |
+| [12.5.1](https://books.jcsun.cc/books/robotics-modelling/#12.5.1) | PRM Method | 精读 | 541 | 555 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-12.5.1) |
+| [12.5.2](https://books.jcsun.cc/books/robotics-modelling/#12.5.2) | Bidirectional RRT Method | 精读 | 543 | 557 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-12.5.2) |
+| [12.6](https://books.jcsun.cc/books/robotics-modelling/#12.6) | Planning via Artificial Potentials | 精读 | 546 | 560 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-12.6) |
+| [12.6.1](https://books.jcsun.cc/books/robotics-modelling/#12.6.1) | Attractive Potential | 精读 | 546 | 560 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-12.6.1) |
+| [12.6.2](https://books.jcsun.cc/books/robotics-modelling/#12.6.2) | Repulsive Potential | 精读 | 547 | 561 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-12.6.2) |
+| [12.6.3](https://books.jcsun.cc/books/robotics-modelling/#12.6.3) | Total Potential | 精读 | 549 | 563 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-12.6.3) |
+| [12.6.4](https://books.jcsun.cc/books/robotics-modelling/#12.6.4) | Planning Techniques | 精读 | 550 | 564 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-12.6.4) |
+| [12.6.5](https://books.jcsun.cc/books/robotics-modelling/#12.6.5) | The Local Minima Problem | 精读 | 551 | 565 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-12.6.5) |
+| [12.7](https://books.jcsun.cc/books/robotics-modelling/#12.7) | The Robot Manipulator Case | 精读 | 554 | 568 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-12.7) |
+| [A](https://books.jcsun.cc/books/robotics-modelling/#A) | Linear Algebra | 精读 | 563 | 575 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-A) |
+| [A.1](https://books.jcsun.cc/books/robotics-modelling/#A.1) | Definitions | 精读 | 563 | 575 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-A.1) |
+| [A.2](https://books.jcsun.cc/books/robotics-modelling/#A.2) | Matrix Operations | 精读 | 565 | 577 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-A.2) |
+| [A.3](https://books.jcsun.cc/books/robotics-modelling/#A.3) | Vector Operations | 精读 | 569 | 581 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-A.3) |
+| [A.4](https://books.jcsun.cc/books/robotics-modelling/#A.4) | Linear Transformation | 精读 | 572 | 584 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-A.4) |
+| [A.5](https://books.jcsun.cc/books/robotics-modelling/#A.5) | Eigenvalues and Eigenvectors | 精读 | 573 | 585 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-A.5) |
+| [A.6](https://books.jcsun.cc/books/robotics-modelling/#A.6) | Bilinear Forms and Quadratic Forms | 精读 | 574 | 586 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-A.6) |
+| [A.7](https://books.jcsun.cc/books/robotics-modelling/#A.7) | Pseudo-inverse | 精读 | 575 | 587 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-A.7) |
+| [A.8](https://books.jcsun.cc/books/robotics-modelling/#A.8) | Singular Value Decomposition | 精读 | 577 | 589 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-A.8) |
+| [B](https://books.jcsun.cc/books/robotics-modelling/#B) | Rigid-body Mechanics | 精读 | 579 | 591 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-B) |
+| [B.1](https://books.jcsun.cc/books/robotics-modelling/#B.1) | Kinematics | 精读 | 579 | 591 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-B.1) |
+| [B.2](https://books.jcsun.cc/books/robotics-modelling/#B.2) | Dynamics | 精读 | 581 | 593 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-B.2) |
+| [B.3](https://books.jcsun.cc/books/robotics-modelling/#B.3) | Work and Energy | 精读 | 584 | 596 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-B.3) |
+| [B.4](https://books.jcsun.cc/books/robotics-modelling/#B.4) | Constrained Systems | 精读 | 585 | 597 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-B.4) |
+| [C](https://books.jcsun.cc/books/robotics-modelling/#C) | Feedback Control | 精读 | 589 | 601 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-C) |
+| [C.1](https://books.jcsun.cc/books/robotics-modelling/#C.1) | Control of Single-input/Single-output Linear Systems | 精读 | 589 | 601 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-C.1) |
+| [C.2](https://books.jcsun.cc/books/robotics-modelling/#C.2) | Control of Nonlinear Mechanical Systems | 精读 | 594 | 606 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-C.2) |
+| [C.3](https://books.jcsun.cc/books/robotics-modelling/#C.3) | Lyapunov Direct Method | 精读 | 596 | 608 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-C.3) |
+| [D](https://books.jcsun.cc/books/robotics-modelling/#D) | Differential Geometry | 精读 | 599 | 611 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-D) |
+| [D.1](https://books.jcsun.cc/books/robotics-modelling/#D.1) | Vector Fields and Lie Brackets | 精读 | 599 | 611 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-D.1) |
+| [D.2](https://books.jcsun.cc/books/robotics-modelling/#D.2) | Nonlinear Controllability | 精读 | 603 | 615 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-D.2) |
+| [E](https://books.jcsun.cc/books/robotics-modelling/#E) | Graph Search Algorithms | 精读 | 605 | 617 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-E) |
+| [E.1](https://books.jcsun.cc/books/robotics-modelling/#E.1) | Complexity | 精读 | 605 | 617 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-E.1) |
+| [E.2](https://books.jcsun.cc/books/robotics-modelling/#E.2) | Breadth-first and Depth-first Search | 精读 | 606 | 618 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-E.2) |
+| [E.3](https://books.jcsun.cc/books/robotics-modelling/#E.3) | A* Algorithm | 精读 | 607 | 619 | [图谱](https://books.jcsun.cc/books/robotics-modelling/#map-E.3) |
 
 ## 鲁棒控制精要
 

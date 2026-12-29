@@ -1,0 +1,6 @@
+#separator:tab
+#html:true
+#tags column:3
+当前速度矩阵秩不满，为什么非线性系统仍可能到达附近任意点？	瞬时输入方向随状态变化。沿一个方向先走一段会改变另一个方向的作用，组合运动可能产生当前列空间外的净位移。必须区分速度可行和有限时间可达。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#D">回到 §D 精读</a>	robotics-modelling::sic-geometry::D
+为什么先走一步再转向，与先转向再走一步不等价？	一个向量场会改变另一个向量场的取值位置。两种动作顺序的一阶位移相同，二阶差异由李括号描述。括号次序反过来，方向也要反过来。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#D.1">回到 §D.1 精读</a>	robotics-modelling::sic-geometry::D.1
+只看输入向量场的秩，何时会低估系统的可达能力？	对允许正反输入的光滑无漂移系统，输入场及其迭代李括号可能共同张满切空间。在适当条件下可由此判断局部可控，不能直接推广到单向输入或有漂移系统。<br><br><a href="https://books.jcsun.cc/books/robotics-modelling/#D.2">回到 §D.2 精读</a>	robotics-modelling::sic-geometry::D.2

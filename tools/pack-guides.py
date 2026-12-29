@@ -91,7 +91,7 @@ def readings(book, data, notes, skill):
     per_chapter, sources = {}, set()
     for unit in plan["steps"]:
         sid = unit["id"]
-        assert re.fullmatch(r"(?:\d+|[A-D])(?:\.\d+)*", sid)
+        assert re.fullmatch(r"(?:\d+|[A-E])(?:\.\d+)*", sid)
         k = sid.split(".")[0]
         title, body = read(folder / (sid + ".md")).strip().split("\n\n", 1)
         body = re.sub(r"<(?:/?details|/?summary|/?p)>", "", body)
