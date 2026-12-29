@@ -71,6 +71,10 @@ SPECS = (
 
 
 RM_SPECS = (
+    Spec("B", "screws", 1926103521, 1926103522, "Book Lab Manipulation Screws v1",
+         "工程书架::机器人操作的数学导论 · 螺旋计算", datetime(2026, 12, 29, 8, 36, tzinfo=timezone.utc)),
+    Spec("A", "geometry", 1926103519, 1926103520, "Book Lab Manipulation Geometry v1",
+         "工程书架::机器人操作的数学导论 · 李群与运动几何", datetime(2026, 12, 29, 8, 36, tzinfo=timezone.utc)),
     Spec("9", "prospects", 1926103517, 1926103518, "Book Lab Manipulation Prospects v1",
          "工程书架::机器人操作的数学导论 · 应用展望", datetime(2026, 12, 29, 8, 18, tzinfo=timezone.utc)),
     Spec("8", "steering", 1926103515, 1926103516, "Book Lab Manipulation Steering v1",

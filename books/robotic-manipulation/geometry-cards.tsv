@@ -1,0 +1,20 @@
+#separator:tab
+#html:true
+#tags column:3
+为什么用功率核对速度与力的变换？	同一物理受力和运动在配对正确时，换表达不改变功率。<br><br><a href="https://books.jcsun.cc/books/robotic-manipulation/#A">回到 §A 精读</a>	robotic-manipulation::geometry::A
+角度跨接缝时怎样判断真实增量？	用相邻图展开角度，还需速率界或累计圈数消除多圈歧义。<br><br><a href="https://books.jcsun.cc/books/robotic-manipulation/#A.1">回到 §A.1 精读</a>	robotic-manipulation::geometry::A.1
+光滑的一一映射为何未必是微分同胚？	还要求逆映射也光滑，立方函数的逆在原点不满足。<br><br><a href="https://books.jcsun.cc/books/robotic-manipulation/#A.1.1">回到 §A.1.1 精读</a>	robotic-manipulation::geometry::A.1.1
+切映射如何作用在一条曲线的速度上？	先映射整条曲线再求导，等价于当前雅可比乘原速度。<br><br><a href="https://books.jcsun.cc/books/robotic-manipulation/#A.1.2">回到 §A.1.2 精读</a>	robotic-manipulation::geometry::A.1.2
+雅可比转置把末端力送到哪里？	送回关节广义力，对任何允许关节速度保持功率。<br><br><a href="https://books.jcsun.cc/books/robotic-manipulation/#A.1.3">回到 §A.1.3 精读</a>	robotic-manipulation::geometry::A.1.3
+正规可逆换图对括号秩有何影响？	对应场的括号按切映射推出，满秩与否不变。<br><br><a href="https://books.jcsun.cc/books/robotic-manipulation/#A.1.4">回到 §A.1.4 精读</a>	robotic-manipulation::geometry::A.1.4
+为什么全微分沿闭合曲线积分为零？	单值函数在首尾取值相同，差值为零。<br><br><a href="https://books.jcsun.cc/books/robotic-manipulation/#A.1.5">回到 §A.1.5 精读</a>	robotic-manipulation::geometry::A.1.5
+李群把哪些结构结合在一起？	光滑流形和群运算，且乘法与求逆都光滑。<br><br><a href="https://books.jcsun.cc/books/robotic-manipulation/#A.2">回到 §A.2 精读</a>	robotic-manipulation::geometry::A.2
+检验三维旋转为何还要看行列式？	正交性允许反射，行列式为正一才能保持手性。<br><br><a href="https://books.jcsun.cc/books/robotic-manipulation/#A.2.1">回到 §A.2.1 精读</a>	robotic-manipulation::geometry::A.2.1
+左不变矩阵场 gA 和 gB 的括号是什么？	在 g 处为 g 乘 AB 减 BA 的矩阵换位子。<br><br><a href="https://books.jcsun.cc/books/robotic-manipulation/#A.2.2">回到 §A.2.2 精读</a>	robotic-manipulation::geometry::A.2.2
+单位姿态是否表示从未旋转？	不能，绕任意固定轴转整数圈也得到单位姿态。<br><br><a href="https://books.jcsun.cc/books/robotic-manipulation/#A.2.3">回到 §A.2.3 精读</a>	robotic-manipulation::geometry::A.2.3
+第一类和第二类标准坐标如何区别？	前者先组合生成元再指数，后者按既定顺序相乘多个指数。<br><br><a href="https://books.jcsun.cc/books/robotic-manipulation/#A.2.4">回到 §A.2.4 精读</a>	robotic-manipulation::geometry::A.2.4
+速度按可逆 A 变换时，力应怎样同步换架？	用 A 的逆转置，使任意速度下的配对不变。<br><br><a href="https://books.jcsun.cc/books/robotic-manipulation/#A.2.5">回到 §A.2.5 精读</a>	robotic-manipulation::geometry::A.2.5
+工具换架会同时保持普通长度和体积吗？	伴随变换保持完整六维体积，普通欧氏长度一般会改变。<br><br><a href="https://books.jcsun.cc/books/robotic-manipulation/#A.3">回到 §A.3 精读</a>	robotic-manipulation::geometry::A.3
+纯转动时怎样检查螺旋轴的线分量？	将轴上点代入线分量加角分量叉乘位置，速度应为零。<br><br><a href="https://books.jcsun.cc/books/robotic-manipulation/#A.3.1">回到 §A.3.1 精读</a>	robotic-manipulation::geometry::A.3.1
+双不变正定度量为什么不存在？	任意原点平移不变会迫使纯平移方向的二次型为零，违反正定。<br><br><a href="https://books.jcsun.cc/books/robotic-manipulation/#A.3.2">回到 §A.3.2 精读</a>	robotic-manipulation::geometry::A.3.2
+刚体伴随矩阵为何行列式为一？	分块三角的两个对角块都是行列式为一的旋转矩阵。<br><br><a href="https://books.jcsun.cc/books/robotic-manipulation/#A.3.3">回到 §A.3.3 精读</a>	robotic-manipulation::geometry::A.3.3

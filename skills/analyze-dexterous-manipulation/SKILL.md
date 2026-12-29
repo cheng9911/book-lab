@@ -9,6 +9,10 @@ description: 用《机器人操作的数学导论》的方法处理抓取平衡�
 
 ## 按任务选读
 
+- 需要查询全书时，从[章节定位表](references/index.md)按节号进入。全书含 9 章、附录 A 与 B。收到具体工程问题时，只读下列对应的参考页。历史应用按 1994 年语境理解，原书符号与本站推演有分歧时列出对应定义、页码及可重现反例。
+- 审查坐标与程序接口时，先约定线分量和角分量次序、主动或被动变换、参考点与单位。用[雅可比转置](references/readings/A.1.3.md)做功率检查，按[共轭与余伴随](references/readings/A.2.5.md)换架。旋转轴代入[轴上固定点](references/readings/A.3.1.md)，工具偏移对比[奇异值](references/readings/A.3.2.md)和[完整六维体积](references/readings/A.3.3.md)。复核软件时用[四轴 SCARA](references/readings/B.md)分别检查零位、单动腕关节和纯升降。
+
+
 - 设计非完整运动时，明确必须恢复的状态、允许改变的终点和输入限值。先辨别[单面积](references/readings/8.2.md)与[双面积](references/readings/8.2.1.md)，按[链深选择频率](references/readings/8.2.3.md)。变换后[回代真实车速](references/readings/8.3.2.md)，区分[驻值与全局最优](references/readings/8.3.3.md)。换指位时分别验收[两个接触点和相对角](references/readings/8.4.2.md)，以[曲面面积核对相位](references/readings/8.4.3.md)。报告[终点与过程余量](references/readings/8.5.md)。
 - 讨论应用设想时分别检查[采样时刻与基座状态](references/readings/9.1.md)、[固定孔限制的方向](references/readings/9.2.md)和[尺度效应](references/readings/9.3.md)。原书展望仅作历史背景。
 

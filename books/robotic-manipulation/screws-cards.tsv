@@ -1,0 +1,4 @@
+#separator:tab
+#html:true
+#tags column:3
+空间雅可比的线分量如何换成工具点速度？	加上空间角速度叉乘该工具点在同一坐标系的位置。<br><br><a href="https://books.jcsun.cc/books/robotic-manipulation/#B">回到 §B 精读</a>	robotic-manipulation::screws::B

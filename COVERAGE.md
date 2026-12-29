@@ -9,7 +9,7 @@
 | 书名 | 教材课 | 章内短讲 | 精读 | 补讲 | 摘要卡 | 章导读 | 仅定位 | 图谱 | 目录 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | [自动机械与机器人轨迹规划](https://books.jcsun.cc/books/trajectory-planning/) | 69 | 79 | 0 | 0 | 0 | 0 | 0 | 69 | 148 |
-| [机器人操作的数学导论](https://books.jcsun.cc/books/robotic-manipulation/) | 0 | 0 | 166 | 0 | 2 | 1 | 15 | 168 | 184 |
+| [机器人操作的数学导论](https://books.jcsun.cc/books/robotic-manipulation/) | 0 | 0 | 184 | 0 | 0 | 0 | 0 | 184 | 184 |
 | [现代机器人学](https://books.jcsun.cc/books/modern-robotics/) | 0 | 0 | 278 | 0 | 0 | 0 | 0 | 278 | 278 |
 | [机器人学导论](https://books.jcsun.cc/books/craig-robotics/) | 0 | 0 | 1 | 18 | 24 | 13 | 71 | 25 | 127 |
 | [机器人学：建模、规划与控制](https://books.jcsun.cc/books/robotics-modelling/) | 0 | 0 | 1 | 0 | 28 | 17 | 209 | 29 | 255 |
@@ -17,7 +17,7 @@
 | [系统与控制理论中的线性矩阵不等式](https://books.jcsun.cc/books/lmi-control/) | 0 | 0 | 1 | 0 | 17 | 10 | 28 | 18 | 56 |
 | [应用非线性控制](https://books.jcsun.cc/books/applied-nonlinear-control/) | 0 | 0 | 1 | 0 | 18 | 9 | 0 | 19 | 28 |
 | [时滞系统导论](https://books.jcsun.cc/books/time-delay-systems/) | 0 | 0 | 1 | 0 | 17 | 7 | 156 | 18 | 181 |
-| 合计 | 69 | 79 | 450 | 18 | 128 | 74 | 569 | 647 | 1387 |
+| 合计 | 69 | 79 | 468 | 18 | 126 | 73 | 554 | 663 | 1387 |
 
 ## 自动机械与机器人轨迹规划
 
@@ -342,24 +342,24 @@
 | [9.1](https://books.jcsun.cc/books/robotic-manipulation/#9.1) | Robots in Hazardous Environments | 精读 | 396 | 414 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-9.1) |
 | [9.2](https://books.jcsun.cc/books/robotic-manipulation/#9.2) | Medical Applications for Multifingered Hands | 精读 | 398 | 416 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-9.2) |
 | [9.3](https://books.jcsun.cc/books/robotic-manipulation/#9.3) | Robots on a Small Scale: Microrobotics | 精读 | 399 | 417 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-9.3) |
-| [A](https://books.jcsun.cc/books/robotic-manipulation/#A) | Lie Groups and Robot Kinematics | 章导读 | 403 | 421 | — |
-| [A.1](https://books.jcsun.cc/books/robotic-manipulation/#A.1) | Differentiable Manifolds | 仅定位 | 403 | 421 | — |
-| [A.1.1](https://books.jcsun.cc/books/robotic-manipulation/#A.1.1) | Manifolds and maps | 仅定位 | 403 | 421 | — |
-| [A.1.2](https://books.jcsun.cc/books/robotic-manipulation/#A.1.2) | Tangent spaces and tangent maps | 仅定位 | 404 | 422 | — |
-| [A.1.3](https://books.jcsun.cc/books/robotic-manipulation/#A.1.3) | Cotangent spaces and cotangent maps | 仅定位 | 405 | 423 | — |
-| [A.1.4](https://books.jcsun.cc/books/robotic-manipulation/#A.1.4) | Vector fields | 仅定位 | 406 | 424 | — |
-| [A.1.5](https://books.jcsun.cc/books/robotic-manipulation/#A.1.5) | Differential forms | 仅定位 | 408 | 426 | — |
-| [A.2](https://books.jcsun.cc/books/robotic-manipulation/#A.2) | Lie Groups | 摘要卡 | 408 | 426 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-A.2) |
-| [A.2.1](https://books.jcsun.cc/books/robotic-manipulation/#A.2.1) | Definition and examples | 仅定位 | 408 | 426 | — |
-| [A.2.2](https://books.jcsun.cc/books/robotic-manipulation/#A.2.2) | The Lie algebra associated with a Lie group | 仅定位 | 409 | 427 | — |
-| [A.2.3](https://books.jcsun.cc/books/robotic-manipulation/#A.2.3) | The exponential map | 仅定位 | 412 | 430 | — |
-| [A.2.4](https://books.jcsun.cc/books/robotic-manipulation/#A.2.4) | Canonical coordinates on a Lie group | 仅定位 | 414 | 432 | — |
-| [A.2.5](https://books.jcsun.cc/books/robotic-manipulation/#A.2.5) | Actions of Lie groups | 仅定位 | 415 | 433 | — |
-| [A.3](https://books.jcsun.cc/books/robotic-manipulation/#A.3) | The Geometry of the Euclidean Group | 仅定位 | 416 | 434 | — |
-| [A.3.1](https://books.jcsun.cc/books/robotic-manipulation/#A.3.1) | Basic properties | 仅定位 | 416 | 434 | — |
-| [A.3.2](https://books.jcsun.cc/books/robotic-manipulation/#A.3.2) | Metric properties of SE(3) | 仅定位 | 422 | 440 | — |
-| [A.3.3](https://books.jcsun.cc/books/robotic-manipulation/#A.3.3) | Volume forms on SE(3) | 仅定位 | 430 | 448 | — |
-| [B](https://books.jcsun.cc/books/robotic-manipulation/#B) | A Mathematica Package for Screw Calculus | 摘要卡 | 435 | 453 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-B) |
+| [A](https://books.jcsun.cc/books/robotic-manipulation/#A) | Lie Groups and Robot Kinematics | 精读 | 403 | 421 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-A) |
+| [A.1](https://books.jcsun.cc/books/robotic-manipulation/#A.1) | Differentiable Manifolds | 精读 | 403 | 421 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-A.1) |
+| [A.1.1](https://books.jcsun.cc/books/robotic-manipulation/#A.1.1) | Manifolds and maps | 精读 | 403 | 421 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-A.1.1) |
+| [A.1.2](https://books.jcsun.cc/books/robotic-manipulation/#A.1.2) | Tangent spaces and tangent maps | 精读 | 404 | 422 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-A.1.2) |
+| [A.1.3](https://books.jcsun.cc/books/robotic-manipulation/#A.1.3) | Cotangent spaces and cotangent maps | 精读 | 405 | 423 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-A.1.3) |
+| [A.1.4](https://books.jcsun.cc/books/robotic-manipulation/#A.1.4) | Vector fields | 精读 | 406 | 424 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-A.1.4) |
+| [A.1.5](https://books.jcsun.cc/books/robotic-manipulation/#A.1.5) | Differential forms | 精读 | 408 | 426 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-A.1.5) |
+| [A.2](https://books.jcsun.cc/books/robotic-manipulation/#A.2) | Lie Groups | 精读 | 408 | 426 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-A.2) |
+| [A.2.1](https://books.jcsun.cc/books/robotic-manipulation/#A.2.1) | Definition and examples | 精读 | 408 | 426 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-A.2.1) |
+| [A.2.2](https://books.jcsun.cc/books/robotic-manipulation/#A.2.2) | The Lie algebra associated with a Lie group | 精读 | 409 | 427 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-A.2.2) |
+| [A.2.3](https://books.jcsun.cc/books/robotic-manipulation/#A.2.3) | The exponential map | 精读 | 412 | 430 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-A.2.3) |
+| [A.2.4](https://books.jcsun.cc/books/robotic-manipulation/#A.2.4) | Canonical coordinates on a Lie group | 精读 | 414 | 432 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-A.2.4) |
+| [A.2.5](https://books.jcsun.cc/books/robotic-manipulation/#A.2.5) | Actions of Lie groups | 精读 | 415 | 433 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-A.2.5) |
+| [A.3](https://books.jcsun.cc/books/robotic-manipulation/#A.3) | The Geometry of the Euclidean Group | 精读 | 416 | 434 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-A.3) |
+| [A.3.1](https://books.jcsun.cc/books/robotic-manipulation/#A.3.1) | Basic properties | 精读 | 416 | 434 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-A.3.1) |
+| [A.3.2](https://books.jcsun.cc/books/robotic-manipulation/#A.3.2) | Metric properties of SE(3) | 精读 | 422 | 440 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-A.3.2) |
+| [A.3.3](https://books.jcsun.cc/books/robotic-manipulation/#A.3.3) | Volume forms on SE(3) | 精读 | 430 | 448 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-A.3.3) |
+| [B](https://books.jcsun.cc/books/robotic-manipulation/#B) | A Mathematica Package for Screw Calculus | 精读 | 435 | 453 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-B) |
 
 ## 现代机器人学
 

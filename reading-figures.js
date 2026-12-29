@@ -1658,6 +1658,43 @@ const readingFigures=(()=>{
   }}
   data.rmScale={title:'相似缩放 · 同形状同密度',param:['长度比例',.1,1,.5,.05,''],presets:[['原尺寸',1],['一半',.5],['十分之一',.1]],display:s=>[rect(46,35,160,160)+rect(46,195-160*s,160*s,160*s,'#69ae9f')+label(130,218,'同比例缩小的截面')+vals('质量比 '+precise(s**3),'重力矩比 '+precise(s**4),'惯量比 '+precise(s**5)),'惯量比 '+precise(s**5)+'。不包含材料、摩擦与驱动方式变化。']}
  }
+ // Appendix A/B. A planar section visualizes frame changes in SE(3).
+ {
+  const vals=(a,b,c)=>panel(278,33,227,38,a)+panel(278,95,227,38,b,gold)+panel(278,157,227,38,c)
+  const graph=(x,y)=>line([18,y],[256,y],pale,2)+line([x,16],[x,197],pale,2)
+  const lever=(r,f)=>line([29,134],[29+360*r,134],ink,6)+dot([29,134])+line([29+360*r,134],[29+360*r,134-11*f],gold,5)+dot([29+360*r,134-11*f],gold)+label(133,191,'杆与力垂直')
+  data.rmRod={title:'端点与关节功率 · 角速度 2 rad/s',param:['杆长',.1,.6,.4,.05,' m'],second:['端点力',0,8,5,.5,' N'],presets:[['端点',.4,5],['靠近转轴',.2,5]],display:(r,f)=>[lever(r,f)+vals('速度 '+fmt(2*r)+' m/s','力矩 '+fmt(r*f)+' N·m','功率 '+fmt(2*r*f)+' W'),'端点功率 '+fmt(2*r*f)+' W，关节功率 '+fmt(2*r*f)+' W。']}
+  data.rmWrap={title:'20 ms 内跨过接缝 · 假设增量小于半圈',param:['起点',340,359,359,1,'°'],second:['终点',0,20,1,1,'°'],presets:[['跨零',359,1],['较大步长',350,10]],display:(a,b)=>{
+   const p=x=>[125+88*cos(x*rad),114-88*sin(x*rad)],h=360+b-a
+   return [dot([125,114],pale,88)+line([125,114],p(a),gold)+line([125,114],p(b),sea)+dot(p(a),gold,4)+dot(p(b),sea,4)+vals('直接相减 '+(b-a)+'°','连续增量 '+h+'°','速度 '+fmt(h*rad/.02)+' rad/s'),'连续增量 '+h+'°，必须有相邻位移的先验范围。']
+  }}
+  data.rmChart={title:'单位圆上半部 · 横坐标相反，纵坐标相同',param:['偏离圆顶',0,80,15,1,'°'],presets:[['重合',0],['分开',30]],display:q=>{
+   const x=sin(q*rad),y=cos(q*rad)
+   return [graph(133,153)+path(Array.from({length:91},(_,i)=>[133+108*cos(i*2*rad),153-108*sin(i*2*rad)]),muted,2)+line([133-108*x,153-108*y],[133+108*x,153-108*y],gold,2)+dot([133-108*x,153-108*y],gold)+dot([133+108*x,153-108*y])+vals('横坐标 '+fmt(-x)+' 和 '+fmt(x),'共同 y '+fmt(y),'横坐标差 '+fmt(2*x)),'横坐标差 '+fmt(2*x)+'。圆顶附近单靠纵坐标分不清两侧。']
+  }}
+  data.rmDual={title:'水平杆 0.4 m · 关节角速度 2 rad/s',param:['水平力',-6,6,3,.5,' N'],second:['竖直力',-6,6,5,.5,' N'],presets:[['斜向',3,5],['沿杆',5,0]],display:(x,y)=>[line([20,110],[148,110],ink,6)+dot([148,110])+line([148,110],[148+15*x,110-15*y],gold,5)+label(130,220,'橙色为端点受力')+vals('轴向 '+x+' N','力矩 '+fmt(.4*y)+' N·m','功率 '+fmt(.8*y)+' W'),'关节力矩 '+fmt(.4*y)+' N·m。沿杆分量在当前姿态不做功。']}
+  data.rmExp={title:'本体向前 0.4 m/s · 同时绕 z 转 1 rad/s',param:['累计转角',0,360,90,5,'°'],presets:[['四分之一圈',90],['半圈',180],['整圈',360]],display:q=>{
+   const t=q*rad,p=a=>[135+84*sin(a),190-84*(1-cos(a))]
+   return [path(Array.from({length:101},(_,i)=>p(i*t/100)))+dot(p(0),ink)+dot(p(t),gold)+label(135,219,'橙点为终点')+vals('x '+fmt(.4*sin(t))+' m','y '+fmt(.4*(1-cos(t)))+' m','路程 '+fmt(.4*t)+' m'),'路程 '+fmt(.4*t)+' m，位移大小 '+fmt(.8*sin(t/2))+' m。']
+  }}
+  data.rmOrders={title:'沿 x 的平移参数 0.4 m · 比较两种指数',param:['转角',0,180,90,5,'°'],presets:[['纯平移',0],['四分之一圈',90]],display:q=>{
+   const t=q*rad,X=t ? .4*sin(t)/t : .4,Y=t ? .4*(1-cos(t))/t : 0,x=.4*cos(t),y=.4*sin(t)
+   return [graph(134,155)+dot([134+260*X,155-260*Y])+dot([134+260*x,155-260*y],gold)+label(135,211,'绿色组合，橙色依次相乘')+vals('组合 x '+fmt(X)+' m','乘积 x '+fmt(x)+' m','相差 '+fmt(hypot(X-x,Y-y))+' m'),'组合终点 ('+fmt(X)+', '+fmt(Y)+') m，乘积终点 ('+fmt(x)+', '+fmt(y)+') m。']
+  }}
+  data.rmAxisSign={title:'轴上点的速度 · 转轴沿 z，角速度 1 rad/s',param:['轴的 x 位置',-.5,.5,.4,.05,' m'],presets:[['正偏置',.4],['负偏置',-.4],['过原点',0]],display:x=>[graph(135,110)+line([135+215*x,110],[135+215*x,110-170*x],gold,5)+dot([135+215*x,110])+label(140,216,'橙色为错号后的点速度')+vals('正确 vᵧ '+fmt(-x)+' m/s','正确点速 0 m/s','错号后 '+fmt(2*x)+' m/s'),'错号后的 y 速度 '+fmt(2*x)+' m/s。轴过原点时无法识别这个错误。']}
+  data.rmShear={title:'单位正方形经过剪切 · 面积恒定',param:['剪切系数',-1.5,1.5,1,.05,''],presets:[['正交',0],['剪切',1]],display:k=>{
+   const s=(sqrt(k*k+4)+abs(k))/2,x=106+56*k
+   return [rect(106,122,56,56)+path([[106,178],[162,178],[x+56,122],[x,122],[106,178]])+label(133,68,'两个奇异值的乘积为 1')+vals('最长轴 '+fmt(s),'最短轴 '+fmt(1/s),'面积比 1'),'最短轴 '+fmt(1/s)+'。体积比不变，但最弱方向可以变差。']
+  }}
+  data.rmVolume={title:'两段总长 0.8 m · 腕心可达半径',param:['第一段',.1,.7,.3,.01,' m'],presets:[['偏心',.3],['中点',.4]],display:l=>{
+   const a=abs(2*l-.8)
+   return [dot([133,111],sea,95,'#deeee9')+(a>1e-8?dot([133,111],gold,a/.8*95,'white'):'')+label(133,117,'腕心截面')+vals('第二段 '+fmt(.8-l)+' m','最小半径 '+fmt(a)+' m','最大半径 0.8 m'),'最小半径 '+fmt(a)+' m。等长两杆填补中心空洞，尚需检查姿态范围。']
+  }}
+  data.rmScara={title:'SCARA 俯视图 · 前两轴按正文设置，升降 40 mm',param:['腕角',-180,180,90,5,'°'],second:['工具偏心',0,60,0,5,' mm'],presets:[['轴上',90,0],['偏心',90,40],['旋转',0,40]],display:(q,d)=>{
+   const x=-300+d*cos(q*rad),y=200+d*sin(q*rad)
+   return [path([[228,178],[72,178],[72,74]],sea,6)+dot([228,178],ink)+dot([72,178])+dot([72,74])+line([72,74],[72+41*cos(q*rad),74-41*sin(q*rad)],gold)+dot([228+.52*x,178-.52*y],gold,5)+label(140,215,'橙点为实际工具点')+vals('x '+fmt(x)+' mm','y '+fmt(y)+' mm','航向 '+q+'°'),'工具点 ('+fmt(x)+', '+fmt(y)+') mm。零偏心时腕轴只改变航向。']
+  }}
+ }
  function draw(node,name,old){
   const item=data[name],params=[item.param,item.second].filter(Boolean)
   const values=Array.isArray(old)?old:[old]

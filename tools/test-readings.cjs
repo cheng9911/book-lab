@@ -369,7 +369,7 @@ const url=slug=>new URL('books/'+slug+'/'+(file?'index.html':''),base).href
    assert.equal(await p.locator('.chapter-list').count(),17)
    await p.goto(url('robotic-manipulation'))
    const rm=url('robotic-manipulation')
-   for(const [k,deckId,total,expected] of [['1','extra',8,8],['2','2',22,16],['3','3',25,25],['4','4',29,29],['5','5',22,22],['6','6',24,24],['7','7',14,14],['8','8',18,18],['9','9',4,4]]){
+   for(const [k,deckId,total,expected] of [['1','extra',8,8],['2','2',22,16],['3','3',25,25],['4','4',29,29],['5','5',22,22],['6','6',24,24],['7','7',14,14],['8','8',18,18],['9','9',4,4],['A','A',17,17],['B','B',1,1]]){
      const track=await p.evaluate(k=>tracks.find(t=>t.ids[0]===k),k)
      await p.goto(rm+'#'+k)
      for(const i of track.ids){
@@ -397,7 +397,7 @@ const url=slug=>new URL('books/'+slug+'/'+(file?'index.html':''),base).href
    await p.goto(rm+'#7.7')
    await p.waitForFunction(()=>activeUnit==='7.7')
    assert.equal(await p.locator('.lesson section:not(.check) details').count(),17)
-   for(const id of ['7.5','7.7','8.5','9.3']){
+   for(const id of ['7.5','7.7','8.5','9.3','B']){
      await p.goto(rm+'#'+id+'/code')
      await p.waitForFunction(id=>activeUnit===id&&document.querySelector('#code[open]'),id)
      await fit()
@@ -433,9 +433,14 @@ const url=slug=>new URL('books/'+slug+'/'+(file?'index.html':''),base).href
    await p.waitForSelector('#code[open]')
    assert.match(await p.textContent('#code'),/未执行三语言算例/)
    await fit()
+   await p.goto(rm+'#route')
+   await p.waitForSelector('.route-row')
+   assert.equal(await p.locator('.chapter-list').count(),11)
+   assert(await p.evaluate(()=>allIndexed&&sequence.length===184&&sequence.every(i=>kind(i)==='精读')))
+   await p.goto(url('craig-robotics'))
    const summary=await p.evaluate(()=>Object.keys(c).find(i=>kind(i)==='摘要卡'))
    assert(summary)
-   await p.goto(url('robotic-manipulation')+'#'+summary)
+   await p.goto(url('craig-robotics')+'#'+summary)
    await p.waitForSelector('.summary-card')
    assert.match(await p.innerText('.summary-card'),/摘要卡/)
    await fit()
