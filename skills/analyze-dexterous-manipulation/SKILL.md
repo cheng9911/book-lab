@@ -9,6 +9,9 @@ description: 用《机器人操作的数学导论》的方法处理抓取平衡�
 
 ## 按任务选读
 
+- 多指系统启动打滑时，先列[各部件自由体方程](references/readings/6.1.md)，用[乘子恢复反力](references/readings/6.1.2.md)或[沿允许方向投影](references/readings/6.1.3.md)。检查[内部速度](references/readings/6.3.1.md)与[物体不可行方向](references/readings/6.3.2.md)。逐指扣除惯性和偏置，核对[实际接触力](references/readings/6.2.2.md)、[拉索预紧范围](references/readings/6.4.3.md)与[控制器的补偿分工](references/readings/6.5.2.md)。按[抬升验算](references/readings/6.6.md)同时报告合力、力矩残差和最紧摩擦余量，超界时重查接触模式。
+
+
 - 评审多指操作时先选[能传递哪些力与矩](references/readings/5.2.1.md)，把单指载荷按[同一取矩点](references/readings/5.2.2.md)拼接。分别检查[严格内力与力闭合](references/readings/5.3.1.md)、[手指运动相容](references/readings/5.5.2.md)和[实际压力与速率余量](references/readings/5.7.md)。报告最紧接触或失败方向。滚动时先核对[两侧曲率、尺度与外法向](references/readings/5.6.2.md)，再[更新几何和残差](references/readings/5.6.3.md)。摩擦未测时提供参数化边界。
 
 

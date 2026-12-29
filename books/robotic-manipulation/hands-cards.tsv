@@ -1,0 +1,27 @@
+#separator:tab
+#html:true
+#tags column:3
+夹盒启动时怎样求切向余量？	先用平动和转动平衡求实际切力，再逐点用摩擦容量减切力幅值。<br><br><a href="https://books.jcsun.cc/books/robotic-manipulation/#6">回到 §6 精读</a>	robotic-manipulation::hands::6
+何时可以把三份质量直接相加？	三者同向同速、共同平移，且内部相互作用成对抵消。<br><br><a href="https://books.jcsun.cc/books/robotic-manipulation/#6.1">回到 §6.1 精读</a>	robotic-manipulation::hands::6.1
+如何判别速度关系局部可积？	找独立位置函数，使其微分与约束矩阵具有相同的零空间。<br><br><a href="https://books.jcsun.cc/books/robotic-manipulation/#6.1.1">回到 §6.1.1 精读</a>	robotic-manipulation::hands::6.1.1
+最低点拉力如何独立复核？	向上拉力减重力等于质量乘向心加速度。<br><br><a href="https://books.jcsun.cc/books/robotic-manipulation/#6.1.2">回到 §6.1.2 精读</a>	robotic-manipulation::hands::6.1.2
+投影消去理想约束力的理由是什么？	允许虚位移在约束矩阵零空间中，与反力正交。<br><br><a href="https://books.jcsun.cc/books/robotic-manipulation/#6.1.3">回到 §6.1.3 精读</a>	robotic-manipulation::hands::6.1.3
+怎样检查一条看似可积的速度关系？	写成候选位置函数的偏导，检查混合偏导是否相等，必要时检查分布对括号是否闭合。<br><br><a href="https://books.jcsun.cc/books/robotic-manipulation/#6.1.4">回到 §6.1.4 精读</a>	robotic-manipulation::hands::6.1.4
+为什么手和物体的接触功率合计为零？	理想接触下同一力作用相反，且在受约束方向两侧速度相等。<br><br><a href="https://books.jcsun.cc/books/robotic-manipulation/#6.2">回到 §6.2 精读</a>	robotic-manipulation::hands::6.2
+速度映射如何折算惯量？	在动能中将关节速度替换为映射乘物体速度，得到映射转置、惯量、映射的乘积。<br><br><a href="https://books.jcsun.cc/books/robotic-manipulation/#6.2.1">回到 §6.2.1 精读</a>	robotic-manipulation::hands::6.2.1
+为何电机等推力仍有内力？	运动部件惯量不同，扣除各自惯性负担后，传到物体的力不相等。<br><br><a href="https://books.jcsun.cc/books/robotic-manipulation/#6.2.2">回到 §6.2.2 精读</a>	robotic-manipulation::hands::6.2.2
+沿板面写字时怎样找法向压力？	沿面的运动方程已消去压力，须回到乘子方程或测量反力。<br><br><a href="https://books.jcsun.cc/books/robotic-manipulation/#6.2.3">回到 §6.2.3 精读</a>	robotic-manipulation::hands::6.2.3
+手指冗余与物体缺少运动能否并存？	可以，零空间非零与列空间不能覆盖全部目标可同时成立。<br><br><a href="https://books.jcsun.cc/books/robotic-manipulation/#6.3">回到 §6.3 精读</a>	robotic-manipulation::hands::6.3
+增广内部速度行需要满足什么？	要能区分原任务零空间内的运动，使堆叠矩阵满秩。<br><br><a href="https://books.jcsun.cc/books/robotic-manipulation/#6.3.1">回到 §6.3.1 精读</a>	robotic-manipulation::hands::6.3.1
+如何检验目标接触速度在手雅可比列空间内？	对左零空间每个方向的投影都必须为零。<br><br><a href="https://books.jcsun.cc/books/robotic-manipulation/#6.3.2">回到 §6.3.2 精读</a>	robotic-manipulation::hands::6.3.2
+两指 SCARA 例中七项速度由什么构成？	五个允许的物体速度分量加两个内部方位变化率。<br><br><a href="https://books.jcsun.cc/books/robotic-manipulation/#6.3.3">回到 §6.3.3 精读</a>	robotic-manipulation::hands::6.3.3
+关节指令换算到对拉腱需要什么？	有向力臂、预紧条件和执行器类型，位置驱动还需几何行程与弹性。<br><br><a href="https://books.jcsun.cc/books/robotic-manipulation/#6.4">回到 §6.4 精读</a>	robotic-manipulation::hands::6.4
+怎样从走线获取每条腱的力臂？	将有向行程对各关节角求偏导，按腱排列成耦合矩阵的列。<br><br><a href="https://books.jcsun.cc/books/robotic-manipulation/#6.4.1">回到 §6.4.1 精读</a>	robotic-manipulation::hands::6.4.1
+收线量为什么不等于弹性伸量？	机构转动会吸收一部分行程，弹性伸量等于收线量减几何行程变化。<br><br><a href="https://books.jcsun.cc/books/robotic-manipulation/#6.4.2">回到 §6.4.2 精读</a>	robotic-manipulation::hands::6.4.2
+预紧能改变对拉腱的差动力矩吗？	等力臂对拉腱共同增加同样张力不改变力矩，但会改变张力余量。<br><br><a href="https://books.jcsun.cc/books/robotic-manipulation/#6.4.3">回到 §6.4.3 精读</a>	robotic-manipulation::hands::6.4.3
+怎样把切向安全余量折算为所需压力？	把最大切力幅值加上要求的余量，再除以静摩擦系数。<br><br><a href="https://books.jcsun.cc/books/robotic-manipulation/#6.5">回到 §6.5 精读</a>	robotic-manipulation::hands::6.5
+跟踪误差怎样进入加速度命令？	实际减期望定义下，从期望加速度扣掉位置和速度误差反馈。<br><br><a href="https://books.jcsun.cc/books/robotic-manipulation/#6.5.1">回到 §6.5.1 精读</a>	robotic-manipulation::hands::6.5.1
+分层控制的动力学接口应说明什么？	哪些项已由底层补偿，哪些仍需上层处理，以及补偿有效的条件。<br><br><a href="https://books.jcsun.cc/books/robotic-manipulation/#6.5.2">回到 §6.5.2 精读</a>	robotic-manipulation::hands::6.5.2
+抬升验算需要分别看哪三项？	竖直合力、绕心合矩和各触点摩擦余量。<br><br><a href="https://books.jcsun.cc/books/robotic-manipulation/#6.6">回到 §6.6 精读</a>	robotic-manipulation::hands::6.6
+哪类偏差应先查腱的行程和刚度？	位置驱动到位而腱张力不足，先核几何行程变化、零位和预紧。<br><br><a href="https://books.jcsun.cc/books/robotic-manipulation/#6.7">回到 §6.7 精读</a>	robotic-manipulation::hands::6.7
+靠墙接触算出负压力该怎样处理？	检查符号和接触模式，若需要墙拉住手臂则应重新处理脱离。<br><br><a href="https://books.jcsun.cc/books/robotic-manipulation/#6.8">回到 §6.8 精读</a>	robotic-manipulation::hands::6.8

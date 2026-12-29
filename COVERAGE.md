@@ -9,7 +9,7 @@
 | 书名 | 教材课 | 章内短讲 | 精读 | 补讲 | 摘要卡 | 章导读 | 仅定位 | 图谱 | 目录 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | [自动机械与机器人轨迹规划](https://books.jcsun.cc/books/trajectory-planning/) | 69 | 79 | 0 | 0 | 0 | 0 | 0 | 69 | 148 |
-| [机器人操作的数学导论](https://books.jcsun.cc/books/robotic-manipulation/) | 0 | 0 | 106 | 0 | 10 | 5 | 63 | 116 | 184 |
+| [机器人操作的数学导论](https://books.jcsun.cc/books/robotic-manipulation/) | 0 | 0 | 130 | 0 | 7 | 4 | 43 | 137 | 184 |
 | [现代机器人学](https://books.jcsun.cc/books/modern-robotics/) | 0 | 0 | 278 | 0 | 0 | 0 | 0 | 278 | 278 |
 | [机器人学导论](https://books.jcsun.cc/books/craig-robotics/) | 0 | 0 | 1 | 18 | 24 | 13 | 71 | 25 | 127 |
 | [机器人学：建模、规划与控制](https://books.jcsun.cc/books/robotics-modelling/) | 0 | 0 | 1 | 0 | 28 | 17 | 209 | 29 | 255 |
@@ -17,7 +17,7 @@
 | [系统与控制理论中的线性矩阵不等式](https://books.jcsun.cc/books/lmi-control/) | 0 | 0 | 1 | 0 | 17 | 10 | 28 | 18 | 56 |
 | [应用非线性控制](https://books.jcsun.cc/books/applied-nonlinear-control/) | 0 | 0 | 1 | 0 | 18 | 9 | 0 | 19 | 28 |
 | [时滞系统导论](https://books.jcsun.cc/books/time-delay-systems/) | 0 | 0 | 1 | 0 | 17 | 7 | 156 | 18 | 181 |
-| 合计 | 69 | 79 | 390 | 18 | 136 | 78 | 617 | 595 | 1387 |
+| 合计 | 69 | 79 | 414 | 18 | 133 | 77 | 597 | 616 | 1387 |
 
 ## 自动机械与机器人轨迹规划
 
@@ -282,30 +282,30 @@
 | [5.7](https://books.jcsun.cc/books/robotic-manipulation/#5.7) | Summary | 精读 | 256 | 274 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-5.7) |
 | [5.8](https://books.jcsun.cc/books/robotic-manipulation/#5.8) | Bibliography | 精读 | 257 | 275 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-5.8) |
 | [5.9](https://books.jcsun.cc/books/robotic-manipulation/#5.9) | Exercises | 精读 | 259 | 277 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-5.9) |
-| [6](https://books.jcsun.cc/books/robotic-manipulation/#6) | Hand Dynamics and Control | 章导读 | 265 | 283 | — |
-| [6.1](https://books.jcsun.cc/books/robotic-manipulation/#6.1) | Lagrange’s Equations with Constraints | 摘要卡 | 265 | 283 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-6.1) |
-| [6.1.1](https://books.jcsun.cc/books/robotic-manipulation/#6.1.1) | Pfaffian constraints | 仅定位 | 266 | 284 | — |
-| [6.1.2](https://books.jcsun.cc/books/robotic-manipulation/#6.1.2) | Lagrange multipliers | 仅定位 | 269 | 287 | — |
-| [6.1.3](https://books.jcsun.cc/books/robotic-manipulation/#6.1.3) | Lagrange-d’Alembert formulation | 仅定位 | 271 | 289 | — |
-| [6.1.4](https://books.jcsun.cc/books/robotic-manipulation/#6.1.4) | The nature of nonholonomic constraints | 仅定位 | 274 | 292 | — |
-| [6.2](https://books.jcsun.cc/books/robotic-manipulation/#6.2) | Robot Hand Dynamics | 摘要卡 | 276 | 294 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-6.2) |
-| [6.2.1](https://books.jcsun.cc/books/robotic-manipulation/#6.2.1) | Derivation and properties | 仅定位 | 276 | 294 | — |
-| [6.2.2](https://books.jcsun.cc/books/robotic-manipulation/#6.2.2) | Internal forces | 仅定位 | 279 | 297 | — |
-| [6.2.3](https://books.jcsun.cc/books/robotic-manipulation/#6.2.3) | Other robot systems | 仅定位 | 281 | 299 | — |
-| [6.3](https://books.jcsun.cc/books/robotic-manipulation/#6.3) | Redundant and Nonmanipulable Robot Systems | 仅定位 | 285 | 303 | — |
-| [6.3.1](https://books.jcsun.cc/books/robotic-manipulation/#6.3.1) | Dynamics of redundant manipulators | 仅定位 | 286 | 304 | — |
-| [6.3.2](https://books.jcsun.cc/books/robotic-manipulation/#6.3.2) | Nonmanipulable grasps | 仅定位 | 290 | 308 | — |
-| [6.3.3](https://books.jcsun.cc/books/robotic-manipulation/#6.3.3) | Example: Two-fingered SCARA grasp | 仅定位 | 291 | 309 | — |
-| [6.4](https://books.jcsun.cc/books/robotic-manipulation/#6.4) | Kinematics and Statics of Tendon Actuation | 仅定位 | 293 | 311 | — |
-| [6.4.1](https://books.jcsun.cc/books/robotic-manipulation/#6.4.1) | Inelastic tendons | 仅定位 | 294 | 312 | — |
-| [6.4.2](https://books.jcsun.cc/books/robotic-manipulation/#6.4.2) | Elastic tendons | 仅定位 | 296 | 314 | — |
-| [6.4.3](https://books.jcsun.cc/books/robotic-manipulation/#6.4.3) | Analysis and control of tendon-driven fingers | 仅定位 | 298 | 316 | — |
-| [6.5](https://books.jcsun.cc/books/robotic-manipulation/#6.5) | Control of Robot Hands | 摘要卡 | 300 | 318 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-6.5) |
-| [6.5.1](https://books.jcsun.cc/books/robotic-manipulation/#6.5.1) | Extending controllers | 仅定位 | 300 | 318 | — |
-| [6.5.2](https://books.jcsun.cc/books/robotic-manipulation/#6.5.2) | Hierarchical control structures | 仅定位 | 302 | 320 | — |
-| [6.6](https://books.jcsun.cc/books/robotic-manipulation/#6.6) | Summary | 仅定位 | 311 | 329 | — |
-| [6.7](https://books.jcsun.cc/books/robotic-manipulation/#6.7) | Bibliography | 仅定位 | 313 | 331 | — |
-| [6.8](https://books.jcsun.cc/books/robotic-manipulation/#6.8) | Exercises | 仅定位 | 314 | 332 | — |
+| [6](https://books.jcsun.cc/books/robotic-manipulation/#6) | Hand Dynamics and Control | 精读 | 265 | 283 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-6) |
+| [6.1](https://books.jcsun.cc/books/robotic-manipulation/#6.1) | Lagrange’s Equations with Constraints | 精读 | 265 | 283 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-6.1) |
+| [6.1.1](https://books.jcsun.cc/books/robotic-manipulation/#6.1.1) | Pfaffian constraints | 精读 | 266 | 284 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-6.1.1) |
+| [6.1.2](https://books.jcsun.cc/books/robotic-manipulation/#6.1.2) | Lagrange multipliers | 精读 | 269 | 287 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-6.1.2) |
+| [6.1.3](https://books.jcsun.cc/books/robotic-manipulation/#6.1.3) | Lagrange-d’Alembert formulation | 精读 | 271 | 289 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-6.1.3) |
+| [6.1.4](https://books.jcsun.cc/books/robotic-manipulation/#6.1.4) | The nature of nonholonomic constraints | 精读 | 274 | 292 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-6.1.4) |
+| [6.2](https://books.jcsun.cc/books/robotic-manipulation/#6.2) | Robot Hand Dynamics | 精读 | 276 | 294 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-6.2) |
+| [6.2.1](https://books.jcsun.cc/books/robotic-manipulation/#6.2.1) | Derivation and properties | 精读 | 276 | 294 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-6.2.1) |
+| [6.2.2](https://books.jcsun.cc/books/robotic-manipulation/#6.2.2) | Internal forces | 精读 | 279 | 297 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-6.2.2) |
+| [6.2.3](https://books.jcsun.cc/books/robotic-manipulation/#6.2.3) | Other robot systems | 精读 | 281 | 299 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-6.2.3) |
+| [6.3](https://books.jcsun.cc/books/robotic-manipulation/#6.3) | Redundant and Nonmanipulable Robot Systems | 精读 | 285 | 303 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-6.3) |
+| [6.3.1](https://books.jcsun.cc/books/robotic-manipulation/#6.3.1) | Dynamics of redundant manipulators | 精读 | 286 | 304 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-6.3.1) |
+| [6.3.2](https://books.jcsun.cc/books/robotic-manipulation/#6.3.2) | Nonmanipulable grasps | 精读 | 290 | 308 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-6.3.2) |
+| [6.3.3](https://books.jcsun.cc/books/robotic-manipulation/#6.3.3) | Example: Two-fingered SCARA grasp | 精读 | 291 | 309 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-6.3.3) |
+| [6.4](https://books.jcsun.cc/books/robotic-manipulation/#6.4) | Kinematics and Statics of Tendon Actuation | 精读 | 293 | 311 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-6.4) |
+| [6.4.1](https://books.jcsun.cc/books/robotic-manipulation/#6.4.1) | Inelastic tendons | 精读 | 294 | 312 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-6.4.1) |
+| [6.4.2](https://books.jcsun.cc/books/robotic-manipulation/#6.4.2) | Elastic tendons | 精读 | 296 | 314 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-6.4.2) |
+| [6.4.3](https://books.jcsun.cc/books/robotic-manipulation/#6.4.3) | Analysis and control of tendon-driven fingers | 精读 | 298 | 316 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-6.4.3) |
+| [6.5](https://books.jcsun.cc/books/robotic-manipulation/#6.5) | Control of Robot Hands | 精读 | 300 | 318 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-6.5) |
+| [6.5.1](https://books.jcsun.cc/books/robotic-manipulation/#6.5.1) | Extending controllers | 精读 | 300 | 318 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-6.5.1) |
+| [6.5.2](https://books.jcsun.cc/books/robotic-manipulation/#6.5.2) | Hierarchical control structures | 精读 | 302 | 320 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-6.5.2) |
+| [6.6](https://books.jcsun.cc/books/robotic-manipulation/#6.6) | Summary | 精读 | 311 | 329 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-6.6) |
+| [6.7](https://books.jcsun.cc/books/robotic-manipulation/#6.7) | Bibliography | 精读 | 313 | 331 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-6.7) |
+| [6.8](https://books.jcsun.cc/books/robotic-manipulation/#6.8) | Exercises | 精读 | 314 | 332 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-6.8) |
 | [7](https://books.jcsun.cc/books/robotic-manipulation/#7) | Nonholonomic Behavior in Robotic Systems | 章导读 | 317 | 335 | — |
 | [7.1](https://books.jcsun.cc/books/robotic-manipulation/#7.1) | Introduction | 仅定位 | 317 | 335 | — |
 | [7.2](https://books.jcsun.cc/books/robotic-manipulation/#7.2) | Controllability and Frobenius’ Theorem | 仅定位 | 321 | 339 | — |

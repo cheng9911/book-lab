@@ -1517,6 +1517,51 @@ const readingFigures=(()=>{
    return [at(1300*(.03-.05*w),1300*(.03+.05*w))+line([27,69],[252,69],ink,2,'4 4')+head('最小余量')+row(45,fmt(df)+' N',df<0?gold:sea)+row(96,fmt(dv)+' m/s',dv<0?gold:sea)+row(147,df<0||dv<0?'超出限制':'两项可行',df<0||dv<0?gold:sea),'摩擦余量 '+fmt(df)+' N，速率余量 '+fmt(dv)+' m/s。虚线表示竖直速度上限。']
   }}
  }
+ // Constrained motion and load allocation, SI unless noted.
+ {
+  const row=(y,t,c=sea)=>panel(288,y,217,38,t,c)
+  const vals=(a,b,c,w=sea)=>row(35,a)+row(94,b,gold)+row(153,c,w)
+  const bars=(x,y,cap,s,t,u)=>line([20,177],[260,177],ink,2)+rect(54,177-x*s,53,x*s,'#b4dfcd')+rect(172,177-y*s,53,y*s,'#ffd3ab')+label(81,204,t)+label(199,204,u)+line([20,177-cap*s],[260,177-cap*s],muted,2,'5 4')
+  const lift=(a,n,drive=false)=>{
+   const l=4.8+.4*a,r=l-1.6,d=fmt(.5*n-l),extra=drive ? .1*a : 0
+   return [bars(l,r,n/2,23,'左切力','右切力')+label(140,26,'虚线为摩擦上限')+vals('左 '+fmt(l+extra)+' N','右 '+fmt(r+extra)+' N','余量 '+d+' N',d<=0?gold:sea),
+   (drive?'右栏前两项是驱动，柱高是实际切力。':'两侧都要满足摩擦界。')+'最小余量 '+d+' N，'+(d<0?'无法黏着。':d===0?'到达边界。':'有余量。')]
+  }
+  data.rmLift={title:'向上启动 · 外加逆时针力矩 0.08 N·m',param:['向上加速度',0,2,.2,.05,' m/s²'],second:['单侧压力',8,12,10,.1,' N'],presets:[['静态',0,10],['临界',.5,10],['失去黏着',1,10]],display:(a,n)=>lift(a,n)}
+  data.rmBob={title:'最低点的摆球 · 质量 1 kg',param:['水平速率',0,4,2,.1,' m/s'],second:['杆长',.25,1,.5,.05,' m'],presets:[['静止',0,.5],['运动',2,.5],['加长',2,1]],display:(v,l)=>{
+   const y=45+129*l,t=10+v*v/l
+   return [line([140,25],[140,y],ink,3)+dot([140,25])+dot([140,y],sea,12)+line([140,y],[140+25*v,y],gold,5)+label(140,211,'水平速度与杆垂直')+vals('重力 10 N','向心合力 '+fmt(t-10)+' N','拉力 '+fmt(t)+' N'),'杆上拉力 '+fmt(t)+' N。约束行取位置向量时，乘子为 '+fmt(t/l)+' N/m。']
+  }}
+  data.rmWheelMass={title:'滚轮自转惯量 0.01 kg·m² · 转矩 0.06 N·m',param:['半径',.05,.2,.1,.01,' m'],second:['质量',1,4,2,.25,' kg'],presets:[['原轮',.1,2],['加倍半径',.2,2]],display:(r,m)=>{
+   const z=m*r*r,R=400*r
+   return [line([28,181],[258,181],muted,2)+dot([138,181-R],sea,R,'#e1f3eb')+line([138,181-R],[138+R,181-R],gold)+label(138,210,'无滑滚动')+vals('自转惯量 0.01','附加惯量 '+fmt(z),fmt(.06/(.01+z))+' rad/s²'),'角加速度 '+fmt(.06/(.01+z))+' rad/s²。架空时为 6 rad/s²。']
+  }}
+  data.rmMassMap={title:'从关节到盒心 · 惯量 0.002 kg·m²',param:['速度比',0,25,10,1,' rad/m'],presets:[['原位',10],['速度比翻倍',20]],display:h=>{
+   const z=.002*h*h
+   return [bars(.8,z,.8,108,'盒子','折算值')+vals('盒子 0.8 kg','附加 '+fmt(z)+' kg','合计 '+fmt(.8+z)+' kg'),'合计 '+fmt(.8+z)+' kg。虚线为盒子自身质量，随速度比变化的只有右栏折算质量。']
+  }}
+  data.rmBar={title:'共线驱动 · 总推力 2 N，实际加速度 2 m/s²',param:['轻侧输入',.2,1.4,1,.05,' N'],presets:[['输入均分',1],['传力均分',.8]],display:u=>{
+   const x=fmt(u-.2),y=fmt(1.4-u)
+   return [bars(x,y,.6,112,'轻侧传力','重侧传力')+vals('轻侧 '+x+' N','重侧 '+y+' N','内力系数 '+fmt(u-.8)+' N'),'轻侧相对均分值的内力系数 '+fmt(u-.8)+' N。虚线表示两侧都传 0.6 N。']
+  }}
+  data.rmRail={title:'水平目标 0.1 m/s · 投影到斜轨',param:['轨道角度',0,90,53,1,'°'],presets:[['水平',0],['倾斜',53],['竖直',90]],display:q=>{
+   const x=cos(q*rad),y=sin(q*rad),o=[52,187],p=[52+164*x*x,187-164*x*y]
+   return [line(o,[52+180*x,187-180*y],muted,2)+line(o,[216,187],gold)+line(o,p,sea,6)+line(p,[216,187],ink,2,'4 4')+dot(p)+vals('沿轨 '+fmt(.1*x)+' m/s','缺失 '+fmt(.1*y)+' m/s','竖直 '+fmt(.1*x*y)+' m/s'),'缺失 '+fmt(.1*y)+' m/s。橙色为目标，绿色为投影，虚线为不可实现的误差。']
+  }}
+  data.rmSpring={title:'电机锁在 10 和 0 mm · 负伸量时松弛',param:['关节角',-.2,.8,.2,.01,' rad'],presets:[['第二根松弛',-.1],['原位',.2],['净力矩为零',.5]],display:q=>{
+   const x=10-10*q,y=Math.max(0,10*q)
+   return [bars(x,y,0,12,'第一根','第二根')+vals('张力 '+fmt(x)+' N','张力 '+fmt(y)+' N','净矩 '+fmt(.01*(x-y))+' N·m'),'净矩 '+fmt(.01*(x-y))+' N·m。'+(q<=0?'第二根不提供张力。':'两根都张紧。')]
+  }}
+  data.rmTaut={title:'预紧可行区间 · 张力限值 2 至 10 N',param:['共同偏置',0,10,6,.25,' N'],second:['目标力矩',0,.1,.06,.005,' N·m'],presets:[['张力过低',4,.06],['两边有余量',6,.06],['区间为空',6,.09]],display:(c,t)=>{
+   const h=50*t,l=2+h,r=10-h,v=fmt(Math.min(c-l,r-c))
+   return [line([31,115],[261,115],pale,5)+(l<=r?line([31+23*l,115],[31+23*r,115],sea,12):'')+dot([31+23*c,115],gold)+label(31,149,'0')+label(261,149,'10')+label(146,77,l<=r?'偏置 '+fmt(l)+' 至 '+fmt(r)+' N':'没有可行偏置')+vals('第一根 '+fmt(c+h)+' N','第二根 '+fmt(c-h)+' N','余量 '+v+' N',v<0?gold:sea),'最小张力余量 '+v+' N。负数表示违反上下界，负张力只是不可行的数学要求。']
+  }}
+  data.rmCatch={title:'位置落后时，反馈会提高要求的加速度',param:['位置落后',0,2,1,.1,' mm'],second:['位置增益',50,500,100,10,' s⁻²'],presets:[['小修正',1,100],['恰在边界',1,300],['指令超限',1,400]],display:(e,k)=>{
+   const a=.2+e*.001*k,d=fmt(.2-.4*a)
+   return [bars(.2,a,.5,120,'期望','修正后')+vals('命令 '+fmt(a)+' m/s²','左切力 '+fmt(4.8+.4*a)+' N','余量 '+d+' N',d<=0?gold:sea),'余量 '+d+' N。虚线是压力 10 N 下的临界加速度 0.5 m/s²。']
+  }}
+  data.rmLiftTest={title:'左图看实际切力，右栏看两侧驱动',param:['加速度',0,2,1,.05,' m/s²'],second:['单侧压力',8,12,10,.1,' N'],presets:[['超界',1,10],['加压',1,11],['减速启动',.2,10]],display:(a,n)=>lift(a,n,true)}
+ }
  function draw(node,name,old){
   const item=data[name],params=[item.param,item.second].filter(Boolean)
   const values=Array.isArray(old)?old:[old]
