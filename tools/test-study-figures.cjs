@@ -377,6 +377,11 @@ for(const [id,fig] of Object.entries(figures)){
  }
 }
 const checks = [
+  ['crTangent',.1,'水平偏差 1.499 mm'],['crSpin',90,'地面速度 (-0.5, 0.05)'],
+  ['crRates',-1,'尖端速度 (0, 0.3)'],['crSingular',0,'无法生成非零 x'],['crMoment',2,'肩力矩 -0.2 N·m'],
+  ['crShift',50,'平移 3 W'],['crLift',4,'合计 6.606 N·m'],['crCoriolis',.05,'横向净力 0.6 N'],
+  ['crInertia',300,'质点惯量 0.18'],['crNE',2,'肩 8.528 N·m，肘 2.162 N·m'],['crDynamic',2,'肩力矩 5.526 N·m'],
+  ['crMass',30,'等效质量 5 kg'],['crMass',0,'奇异'],['crDrag',3,'半差 0.8 N·m'],['crStep',10,'位移 0.0002 rad'],
   ['crReach',-90,'腕距 580 mm'],['crAnnulus',100,'1 支位置解'],['crAnnulus',80,'0 支位置解'],
   ['crBranch',1,'超出腕限'],['crSphere',90,'腕心 (320, 100, 300)'],['crResidual',-90,'位置差 70.711 mm'],
   ['crTeach',2,'回放偏差 0 mm'],['crWrap',180,'角差 -358°'],['crWrap',181,'角差 2°'],

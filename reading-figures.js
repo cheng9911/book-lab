@@ -17,6 +17,93 @@ const readingFigures=(()=>{
  }
  // Desktop and compact diagrams share the same viewBox.
  const data={
+ crTangent:{title:'初速外推与真实圆弧 · 横向偏差随时间增长',param:['预测时间',.01,.6,.1,.01,' s'],display:t=>{
+   const P=[30+218*cos(t),179-218*sin(t)],T=[248,179-218*t]
+   return [line([30,179],[248,179],pale,2)+line([30,179],P)+line([248,179],T,gold,2)+
+     path(Array.from({length:61},(_,i)=>[30+218*cos(i/100),179-218*sin(i/100)]),sea,2)+line(P,T,ink,1,'4 4')+dot(P)+dot(T,gold,3)+
+     panel(275,54,222,42,'圆弧 · 真实运动')+panel(275,111,222,42,'切线 · 初速外推',gold),
+     '水平偏差 '+fmt(300*(1-cos(t)))+' mm，上界 '+fmt(150*t*t)+' mm。小步长时两点在图上几乎重合。']
+ }},
+ crSpin:{title:'三个速度箭头首尾相接 · 轴心沿正 x 移动',param:['转盘角度',0,180,90,5,'°'],display:a=>{
+   const c=cos(a*rad),s=sin(a*rad),o=[156,107],p=[171,107],q=[171-90*s,107-90*c],u=[q[0]+7.5*c,q[1]-7.5*s]
+   return [line(o,u,pale,8)+line(o,p,ink,4)+line(p,q,sea,4)+line(q,u,gold,5)+dot(o,ink,3)+dot(u,gold,3)+
+     panel(219,27,279,41,'绿色 · 随盘转动 0.6 m/s')+panel(219,83,279,41,'橙色 · 滑块外移 0.05 m/s',gold)+label(362,169,'黑色 · 底座 0.1 m/s'),
+     '地面速度 ('+fmt(.1-.6*s+.05*c)+', '+fmt(.6*c+.05*s)+') m/s。改变姿态时，底座速度仍沿工作台正 x。']
+ }},
+ crRates:{title:'肩固定为 1 rad/s，调节相对肘速',param:['肘速',-2,2,-1,.1,' rad/s'],display:v=>{
+   const x=-.2*(1+v),p=[131,104],q=[131+165*x,54.5]
+   return [line([39,180],[131,180],sea,8)+line([131,180],p,gold,7)+dot([131,180])+dot(p,gold)+
+     line(p,q,ink,3)+dot(q,ink,4)+line([131,180],[131,130.5],ink,3)+dot([131,130.5],ink,4)+
+     panel(239,44,261,44,'末杆角速度 '+fmt(1+v)+' rad/s')+panel(239,104,261,44,'尖端横向 '+fmt(x)+' m/s',gold),
+     '尖端速度 ('+fmt(x)+', 0.3) m/s。黑线表示速度，末杆不转时仍整体向上移动。']
+ }},
+ crSingular:{title:'沿正 x 走 10 mm/s · 两关节分别限速 2 rad/s',param:['肘角',0,90,1,1,'°'],display:b=>{
+   const a=b*rad,E=[166,151],p=[166+82*cos(a),151-82*sin(a)]
+   const u=b ? .01*cos(a)/(.3*sin(a)):0,v=b?-.05/sin(a)-u:0,f=b?Math.min(1,2/Math.max(abs(u),abs(v))):0
+   return [line([43,151],E,sea,8)+line(E,p,gold,8)+dot([43,151],ink)+dot(E)+dot(p,gold)+
+     panel(265,38,232,44,b?'肩 '+fmt(u)+' rad/s':'伸直 · x 方向丢失')+panel(265,95,232,44,b?'肘 '+fmt(v)+' rad/s':'不存在有限解',gold)+label(380,181,'按比例保留 '+fmt(100*f)+'%'),
+     b?'按限速和目标缩放后 '+fmt(10*f)+' mm/s。两轴使用同一比例以保持方向。':'第一行全零，无法生成非零 x 速度。这里不对零行列式求逆。']
+ }},
+ crMoment:{title:'固定向右 4 N，改变向上输出力',param:['竖直力',-3,6,2,.5,' N'],display:f=>{
+   const e=[157,144],p=[157,74],q=[201,74-11*f],t=.3*f-.8
+   return [line([52,144],e,sea,8)+line(e,p,gold,8)+dot([52,144],ink)+dot(e)+dot(p,gold)+line(p,q,ink,3)+dot(q,ink,4)+
+     label(136,187,'黑线 · 输出力')+panel(264,40,232,46,'肩 '+fmt(t)+' N·m')+panel(264,105,232,46,'肘 −0.8 N·m',gold),
+     '肩力矩 '+fmt(t)+' N·m。竖直力的作用线穿过肘，改变它不会改变肘力矩。']
+ }},
+ crShift:{title:'沿工具移动参考点 · 同一载荷的功率',param:['离腕距离',0,100,0,5,' mm'],display:mm=>{
+   const r=mm/1000,x=2+20*r,y=2-20*r
+   return [rect(47,46,100*x,52,sea)+(y>0?rect(47+100*x,46,100*y,52,gold):'')+label(147,135,'平移 '+fmt(x)+' W',sea)+label(356,135,'转动 '+fmt(y)+' W',gold)+label(250,183,'两段合计 4 W'),
+     '线速度 '+fmt(.2+2*r)+' m/s，力矩 '+fmt(1-10*r)+' N·m，总功率 4 W。横条的长度表示两种功率。']
+ }},
+ crLift:{title:'杆水平静止的一瞬间，改变加速度要求',param:['角加速度',-8,8,4,.5,' rad/s²'],display:a=>{
+   const t=5.886+.18*a
+   return [rect(70,83,48*t,46,sea)+line([70+48*5.886,54],[70+48*5.886,152],gold,2,'5 5')+
+     label(346,36,'重力补偿 5.886 N·m',gold)+label(255,184,'驱动合计 '+fmt(t)+' N·m'),
+     '惯性项 '+fmt(.18*a)+' N·m，合计 '+fmt(t)+' N·m。角加速度为负时，仍可能需要正向驱动力矩。']
+ }},
+ crCoriolis:{title:'从转盘伸出或缩回滑块',param:['相对速度',-.1,.1,.05,.01,' m/s'],display:v=>{
+   const p=[213,106],q=[69,106-480*v]
+   return [line([69,45],[69,169],pale,2)+line(p,[69,106],sea,4)+line([69,106],q,gold,5)+line(p,q,ink,2,'4 5')+dot(p,ink)+dot(q,gold)+
+    panel(242,41,259,49,'向心 −1.8 m/s²')+panel(242,107,259,49,'横向 '+fmt(6*v)+' m/s²',gold),
+    '横向净力 '+fmt(12*v)+' N。改变滑动方向，科里奥利项变号，向心项保持不变。']
+ }},
+ crInertia:{title:'把 2 kg 质点沿轻杆向外推',param:['距轴距离',0,300,300,5,' mm'],display:d=>{
+   const I=2*(d/1000)**2
+   return [line([49,96],[254,96],pale,7)+dot([49,96],ink,7)+dot([49+205*d/300,96],gold,12,'#ffe2be')+label(155,151,'距轴 '+d+' mm')+
+     panel(274,48,226,47,'质点 '+fmt(I)+' kg·m²',gold)+panel(274,109,226,47,'均匀杆 0.06 kg·m²'),
+     '质点惯量 '+Number(I.toFixed(5))+' kg·m²，约为同质量、长 300 mm 均匀杆端点惯量的 '+fmt(I/.06)+' 倍。']
+ }},
+ crNE:{title:'两根杆伸直 · 只给肩角加速度',param:['肩加速度',-5,5,2,.25,' rad/s²'],display:a=>{
+   return [line([38,147],[170,147],sea,8)+line([170,147],[258,147],gold,8)+dot([38,147],ink)+
+     [[170,.3],[258,.5]].map(([x,r])=>line([x,147],[x,147-9*(9.81+r*a)],ink,3)+dot([x,147],gold,7)+dot([x,147-9*(9.81+r*a)],ink,4)).join('')+
+     label(148,192,'两质点所需支承力')+panel(291,48,210,46,'肩 '+fmt(7.848+.34*a)+' N·m')+panel(291,110,210,46,'肘 '+fmt(1.962+.1*a)+' N·m',gold),
+     '肩 '+fmt(7.848+.34*a)+' N·m，肘 '+fmt(1.962+.1*a)+' N·m。调至零可单独检查静止重力矩。']
+ }},
+ crDynamic:{title:'肘角 90°，肩速 1 rad/s，肘加速度 3 rad/s²',param:['肘速',-3,3,2,.25,' rad/s'],display:v=>{
+   const V=-.06*(2*v+v*v),t=6.006+V
+   return [line([47,97],[248,97],pale,2)+rect(50,Math.min(97,97-99*V),194,99*abs(V),V<0?gold:sea)+label(147,208,'肩的速度项 '+fmt(V))+
+     panel(264,46,231,44,'肩 '+fmt(t)+' N·m')+panel(264,105,231,44,'肘 0.18 N·m',gold),
+     '肩力矩 '+fmt(t)+' N·m。肘速为 0 或 −2 rad/s 时，肩的速度项为零。']
+ }},
+ crMass:{title:'末杆方向上的路径等效质量',param:['肘角',0,90,30,5,'°'],display:b=>{
+   const m=b?1+1/sin(b*rad)**2:0
+   const pts=Array.from({length:86},(_,j)=>[47+2.3*(j+5),185-31*Math.log(1+1/sin((j+5)*rad)**2)])
+   return [line([47,18],[47,185],pale,2)+line([47,185],[255,185],pale,2)+path(pts)+(b?dot([47+2.3*b,185-31*Math.log(m)],gold):'')+
+     label(153,209,'肘角 0° 到 90°')+panel(266,44,232,48,b?'沿杆 '+fmt(m)+' kg':'奇异 · 逆式失效',gold)+panel(266,109,232,48,'垂直方向 1 kg'),
+     b?'沿杆等效质量 '+fmt(m)+' kg。纵轴采用对数刻度，曲线从 5° 开始。':'恰好伸直，沿杆速度无法实现。避免用有限数值替代奇异位结果。']
+ }},
+ crDrag:{title:'同一姿态下的正向与反向驱动',param:['速率大小',.1,4,1,.1,' rad/s'],display:v=>{
+   const f=.2+.2*v
+   return [rect(66,45,(3+f)*91,35,sea)+rect(66,113,(3-f)*91,35,gold)+line([339,25],[339,170],ink,2,'4 4')+label(39,68,'正')+label(39,137,'反')+label(251,198,'虚线 · 共同项 3 N·m'),
+     '正向 '+fmt(3+f)+' N·m，反向 '+fmt(3-f)+' N·m，半差 '+fmt(f)+' N·m。此处仅讨论滑动区。']
+ }},
+ crStep:{title:'从静止起步 · 同一步内的两种更新结果',param:['步长',1,15,10,1,' ms'],display:t=>{
+   const x=2*(t/1000)**2
+   return [path(Array.from({length:16},(_,k)=>[32+14*k,185-.64*k*k]),gold)+path(Array.from({length:16},(_,k)=>[32+14*k,185-.64*k*k/3]))+
+     dot([32+14*t,185-.64*t*t/3])+dot([32+14*t,185-.64*t*t],gold)+label(136,208,'步长 / ms')+
+     panel(266,51,237,42,'旧速度 '+fmt(1000*x)+' mrad')+panel(266,107,237,42,'误用新值 '+fmt(3000*x)+' mrad',gold),
+     '一步位移 '+Number(x.toFixed(7))+' rad。保持公式中的半个加速度项却改用新速度，会多算 '+Number((2*x).toFixed(7))+' rad。']
+ }},
  crReach:{title:'固定目标高度 530 mm，转动工具方向',param:['工具朝向',-90,90,90,5,'°'],display:a=>{
    const x=-50*cos(a*rad),y=530-50*sin(a*rad),r=hypot(x,y),w=[192+x*.95,95+(530-y)*.95]
    return [line([30,123.5],[284,123.5],pale,1,'4 4')+path(Array.from({length:101},(_,i)=>{const x=3*i-180;return [192+.95*x,95+.95*(530-sqrt(500**2-x*x))]}),sea,3)+

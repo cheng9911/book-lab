@@ -1,0 +1,17 @@
+#separator:tab
+#html:true
+#tags column:3
+水平杆刚起动时速度为零，为什么不能只算重力？	加速度可以非零。还需加上等效转动惯量乘角加速度，并检查是否有外载和摩擦。<br><br><a href="https://books.jcsun.cc/books/craig-robotics/#6">回到 §6 精读</a>	craig-robotics::craig-dynamics::6
+正动力学给定力矩为什么还要知道当前状态？	惯量、重力和速度项随状态变化，而且要从当前位置与速度积分才能得到下一时刻的运动。<br><br><a href="https://books.jcsun.cc/books/craig-robotics/#6.1">回到 §6.1 精读</a>	craig-robotics::craig-dynamics::6.1
+科里奥利加速度的系数 2 从哪里来？	转动速度对变化半径求导贡献一次，随体相对速度方向的转动又贡献一次。<br><br><a href="https://books.jcsun.cc/books/craig-robotics/#6.2">回到 §6.2 精读</a>	craig-robotics::craig-dynamics::6.2
+惯量从质心移到平行轴应增加多少？	增加质量乘两轴垂直距离的平方。若只换表达方向，则作张量旋转。<br><br><a href="https://books.jcsun.cc/books/craig-robotics/#6.3">回到 §6.3 精读</a>	craig-robotics::craig-dynamics::6.3
+匀角速度旋转时，哪一项可能仍需要外力矩？	角速度叉乘质心角动量。二者不平行时，即使角加速度为零也有此项。<br><br><a href="https://books.jcsun.cc/books/craig-robotics/#6.4">回到 §6.4 精读</a>	craig-robotics::craig-dynamics::6.4
+用基座等效加速度计入重力后，还要另加每根杆的重量吗？	不能重复计入。先用静止姿态比较重力力臂，再增加一个加速度查惯量贡献。<br><br><a href="https://books.jcsun.cc/books/craig-robotics/#6.5">回到 §6.5 精读</a>	craig-robotics::craig-dynamics::6.5
+怎样由逆动力学函数提取惯量矩阵第 j 列？	保持其他量固定，将第 j 个单位加速度对应的力矩减去零加速度的力矩。<br><br><a href="https://books.jcsun.cc/books/craig-robotics/#6.6">回到 §6.6 精读</a>	craig-robotics::craig-dynamics::6.6
+只加速第二关节时，第一关节的惯性力矩由哪一项决定？	质量矩阵第一行第二列乘第二关节加速度。非对角项反映惯性耦合。<br><br><a href="https://books.jcsun.cc/books/craig-robotics/#6.7">回到 §6.7 精读</a>	craig-robotics::craig-dynamics::6.7
+为什么任务雅可比奇异时，关节惯量矩阵仍可能可逆？	前者考察任务速度可达方向，后者衡量运动的动能。丢失末端速度方向不等于存在零动能的关节运动。<br><br><a href="https://books.jcsun.cc/books/craig-robotics/#6.8">回到 §6.8 精读</a>	craig-robotics::craig-dynamics::6.8
+伸长 d 在变化时，旋转动量的导数多出哪一项？	惯量的导数乘角速度。在质点伸缩模型中为两倍质量乘伸长、伸缩速度和角速度。<br><br><a href="https://books.jcsun.cc/books/craig-robotics/#6.9">回到 §6.9 精读</a>	craig-robotics::craig-dynamics::6.9
+把关节加速度换成任务加速度时，为什么要保留雅可比导数？	构型在运动中变化，雅可比也随之变化。对雅可比与关节速度的乘积求导必然产生第二项。<br><br><a href="https://books.jcsun.cc/books/craig-robotics/#6.10">回到 §6.10 精读</a>	craig-robotics::craig-dynamics::6.10
+如何用正反速率配对测量估计摩擦补偿？	同一位置、负载与加速度下，以正反驱动力矩的半差估计关于速度的奇函数部分。<br><br><a href="https://books.jcsun.cc/books/craig-robotics/#6.11">回到 §6.11 精读</a>	craig-robotics::craig-dynamics::6.11
+怎样识别位置更新误用了刚更新的速度？	恒加速度从静止起步时应走半个加速度乘步长平方。误用新速度又保留半项会得到三倍位移。<br><br><a href="https://books.jcsun.cc/books/craig-robotics/#6.12">回到 §6.12 精读</a>	craig-robotics::craig-dynamics::6.12
+一遍线性时间逆动力学，逐列恢复 n 轴惯量矩阵的代价怎样增长？	若每列都独立递推，加上一次零加速度求偏置，合计按关节数平方增长。<br><br><a href="https://books.jcsun.cc/books/craig-robotics/#6.13">回到 §6.13 精读</a>	craig-robotics::craig-dynamics::6.13

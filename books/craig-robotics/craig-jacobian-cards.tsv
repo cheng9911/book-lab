@@ -1,0 +1,15 @@
+#separator:tab
+#html:true
+#tags column:3
+为什么关节速度到尖端速度用 J，输出力到关节力矩用 J 的转置？	两侧必须对任意虚关节速度给出相同功率。把尖端速度写成雅可比乘关节速度，力对应的系数就是转置乘力。<br><br><a href="https://books.jcsun.cc/books/craig-robotics/#5">回到 §5 精读</a>	craig-robotics::craig-jacobian::5
+同一时刻的雅可比可以精确预测很长一段曲线吗？	一般只能给出当前变化率。有限步长预测还要控制高阶误差或随构型更新雅可比。<br><br><a href="https://books.jcsun.cc/books/craig-robotics/#5.1">回到 §5.1 精读</a>	craig-robotics::craig-jacobian::5.1
+把地面速度改用随体轴表达，会变成相对随体的速度吗？	不会。换轴只改分量。改变观察者还要扣除标架原点速度和转动引起的速度。<br><br><a href="https://books.jcsun.cc/books/craig-robotics/#5.2">回到 §5.2 精读</a>	craig-robotics::craig-jacobian::5.2
+移动标架里的点速度由哪三项组成？	标架原点的速度、角速度叉乘相对位置、点相对标架的速度。三项要在同一组轴中相加。<br><br><a href="https://books.jcsun.cc/books/craig-robotics/#5.3">回到 §5.3 精读</a>	craig-robotics::craig-jacobian::5.3
+旋转矩阵从随体映到基座时，如何获取基座表达的角速度？	旋转导数右乘旋转转置，再从叉乘矩阵的第 32、13、21 元素依次读出三分量。<br><br><a href="https://books.jcsun.cc/books/craig-robotics/#5.4">回到 §5.4 精读</a>	craig-robotics::craig-jacobian::5.4
+同一刚体的不同点，哪种速度共用？	角速度属于整个刚体。各点线速度相差角速度叉乘两点位移，需明确表达轴和参考点。<br><br><a href="https://books.jcsun.cc/books/craig-robotics/#5.5">回到 §5.5 精读</a>	craig-robotics::craig-jacobian::5.5
+转动关节轴上的新原点，要不要加本关节转动的线速度？	不加。自身绕轴转动不搬动轴上点。下游离轴的工具点才受新增角速度影响。<br><br><a href="https://books.jcsun.cc/books/craig-robotics/#5.6">回到 §5.6 精读</a>	craig-robotics::craig-jacobian::5.6
+转动关节的线速度列如何从轴线求出？	单位轴叉乘从轴上一点指向目标点的位移，二者需在同一组轴表达。移动副则直接用单位轴。<br><br><a href="https://books.jcsun.cc/books/craig-robotics/#5.7">回到 §5.7 精读</a>	craig-robotics::craig-jacobian::5.7
+为什么在可达边界之前就要减速？	接近奇异位时，指定方向所需的关节速率可能已超过上限。先算出各轴速率，再按最紧的限制整体缩放。<br><br><a href="https://books.jcsun.cc/books/craig-robotics/#5.8">回到 §5.8 精读</a>	craig-robotics::craig-jacobian::5.8
+一个力从笔尖搬到腕部，取矩时位移指向哪里？	从新的取矩点腕部指向原作用点笔尖，叉乘该力并加上原来的力偶。<br><br><a href="https://books.jcsun.cc/books/craig-robotics/#5.9">回到 §5.9 精读</a>	craig-robotics::craig-jacobian::5.9
+静止时真实功率为零，如何推出雅可比转置关系？	利用任意允许的虚关节位移使输入与输出虚功相等，再逐项比较系数。<br><br><a href="https://books.jcsun.cc/books/craig-robotics/#5.10">回到 §5.10 精读</a>	craig-robotics::craig-jacobian::5.10
+从腕测力矩反推尖端力偶时，如何处理力臂？	在同一表达系中，从腕力矩减去腕指向尖端的位移叉乘载荷，最后按需换轴。<br><br><a href="https://books.jcsun.cc/books/craig-robotics/#5.11">回到 §5.11 精读</a>	craig-robotics::craig-jacobian::5.11

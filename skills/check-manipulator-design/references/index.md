@@ -43,6 +43,28 @@
 6. [回算误差](readings/4.9.md)
 7. [选择展开角](readings/4.11.md)
 
+### 为什么换参考点后功率仍相等？
+
+1. [比较速度与力](readings/5.md)
+2. [辨认观察者](readings/5.2.md)
+3. [合成相对运动](readings/5.3.md)
+4. [从肩递推到尖端](readings/5.6.md)
+5. [构造速度列](readings/5.7.md)
+6. [回传力矩](readings/5.9.md)
+7. [核对虚功](readings/5.10.md)
+8. [比较两端功率](readings/5.11.md)
+
+### 从静止托举到加速起动
+
+1. [分清两类力矩](readings/6.md)
+2. [补全加速度](readings/6.2.md)
+3. [确认参考轴](readings/6.3.md)
+4. [求质心力矩](readings/6.4.md)
+5. [递推两根杆](readings/6.5.md)
+6. [按项复算](readings/6.7.md)
+7. [用速度反号查错](readings/6.8.md)
+8. [预测下一时刻](readings/6.12.md)
+
 ### 按节查阅
 
 - [§1 从贴标看机器人系统](readings/1.md)
@@ -83,6 +105,32 @@
 - [§4.9 SOLVE 与 WHERE 互查](readings/4.9.md)
 - [§4.10 重复性与绝对准确度](readings/4.10.md)
 - [§4.11 从候选解到连续指令](readings/4.11.md)
+- [§5 速度和力共用一张表](readings/5.md)
+- [§5.1 位置关系为什么能局部线性化](readings/5.1.md)
+- [§5.2 谁在观察，谁在表达](readings/5.2.md)
+- [§5.3 平移、转动和相对滑动](readings/5.3.md)
+- [§5.4 从旋转矩阵读出角速度](readings/5.4.md)
+- [§5.5 一根杆为何要同时记录两种速度](readings/5.5.md)
+- [§5.6 从肩到尖端递推速度](readings/5.6.md)
+- [§5.7 逐列构造雅可比](readings/5.7.md)
+- [§5.8 伸直附近的速度代价](readings/5.8.md)
+- [§5.9 沿连杆回传静力](readings/5.9.md)
+- [§5.10 转置从虚功而来](readings/5.10.md)
+- [§5.11 传感器和工具的功率核对](readings/5.11.md)
+- [§6 从静力到动力学](readings/6.md)
+- [§6.1 正动力学与逆动力学](readings/6.1.md)
+- [§6.2 匀速转动为何也有加速度](readings/6.2.md)
+- [§6.3 同样质量为何难转程度不同](readings/6.3.md)
+- [§6.4 牛顿方程与欧拉方程](readings/6.4.md)
+- [§6.5 牛顿–欧拉递推求驱动力矩](readings/6.5.md)
+- [§6.6 递推结果怎样变成惯量矩阵](readings/6.6.md)
+- [§6.7 把两杆方程完整展开](readings/6.7.md)
+- [§6.8 用结构检查动力学代码](readings/6.8.md)
+- [§6.9 用能量推导伸缩臂](readings/6.9.md)
+- [§6.10 笛卡尔方向上的等效质量](readings/6.10.md)
+- [§6.11 从实测曲线分离摩擦](readings/6.11.md)
+- [§6.12 从驱动力矩模拟下一步](readings/6.12.md)
+- [§6.13 递推、展开和查表怎样选](readings/6.13.md)
 - [§9.3 二阶响应与初值复核](readings/9.3.md)
 
 ## 版本与导读

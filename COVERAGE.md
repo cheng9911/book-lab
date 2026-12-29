@@ -11,13 +11,13 @@
 | [自动机械与机器人轨迹规划](https://books.jcsun.cc/books/trajectory-planning/) | 69 | 79 | 0 | 0 | 0 | 0 | 0 | 69 | 148 |
 | [机器人操作的数学导论](https://books.jcsun.cc/books/robotic-manipulation/) | 0 | 0 | 184 | 0 | 0 | 0 | 0 | 184 | 184 |
 | [现代机器人学](https://books.jcsun.cc/books/modern-robotics/) | 0 | 0 | 278 | 0 | 0 | 0 | 0 | 278 | 278 |
-| [机器人学导论](https://books.jcsun.cc/books/craig-robotics/) | 0 | 0 | 39 | 10 | 16 | 9 | 53 | 55 | 127 |
+| [机器人学导论](https://books.jcsun.cc/books/craig-robotics/) | 0 | 0 | 65 | 5 | 11 | 7 | 39 | 76 | 127 |
 | [机器人学：建模、规划与控制](https://books.jcsun.cc/books/robotics-modelling/) | 0 | 0 | 1 | 0 | 28 | 17 | 209 | 29 | 255 |
 | [鲁棒控制精要](https://books.jcsun.cc/books/robust-control/) | 0 | 0 | 1 | 0 | 22 | 17 | 90 | 23 | 130 |
 | [系统与控制理论中的线性矩阵不等式](https://books.jcsun.cc/books/lmi-control/) | 0 | 0 | 1 | 0 | 17 | 10 | 28 | 18 | 56 |
 | [应用非线性控制](https://books.jcsun.cc/books/applied-nonlinear-control/) | 0 | 0 | 1 | 0 | 18 | 9 | 0 | 19 | 28 |
 | [时滞系统导论](https://books.jcsun.cc/books/time-delay-systems/) | 0 | 0 | 1 | 0 | 17 | 7 | 156 | 18 | 181 |
-| 合计 | 69 | 79 | 506 | 10 | 118 | 69 | 536 | 693 | 1387 |
+| 合计 | 69 | 79 | 532 | 5 | 113 | 67 | 522 | 714 | 1387 |
 
 ## 自动机械与机器人轨迹规划
 
@@ -686,32 +686,32 @@
 | [4.9](https://books.jcsun.cc/books/craig-robotics/#4.9) | Solving A Manipulator | 精读 | 126 | 134 | [图谱](https://books.jcsun.cc/books/craig-robotics/#map-4.9) |
 | [4.10](https://books.jcsun.cc/books/craig-robotics/#4.10) | Repeatability And Accuracy | 精读 | 127 | 135 | [图谱](https://books.jcsun.cc/books/craig-robotics/#map-4.10) |
 | [4.11](https://books.jcsun.cc/books/craig-robotics/#4.11) | Computational Considerations | 精读 | 127 | 135 | [图谱](https://books.jcsun.cc/books/craig-robotics/#map-4.11) |
-| [5](https://books.jcsun.cc/books/craig-robotics/#5) | Jacobians: velocities and static forces | 章导读 | 135 | 143 | — |
-| [5.1](https://books.jcsun.cc/books/craig-robotics/#5.1) | Introduction | 仅定位 | 135 | 143 | — |
-| [5.2](https://books.jcsun.cc/books/craig-robotics/#5.2) | Notation for Time-Varying Position and Orientation | 补讲 | 135 | 143 | — |
-| [5.3](https://books.jcsun.cc/books/craig-robotics/#5.3) | Linear And Rotational Velocity Of Rigid Bodies | 仅定位 | 138 | 146 | — |
-| [5.4](https://books.jcsun.cc/books/craig-robotics/#5.4) | More On Angular Velocity | 仅定位 | 141 | 149 | — |
-| [5.5](https://books.jcsun.cc/books/craig-robotics/#5.5) | Motion Of The Links Of A Robot | 仅定位 | 144 | 152 | — |
-| [5.6](https://books.jcsun.cc/books/craig-robotics/#5.6) | Velocity "Propagation" from Link to Link | 补讲 | 144 | 152 | — |
-| [5.7](https://books.jcsun.cc/books/craig-robotics/#5.7) | Jacobians | 摘要卡 | 149 | 157 | [图谱](https://books.jcsun.cc/books/craig-robotics/#map-5.7) |
-| [5.8](https://books.jcsun.cc/books/craig-robotics/#5.8) | Singularities | 摘要卡 | 151 | 159 | [图谱](https://books.jcsun.cc/books/craig-robotics/#map-5.8) |
-| [5.9](https://books.jcsun.cc/books/craig-robotics/#5.9) | Static Forces In Manipulators | 摘要卡 | 153 | 161 | [图谱](https://books.jcsun.cc/books/craig-robotics/#map-5.9) |
-| [5.10](https://books.jcsun.cc/books/craig-robotics/#5.10) | Jacobians In The Force Domain | 仅定位 | 156 | 164 | — |
-| [5.11](https://books.jcsun.cc/books/craig-robotics/#5.11) | Cartesian Transformation Of Velocities And Static Forces | 仅定位 | 157 | 165 | — |
-| [6](https://books.jcsun.cc/books/craig-robotics/#6) | Manipulator dynamics | 章导读 | 165 | 173 | — |
-| [6.1](https://books.jcsun.cc/books/craig-robotics/#6.1) | Introduction | 仅定位 | 165 | 173 | — |
-| [6.2](https://books.jcsun.cc/books/craig-robotics/#6.2) | Acceleration Of A Rigid Body | 仅定位 | 166 | 174 | — |
-| [6.3](https://books.jcsun.cc/books/craig-robotics/#6.3) | Mass Distribution | 摘要卡 | 167 | 175 | [图谱](https://books.jcsun.cc/books/craig-robotics/#map-6.3) |
-| [6.4](https://books.jcsun.cc/books/craig-robotics/#6.4) | Newton's Equation, Euler's Equation | 补讲 | 171 | 179 | — |
-| [6.5](https://books.jcsun.cc/books/craig-robotics/#6.5) | Iterative Newton-Euler Dynamic Formulation | 摘要卡 | 173 | 181 | [图谱](https://books.jcsun.cc/books/craig-robotics/#map-6.5) |
-| [6.6](https://books.jcsun.cc/books/craig-robotics/#6.6) | Iterative vs. Closed Form | 补讲 | 176 | 184 | — |
-| [6.7](https://books.jcsun.cc/books/craig-robotics/#6.7) | An Example Of Closed-Form Dynamic Equations | 仅定位 | 177 | 185 | — |
-| [6.8](https://books.jcsun.cc/books/craig-robotics/#6.8) | The Structure of a Manipulator's Dynamic Equations | 补讲 | 180 | 188 | — |
-| [6.9](https://books.jcsun.cc/books/craig-robotics/#6.9) | Lagrangian Formulation Of Manipulator Dynamics | 仅定位 | 182 | 190 | — |
-| [6.10](https://books.jcsun.cc/books/craig-robotics/#6.10) | Formulating Manipulator Dynamics In Cartesian Space | 仅定位 | 185 | 193 | — |
-| [6.11](https://books.jcsun.cc/books/craig-robotics/#6.11) | Inclusion Of Nonrigid Body Effects | 仅定位 | 188 | 196 | — |
-| [6.12](https://books.jcsun.cc/books/craig-robotics/#6.12) | Dynamic Simulation | 仅定位 | 189 | 197 | — |
-| [6.13](https://books.jcsun.cc/books/craig-robotics/#6.13) | Computational Considerations | 仅定位 | 190 | 198 | — |
+| [5](https://books.jcsun.cc/books/craig-robotics/#5) | Jacobians: velocities and static forces | 精读 | 135 | 143 | [图谱](https://books.jcsun.cc/books/craig-robotics/#map-5) |
+| [5.1](https://books.jcsun.cc/books/craig-robotics/#5.1) | Introduction | 精读 | 135 | 143 | [图谱](https://books.jcsun.cc/books/craig-robotics/#map-5.1) |
+| [5.2](https://books.jcsun.cc/books/craig-robotics/#5.2) | Notation for Time-Varying Position and Orientation | 精读 | 135 | 143 | [图谱](https://books.jcsun.cc/books/craig-robotics/#map-5.2) |
+| [5.3](https://books.jcsun.cc/books/craig-robotics/#5.3) | Linear And Rotational Velocity Of Rigid Bodies | 精读 | 138 | 146 | [图谱](https://books.jcsun.cc/books/craig-robotics/#map-5.3) |
+| [5.4](https://books.jcsun.cc/books/craig-robotics/#5.4) | More On Angular Velocity | 精读 | 141 | 149 | [图谱](https://books.jcsun.cc/books/craig-robotics/#map-5.4) |
+| [5.5](https://books.jcsun.cc/books/craig-robotics/#5.5) | Motion Of The Links Of A Robot | 精读 | 144 | 152 | [图谱](https://books.jcsun.cc/books/craig-robotics/#map-5.5) |
+| [5.6](https://books.jcsun.cc/books/craig-robotics/#5.6) | Velocity "Propagation" from Link to Link | 精读 | 144 | 152 | [图谱](https://books.jcsun.cc/books/craig-robotics/#map-5.6) |
+| [5.7](https://books.jcsun.cc/books/craig-robotics/#5.7) | Jacobians | 精读 | 149 | 157 | [图谱](https://books.jcsun.cc/books/craig-robotics/#map-5.7) |
+| [5.8](https://books.jcsun.cc/books/craig-robotics/#5.8) | Singularities | 精读 | 151 | 159 | [图谱](https://books.jcsun.cc/books/craig-robotics/#map-5.8) |
+| [5.9](https://books.jcsun.cc/books/craig-robotics/#5.9) | Static Forces In Manipulators | 精读 | 153 | 161 | [图谱](https://books.jcsun.cc/books/craig-robotics/#map-5.9) |
+| [5.10](https://books.jcsun.cc/books/craig-robotics/#5.10) | Jacobians In The Force Domain | 精读 | 156 | 164 | [图谱](https://books.jcsun.cc/books/craig-robotics/#map-5.10) |
+| [5.11](https://books.jcsun.cc/books/craig-robotics/#5.11) | Cartesian Transformation Of Velocities And Static Forces | 精读 | 157 | 165 | [图谱](https://books.jcsun.cc/books/craig-robotics/#map-5.11) |
+| [6](https://books.jcsun.cc/books/craig-robotics/#6) | Manipulator dynamics | 精读 | 165 | 173 | [图谱](https://books.jcsun.cc/books/craig-robotics/#map-6) |
+| [6.1](https://books.jcsun.cc/books/craig-robotics/#6.1) | Introduction | 精读 | 165 | 173 | [图谱](https://books.jcsun.cc/books/craig-robotics/#map-6.1) |
+| [6.2](https://books.jcsun.cc/books/craig-robotics/#6.2) | Acceleration Of A Rigid Body | 精读 | 166 | 174 | [图谱](https://books.jcsun.cc/books/craig-robotics/#map-6.2) |
+| [6.3](https://books.jcsun.cc/books/craig-robotics/#6.3) | Mass Distribution | 精读 | 167 | 175 | [图谱](https://books.jcsun.cc/books/craig-robotics/#map-6.3) |
+| [6.4](https://books.jcsun.cc/books/craig-robotics/#6.4) | Newton's Equation, Euler's Equation | 精读 | 171 | 179 | [图谱](https://books.jcsun.cc/books/craig-robotics/#map-6.4) |
+| [6.5](https://books.jcsun.cc/books/craig-robotics/#6.5) | Iterative Newton-Euler Dynamic Formulation | 精读 | 173 | 181 | [图谱](https://books.jcsun.cc/books/craig-robotics/#map-6.5) |
+| [6.6](https://books.jcsun.cc/books/craig-robotics/#6.6) | Iterative vs. Closed Form | 精读 | 176 | 184 | [图谱](https://books.jcsun.cc/books/craig-robotics/#map-6.6) |
+| [6.7](https://books.jcsun.cc/books/craig-robotics/#6.7) | An Example Of Closed-Form Dynamic Equations | 精读 | 177 | 185 | [图谱](https://books.jcsun.cc/books/craig-robotics/#map-6.7) |
+| [6.8](https://books.jcsun.cc/books/craig-robotics/#6.8) | The Structure of a Manipulator's Dynamic Equations | 精读 | 180 | 188 | [图谱](https://books.jcsun.cc/books/craig-robotics/#map-6.8) |
+| [6.9](https://books.jcsun.cc/books/craig-robotics/#6.9) | Lagrangian Formulation Of Manipulator Dynamics | 精读 | 182 | 190 | [图谱](https://books.jcsun.cc/books/craig-robotics/#map-6.9) |
+| [6.10](https://books.jcsun.cc/books/craig-robotics/#6.10) | Formulating Manipulator Dynamics In Cartesian Space | 精读 | 185 | 193 | [图谱](https://books.jcsun.cc/books/craig-robotics/#map-6.10) |
+| [6.11](https://books.jcsun.cc/books/craig-robotics/#6.11) | Inclusion Of Nonrigid Body Effects | 精读 | 188 | 196 | [图谱](https://books.jcsun.cc/books/craig-robotics/#map-6.11) |
+| [6.12](https://books.jcsun.cc/books/craig-robotics/#6.12) | Dynamic Simulation | 精读 | 189 | 197 | [图谱](https://books.jcsun.cc/books/craig-robotics/#map-6.12) |
+| [6.13](https://books.jcsun.cc/books/craig-robotics/#6.13) | Computational Considerations | 精读 | 190 | 198 | [图谱](https://books.jcsun.cc/books/craig-robotics/#map-6.13) |
 | [7](https://books.jcsun.cc/books/craig-robotics/#7) | Trajectory generation | 章导读 | 201 | 209 | — |
 | [7.1](https://books.jcsun.cc/books/craig-robotics/#7.1) | Introduction | 仅定位 | 201 | 209 | — |
 | [7.2](https://books.jcsun.cc/books/craig-robotics/#7.2) | General Considerations in Path Description and Generation | 补讲 | 201 | 209 | — |

@@ -12,10 +12,12 @@ description: 用《机器人学导论》的方法处理审查 DH 模型与工具
 - [审查 DH 模型与工具偏置](references/guide-1.md)。收集轴向草图、零位、传动比、法兰到工具的变换及三组测量。
 - [按限速选择运动时间](references/guide-2.md)。给出各轴位移、速度和加速度上限，假定三次静止起停，所有轴共用时长。
 - [从负载到闭环](references/guide-3.md)。先区分外载和驱动力矩，建立单轴等效惯量与阻尼模型。
-
 - [测量与换系](references/readings/2.3.md)。先用零点与三根轴分开检查标定，确认测量已从像素还原为长度。遇到角度跳变再读[姿态奇异性](references/readings/2.8.md)。
 - [Craig 改进 DH](references/readings/3.5.md)。用单轴扰动检查原点、扭角、固定工具与驱动耦合。照[工位回算](references/readings/3.9.md)验证实际工具所在位置。
 - [筛选逆解](references/readings/4.4.md)。先扣有方向的工具偏置，再恢复全部肘形和腕姿。按[正向回代](references/readings/4.9.md)与[连续角检查](references/readings/4.11.md)列出每支位置与姿态残差、关节和驱动行程以及淘汰原因。对 L‑3 不直接采用书 124 式 (4.106) 的矛盾区间，见[独立复核](references/readings/4.7.md)。
+
+- [速度与静力](references/readings/5.7.md)。逐列说明关节轴、末端参考点和表达轴。换传感器参考点时[比较两端功率](references/readings/5.11.md)，先统一线速度和角速度排列，再看是否漏了力臂项。
+- [驱动力矩](references/readings/6.5.md)。从静止重力项开始，再逐轴加速，比较[惯量矩阵列](references/readings/6.6.md)。分清环境对机器人与机器人对环境的力。用[速度反号](references/readings/6.8.md)检查耦合与摩擦，注明质量分布与单位。
 
 其他问题从[章节定位表](references/index.md)找到匹配的章，仅读取相关文件。
 
