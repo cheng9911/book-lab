@@ -11,13 +11,13 @@
 | [自动机械与机器人轨迹规划](https://books.jcsun.cc/books/trajectory-planning/) | 69 | 79 | 0 | 0 | 0 | 0 | 0 | 69 | 148 |
 | [机器人操作的数学导论](https://books.jcsun.cc/books/robotic-manipulation/) | 0 | 0 | 184 | 0 | 0 | 0 | 0 | 184 | 184 |
 | [现代机器人学](https://books.jcsun.cc/books/modern-robotics/) | 0 | 0 | 278 | 0 | 0 | 0 | 0 | 278 | 278 |
-| [机器人学导论](https://books.jcsun.cc/books/craig-robotics/) | 0 | 0 | 65 | 5 | 11 | 7 | 39 | 76 | 127 |
+| [机器人学导论](https://books.jcsun.cc/books/craig-robotics/) | 0 | 0 | 95 | 2 | 7 | 4 | 19 | 102 | 127 |
 | [机器人学：建模、规划与控制](https://books.jcsun.cc/books/robotics-modelling/) | 0 | 0 | 1 | 0 | 28 | 17 | 209 | 29 | 255 |
 | [鲁棒控制精要](https://books.jcsun.cc/books/robust-control/) | 0 | 0 | 1 | 0 | 22 | 17 | 90 | 23 | 130 |
 | [系统与控制理论中的线性矩阵不等式](https://books.jcsun.cc/books/lmi-control/) | 0 | 0 | 1 | 0 | 17 | 10 | 28 | 18 | 56 |
 | [应用非线性控制](https://books.jcsun.cc/books/applied-nonlinear-control/) | 0 | 0 | 1 | 0 | 18 | 9 | 0 | 19 | 28 |
 | [时滞系统导论](https://books.jcsun.cc/books/time-delay-systems/) | 0 | 0 | 1 | 0 | 17 | 7 | 156 | 18 | 181 |
-| 合计 | 69 | 79 | 532 | 5 | 113 | 67 | 522 | 714 | 1387 |
+| 合计 | 69 | 79 | 562 | 2 | 109 | 64 | 502 | 740 | 1387 |
 
 ## 自动机械与机器人轨迹规划
 
@@ -712,37 +712,37 @@
 | [6.11](https://books.jcsun.cc/books/craig-robotics/#6.11) | Inclusion Of Nonrigid Body Effects | 精读 | 188 | 196 | [图谱](https://books.jcsun.cc/books/craig-robotics/#map-6.11) |
 | [6.12](https://books.jcsun.cc/books/craig-robotics/#6.12) | Dynamic Simulation | 精读 | 189 | 197 | [图谱](https://books.jcsun.cc/books/craig-robotics/#map-6.12) |
 | [6.13](https://books.jcsun.cc/books/craig-robotics/#6.13) | Computational Considerations | 精读 | 190 | 198 | [图谱](https://books.jcsun.cc/books/craig-robotics/#map-6.13) |
-| [7](https://books.jcsun.cc/books/craig-robotics/#7) | Trajectory generation | 章导读 | 201 | 209 | — |
-| [7.1](https://books.jcsun.cc/books/craig-robotics/#7.1) | Introduction | 仅定位 | 201 | 209 | — |
-| [7.2](https://books.jcsun.cc/books/craig-robotics/#7.2) | General Considerations in Path Description and Generation | 补讲 | 201 | 209 | — |
-| [7.3](https://books.jcsun.cc/books/craig-robotics/#7.3) | Joint-Space Schemes | 摘要卡 | 203 | 211 | [图谱](https://books.jcsun.cc/books/craig-robotics/#map-7.3) |
-| [7.4](https://books.jcsun.cc/books/craig-robotics/#7.4) | Cartesian-Space Schemes | 摘要卡 | 216 | 224 | [图谱](https://books.jcsun.cc/books/craig-robotics/#map-7.4) |
-| [7.5](https://books.jcsun.cc/books/craig-robotics/#7.5) | Geometric Problems With Cartesian Paths | 仅定位 | 219 | 227 | — |
-| [7.6](https://books.jcsun.cc/books/craig-robotics/#7.6) | Path Generation At Run Time | 仅定位 | 222 | 230 | — |
-| [7.7](https://books.jcsun.cc/books/craig-robotics/#7.7) | Description Of Paths With A Robot Programming Language | 仅定位 | 224 | 232 | — |
-| [7.8](https://books.jcsun.cc/books/craig-robotics/#7.8) | Planning Paths When Using The Dynamic Model | 仅定位 | 224 | 232 | — |
-| [7.9](https://books.jcsun.cc/books/craig-robotics/#7.9) | Collision-Free Path Planning | 仅定位 | 225 | 233 | — |
-| [8](https://books.jcsun.cc/books/craig-robotics/#8) | Manipulator-mechanism design | 章导读 | 230 | 238 | — |
-| [8.1](https://books.jcsun.cc/books/craig-robotics/#8.1) | Introduction | 仅定位 | 230 | 238 | — |
-| [8.2](https://books.jcsun.cc/books/craig-robotics/#8.2) | Basing The Design On Task Requirements | 仅定位 | 231 | 239 | — |
-| [8.3](https://books.jcsun.cc/books/craig-robotics/#8.3) | Kinematic Configuration | 仅定位 | 234 | 242 | — |
-| [8.4](https://books.jcsun.cc/books/craig-robotics/#8.4) | Quantitative Measures of Workspace Attributes | 补讲 | 239 | 247 | — |
-| [8.5](https://books.jcsun.cc/books/craig-robotics/#8.5) | Redundant And Closed-Chain Structures | 仅定位 | 241 | 249 | — |
-| [8.6](https://books.jcsun.cc/books/craig-robotics/#8.6) | Actuation Schemes | 仅定位 | 244 | 252 | — |
-| [8.7](https://books.jcsun.cc/books/craig-robotics/#8.7) | Stiffness And Deflections | 摘要卡 | 247 | 255 | [图谱](https://books.jcsun.cc/books/craig-robotics/#map-8.7) |
-| [8.8](https://books.jcsun.cc/books/craig-robotics/#8.8) | Position Sensing | 仅定位 | 252 | 260 | — |
-| [8.9](https://books.jcsun.cc/books/craig-robotics/#8.9) | Force Sensing | 仅定位 | 253 | 261 | — |
-| [9](https://books.jcsun.cc/books/craig-robotics/#9) | Linear control of manipulators | 章导读 | 262 | 270 | — |
-| [9.1](https://books.jcsun.cc/books/craig-robotics/#9.1) | Introduction | 仅定位 | 262 | 270 | — |
-| [9.2](https://books.jcsun.cc/books/craig-robotics/#9.2) | Feedback And Closed-Loop Control | 仅定位 | 263 | 271 | — |
+| [7](https://books.jcsun.cc/books/craig-robotics/#7) | Trajectory generation | 精读 | 201 | 209 | [图谱](https://books.jcsun.cc/books/craig-robotics/#map-7) |
+| [7.1](https://books.jcsun.cc/books/craig-robotics/#7.1) | Introduction | 精读 | 201 | 209 | [图谱](https://books.jcsun.cc/books/craig-robotics/#map-7.1) |
+| [7.2](https://books.jcsun.cc/books/craig-robotics/#7.2) | General Considerations in Path Description and Generation | 精读 | 201 | 209 | [图谱](https://books.jcsun.cc/books/craig-robotics/#map-7.2) |
+| [7.3](https://books.jcsun.cc/books/craig-robotics/#7.3) | Joint-Space Schemes | 精读 | 203 | 211 | [图谱](https://books.jcsun.cc/books/craig-robotics/#map-7.3) |
+| [7.4](https://books.jcsun.cc/books/craig-robotics/#7.4) | Cartesian-Space Schemes | 精读 | 216 | 224 | [图谱](https://books.jcsun.cc/books/craig-robotics/#map-7.4) |
+| [7.5](https://books.jcsun.cc/books/craig-robotics/#7.5) | Geometric Problems With Cartesian Paths | 精读 | 219 | 227 | [图谱](https://books.jcsun.cc/books/craig-robotics/#map-7.5) |
+| [7.6](https://books.jcsun.cc/books/craig-robotics/#7.6) | Path Generation At Run Time | 精读 | 222 | 230 | [图谱](https://books.jcsun.cc/books/craig-robotics/#map-7.6) |
+| [7.7](https://books.jcsun.cc/books/craig-robotics/#7.7) | Description Of Paths With A Robot Programming Language | 精读 | 224 | 232 | [图谱](https://books.jcsun.cc/books/craig-robotics/#map-7.7) |
+| [7.8](https://books.jcsun.cc/books/craig-robotics/#7.8) | Planning Paths When Using The Dynamic Model | 精读 | 224 | 232 | [图谱](https://books.jcsun.cc/books/craig-robotics/#map-7.8) |
+| [7.9](https://books.jcsun.cc/books/craig-robotics/#7.9) | Collision-Free Path Planning | 精读 | 225 | 233 | [图谱](https://books.jcsun.cc/books/craig-robotics/#map-7.9) |
+| [8](https://books.jcsun.cc/books/craig-robotics/#8) | Manipulator-mechanism design | 精读 | 230 | 238 | [图谱](https://books.jcsun.cc/books/craig-robotics/#map-8) |
+| [8.1](https://books.jcsun.cc/books/craig-robotics/#8.1) | Introduction | 精读 | 230 | 238 | [图谱](https://books.jcsun.cc/books/craig-robotics/#map-8.1) |
+| [8.2](https://books.jcsun.cc/books/craig-robotics/#8.2) | Basing The Design On Task Requirements | 精读 | 231 | 239 | [图谱](https://books.jcsun.cc/books/craig-robotics/#map-8.2) |
+| [8.3](https://books.jcsun.cc/books/craig-robotics/#8.3) | Kinematic Configuration | 精读 | 234 | 242 | [图谱](https://books.jcsun.cc/books/craig-robotics/#map-8.3) |
+| [8.4](https://books.jcsun.cc/books/craig-robotics/#8.4) | Quantitative Measures of Workspace Attributes | 精读 | 239 | 247 | [图谱](https://books.jcsun.cc/books/craig-robotics/#map-8.4) |
+| [8.5](https://books.jcsun.cc/books/craig-robotics/#8.5) | Redundant And Closed-Chain Structures | 精读 | 241 | 249 | [图谱](https://books.jcsun.cc/books/craig-robotics/#map-8.5) |
+| [8.6](https://books.jcsun.cc/books/craig-robotics/#8.6) | Actuation Schemes | 精读 | 244 | 252 | [图谱](https://books.jcsun.cc/books/craig-robotics/#map-8.6) |
+| [8.7](https://books.jcsun.cc/books/craig-robotics/#8.7) | Stiffness And Deflections | 精读 | 247 | 255 | [图谱](https://books.jcsun.cc/books/craig-robotics/#map-8.7) |
+| [8.8](https://books.jcsun.cc/books/craig-robotics/#8.8) | Position Sensing | 精读 | 252 | 260 | [图谱](https://books.jcsun.cc/books/craig-robotics/#map-8.8) |
+| [8.9](https://books.jcsun.cc/books/craig-robotics/#8.9) | Force Sensing | 精读 | 253 | 261 | [图谱](https://books.jcsun.cc/books/craig-robotics/#map-8.9) |
+| [9](https://books.jcsun.cc/books/craig-robotics/#9) | Linear control of manipulators | 精读 | 262 | 270 | [图谱](https://books.jcsun.cc/books/craig-robotics/#map-9) |
+| [9.1](https://books.jcsun.cc/books/craig-robotics/#9.1) | Introduction | 精读 | 262 | 270 | [图谱](https://books.jcsun.cc/books/craig-robotics/#map-9.1) |
+| [9.2](https://books.jcsun.cc/books/craig-robotics/#9.2) | Feedback And Closed-Loop Control | 精读 | 263 | 271 | [图谱](https://books.jcsun.cc/books/craig-robotics/#map-9.2) |
 | [9.3](https://books.jcsun.cc/books/craig-robotics/#9.3) | Second-Order Linear Systems | 精读 | 264 | 272 | [图谱](https://books.jcsun.cc/books/craig-robotics/#map-9.3) |
-| [9.4](https://books.jcsun.cc/books/craig-robotics/#9.4) | Control Of Second-Order Systems | 仅定位 | 271 | 279 | — |
-| [9.5](https://books.jcsun.cc/books/craig-robotics/#9.5) | Control-Law Partitioning | 摘要卡 | 273 | 281 | [图谱](https://books.jcsun.cc/books/craig-robotics/#map-9.5) |
-| [9.6](https://books.jcsun.cc/books/craig-robotics/#9.6) | Trajectory-Following Control | 仅定位 | 275 | 283 | — |
-| [9.7](https://books.jcsun.cc/books/craig-robotics/#9.7) | Disturbance Rejection | 仅定位 | 276 | 284 | — |
-| [9.8](https://books.jcsun.cc/books/craig-robotics/#9.8) | Continuous vs. Discrete Time Control | 补讲 | 277 | 285 | — |
-| [9.9](https://books.jcsun.cc/books/craig-robotics/#9.9) | Modeling And Control Of A Single Joint | 仅定位 | 278 | 286 | — |
-| [9.10](https://books.jcsun.cc/books/craig-robotics/#9.10) | Architecture Of An Industrial-Robot Controller | 仅定位 | 284 | 292 | — |
+| [9.4](https://books.jcsun.cc/books/craig-robotics/#9.4) | Control Of Second-Order Systems | 精读 | 271 | 279 | [图谱](https://books.jcsun.cc/books/craig-robotics/#map-9.4) |
+| [9.5](https://books.jcsun.cc/books/craig-robotics/#9.5) | Control-Law Partitioning | 精读 | 273 | 281 | [图谱](https://books.jcsun.cc/books/craig-robotics/#map-9.5) |
+| [9.6](https://books.jcsun.cc/books/craig-robotics/#9.6) | Trajectory-Following Control | 精读 | 275 | 283 | [图谱](https://books.jcsun.cc/books/craig-robotics/#map-9.6) |
+| [9.7](https://books.jcsun.cc/books/craig-robotics/#9.7) | Disturbance Rejection | 精读 | 276 | 284 | [图谱](https://books.jcsun.cc/books/craig-robotics/#map-9.7) |
+| [9.8](https://books.jcsun.cc/books/craig-robotics/#9.8) | Continuous vs. Discrete Time Control | 精读 | 277 | 285 | [图谱](https://books.jcsun.cc/books/craig-robotics/#map-9.8) |
+| [9.9](https://books.jcsun.cc/books/craig-robotics/#9.9) | Modeling And Control Of A Single Joint | 精读 | 278 | 286 | [图谱](https://books.jcsun.cc/books/craig-robotics/#map-9.9) |
+| [9.10](https://books.jcsun.cc/books/craig-robotics/#9.10) | Architecture Of An Industrial-Robot Controller | 精读 | 284 | 292 | [图谱](https://books.jcsun.cc/books/craig-robotics/#map-9.10) |
 | [10](https://books.jcsun.cc/books/craig-robotics/#10) | Nonlinear control of manipulators | 章导读 | 290 | 298 | — |
 | [10.1](https://books.jcsun.cc/books/craig-robotics/#10.1) | Introduction | 仅定位 | 290 | 298 | — |
 | [10.2](https://books.jcsun.cc/books/craig-robotics/#10.2) | Nonlinear And Time-Varying Systems | 仅定位 | 291 | 299 | — |

@@ -1,0 +1,13 @@
+#separator:tab
+#html:true
+#tags column:3
+为什么额定载荷不能单独作为选型依据？	工具、转接板和工件的重心决定力矩，运动和工艺力还会增加负担。要同时检查质量、力矩和惯量。<br><br><a href="https://books.jcsun.cc/books/craig-robotics/#8">回到 §8 精读</a>	craig-robotics::craig-design::8
+最坏偏差上界能否直接按独立随机误差合成？	没有统计假设时先用绝对值上界相加。方差合成需要明确随机量与相关性。<br><br><a href="https://books.jcsun.cc/books/craig-robotics/#8.1">回到 §8.1 精读</a>	craig-robotics::craig-design::8.1
+为什么任务对称性要检查后续动作？	当前不影响工艺的自转可能改变下一步装配、软管缠绕或工件方向，不能只看当前工具点。<br><br><a href="https://books.jcsun.cc/books/craig-robotics/#8.2">回到 §8.2 精读</a>	craig-robotics::craig-design::8.2
+为什么圆环工作空间不能只检查矩形的四角？	距基座最近的位置可能在边中点甚至矩形内部。角点都可达，内部仍可能穿过禁区。<br><br><a href="https://books.jcsun.cc/books/craig-robotics/#8.3">回到 §8.3 精读</a>	craig-robotics::craig-design::8.3
+结构长度指数较低能否保证没有奇异位？	不能。它比较结构尺度和总体积，局部还要检查雅可比、速度上限和任务区域。<br><br><a href="https://books.jcsun.cc/books/craig-robotics/#8.4">回到 §8.4 精读</a>	craig-robotics::craig-design::8.4
+判断七轴机械臂对六维任务是否存在一维冗余，用什么条件？	七个独立关节对应的任务雅可比在当前姿态满行秩六，局部零空间维数才是七减六。<br><br><a href="https://books.jcsun.cc/books/craig-robotics/#8.5">回到 §8.5 精读</a>	craig-robotics::craig-design::8.5
+为什么把转子惯量折到输出轴要乘减速比平方？	同一机械状态下转子角速度为输出角速度的 N 倍，动能与角速度平方成正比。<br><br><a href="https://books.jcsun.cc/books/craig-robotics/#8.6">回到 §8.6 精读</a>	craig-robotics::craig-design::8.6
+把角刚度换成末端切向直线刚度时，为什么要除以力臂平方？	末端力变成轴力矩乘一次力臂，轴角变成切向位移又乘一次力臂。<br><br><a href="https://books.jcsun.cc/books/craig-robotics/#8.7">回到 §8.7 精读</a>	craig-robotics::craig-design::8.7
+电机端编码器和输出端编码器测到的运动为何可能不同？	减速器与传动中的弹性、间隙会产生相对运动，电机端不能直接看到这些变形。<br><br><a href="https://books.jcsun.cc/books/craig-robotics/#8.8">回到 §8.8 精读</a>	craig-robotics::craig-design::8.8
+腕部六维测量能否唯一还原多指夹持的各接触力？	一般不能。不同的接触力分布可以有相同的合力和合力矩，内部夹持力可能被抵消。<br><br><a href="https://books.jcsun.cc/books/craig-robotics/#8.9">回到 §8.9 精读</a>	craig-robotics::craig-design::8.9

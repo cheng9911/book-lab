@@ -377,6 +377,9 @@ for(const [id,fig] of Object.entries(figures)){
  }
 }
 const checks = [
+  ['crArc',.5,'87.868 mm'],['crCubic',1,'56.25 °/s'],['crHole',60,'160 mm'],['crHole',100,'折叠奇异'],['crBound',2,'轴一 8 N·m'],
+  ['crPayload',200,'6.3765 N·m'],['crGear',10,'125 rad/s²'],['crFlex',100,'5.5 mm'],['crTicks',4000,'0.0785 mm'],
+  ['crSign',102,'-0.3 A'],['crModel',1.6,'阻尼比 0.894'],['crOffset',.4,'12.5 mm'],['crHold',1,'第八拍位置 0，速度 1'],
   ['crTangent',.1,'水平偏差 1.499 mm'],['crSpin',90,'地面速度 (-0.5, 0.05)'],
   ['crRates',-1,'尖端速度 (0, 0.3)'],['crSingular',0,'无法生成非零 x'],['crMoment',2,'肩力矩 -0.2 N·m'],
   ['crShift',50,'平移 3 W'],['crLift',4,'合计 6.606 N·m'],['crCoriolis',.05,'横向净力 0.6 N'],

@@ -1,0 +1,13 @@
+#separator:tab
+#html:true
+#tags column:3
+共用一条时间进度是否就能保证工具走直线？	要看在哪个空间插值。关节角的线性插值经非线性正运动学一般得到曲线。<br><br><a href="https://books.jcsun.cc/books/craig-robotics/#7">回到 §7 精读</a>	craig-robotics::craig-path::7
+路径误差与跟踪误差的区别是什么？	路径误差看几何偏离。跟踪误差在相同时间比较，沿路径落后也会产生跟踪误差。<br><br><a href="https://books.jcsun.cc/books/craig-robotics/#7.1">回到 §7.1 精读</a>	craig-robotics::craig-path::7.1
+精确保持一个直角拐点且速度连续时，拐点速度应为多少？	必须为零。前后两段速度方向不同，只有零向量能同时符合两边。<br><br><a href="https://books.jcsun.cc/books/craig-robotics/#7.2">回到 §7.2 精读</a>	craig-robotics::craig-path::7.2
+同样用时和位移，静止起停的五次式是否必然比三次式峰速低？	本节五次式峰速为平均速度的 1.875 倍，高于三次的 1.5 倍。平滑边界后仍要重查速度。<br><br><a href="https://books.jcsun.cc/books/craig-robotics/#7.3">回到 §7.3 精读</a>	craig-robotics::craig-path::7.3
+为何不能直接平均两个旋转矩阵的元素？	平均后的列向量通常不再正交归一。可求相对轴角后按进度旋转，再检查所选分支。<br><br><a href="https://books.jcsun.cc/books/craig-robotics/#7.4">回到 §7.4 精读</a>	craig-robotics::craig-path::7.4
+直线任务的三类典型故障是什么？	中段不可达、近奇异处关节过快、起终点不存在连续相连的合法分支。<br><br><a href="https://books.jcsun.cc/books/craig-robotics/#7.5">回到 §7.5 精读</a>	craig-robotics::craig-path::7.5
+每段多项式应传入哪个时间？	当前绝对时间减去本段起始时间。跨段时保留已经进入下一段的时间余量。<br><br><a href="https://books.jcsun.cc/books/craig-robotics/#7.6">回到 §7.6 精读</a>	craig-robotics::craig-path::7.6
+为何只给总时长不能确定经由点的到达时间？	总时长只规定各段时长之和。还缺分配规则、过渡方式与停留时间。<br><br><a href="https://books.jcsun.cc/books/craig-robotics/#7.7">回到 §7.7 精读</a>	craig-robotics::craig-path::7.7
+沿固定路径求可行加速度，遇到负系数怎么办？	将力矩上下限分别换算成加速度，除以负系数时交换上下界，再与其他轴的区间求交。<br><br><a href="https://books.jcsun.cc/books/craig-robotics/#7.8">回到 §7.8 精读</a>	craig-robotics::craig-path::7.8
+两个采样时刻都未碰撞能否证明区间无碰撞？	不能。要用连续检测，或用覆盖整个区间的最大位移上界与净间隙比较。<br><br><a href="https://books.jcsun.cc/books/craig-robotics/#7.9">回到 §7.9 精读</a>	craig-robotics::craig-path::7.9

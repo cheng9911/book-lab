@@ -65,6 +65,38 @@
 7. [用速度反号查错](readings/6.8.md)
 8. [预测下一时刻](readings/6.12.md)
 
+### 直线点胶时，为什么两个端点都可达还不够？
+
+1. [比较两种中点](readings/7.md)
+2. [规定过点要求](readings/7.2.md)
+3. [选择时间律](readings/7.3.md)
+4. [生成工具直线](readings/7.4.md)
+5. [检查可达性](readings/7.5.md)
+6. [检查力矩](readings/7.8.md)
+7. [查整臂碰撞](readings/7.9.md)
+
+### 给长工具选机械臂，怎样看懂样本？
+
+1. [算腕部力矩](readings/8.md)
+2. [分析任务维数](readings/8.2.md)
+3. [检查灵巧性](readings/8.4.md)
+4. [比较减速比](readings/8.6.md)
+5. [求受力挠度](readings/8.7.md)
+6. [估计量化](readings/8.8.md)
+7. [解释传感器读数](readings/8.9.md)
+
+### 跟踪误差从哪里来？
+
+1. [区分实际与目标](readings/9.md)
+2. [核对负反馈](readings/9.2.md)
+3. [代回初值](readings/9.3.md)
+4. [配置极点](readings/9.4.md)
+5. [比较增益单位](readings/9.5.md)
+6. [补偿目标加速度](readings/9.6.md)
+7. [抑制恒定扰动](readings/9.7.md)
+8. [检查采样](readings/9.8.md)
+9. [区分控制周期](readings/9.10.md)
+
 ### 按节查阅
 
 - [§1 从贴标看机器人系统](readings/1.md)
@@ -131,7 +163,37 @@
 - [§6.11 从实测曲线分离摩擦](readings/6.11.md)
 - [§6.12 从驱动力矩模拟下一步](readings/6.12.md)
 - [§6.13 递推、展开和查表怎样选](readings/6.13.md)
+- [§7 端点相同，路径可以不同](readings/7.md)
+- [§7.1 把运动任务写成可验收的要求](readings/7.1.md)
+- [§7.2 经由点要不要停](readings/7.2.md)
+- [§7.3 三次、五次与抛物线过渡](readings/7.3.md)
+- [§7.4 让工具沿直线走](readings/7.4.md)
+- [§7.5 直线路径的三道关](readings/7.5.md)
+- [§7.6 每个周期生成什么](readings/7.6.md)
+- [§7.7 把工艺写进运动指令](readings/7.7.md)
+- [§7.8 沿路径分配驱动力矩](readings/7.8.md)
+- [§7.9 只看笔尖会漏掉什么碰撞](readings/7.9.md)
+- [§8 从任务倒推机构](readings/8.md)
+- [§8.1 哪些误差由本体负责](readings/8.1.md)
+- [§8.2 任务到底需要几根轴](readings/8.2.md)
+- [§8.3 选定位机构还是选手腕](readings/8.3.md)
+- [§8.4 工作空间大就一定好用吗](readings/8.4.md)
+- [§8.5 冗余关节与闭链平台](readings/8.5.md)
+- [§8.6 减速器怎样交换速度与力矩](readings/8.6.md)
+- [§8.7 刚度怎样变成笔尖偏差](readings/8.7.md)
+- [§8.8 编码器的一格有多大](readings/8.8.md)
+- [§8.9 力传感器到底测到了什么](readings/8.9.md)
+- [§9 有轨迹还需要什么](readings/9.md)
+- [§9.1 什么时候能单轴近似](readings/9.1.md)
+- [§9.2 反馈的符号和量纲](readings/9.2.md)
 - [§9.3 二阶响应与初值复核](readings/9.3.md)
+- [§9.4 用反馈改变刚度和阻尼](readings/9.4.md)
+- [§9.5 分开模型补偿和反馈](readings/9.5.md)
+- [§9.6 跟踪一条加速轨迹](readings/9.6.md)
+- [§9.7 恒定扰动与积分](readings/9.7.md)
+- [§9.8 采样以后还稳定吗](readings/9.8.md)
+- [§9.9 从电机电流到单轴误差](readings/9.9.md)
+- [§9.10 路径更新与伺服更新](readings/9.10.md)
 
 ## 版本与导读
 <!-- study:end -->

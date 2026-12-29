@@ -97,6 +97,12 @@ RM_SPECS = (
 
 
 CRAIG_SPECS = (
+    Spec("7", "craig-path", 1926103613, 1926103614, "Book Lab Craig path v1",
+         "工程书架::机器人学导论 · 轨迹生成", datetime(2026, 12, 29, 12, tzinfo=timezone.utc)),
+    Spec("8", "craig-design", 1926103615, 1926103616, "Book Lab Craig design v1",
+         "工程书架::机器人学导论 · 机构设计", datetime(2026, 12, 29, 12, tzinfo=timezone.utc)),
+    Spec("9", "craig-servo", 1926103617, 1926103618, "Book Lab Craig servo v1",
+         "工程书架::机器人学导论 · 线性控制", datetime(2026, 12, 29, 12, tzinfo=timezone.utc)),
     Spec("5", "craig-jacobian", 1926103609, 1926103610, "Book Lab Craig Jacobian v1",
          "工程书架::机器人学导论 · 速度与静力", datetime(2026, 12, 29, 11, tzinfo=timezone.utc)),
     Spec("6", "craig-dynamics", 1926103611, 1926103612, "Book Lab Craig Dynamics v1",

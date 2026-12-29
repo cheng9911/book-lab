@@ -17,6 +17,56 @@ const readingFigures=(()=>{
  }
  // Desktop and compact diagrams share the same viewBox.
  const data={
+ crArc:{title:'同一进度 · 关节插值与工具直线',param:['进度',0,1,.5,.01,''],display:s=>{
+   const P=t=>[120+165*cos(PI*t/2),192-165*sin(PI*t/2)],p=P(s),q=[285-165*s,192-165*s]
+   return [line(P(0),P(1),gold)+path(Array.from({length:51},(_,i)=>P(i/50)))+line(p,q,ink,2)+dot(q,gold)+dot(p)+panel(310,46,190,50,'关节插值',sea)+panel(310,121,190,50,'工具直线',gold),'进度 '+fmt(s)+'，两点间距 '+fmt(hypot(p[0]-q[0],p[1]-q[1])/.55)+' mm。两端相同，中途分开。']
+ }},
+ crCubic:{title:'60° 用时两秒 · 比较速度曲线',param:['时刻',0,2,1,.01,' s'],display:t=>{
+   const s=t/2,V=x=>180*x*(1-x),W=x=>900*x*x*(1-x)**2,P=(f,x)=>[35+450*x,172-2.5*f(x)],curve=(f,c)=>path(Array.from({length:81},(_,i)=>P(f,i/80)),c)+dot(P(f,s),c)
+   return [line([35,172],[485,172],ink,2)+line([35+t*225,25],[35+t*225,175],pale,2)+curve(V,sea)+curve(W,gold)+label(106,203,'三次速度',sea)+label(404,203,'五次速度',gold),'第 '+fmt(t)+' 秒，三次 '+fmt(V(s))+' °/s，五次 '+fmt(W(s))+' °/s。五次消除了端点加速度，却提高了峰速。']
+ }},
+ crHole:{title:'直线横穿两杆臂的内孔',param:['直线高度',0,150,60,1,' mm'],display:y=>{
+   const x=sqrt(Math.max(0,10000-y*y)),h=130-.8*y
+   return [dot([260,130],pale,80,'#fff0e1')+line([100,h],[420,h])+line([260-.8*x,h],[260+.8*x,h],gold,6)+dot([260,130],ink,3)+label(260,160,'不可达区',gold),'高度 '+y+' mm，不可达长度 '+fmt(2*x)+' mm。'+(y===100?'内切时折叠奇异。':y<100?'需要改路径。':'已绕开内孔，还需检查限位。')]
+ }},
+ crBound:{title:'同一个路径加速度，两组力矩限制',param:['路径加速度',-3,4,2,.1,' s⁻²'],display:a=>{
+   const bar=(y,lo,hi,key)=>line([65,y],[455,y],pale,2)+line([245+lo*50,y],[245+hi*50,y],sea,10)+dot([245+50*a,y],a>=lo&&a<=hi?sea:gold)+label(260,y-25,key)
+   return [bar(80,-1,3,'第二轴允许 [−1,3]')+bar(172,-1,2,'两轴同时允许 [−1,2]'),'轴一 '+fmt(2*a+4)+' N·m，轴二 '+fmt(1-a)+' N·m。'+(a>=-1&&a<=2?'此点可行。':'至少一轴越界。')]
+ }},
+ crPayload:{title:'四千克的组合负载 · 腕轴力矩',param:['工件重心力臂',0,300,200,5,' mm'],display:r=>{
+   const m=9.81*(.05+.003*r)
+   return [line([67,64],[427,64],ink,8)+dot([67,64],ink,12)+line([127,64],[127,95])+line([67+1.2*r,64],[67+1.2*r,145],gold,6)+label(127,120,'夹具 1 kg',sea)+label(67+1.2*r,175,'工件 3 kg',gold),'力臂 '+r+' mm，重力矩 '+m.toFixed(4)+' N·m。'+(m>6?'超过 6 N·m。':'静态力矩未超限。')]
+ }},
+ crGear:{title:'减速比对理想起动加速度的影响',param:['减速比',1,30,10,1,''],display:n=>{
+   const A=x=>x/(.04+.0004*x*x),P=x=>[35+15*x,182-1.2*A(x)]
+   return [path(Array.from({length:121},(_,i)=>P(i/4)))+dot(P(n),gold)+label(260,211,'减速比从 0 到 30（曲线示意）')+label(380,48,'峰值在 10',gold),'输出力矩 '+n+' N·m，起动加速度 '+fmt(A(n))+' rad/s²。折算的转子惯量随减速比平方增加。']
+ }},
+ crFlex:{title:'同样的力矩下，哪一段变形更多？',param:['笔尖横向力',0,150,100,1,' N'],display:f=>{
+   const a=.005*f,b=.05*f
+   return [rect(42,60,52*a,26,sea)+rect(42+52*a,60,52*b,26,gold)+panel(15,114,225,49,'输入轴 '+fmt(a)+' mm')+panel(248,114,252,49,'齿轮 '+fmt(b)+' mm',gold),'载荷 '+f+' N，尖端偏移 '+fmt(a+b)+' mm。按小角近似分配两段柔度。']
+ }},
+ crTicks:{title:'计数单位和负载偏差相差几倍？',param:['每转计数',1000,10000,4000,100,''],display:n=>{
+   const d=100*PI/n
+   return [panel(50,32,420,53,'一格 '+d.toFixed(4)+' mm')+panel(50,119,420,53,'5.5 mm 约合 '+fmt(5.5/d)+' 格',gold),'每转 '+n+' 计数，理想半格 '+(d/2).toFixed(4)+' mm。电机编码器无法单独分辨下游弹性变形。']
+ }},
+ crSign:{title:'位置超前，驱动电流一定是负的吗？',param:['位置读数',95,105,102,.1,' mm'],display:x=>{
+   const i=((100-x)*.5-.2)/4
+   return [panel(25,46,220,56,'反馈 '+fmt(i)+' A')+panel(265,46,230,56,'前馈 +0.5 A',gold)+label(260,155,'总电流 '+fmt(i+.5)+' A'),'误差 '+fmt(100-x)+' mm，反馈电流 '+fmt(i)+' A，加上前馈后为 '+fmt(i+.5)+' A。']
+ }},
+ crModel:{title:'质量估计偏差怎样改变闭环？',param:['估计质量',.5,3,1.6,.1,' kg'],display:m=>{
+   const r=m/2
+   return [panel(30,35,460,50,'实际加速度 / 指令加速度 = '+fmt(r))+panel(30,123,460,50,'阻尼比 '+fmt(sqrt(r)),gold),'估计 '+fmt(m)+' kg，实际 2 kg。特征多项式为 s² + '+fmt(8*r)+'s + '+fmt(16*r)+'，阻尼比 '+fmt(sqrt(r))+'。']
+ }},
+ crOffset:{title:'用静差来平衡恒定的阻力',param:['阻力',0,1,.4,.01,' N'],display:f=>{
+   const x=400-300*f
+   return [line([400,32],[400,170],gold,3)+line([70,110],[455,110],ink,2)+rect(x-22,86,44,48,sea)+line([x,65],[400,65],gold,4)+label(400,196,'目标位置',gold),'恒定阻力 '+fmt(f)+' N，需要静差 '+fmt(1000*f/32)+' mm 才能用位置增益 32 N/m 补足。']
+ }},
+ crHold:{title:'每拍读一次位置和速度 · 初值 (0,1)',param:['归一化周期',.1,1.1,1,.01,''],display:h=>{
+   let y=0,v=1;const Y=[],V=[]
+   for(let i=0;i<=8;i++){Y.push(y);V.push(v);const a=-y-2*v;y+=h*v+h*h*a/2;v+=h*a}
+   const k=80/Math.max(1,...Y.map(abs),...V.map(abs)),curve=(z,c)=>path(z.map((x,i)=>[40+55*i,106-k*x]),c)+z.map((x,i)=>dot([40+55*i,106-k*x],c,3)).join('')
+   return [line([35,106],[485,106],pale,2)+curve(Y,sea)+curve(V,gold)+label(140,211,'位置采样',sea)+label(380,211,'速度采样',gold),'周期 '+fmt(h)+'，第八拍位置 '+fmt(Y[8])+'，速度 '+fmt(V[8])+'。连线只连接采样值，纵轴按最大值缩放。']
+ }},
  crTangent:{title:'初速外推与真实圆弧 · 横向偏差随时间增长',param:['预测时间',.01,.6,.1,.01,' s'],display:t=>{
    const P=[30+218*cos(t),179-218*sin(t)],T=[248,179-218*t]
    return [line([30,179],[248,179],pale,2)+line([30,179],P)+line([248,179],T,gold,2)+

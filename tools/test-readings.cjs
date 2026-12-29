@@ -12,7 +12,7 @@ const url=slug=>new URL('books/'+slug+'/'+(file?'index.html':''),base).href
  try{
  for(const width of [390,768,1280]){
    const p=await browser.newPage({viewport:{width,height:850},offline:file})
-   p.setDefaultTimeout(12000)
+   p.setDefaultTimeout(process.env.CHECKS_PROXY?60000:12000)
    const errors=[]
    p.on('pageerror',e=>errors.push(e.message))
    const fit=async()=>{
@@ -439,10 +439,10 @@ const url=slug=>new URL('books/'+slug+'/'+(file?'index.html':''),base).href
    assert(await p.evaluate(()=>allIndexed&&sequence.length===184&&sequence.every(i=>kind(i)==='精读')))
    await p.goto(url('craig-robotics')+'#route')
    await p.waitForSelector('.route-row')
-   assert.deepEqual(await p.evaluate(()=>[sequence.length,standalone,covered]),[65,['9.3'],['1','2','3','4','5','6']])
+   assert.deepEqual(await p.evaluate(()=>[sequence.length,standalone,covered]),[95,[],['1','2','3','4','5','6','7','8','9']])
    assert.equal(await p.locator('#view .route-row[href="#9.3"]').count(),1)
    assert.equal(await p.locator('#catalog .steps [href="#9.3"]').count(),1)
-   for(const [i,size] of [[1,4],[2,11],[3,11],[4,12],[5,12],[6,14]]){
+   for(const [i,size] of [[1,4],[2,11],[3,11],[4,12],[5,12],[6,14],[7,10],[8,10],[9,11]]){
      await p.goto(url('craig-robotics')+'#test-'+i)
      await p.waitForSelector('#assessment')
      assert.equal(await p.locator('fieldset').count(),size)
@@ -459,7 +459,7 @@ const url=slug=>new URL('books/'+slug+'/'+(file?'index.html':''),base).href
      },i),size)
      await fit()
    }
-   for(const id of ['1.2','2.3','3.5','4.4','5.7','6.7']){
+   for(const id of ['1.2','2.3','3.5','4.4','5.7','6.7','7.3','8.7','9.8']){
      await p.goto(url('craig-robotics')+'#'+id+'/code')
      await p.waitForSelector('#code[open]')
      assert.equal(await p.locator('[data-copy]').count(),3)

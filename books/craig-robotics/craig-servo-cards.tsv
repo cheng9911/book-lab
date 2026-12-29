@@ -1,0 +1,14 @@
+#separator:tab
+#html:true
+#tags column:3
+为什么加速度已经追上，位置误差仍可能存在？	之前的速度差和位置差已累积。此刻加速度相同只说明速度差暂不继续变化。<br><br><a href="https://books.jcsun.cc/books/craig-robotics/#9">回到 §9 精读</a>	craig-robotics::craig-servo::9
+检验独立关节近似时，为什么要让邻轴也运动？	邻轴加速度与速度乘积会产生本轴额外力矩，静止单轴试验无法显露全部耦合。<br><br><a href="https://books.jcsun.cc/books/craig-robotics/#9.1">回到 §9.1 精读</a>	craig-robotics::craig-servo::9.1
+为什么负反馈不等于电流始终取负？	负反馈描述作用对误差的修正方向。总命令还包括前馈、速度项及执行器极性。<br><br><a href="https://books.jcsun.cc/books/craig-robotics/#9.2">回到 §9.2 精读</a>	craig-robotics::craig-servo::9.2
+临界阻尼时的重根解有什么特征？	指数乘一次多项式。代回起始斜率才能确定第二个系数。<br><br><a href="https://books.jcsun.cc/books/craig-robotics/#9.3">回到 §9.3 精读</a>	craig-robotics::craig-servo::9.3
+直接 PD 调节时比例增益为什么要减去原有刚度？	物理刚度和反馈刚度都进入闭环常数项。只需补到目标总刚度。<br><br><a href="https://books.jcsun.cc/books/craig-robotics/#9.4">回到 §9.4 精读</a>	craig-robotics::craig-servo::9.4
+分解式控制中的位置增益和直接力反馈增益单位相同吗？	不同。前者把位置变为加速度，单位为每二次方秒，后者把位置变为力，单位为牛每米。<br><br><a href="https://books.jcsun.cc/books/craig-robotics/#9.5">回到 §9.5 精读</a>	craig-robotics::craig-servo::9.5
+参考加速度前馈在理想跟踪方程中消除了什么？	消去目标自身的加速度驱动项，让误差由初值和未补偿扰动决定。<br><br><a href="https://books.jcsun.cc/books/craig-robotics/#9.6">回到 §9.6 精读</a>	craig-robotics::craig-servo::9.6
+PD 闭环稳定为什么还会有恒定静差？	持续外力需要持续补偿，速度项静止后为零，位置反馈要保留偏差才能提供平衡力。<br><br><a href="https://books.jcsun.cc/books/craig-robotics/#9.7">回到 §9.7 精读</a>	craig-robotics::craig-servo::9.7
+只看位置样本收敛，能否断定全部状态收敛？	不能。速度状态可能含单位圆上的不衰减模态，采样间的运动也可能被遗漏。<br><br><a href="https://books.jcsun.cc/books/craig-robotics/#9.8">回到 §9.8 精读</a>	craig-robotics::craig-servo::9.8
+何时不能把电流指令直接当成电机力矩？	电流环带宽不够、反电势占用电压余量或出现限流时，实际电流可能无法跟随指令。<br><br><a href="https://books.jcsun.cc/books/craig-robotics/#9.9">回到 §9.9 精读</a>	craig-robotics::craig-servo::9.9
+为什么路径更新率不一定等于关节伺服更新率？	上层可按段下发参考，下层在段内插值并多次读传感器、算反馈和更新驱动。<br><br><a href="https://books.jcsun.cc/books/craig-robotics/#9.10">回到 §9.10 精读</a>	craig-robotics::craig-servo::9.10

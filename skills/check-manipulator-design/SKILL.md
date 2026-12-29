@@ -19,6 +19,10 @@ description: 用《机器人学导论》的方法处理审查 DH 模型与工具
 - [速度与静力](references/readings/5.7.md)。逐列说明关节轴、末端参考点和表达轴。换传感器参考点时[比较两端功率](references/readings/5.11.md)，先统一线速度和角速度排列，再看是否漏了力臂项。
 - [驱动力矩](references/readings/6.5.md)。从静止重力项开始，再逐轴加速，比较[惯量矩阵列](references/readings/6.6.md)。分清环境对机器人与机器人对环境的力。用[速度反号](references/readings/6.8.md)检查耦合与摩擦，注明质量分布与单位。
 
+- [轨迹生成](references/readings/7.3.md)。先列端点与途经点约束，再验[几何可达与奇异性](references/readings/7.5.md)、[各轴力矩区间交集](references/readings/7.8.md)与整臂扫掠体。
+- [机构选型](references/readings/8.6.md)。把负载、转子与刚度统一折到同一侧，分开报告[载荷挠度](references/readings/8.7.md)与传感器分辨率。
+- [关节伺服](references/readings/9.5.md)。展开到驱动力端核对补偿与增益单位。记录目标加速度、扰动、饱和与[保持周期](references/readings/9.8.md)，检查所有闭环状态。
+
 其他问题从[章节定位表](references/index.md)找到匹配的章，仅读取相关文件。
 
 ## 交付与复核
