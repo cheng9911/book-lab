@@ -1,6 +1,6 @@
-"""Build independent chapters 3–13 and appendices A–D Anki decks with Python 3.10+ and genanki==0.13.1.
+"""Build independent robotics and manipulation Anki decks with Python 3.10+ and genanki==0.13.1.
 
-Edit chapter-specific *-cards.tsv files in books/modern-robotics by hand. For an
+Edit chapter-specific *-cards.tsv files in each book folder by hand. For an
 updated chapter, advance its revision without changing the GUID namespace.
 Run python tools/pack-rigid-cards.py from the repository root.
 """
@@ -18,8 +18,7 @@ import zipfile
 import genanki
 
 
-BOOK = Path(__file__).resolve().parents[1] / "books" / "modern-robotics"
-URL = "https://books.jcsun.cc/books/modern-robotics/#"
+BOOKS = Path(__file__).resolve().parents[1] / "books"
 
 
 @dataclass(frozen=True)
@@ -71,30 +70,41 @@ SPECS = (
 )
 
 
-def rows(spec, data, route):
+RM_SPECS = (
+    Spec("1", "tasks", 1926103501, 1926103502, "Book Lab Manipulation Tasks v1",
+         "工程书架::机器人操作的数学导论 · 操作任务", datetime(2026, 12, 29, 5, 0, tzinfo=timezone.utc)),
+    Spec("2", "motion", 1926103503, 1926103504, "Book Lab Manipulation Motion v1",
+         "工程书架::机器人操作的数学导论 · 刚体运动", datetime(2026, 12, 29, 5, 1, tzinfo=timezone.utc)),
+)
+
+
+def rows(spec, data, route, book):
+    slug = book.name
+    url = f"https://books.jcsun.cc/books/{slug}/#"
+    namespace = "mr" if slug == "modern-robotics" else "rm"
     sections = list(data["ch"][spec.chapter]["toc"])
     decks = [route["deck"], *route.get("moreDecks", [])]
     entry, = [d for d in decks if d["prefix"] == spec.prefix]
     assert entry["chapter"] == spec.chapter, spec.prefix
     assert sections == [step["id"] for step in route["steps"]
                         if step["id"].split(".")[0] == spec.chapter]
-    lines = (BOOK / (spec.prefix + ".tsv")).read_text("utf8").splitlines()
+    lines = (book / (spec.prefix + ".tsv")).read_text("utf8").splitlines()
     assert lines[:3] == ["#separator:tab", "#html:true", "#tags column:3"]
     assert len(sections) == len(lines) - 3 == entry["count"]
     for sid, line in zip(sections, lines[3:], strict=True):
         front, back, tag = line.split("\t")
         assert re.fullmatch(spec.chapter + r"(?:\.[1-9][0-9]?){0,3}", sid)
-        assert tag == f"modern-robotics::{spec.key}::{sid}", sid
-        assert (BOOK / "readings" / (sid + ".md")).is_file(), sid
-        link = f'<br><br><a href="{URL}{sid}">回到 §{sid} 精读</a>'
+        assert tag == f"{slug}::{spec.key}::{sid}", sid
+        assert (book / "readings" / (sid + ".md")).is_file(), sid
+        link = f'<br><br><a href="{url}{sid}">回到 §{sid} 精读</a>'
         assert back.endswith(link), sid
         plain = back.removesuffix(link)
         assert front.strip() and plain.strip()
         assert not re.search(r'[<>&\x00-\x1f"]', front + plain), sid
         # Use a separate namespace from the original 27 notes. Retain identifiers
         # across wording edits and reorderings. Each section owns two integers.
-        guid = genanki.guid_for(f"book-lab-mr-{spec.key}-v1", sid)
-        if spec.chapter in ("3", "4"):
+        guid = genanki.guid_for(f"book-lab-{namespace}-{spec.key}-v1", sid)
+        if namespace == "mr" and spec.chapter in ("3", "4"):
             slot = int(sid.replace(".", "").ljust(4, "0"))
         else:
             # Reserve separate numeric namespaces for non-numeric IDs without changing published IDs.
@@ -103,7 +113,7 @@ def rows(spec, data, route):
                 parts[0] = str(80 + "ABCD".index(parts[0]))
             # Use two digits per component to distinguish 8.1 from 8.10.
             slot = int("".join(f"{int(v):02}" for v in parts).ljust(8, "0"))
-        nid = 1798250000000 + slot * 2
+        nid = 1798250000000 + slot * 2 + (300000000 if namespace == "rm" else 0)
         yield front, back, tag, guid, nid, nid + 1
 
 
@@ -151,19 +161,20 @@ def snapshot(raw, path):
         return json.loads(info[0]), json.loads(info[1]), records
 
 
-def main():
-    data = json.loads((BOOK / "data.js").read_text("utf8").split("=", 1)[1].strip().rstrip(";"))
-    route = json.loads((BOOK / "readings" / "route.json").read_text("utf8"))
+def build(slug, specs):
+    book = BOOKS / slug
+    data = json.loads((book / "data.js").read_text("utf8").split("=", 1)[1].strip().rstrip(";"))
+    route = json.loads((book / "readings" / "route.json").read_text("utf8"))
     outputs = []
     with tempfile.TemporaryDirectory() as tmp:
         base = Path(tmp).resolve()
-        decks, models, old = snapshot((BOOK / "cards.apkg").read_bytes(), base / "original.db")
+        decks, models, old = snapshot((book / "cards.apkg").read_bytes(), base / "original.db")
         used_ids = {i for r in old for i in r[3:5]}
         used_guids = {r[2] for r in old}
         used_names = {deck["name"] for deck in decks.values()}
         used_model_ids, used_deck_ids = set(models), set(decks)
-        for spec in SPECS:
-            cards = list(rows(spec, data, route))
+        for spec in specs:
+            cards = list(rows(spec, data, route, book))
             assert len(set(row[0] for row in cards)) == len(cards)
             db = base / (spec.prefix + ".db")
             make_db(spec, db, cards)
@@ -185,7 +196,7 @@ def main():
                 assert nid != cid and nid not in used_ids and cid not in used_ids
                 used_guids.add(guid)
                 used_ids.update((nid, cid))
-            outputs.append((BOOK / (spec.prefix + ".apkg"), raw, len(records)))
+            outputs.append((book / (spec.prefix + ".apkg"), raw, len(records)))
 
     # Only replace a package after all decks pass validation.
     for path, raw, size in outputs:
@@ -197,4 +208,5 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    build("modern-robotics", SPECS)
+    build("robotic-manipulation", RM_SPECS)

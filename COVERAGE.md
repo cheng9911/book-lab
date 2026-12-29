@@ -9,7 +9,7 @@
 | 书名 | 教材课 | 章内短讲 | 精读 | 补讲 | 摘要卡 | 章导读 | 仅定位 | 图谱 | 目录 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | [自动机械与机器人轨迹规划](https://books.jcsun.cc/books/trajectory-planning/) | 69 | 79 | 0 | 0 | 0 | 0 | 0 | 69 | 148 |
-| [机器人操作的数学导论](https://books.jcsun.cc/books/robotic-manipulation/) | 0 | 0 | 1 | 0 | 26 | 10 | 147 | 27 | 184 |
+| [机器人操作的数学导论](https://books.jcsun.cc/books/robotic-manipulation/) | 0 | 0 | 30 | 0 | 22 | 8 | 124 | 52 | 184 |
 | [现代机器人学](https://books.jcsun.cc/books/modern-robotics/) | 0 | 0 | 278 | 0 | 0 | 0 | 0 | 278 | 278 |
 | [机器人学导论](https://books.jcsun.cc/books/craig-robotics/) | 0 | 0 | 1 | 18 | 24 | 13 | 71 | 25 | 127 |
 | [机器人学：建模、规划与控制](https://books.jcsun.cc/books/robotics-modelling/) | 0 | 0 | 1 | 0 | 28 | 17 | 209 | 29 | 255 |
@@ -17,7 +17,7 @@
 | [系统与控制理论中的线性矩阵不等式](https://books.jcsun.cc/books/lmi-control/) | 0 | 0 | 1 | 0 | 17 | 10 | 28 | 18 | 56 |
 | [应用非线性控制](https://books.jcsun.cc/books/applied-nonlinear-control/) | 0 | 0 | 1 | 0 | 18 | 9 | 0 | 19 | 28 |
 | [时滞系统导论](https://books.jcsun.cc/books/time-delay-systems/) | 0 | 0 | 1 | 0 | 17 | 7 | 156 | 18 | 181 |
-| 合计 | 69 | 79 | 285 | 18 | 152 | 83 | 701 | 506 | 1387 |
+| 合计 | 69 | 79 | 314 | 18 | 148 | 81 | 678 | 531 | 1387 |
 
 ## 自动机械与机器人轨迹规划
 
@@ -176,36 +176,36 @@
 
 | 节号 | 原书标题 | 现有内容 | 书页 | PDF 页 | 图谱 |
 | --- | --- | --- | ---: | ---: | --- |
-| [1](https://books.jcsun.cc/books/robotic-manipulation/#1) | Introduction | 章导读 | 1 | 19 | — |
-| [1.1](https://books.jcsun.cc/books/robotic-manipulation/#1.1) | Brief History | 仅定位 | 1 | 19 | — |
-| [1.2](https://books.jcsun.cc/books/robotic-manipulation/#1.2) | Multifingered Hands and Dextrous Manipulation | 摘要卡 | 8 | 26 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-1.2) |
-| [1.3](https://books.jcsun.cc/books/robotic-manipulation/#1.3) | Outline of the Book | 仅定位 | 13 | 31 | — |
-| [1.3.1](https://books.jcsun.cc/books/robotic-manipulation/#1.3.1) | Manipulation using single robots | 仅定位 | 14 | 32 | — |
-| [1.3.2](https://books.jcsun.cc/books/robotic-manipulation/#1.3.2) | Coordinated manipulation using multifingered robot hands | 仅定位 | 15 | 33 | — |
-| [1.3.3](https://books.jcsun.cc/books/robotic-manipulation/#1.3.3) | Nonholonomic behavior in robotic systems | 仅定位 | 16 | 34 | — |
-| [1.4](https://books.jcsun.cc/books/robotic-manipulation/#1.4) | Bibliography | 仅定位 | 18 | 36 | — |
-| [2](https://books.jcsun.cc/books/robotic-manipulation/#2) | Rigid Body Motion | 章导读 | 19 | 37 | — |
-| [2.1](https://books.jcsun.cc/books/robotic-manipulation/#2.1) | Rigid Body Transformations | 仅定位 | 20 | 38 | — |
-| [2.2](https://books.jcsun.cc/books/robotic-manipulation/#2.2) | Rotational Motion in R3 | 仅定位 | 22 | 40 | — |
-| [2.2.1](https://books.jcsun.cc/books/robotic-manipulation/#2.2.1) | Properties of rotation matrices | 仅定位 | 23 | 41 | — |
-| [2.2.2](https://books.jcsun.cc/books/robotic-manipulation/#2.2.2) | Exponential coordinates for rotation | 摘要卡 | 27 | 45 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-2.2.2) |
-| [2.2.3](https://books.jcsun.cc/books/robotic-manipulation/#2.2.3) | Other representations | 仅定位 | 31 | 49 | — |
-| [2.3](https://books.jcsun.cc/books/robotic-manipulation/#2.3) | Rigid Motion in R3 | 仅定位 | 34 | 52 | — |
-| [2.3.1](https://books.jcsun.cc/books/robotic-manipulation/#2.3.1) | Homogeneous representation | 仅定位 | 36 | 54 | — |
-| [2.3.2](https://books.jcsun.cc/books/robotic-manipulation/#2.3.2) | Exponential coordinates for rigid motion and twists | 摘要卡 | 39 | 57 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-2.3.2) |
-| [2.3.3](https://books.jcsun.cc/books/robotic-manipulation/#2.3.3) | Screws: a geometric description of twists | 仅定位 | 45 | 63 | — |
-| [2.4](https://books.jcsun.cc/books/robotic-manipulation/#2.4) | Velocity of a Rigid Body | 仅定位 | 51 | 69 | — |
-| [2.4.1](https://books.jcsun.cc/books/robotic-manipulation/#2.4.1) | Rotational velocity | 仅定位 | 51 | 69 | — |
+| [1](https://books.jcsun.cc/books/robotic-manipulation/#1) | Introduction | 精读 | 1 | 19 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-1) |
+| [1.1](https://books.jcsun.cc/books/robotic-manipulation/#1.1) | Brief History | 精读 | 1 | 19 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-1.1) |
+| [1.2](https://books.jcsun.cc/books/robotic-manipulation/#1.2) | Multifingered Hands and Dextrous Manipulation | 精读 | 8 | 26 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-1.2) |
+| [1.3](https://books.jcsun.cc/books/robotic-manipulation/#1.3) | Outline of the Book | 精读 | 13 | 31 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-1.3) |
+| [1.3.1](https://books.jcsun.cc/books/robotic-manipulation/#1.3.1) | Manipulation using single robots | 精读 | 14 | 32 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-1.3.1) |
+| [1.3.2](https://books.jcsun.cc/books/robotic-manipulation/#1.3.2) | Coordinated manipulation using multifingered robot hands | 精读 | 15 | 33 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-1.3.2) |
+| [1.3.3](https://books.jcsun.cc/books/robotic-manipulation/#1.3.3) | Nonholonomic behavior in robotic systems | 精读 | 16 | 34 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-1.3.3) |
+| [1.4](https://books.jcsun.cc/books/robotic-manipulation/#1.4) | Bibliography | 精读 | 18 | 36 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-1.4) |
+| [2](https://books.jcsun.cc/books/robotic-manipulation/#2) | Rigid Body Motion | 精读 | 19 | 37 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-2) |
+| [2.1](https://books.jcsun.cc/books/robotic-manipulation/#2.1) | Rigid Body Transformations | 精读 | 20 | 38 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-2.1) |
+| [2.2](https://books.jcsun.cc/books/robotic-manipulation/#2.2) | Rotational Motion in R3 | 精读 | 22 | 40 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-2.2) |
+| [2.2.1](https://books.jcsun.cc/books/robotic-manipulation/#2.2.1) | Properties of rotation matrices | 精读 | 23 | 41 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-2.2.1) |
+| [2.2.2](https://books.jcsun.cc/books/robotic-manipulation/#2.2.2) | Exponential coordinates for rotation | 精读 | 27 | 45 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-2.2.2) |
+| [2.2.3](https://books.jcsun.cc/books/robotic-manipulation/#2.2.3) | Other representations | 精读 | 31 | 49 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-2.2.3) |
+| [2.3](https://books.jcsun.cc/books/robotic-manipulation/#2.3) | Rigid Motion in R3 | 精读 | 34 | 52 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-2.3) |
+| [2.3.1](https://books.jcsun.cc/books/robotic-manipulation/#2.3.1) | Homogeneous representation | 精读 | 36 | 54 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-2.3.1) |
+| [2.3.2](https://books.jcsun.cc/books/robotic-manipulation/#2.3.2) | Exponential coordinates for rigid motion and twists | 精读 | 39 | 57 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-2.3.2) |
+| [2.3.3](https://books.jcsun.cc/books/robotic-manipulation/#2.3.3) | Screws: a geometric description of twists | 精读 | 45 | 63 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-2.3.3) |
+| [2.4](https://books.jcsun.cc/books/robotic-manipulation/#2.4) | Velocity of a Rigid Body | 精读 | 51 | 69 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-2.4) |
+| [2.4.1](https://books.jcsun.cc/books/robotic-manipulation/#2.4.1) | Rotational velocity | 精读 | 51 | 69 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-2.4.1) |
 | [2.4.2](https://books.jcsun.cc/books/robotic-manipulation/#2.4.2) | Rigid body velocity | 精读 | 53 | 71 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-2.4.2) |
-| [2.4.3](https://books.jcsun.cc/books/robotic-manipulation/#2.4.3) | Velocity of a screw motion | 仅定位 | 57 | 75 | — |
-| [2.4.4](https://books.jcsun.cc/books/robotic-manipulation/#2.4.4) | Coordinate transformations | 仅定位 | 58 | 76 | — |
-| [2.5](https://books.jcsun.cc/books/robotic-manipulation/#2.5) | Wrenches and Reciprocal Screws | 仅定位 | 61 | 79 | — |
-| [2.5.1](https://books.jcsun.cc/books/robotic-manipulation/#2.5.1) | Wrenches | 仅定位 | 61 | 79 | — |
-| [2.5.2](https://books.jcsun.cc/books/robotic-manipulation/#2.5.2) | Screw coordinates for a wrench | 仅定位 | 64 | 82 | — |
-| [2.5.3](https://books.jcsun.cc/books/robotic-manipulation/#2.5.3) | Reciprocal screws | 摘要卡 | 66 | 84 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-2.5.3) |
-| [2.6](https://books.jcsun.cc/books/robotic-manipulation/#2.6) | Summary | 仅定位 | 70 | 88 | — |
-| [2.7](https://books.jcsun.cc/books/robotic-manipulation/#2.7) | Bibliography | 仅定位 | 72 | 90 | — |
-| [2.8](https://books.jcsun.cc/books/robotic-manipulation/#2.8) | Exercises | 仅定位 | 73 | 91 | — |
+| [2.4.3](https://books.jcsun.cc/books/robotic-manipulation/#2.4.3) | Velocity of a screw motion | 精读 | 57 | 75 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-2.4.3) |
+| [2.4.4](https://books.jcsun.cc/books/robotic-manipulation/#2.4.4) | Coordinate transformations | 精读 | 58 | 76 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-2.4.4) |
+| [2.5](https://books.jcsun.cc/books/robotic-manipulation/#2.5) | Wrenches and Reciprocal Screws | 精读 | 61 | 79 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-2.5) |
+| [2.5.1](https://books.jcsun.cc/books/robotic-manipulation/#2.5.1) | Wrenches | 精读 | 61 | 79 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-2.5.1) |
+| [2.5.2](https://books.jcsun.cc/books/robotic-manipulation/#2.5.2) | Screw coordinates for a wrench | 精读 | 64 | 82 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-2.5.2) |
+| [2.5.3](https://books.jcsun.cc/books/robotic-manipulation/#2.5.3) | Reciprocal screws | 精读 | 66 | 84 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-2.5.3) |
+| [2.6](https://books.jcsun.cc/books/robotic-manipulation/#2.6) | Summary | 精读 | 70 | 88 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-2.6) |
+| [2.7](https://books.jcsun.cc/books/robotic-manipulation/#2.7) | Bibliography | 精读 | 72 | 90 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-2.7) |
+| [2.8](https://books.jcsun.cc/books/robotic-manipulation/#2.8) | Exercises | 精读 | 73 | 91 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-2.8) |
 | [3](https://books.jcsun.cc/books/robotic-manipulation/#3) | Manipulator Kinematics | 章导读 | 81 | 99 | — |
 | [3.1](https://books.jcsun.cc/books/robotic-manipulation/#3.1) | Introduction | 仅定位 | 81 | 99 | — |
 | [3.2](https://books.jcsun.cc/books/robotic-manipulation/#3.2) | Forward Kinematics | 仅定位 | 83 | 101 | — |

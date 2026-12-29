@@ -1306,6 +1306,57 @@ const readingFigures=(()=>{
        '沿直线代入 y = 1−x，导数为 2x−1+c。最小点 ('+fmt(x)+', '+fmt(y)+') 满足 x+c+λ = y+λ = 0。乘子按加上 λ(x+y−1) 定义。']
     }}
  }
+ // Murray, Li & Sastry: planar experiments. Screen y is reversed.
+ {
+  const row=(y,t,c=sea)=>panel(290,y,214,36,t,c),head=t=>label(397,31,t)
+  const polar=(p,r,t)=>[p[0]+r*cos(t),p[1]-r*sin(t)]
+  const point=p=>'('+p.map(fmt).join(', ')+')'
+  data.pinOffset={title:'100 mm 悬臂的侧向误差 · 局部截面放大示意',param:['偏转角',0,.15,.1,.005,'°'],second:['径向间隙',.05,.2,.1,.01,' mm'],presets:[['居中',0,.1],['偏转',.1,.1]],display:(t,g)=>{
+    const e=100*sin(t*rad),d=g-e,x=90+420*e
+    return [line([22,115],[265,115],pale,2)+dot([90,115],sea,30+420*g)+dot([x,115],d<0?gold:sea,30,'#dee9e7')+line([90,115],[x,115],gold)+dot([90,115],ink,2)+label(140,216,'孔中心与销中心')+head('横向位移 L sin θ')+row(48,fmt(e)+' mm')+row(98,'余量 '+fmt(d)+' mm',d<0?gold:sea)+row(148,d<0?'干涉':'截面可容纳',d<0?gold:sea),'偏心 '+fmt(e)+' mm。'+(d<0?'中心错位已超过半径差。':'这里只检查平行销的截面，仍需排查倾斜和变形。')]
+  }}
+  data.tipLoad={title:'左右两指分担 8 N 重力 · 触点间距 0.1 m',param:['外力矩（逆时针为正）',-.3,.3,.1,.01,' N·m'],second:['摩擦系数',.2,.8,.5,.05,''],presets:[['平分',0,.5],['极限',.1,.5],['打滑',.2,.5]],display:(m,mu)=>{
+    const l=4+10*m,r=4-10*m,cap=10*mu,sp=cap-Math.max(l,r)
+    const bar=(x,v)=>rect(x-23,188-v*20,46,v*20,v>cap?gold:sea)+label(x,211,v+' N')
+    return [bar(81,fmt(l))+bar(202,fmt(r))+line([29,188-cap*20],[253,188-cap*20],ink,2,'5 4')+label(140,18,'左指                 右指')+head('每指正压力 10 N')+row(49,'容量 '+fmt(cap)+' N')+row(99,'余量 '+fmt(sp)+' N',sp<0?gold:sea)+row(149,sp< -1e-8?'超出静摩擦界':abs(sp)<1e-8?'临界平衡':'尚有余量',sp<1e-8?gold:sea),'左 '+fmt(l)+' N，右 '+fmt(r)+' N。虚线为单指容量。改变外矩看哪一指先达到极限。']
+  }}
+  data.elbowPairs={title:'两根 0.3 m 连杆 · 末端位置和朝向',param:['肩角',0,90,0,5,'°'],second:['相对肘角',-90,90,90,5,'°'],presets:[['肘在右',0,90],['肘在上',90,-90],['伸直',0,0]],display:(a,b)=>{
+    const o=[61,137],p=polar(o,55,a*rad),q=polar(p,55,(a+b)*rad),xy=[(q[0]-61)*.3/55,(137-q[1])*.3/55]
+    return [line(o,[183,137],pale,2)+line(o,[61,20],pale,2)+line(o,p)+line(p,q,gold)+dot(o)+dot(p)+dot(q,gold)+dot([116,82],ink,10,'none')+head('工具点 / m')+row(51,point(xy))+row(101,'朝向 '+(a+b)+'°',gold)+row(151,'距目标 '+fmt(hypot(xy[0]-.3,xy[1]-.3))+' m'),'工具点 '+point(xy)+' m。黑圈为目标，橙色连杆决定工具朝向。切换两个肘位比较。']
+  }}
+  data.sideStep={title:'原地转向、前进、回正、倒车 · 地图坐标',param:['转角',-60,60,30,5,'°'],second:['单程',.05,.2,.2,.01,' m'],display:(a,s)=>{
+    const o=[109,116],p=polar(o,520*s,a*rad),q=[p[0]-520*s,p[1]],dx=s*(cos(a*rad)-1),dy=s*sin(a*rad)
+    return [line([30,116],[260,116],pale,2)+line(o,p)+line(p,q,gold)+dot(o)+dot(q,gold)+label(153,213,'绿线前进 · 橙线倒车')+head('车头朝向已恢复')+row(47,'纵向 '+fmt(dx)+' m')+row(97,'横向 '+fmt(dy)+' m',gold)+row(147,'合位移 '+fmt(hypot(dx,dy))+' m'),'侧移 '+fmt(dy)+' m。还有纵向变化 '+fmt(dx)+' m。模型允许原地转向，不能直接用于普通前轮转向车。']
+  }}
+  data.turnPoint={title:'相同的转台姿态 · 改变角速度与施力半径',param:['角速度',-4,4,3,.25,' rad/s'],second:['半径',0,.3,.2,.01,' m'],display:(w,r)=>{
+    const o=[102,116],p=[102+r*350,116],v=w*r
+    return [dot(o,muted,89)+line(o,p)+line(p,[p[0],116-v*79],gold)+dot(o)+dot(p,gold)+head('沿世界 +y 施力 10 N')+row(48,'速度 '+fmt(v)+' m/s')+row(98,'力矩 '+fmt(10*r)+' N·m')+row(148,'功率 '+fmt(10*v)+' W',gold),'功率 '+fmt(10*v)+' W。橙线是速度，正值向上。反转后外力吸收能量。']
+  }}
+  data.rmHalfAngle={title:'绕 z 轴旋转 · 工具方向与单位四元数',param:['物理转角',0,720,360,1,'°'],presets:[['起点',0],['半圈',180],['一圈',360],['两圈',720]],display:t=>{
+    const ray=(x,a,c)=>dot([x,112],pale,53)+line([x,112],polar([x,112],53,a),c)+dot(polar([x,112],53,a),c)
+    return [ray(72,t*rad,sea)+ray(211,t*rad/2,gold)+label(72,196,'工具 x 轴')+label(211,196,'半角')+head('标量在前 · qₓ = qᵧ = 0')+row(49,'q₀ = '+fmt(cos(t*rad/2)))+row(99,'q_z = '+fmt(sin(t*rad/2)),gold)+row(149,'方向角 '+t%360+'°'),'半角 '+t/2+'°。比较 0°、360°、720° 的工具方向和四元数符号。']
+  }}
+  data.cameraFrame={title:'相机坐标到世界坐标 · 方向与点',param:['相机朝向',-180,180,90,5,'°'],second:['沿相机 x 轴距离',0,.2,.1,.01,' m'],display:(t,r)=>{
+    const o=[24,193],p=[138,117],q=polar(p,r*380,t*rad),x=r*cos(t*rad),y=r*sin(t*rad)
+    return [line(o,[253,193],pale,2)+line(o,[24,18],pale,2)+line(o,p,muted,3,'4 5')+line(p,q,gold)+dot(o)+dot(p)+dot(q,gold)+head('世界坐标 / m')+row(46,'相机 (0.3, 0.2)')+row(96,'相对 '+point([x,y]),gold)+row(146,'目标 '+point([.3+x,.2+y])),'世界点 '+point([.3+x,.2+y])+' m。只转换位移时取橙线，转换点时还需加上虚线。']
+  }}
+  data.screwFeed={title:'螺旋的侧投影 · 绕轴角与进给量',param:['转角',0,720,360,5,'°'],second:['单位弧度进给',-3,3,3,.25,' mm/rad'],display:(t,h)=>{
+    const pts=Array.from({length:145},(_,i)=>[140+3*h*t*rad*i/144,115-60*cos(t*rad*i/144)])
+    return [line([17,115],[263,115],pale,2)+path(pts)+dot(pts[0])+dot(pts.at(-1),gold)+head('轴向进给 hθ')+row(50,fmt(h*t*rad)+' mm')+row(100,'每圈 '+fmt(2*PI*h)+' mm')+row(150,'转数 '+fmt(t/360),gold),'轴向推进 '+fmt(h*t*rad)+' mm。横向为轴线方向，纵向只显示径向运动的一个投影。']
+  }}
+  data.chordSpeed={title:'转台两帧间的弦与弧 · 角速度 3 rad/s',param:['采样间隔',.01,2.1,.5,.01,' s'],display:t=>{
+    const o=[141,115],arc=Array.from({length:101},(_,i)=>polar(o,91,3*t*i/100)),v=.4*abs(sin(1.5*t))/t
+    return [dot(o,pale,91)+path(arc)+line(arc[0],arc.at(-1),gold)+dot(arc[0])+dot(arc.at(-1),gold)+head('半径 0.2 m')+row(47,'弦长 '+fmt(t*v)+' m',gold)+row(97,'差分模 '+fmt(v)+' m/s',gold)+row(147,'速率 0.6 m/s'),'差分模 '+fmt(v)+' m/s。绿弧是实际路径，橙线是净位移。间隔接近一圈时会严重低估速率。']
+  }}
+  data.shiftMoment={title:'移动取矩点 · 角速度 3 rad/s，切向力 10 N',param:['取矩点横坐标',0,.2,.08,.01,' m'],second:['自由力偶',-1,1,0,.1,' N·m'],presets:[['轴心',0,0],['中间',.08,0],['作用点',.2,0],['加力偶',.2,-.5]],display:(q,c)=>{
+    const m=(.2-q)*10+c,v=3*q,x=31+1000*q
+    return [line([31,148],[231,148])+line([231,148],[231,44],gold)+line([x,148],[x,148-135*v],ink)+dot([31,148])+dot([x,148],ink)+dot([231,148],gold)+label(137,191,'轴心         参考点         力')+head('矩 '+fmt(m)+' N·m')+row(47,'力项 '+fmt(10*v)+' W')+row(97,'矩项 '+fmt(3*m)+' W',gold)+row(147,'总计 '+fmt(10*v+3*m)+' W'),'总功率 '+fmt(10*v+3*m)+' W。取矩点速度 '+fmt(v)+' m/s。移动取矩点只改变分配，自由力偶会改变总功率。']
+  }}
+  data.endTwist={title:'练习 2.16 · 肩角 0°，肘角 90°，长度 0.3 与 0.2 m',param:['肩角速度',-1,1,1,.1,' rad/s'],second:['相对肘角速度',-1,1,-.5,.1,' rad/s'],display:(a,b)=>{
+    const o=[45,170],p=[165,170],q=[165,90],x=-.2*(a+b),y=.3*a
+    return [line(o,p)+line(p,q)+dot(o)+dot(p)+line(q,[165+200*x,90-200*y],gold)+dot(q,gold)+label(136,210,'橙线为末端点速度')+head('线速度 / m/s')+row(48,'末端 '+point([x,y]),gold)+row(98,'空间 '+point([0,-.3*b]))+row(148,'本体 '+point([y,-x])),'世界点速度 '+point([x,y])+' m/s。总角速度 '+fmt(a+b)+' rad/s。令两关节等速反向，观察纯平移。']
+  }}
+ }
  function draw(node,name,old){
   const item=data[name],params=[item.param,item.second].filter(Boolean)
   const values=Array.isArray(old)?old:[old]

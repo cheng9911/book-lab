@@ -1,0 +1,11 @@
+#separator:tab
+#html:true
+#tags column:3
+直径相差 0.20 mm 的平行销孔，理想径向间隙有多少？	0.10 mm。中心偏移消耗的是半径差。存在倾斜时还要检查插入深度上的偏移。<br><br><a href="https://books.jcsun.cc/books/robotic-manipulation/#1">回到 §1 精读</a>	robotic-manipulation::tasks::1
+为什么输入端编码器回到同一位置，输出端可能不同？	传动间隙和受力变形会影响输出端。先做正反向接近试验，再看输出端独立测量。<br><br><a href="https://books.jcsun.cc/books/robotic-manipulation/#1.1">回到 §1.1 精读</a>	robotic-manipulation::tasks::1.1
+两指各有 5 N 摩擦容量，托重 8 N，触点间距 0.1 m。还能承担多少外力矩？	每侧预先承担 4 N，能一增一减各 1 N。新增力偶为 0.1 N·m，等号时一侧临界。<br><br><a href="https://books.jcsun.cc/books/robotic-manipulation/#1.2">回到 §1.2 精读</a>	robotic-manipulation::tasks::1.2
+已知物体目标和固定抓姿，如何求手掌位姿？	由 g_WC=g_WH g_HC，在右边乘 g_HC 的逆。若掌中滑移则固定抓姿假设失效。<br><br><a href="https://books.jcsun.cc/books/robotic-manipulation/#1.3">回到 §1.3 精读</a>	robotic-manipulation::tasks::1.3
+两个逆解都到达同一点，为什么所需关节矩不同？	肘部相对载荷作用线的力臂会变化。先检查姿态，再逐支检查限位、碰撞和载荷。<br><br><a href="https://books.jcsun.cc/books/robotic-manipulation/#1.3.1">回到 §1.3.1 精读</a>	robotic-manipulation::tasks::1.3.1
+内部力如何从抓取映射识别？	在同一参考点计算 GΔf=0。合力与合矩都不变，指尖压力、关节力矩和摩擦余量仍可改变。<br><br><a href="https://books.jcsun.cc/books/robotic-manipulation/#1.3.2">回到 §1.3.2 精读</a>	robotic-manipulation::tasks::1.3.2
+车身不能直接横移，为何终点仍可位于侧方？	先转再走，允许的前向随航向改变。最后恢复车头并补偿纵向位移。须检查车型和倒车能力。<br><br><a href="https://books.jcsun.cc/books/robotic-manipulation/#1.3.3">回到 §1.3.3 精读</a>	robotic-manipulation::tasks::1.3.3
+如何比较两篇文献中相差十倍的手指力矩？	先统一参考点、受力对象、单位、传动比和效率，再用同一载荷复算。电机端和关节端的数值不能直接比。<br><br><a href="https://books.jcsun.cc/books/robotic-manipulation/#1.4">回到 §1.4 精读</a>	robotic-manipulation::tasks::1.4

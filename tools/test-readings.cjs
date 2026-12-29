@@ -368,6 +368,36 @@ const url=slug=>new URL('books/'+slug+'/'+(file?'index.html':''),base).href
    await p.waitForSelector('.route-row')
    assert.equal(await p.locator('.chapter-list').count(),17)
    await p.goto(url('robotic-manipulation'))
+   const rm=url('robotic-manipulation')
+   for(const [k,deckId,total,expected] of [['1','extra',8,8],['2','2',22,16]]){
+     const track=await p.evaluate(k=>tracks.find(t=>t.ids[0]===k),k)
+     await p.goto(rm+'#'+k)
+     for(const i of track.ids){
+       await p.waitForFunction(id=>activeUnit===id,i)
+       await p.click('.path-next a')
+     }
+     await p.waitForSelector('#assessment')
+     assert.equal(await p.locator('fieldset').count(),expected)
+     await p.goto(rm+'#quiz-'+deckId)
+     await p.waitForSelector('#flip')
+     assert.equal(await p.evaluate(k=>{
+       const group=[deck,...readingBook.moreDecks].find(d=>d.chapter===k)
+       for(const {i,q,a} of group.rows){
+         if(!$('#back').hidden||!V.textContent.includes(q))throw Error(i+' front')
+         $('#flip').click()
+         if($('#back').hidden||!$('#back').textContent.includes(a)||!$('#back a[href="#'+i+'"]'))throw Error(i+' back')
+         $('#ok').click()
+       }
+       return group.rows.length
+     },k),total)
+   }
+   await p.goto(rm+'#2.8')
+   await p.waitForFunction(()=>activeUnit==='2.8')
+   assert.equal(await p.locator('.lesson section:not(.check) details').count(),18)
+   await p.goto(rm+'#2.6/code')
+   await p.waitForSelector('#code[open]')
+   assert.match(await p.textContent('#code'),/未执行三语言算例/)
+   await fit()
    const summary=await p.evaluate(()=>Object.keys(c).find(i=>kind(i)==='摘要卡'))
    assert(summary)
    await p.goto(url('robotic-manipulation')+'#'+summary)

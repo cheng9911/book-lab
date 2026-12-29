@@ -13,6 +13,12 @@ for(const dir of fs.readdirSync(path.join(root,'books'))){
   for(const row of JSON.parse(text(p)).steps) if(row.fig) used.add(row.fig)
 }
 assert.deepEqual([...used].sort(), Object.keys(figures).sort())
+for(const [id,x,y,needle] of [
+  ['endTwist',1,-.5,'空间 (0, 0.15)'],['endTwist',1,-.5,'本体 (0.3, 0.1)'],
+  ['pinOffset',.1,.1,'干涉'],['tipLoad',.1,.5,'临界平衡'],['tipLoad',-.2,.5,'超出静摩擦界'],
+  ['elbowPairs',90,-90,'距目标 0 m'],['sideStep',30,.2,'侧移 0.1 m'],['turnPoint',3,.2,'功率 6 W'],
+  ['cameraFrame',90,.1,'世界点 (0.3, 0.3)'],['screwFeed',360,3,'轴向推进 18.85 mm']
+]) assert(figures[id].display(x,y).join(' ').includes(needle),id+' '+needle)
 let n=0
 for(const [id,fig] of Object.entries(figures)){
   const [,lo,hi,value,step] = fig.param || ['',0,0,0,1]
@@ -22,6 +28,13 @@ for(const [id,fig] of Object.entries(figures)){
     const j=Number((lo2+k*step2).toFixed(8))
     const [svg,caption] = fig.display(Number((lo+i*step).toFixed(8)),j)
     assert(svg&&caption&&!/NaN|Infinity|undefined/.test(svg+caption),id+' step '+i)
+    if(id==='shiftMoment') {
+      const q=lo+i*step
+      const values=[...svg.matchAll(/>(?:力项|矩项|总计) (-?[0-9.]+) W</g)].map(m=>Number(m[1]))
+      assert.equal(values.length,3)
+      assert(Math.abs(values[0]-30*q)<1e-8 && Math.abs(values[0]+values[1]-values[2])<1e-8)
+      assert(Math.abs(values[2]-6-3*j)<1e-8)
+    }
     if(id==='pencil'){
       const match=caption.match(/工具点 \(([-\d.]+), ([-\d.]+)\)/)
       const r=200*Math.cos(j*Math.PI/360),t=(lo+i*step+j/2)*Math.PI/180
@@ -327,6 +340,8 @@ for(const [id,fig] of Object.entries(figures)){
  }
 }
 const checks = [
+  ['rmHalfAngle',360,'q₀ = -1'],['rmHalfAngle',720,'q₀ = 1'],
+  ['chordSpeed',.01,'差分模 0.6'],
   ['decayBand',.1,'36.788'],['decayBand',.391,'仍在带外'],['decayBand',.392,'持续在带内'],
   ['dampingThree',.4,'9.158%'],['dampingThree',.363,'-16.303%'],['rampError',.1,'36.788 mrad'],
   ['poseArc',50,'0.707, 0.293'],['poseArc',0,'无穷'],['speedParts',20,'1.5 rad/s'],['penContact',2,'实际 4 N'],

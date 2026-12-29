@@ -1,0 +1,25 @@
+#separator:tab
+#html:true
+#tags column:3
+已知夹具末端位姿，可以唯一确定输入功率吗？	不可以。还需同一时刻的运动与载荷，在同一参考点和坐标轴下相乘求和。<br><br><a href="https://books.jcsun.cc/books/robotic-manipulation/#2">回到 §2 精读</a>	robotic-manipulation::motion::2
+三维镜像能通过哪些校验，在哪一步失败？	通过距离、内积和正交性检查。行列式为负一，叉乘关系反向，不能表示正旋转。<br><br><a href="https://books.jcsun.cc/books/robotic-manipulation/#2.1">回到 §2.1 精读</a>	robotic-manipulation::motion::2.1
+R_AB 的第二列是什么？	B 的 y 轴在 A 下的三个分量。用矩阵乘 B 中的单位 y 向量就能抽出该列。<br><br><a href="https://books.jcsun.cc/books/robotic-manipulation/#2.2">回到 §2.2 精读</a>	robotic-manipulation::motion::2.2
+固定世界轴先绕 x 再绕 z 转动，复合矩阵怎么写？	列向量主动旋转用 Rz Rx。撤销时次序反过来，取 Rx 的转置乘 Rz 的转置。<br><br><a href="https://books.jcsun.cc/books/robotic-manipulation/#2.2.1">回到 §2.2.1 精读</a>	robotic-manipulation::motion::2.2.1
+半圈旋转怎样恢复轴？	R+I=2uuᵀ，取非零列归一化。此时 R−Rᵀ 为零，不能再除以两倍角度正弦。<br><br><a href="https://books.jcsun.cc/books/robotic-manipulation/#2.2.2">回到 §2.2.2 精读</a>	robotic-manipulation::motion::2.2.2
+四元数读数整体变号代表姿态翻转吗？	不代表。Q 与 −Q 给出同一姿态，比较最短夹角用归一化内积的绝对值。<br><br><a href="https://books.jcsun.cc/books/robotic-manipulation/#2.2.3">回到 §2.2.3 精读</a>	robotic-manipulation::motion::2.2.3
+怎样从 x_A=Rx_B+p 逆求 x_B？	先减 p 再乘 Rᵀ。逆变换的平移列为 −Rᵀp，通常不能只改负号。<br><br><a href="https://books.jcsun.cc/books/robotic-manipulation/#2.3">回到 §2.3 精读</a>	robotic-manipulation::motion::2.3
+为什么方向的齐次末项为零？	方向来自两点作差，末项一减一为零，平移列被消去，只保留旋转。<br><br><a href="https://books.jcsun.cc/books/robotic-manipulation/#2.3.1">回到 §2.3.1 精读</a>	robotic-manipulation::motion::2.3.1
+绕过 q 的固定轴旋转，平移列为何是 (I−R)q？	先减去 q，再转动，再加回 q。用 q 自身代入应保持不动。直接以 v 乘角度通常只给切线近似。<br><br><a href="https://books.jcsun.cc/books/robotic-manipulation/#2.3.2">回到 §2.3.2 精读</a>	robotic-manipulation::motion::2.3.2
+由运动旋量怎样求螺距与最近轴点？	角速度非零时，分别用 ω·v 和 ω×v 除以角速度模平方。纯平移须单独处理。<br><br><a href="https://books.jcsun.cc/books/robotic-manipulation/#2.3.3">回到 §2.3.3 精读</a>	robotic-manipulation::motion::2.3.3
+为什么观察两个不同的标记点还可能漏掉自转？	绕两点连线的转动不改变两点相对速度。加第三个不共线标记，并保证能测到三维位移。<br><br><a href="https://books.jcsun.cc/books/robotic-manipulation/#2.4">回到 §2.4 精读</a>	robotic-manipulation::motion::2.4
+空间角速度和本体角速度怎样互换？	R 从本体到世界，ω_s=Rω_b。叉乘矩阵分别是 ṘRᵀ 和 RᵀṘ。<br><br><a href="https://books.jcsun.cc/books/robotic-manipulation/#2.4.1">回到 §2.4.1 精读</a>	robotic-manipulation::motion::2.4.1
+空间速度的前三项对应哪个点？	对应刚体速度场延伸到世界原点的速度。工具原点的速度还要加上 ω_s×p。<br><br><a href="https://books.jcsun.cc/books/robotic-manipulation/#2.4.2">回到 §2.4.2 精读</a>	robotic-manipulation::motion::2.4.2
+固定空间轴的进度从匀速变成减速，怎样更新空间旋量？	用固定生成元乘当前参数变化率。若轴本身随时间改变，须重新对整个运动求导。<br><br><a href="https://books.jcsun.cc/books/robotic-manipulation/#2.4.3">回到 §2.4.3 精读</a>	robotic-manipulation::motion::2.4.3
+如何把两段空间速度合成？	第一段速度加上经第一段位姿的伴随映射后的第二段速度。相对旋转轴有偏置时不能只转动分量。<br><br><a href="https://books.jcsun.cc/books/robotic-manipulation/#2.4.4">回到 §2.4.4 精读</a>	robotic-manipulation::motion::2.4.4
+一组载荷无法做功的运动如何求？	把载荷作为 W 的列，解 WᵀV=0。该线性条件还没有处理接触只能推、不能拉的问题。<br><br><a href="https://books.jcsun.cc/books/robotic-manipulation/#2.5">回到 §2.5 精读</a>	robotic-manipulation::motion::2.5
+参考点沿 r 移动，坐标方向不变，力矩如何变化？	新力矩为旧力矩减 r×f。新点速度增加 ω×r，功率总和不变。<br><br><a href="https://books.jcsun.cc/books/robotic-manipulation/#2.5.1">回到 §2.5.1 精读</a>	robotic-manipulation::motion::2.5.1
+非零合力能否化为不附带力偶的一个点力？	当且仅当合力与总力矩的点积为零。否则沿力方向的剩余力偶无法通过移动参考点消去。<br><br><a href="https://books.jcsun.cc/books/robotic-manipulation/#2.5.2">回到 §2.5.2 精读</a>	robotic-manipulation::motion::2.5.2
+两个运动螺旋的互易积怎样写？	v₁·ω₂+v₂·ω₁。它在共同换系下保持不变，普通六维内积通常没有这个性质。<br><br><a href="https://books.jcsun.cc/books/robotic-manipulation/#2.5.3">回到 §2.5.3 精读</a>	robotic-manipulation::motion::2.5.3
+为什么选一个偏心中间点验功率？	让平移和转动两项都非零，便于发现漏项或重复移矩。零力臂的单次试验可能掩盖错误。<br><br><a href="https://books.jcsun.cc/books/robotic-manipulation/#2.6">回到 §2.6 精读</a>	robotic-manipulation::motion::2.6
+同时改变输入、输出六维排列怎样改伴随？	令 S 交换两个三元块，新的矩阵为 SAS。换参考系和改排列是两件不同的事。<br><br><a href="https://books.jcsun.cc/books/robotic-manipulation/#2.7">回到 §2.7 精读</a>	robotic-manipulation::motion::2.7
+世界系的工具点速度和世界角速度组成哪一种量？	混合速度。参考点在工具原点，轴平行于世界系。对偶力矩也应关于工具原点。<br><br><a href="https://books.jcsun.cc/books/robotic-manipulation/#2.8">回到 §2.8 精读</a>	robotic-manipulation::motion::2.8

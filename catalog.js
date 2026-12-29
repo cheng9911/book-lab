@@ -17,7 +17,9 @@ const catalog = [
  "authors": "Richard M. Murray · Zexiang Li · S. Shankar Sastry",
  "year": "1994",
  "slug": "robotic-manipulation",
- "featured": ["空间速度、本体速度与功率", "2.4.2"],
+ "featured": ["第 1–2 章 · 从操作任务到刚体运动", "1"],
+ "readings": 30,
+ "extraCards": 30,
  "summary": "从刚体螺旋、抓取映射和接触约束，推到多指协调与非完整运动。两份不同文件名的 474 页电子版合并为一条记录。",
  "skill": "analyze-dexterous-manipulation",
  "pub": "CRC Press · 1994 电子版",
@@ -28,6 +30,9 @@ const catalog = [
  "cards": 27,
  "methods": 3,
  "shortcuts": [
+  ["学习路线","route"],
+  ["转台功率","2.4.2"],
+  ["三语言代码","2.6/code"],
   [
    "接触模型",
    "5.2.1"
