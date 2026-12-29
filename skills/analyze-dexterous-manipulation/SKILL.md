@@ -9,6 +9,9 @@ description: 用《机器人操作的数学导论》的方法处理抓取平衡�
 
 ## 按任务选读
 
+- 评审多指操作时先选[能传递哪些力与矩](references/readings/5.2.1.md)，把单指载荷按[同一取矩点](references/readings/5.2.2.md)拼接。分别检查[严格内力与力闭合](references/readings/5.3.1.md)、[手指运动相容](references/readings/5.5.2.md)和[实际压力与速率余量](references/readings/5.7.md)。报告最紧接触或失败方向。滚动时先核对[两侧曲率、尺度与外法向](references/readings/5.6.2.md)，再[更新几何和残差](references/readings/5.6.3.md)。摩擦未测时提供参数化边界。
+
+
 - 估算驱动力矩时给出各杆质量、质心、惯量参考系、重力方向和外力施加点。由[分杆动能](references/readings/4.3.md)构造惯量，分别报告[加速、速度耦合与重力](references/readings/4.3.2.md)和外力矩。用[动能差分与输入功率](references/readings/4.7.md)交叉检查。书 175 重力项的复核属本站推导。
 - 控制审阅先统一误差方向、量纲和参考时钟。对照[计算力矩](references/readings/4.5.2.md)和[增强 PD](references/readings/4.5.3.md)，说明模型误差、饱和与有效区域。证明收敛要给出[稳定性层次与条件](references/readings/4.4.1.md)。处理[导槽](references/readings/4.6.3.md)时明确接触侧、法向符号与切向映射。
 

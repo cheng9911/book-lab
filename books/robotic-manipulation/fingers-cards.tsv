@@ -1,0 +1,25 @@
+#separator:tab
+#html:true
+#tags column:3
+让盒子原地转动，两触点要如何运动？	对置触点沿相反切向运动，速率为角速率乘半间距。<br><br><a href="https://books.jcsun.cc/books/robotic-manipulation/#5">回到 §5 精读</a>	robotic-manipulation::fingers::5
+托住砝码能否证明力闭合？	只能证明一种已知载荷有可行解，尚未检查其他方向的力和力矩。<br><br><a href="https://books.jcsun.cc/books/robotic-manipulation/#5.1">回到 §5.1 精读</a>	robotic-manipulation::fingers::5.1
+两侧水平推力相消时为何仍可能有矩？	两股作用力如果不共线，错高乘力产生力偶。<br><br><a href="https://books.jcsun.cc/books/robotic-manipulation/#5.2">回到 §5.2 精读</a>	robotic-manipulation::fingers::5.2
+软指比带摩擦硬点多传递什么？	在本章简化模型中，多一个绕接触法线的有界力偶分量。<br><br><a href="https://books.jcsun.cc/books/robotic-manipulation/#5.2.1">回到 §5.2.1 精读</a>	robotic-manipulation::fingers::5.2.1
+抓取矩阵中反映力臂的是哪一项？	接触点相对物体原点的位置叉乘换基后的力，计入矩分量。<br><br><a href="https://books.jcsun.cc/books/robotic-manipulation/#5.2.2">回到 §5.2.2 精读</a>	robotic-manipulation::fingers::5.2.2
+空间两个硬点无论多大摩擦都缺哪个方向？	关于两接触点连线的纯力矩。<br><br><a href="https://books.jcsun.cc/books/robotic-manipulation/#5.3">回到 §5.3 精读</a>	robotic-manipulation::fingers::5.3
+满行秩之外还要找到什么？	理想凸接触锥内部的零空间向量，即严格内力。<br><br><a href="https://books.jcsun.cc/books/robotic-manipulation/#5.3.1">回到 §5.3.1 精读</a>	robotic-manipulation::fingers::5.3.1
+用凸包判断闭合时原点必须在哪里？	在目标扳手空间中凸包的全维内部。<br><br><a href="https://books.jcsun.cc/books/robotic-manipulation/#5.3.2">回到 §5.3.2 精读</a>	robotic-manipulation::fingers::5.3.2
+规划接触时如何区分几何缺向和余量不足？	先查抓取映射与力锥，再对规定载荷和真实限力逐点复算。<br><br><a href="https://books.jcsun.cc/books/robotic-manipulation/#5.4">回到 §5.4 精读</a>	robotic-manipulation::fingers::5.4
+无摩擦点在平面与空间的数量下界分别是多少？	每点仅有单向标量时，分别至少四个和七个，还需合适布局。<br><br><a href="https://books.jcsun.cc/books/robotic-manipulation/#5.4.1">回到 §5.4.1 精读</a>	robotic-manipulation::fingers::5.4.1
+平面双指力闭合的连线判据是什么？	两点不同且从每侧指向另一侧的连线严格落在各自内摩擦锥中。<br><br><a href="https://books.jcsun.cc/books/robotic-manipulation/#5.4.2">回到 §5.4.2 精读</a>	robotic-manipulation::fingers::5.4.2
+两侧竖直速度差怎样恢复盒子角速度？	右侧减左侧再除以完整接触间距，取逆时针为正。<br><br><a href="https://books.jcsun.cc/books/robotic-manipulation/#5.5">回到 §5.5 精读</a>	robotic-manipulation::fingers::5.5
+为什么由物体速度得到接触分量要用抓取映射转置？	两侧功率对任意接触分量相等，转置把物体速度映回配对坐标。<br><br><a href="https://books.jcsun.cc/books/robotic-manipulation/#5.5.1">回到 §5.5.1 精读</a>	robotic-manipulation::fingers::5.5.1
+怎样检查每个物体速度都有相容指速？	抓取矩阵转置的像空间必须包含在手雅可比的像空间内。<br><br><a href="https://books.jcsun.cc/books/robotic-manipulation/#5.5.2">回到 §5.5.2 精读</a>	robotic-manipulation::fingers::5.5.2
+双 SCARA 软指为何未必能绕夹持轴翻转盒子？	只能绕竖轴转动的指尖不能产生水平法向的自旋分量。<br><br><a href="https://books.jcsun.cc/books/robotic-manipulation/#5.5.3">回到 §5.5.3 精读</a>	robotic-manipulation::fingers::5.5.3
+材料点静止与接触位置前进为什么并不矛盾？	相邻时刻成为接触点的是不同材料点，接触位置沿表面迁移。<br><br><a href="https://books.jcsun.cc/books/robotic-manipulation/#5.6">回到 §5.6 精读</a>	robotic-manipulation::fingers::5.6
+球面上经度的弧长尺度是什么？	半径乘纬度余弦。极点附近应切换局部参数。<br><br><a href="https://books.jcsun.cc/books/robotic-manipulation/#5.6.1">回到 §5.6.1 精读</a>	robotic-manipulation::fingers::5.6.1
+两个凸球外切滚动的等效半径怎么求？	两半径乘积除以半径之和，来自两侧曲率相加。<br><br><a href="https://books.jcsun.cc/books/robotic-manipulation/#5.6.2">回到 §5.6.2 精读</a>	robotic-manipulation::fingers::5.6.2
+滚动一小步后至少应重算哪些接触几何？	两侧位置、法向、切向基和力臂，并更新抓取矩阵与手雅可比。<br><br><a href="https://books.jcsun.cc/books/robotic-manipulation/#5.6.3">回到 §5.6.3 精读</a>	robotic-manipulation::fingers::5.6.3
+功率相符可以替代限速与摩擦检验吗？	不能。需分别检查每个接触的摩擦余量与每根手指的运动能力。<br><br><a href="https://books.jcsun.cc/books/robotic-manipulation/#5.7">回到 §5.7 精读</a>	robotic-manipulation::fingers::5.7
+比较文献中的最少手指数前先核对什么？	物体类别、允许接触类型、任务维度和量词，以及是否包含机构运动限制。<br><br><a href="https://books.jcsun.cc/books/robotic-manipulation/#5.8">回到 §5.8 精读</a>	robotic-manipulation::fingers::5.8
+刚接双臂抬梁时两端线速度有什么关系？	两端线速度差等于梁角速度叉乘两端位置差，还要核对各自角速度。<br><br><a href="https://books.jcsun.cc/books/robotic-manipulation/#5.9">回到 §5.9 精读</a>	robotic-manipulation::fingers::5.9

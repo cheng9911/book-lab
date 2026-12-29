@@ -9,7 +9,7 @@
 | 书名 | 教材课 | 章内短讲 | 精读 | 补讲 | 摘要卡 | 章导读 | 仅定位 | 图谱 | 目录 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | [自动机械与机器人轨迹规划](https://books.jcsun.cc/books/trajectory-planning/) | 69 | 79 | 0 | 0 | 0 | 0 | 0 | 69 | 148 |
-| [机器人操作的数学导论](https://books.jcsun.cc/books/robotic-manipulation/) | 0 | 0 | 84 | 0 | 15 | 6 | 79 | 99 | 184 |
+| [机器人操作的数学导论](https://books.jcsun.cc/books/robotic-manipulation/) | 0 | 0 | 106 | 0 | 10 | 5 | 63 | 116 | 184 |
 | [现代机器人学](https://books.jcsun.cc/books/modern-robotics/) | 0 | 0 | 278 | 0 | 0 | 0 | 0 | 278 | 278 |
 | [机器人学导论](https://books.jcsun.cc/books/craig-robotics/) | 0 | 0 | 1 | 18 | 24 | 13 | 71 | 25 | 127 |
 | [机器人学：建模、规划与控制](https://books.jcsun.cc/books/robotics-modelling/) | 0 | 0 | 1 | 0 | 28 | 17 | 209 | 29 | 255 |
@@ -17,7 +17,7 @@
 | [系统与控制理论中的线性矩阵不等式](https://books.jcsun.cc/books/lmi-control/) | 0 | 0 | 1 | 0 | 17 | 10 | 28 | 18 | 56 |
 | [应用非线性控制](https://books.jcsun.cc/books/applied-nonlinear-control/) | 0 | 0 | 1 | 0 | 18 | 9 | 0 | 19 | 28 |
 | [时滞系统导论](https://books.jcsun.cc/books/time-delay-systems/) | 0 | 0 | 1 | 0 | 17 | 7 | 156 | 18 | 181 |
-| 合计 | 69 | 79 | 368 | 18 | 141 | 79 | 633 | 578 | 1387 |
+| 合计 | 69 | 79 | 390 | 18 | 136 | 78 | 617 | 595 | 1387 |
 
 ## 自动机械与机器人轨迹规划
 
@@ -260,28 +260,28 @@
 | [4.7](https://books.jcsun.cc/books/robotic-manipulation/#4.7) | Summary | 精读 | 206 | 224 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-4.7) |
 | [4.8](https://books.jcsun.cc/books/robotic-manipulation/#4.8) | Bibliography | 精读 | 207 | 225 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-4.8) |
 | [4.9](https://books.jcsun.cc/books/robotic-manipulation/#4.9) | Exercises | 精读 | 208 | 226 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-4.9) |
-| [5](https://books.jcsun.cc/books/robotic-manipulation/#5) | Multifingered Hand Kinematics | 章导读 | 211 | 229 | — |
-| [5.1](https://books.jcsun.cc/books/robotic-manipulation/#5.1) | Introduction to Grasping | 仅定位 | 211 | 229 | — |
-| [5.2](https://books.jcsun.cc/books/robotic-manipulation/#5.2) | Grasp Statics | 仅定位 | 214 | 232 | — |
-| [5.2.1](https://books.jcsun.cc/books/robotic-manipulation/#5.2.1) | Contact models | 摘要卡 | 214 | 232 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-5.2.1) |
-| [5.2.2](https://books.jcsun.cc/books/robotic-manipulation/#5.2.2) | The grasp map | 摘要卡 | 218 | 236 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-5.2.2) |
-| [5.3](https://books.jcsun.cc/books/robotic-manipulation/#5.3) | Force-Closure | 仅定位 | 223 | 241 | — |
-| [5.3.1](https://books.jcsun.cc/books/robotic-manipulation/#5.3.1) | Formal definition | 摘要卡 | 223 | 241 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-5.3.1) |
-| [5.3.2](https://books.jcsun.cc/books/robotic-manipulation/#5.3.2) | Constructive force-closure conditions | 仅定位 | 224 | 242 | — |
-| [5.4](https://books.jcsun.cc/books/robotic-manipulation/#5.4) | Grasp Planning | 仅定位 | 229 | 247 | — |
-| [5.4.1](https://books.jcsun.cc/books/robotic-manipulation/#5.4.1) | Bounds on number of required contacts | 仅定位 | 229 | 247 | — |
-| [5.4.2](https://books.jcsun.cc/books/robotic-manipulation/#5.4.2) | Constructing force-closure grasps | 仅定位 | 232 | 250 | — |
-| [5.5](https://books.jcsun.cc/books/robotic-manipulation/#5.5) | Grasp Constraints | 仅定位 | 234 | 252 | — |
-| [5.5.1](https://books.jcsun.cc/books/robotic-manipulation/#5.5.1) | Finger kinematics | 摘要卡 | 234 | 252 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-5.5.1) |
-| [5.5.2](https://books.jcsun.cc/books/robotic-manipulation/#5.5.2) | Properties of a multifingered grasp | 仅定位 | 237 | 255 | — |
-| [5.5.3](https://books.jcsun.cc/books/robotic-manipulation/#5.5.3) | Example: Two SCARA fingers grasping a box | 仅定位 | 240 | 258 | — |
-| [5.6](https://books.jcsun.cc/books/robotic-manipulation/#5.6) | Rolling Contact Kinematics | 仅定位 | 242 | 260 | — |
-| [5.6.1](https://books.jcsun.cc/books/robotic-manipulation/#5.6.1) | Surface models | 仅定位 | 243 | 261 | — |
-| [5.6.2](https://books.jcsun.cc/books/robotic-manipulation/#5.6.2) | Contact kinematics | 摘要卡 | 248 | 266 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-5.6.2) |
-| [5.6.3](https://books.jcsun.cc/books/robotic-manipulation/#5.6.3) | Grasp kinematics with rolling | 仅定位 | 253 | 271 | — |
-| [5.7](https://books.jcsun.cc/books/robotic-manipulation/#5.7) | Summary | 仅定位 | 256 | 274 | — |
-| [5.8](https://books.jcsun.cc/books/robotic-manipulation/#5.8) | Bibliography | 仅定位 | 257 | 275 | — |
-| [5.9](https://books.jcsun.cc/books/robotic-manipulation/#5.9) | Exercises | 仅定位 | 259 | 277 | — |
+| [5](https://books.jcsun.cc/books/robotic-manipulation/#5) | Multifingered Hand Kinematics | 精读 | 211 | 229 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-5) |
+| [5.1](https://books.jcsun.cc/books/robotic-manipulation/#5.1) | Introduction to Grasping | 精读 | 211 | 229 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-5.1) |
+| [5.2](https://books.jcsun.cc/books/robotic-manipulation/#5.2) | Grasp Statics | 精读 | 214 | 232 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-5.2) |
+| [5.2.1](https://books.jcsun.cc/books/robotic-manipulation/#5.2.1) | Contact models | 精读 | 214 | 232 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-5.2.1) |
+| [5.2.2](https://books.jcsun.cc/books/robotic-manipulation/#5.2.2) | The grasp map | 精读 | 218 | 236 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-5.2.2) |
+| [5.3](https://books.jcsun.cc/books/robotic-manipulation/#5.3) | Force-Closure | 精读 | 223 | 241 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-5.3) |
+| [5.3.1](https://books.jcsun.cc/books/robotic-manipulation/#5.3.1) | Formal definition | 精读 | 223 | 241 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-5.3.1) |
+| [5.3.2](https://books.jcsun.cc/books/robotic-manipulation/#5.3.2) | Constructive force-closure conditions | 精读 | 224 | 242 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-5.3.2) |
+| [5.4](https://books.jcsun.cc/books/robotic-manipulation/#5.4) | Grasp Planning | 精读 | 229 | 247 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-5.4) |
+| [5.4.1](https://books.jcsun.cc/books/robotic-manipulation/#5.4.1) | Bounds on number of required contacts | 精读 | 229 | 247 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-5.4.1) |
+| [5.4.2](https://books.jcsun.cc/books/robotic-manipulation/#5.4.2) | Constructing force-closure grasps | 精读 | 232 | 250 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-5.4.2) |
+| [5.5](https://books.jcsun.cc/books/robotic-manipulation/#5.5) | Grasp Constraints | 精读 | 234 | 252 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-5.5) |
+| [5.5.1](https://books.jcsun.cc/books/robotic-manipulation/#5.5.1) | Finger kinematics | 精读 | 234 | 252 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-5.5.1) |
+| [5.5.2](https://books.jcsun.cc/books/robotic-manipulation/#5.5.2) | Properties of a multifingered grasp | 精读 | 237 | 255 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-5.5.2) |
+| [5.5.3](https://books.jcsun.cc/books/robotic-manipulation/#5.5.3) | Example: Two SCARA fingers grasping a box | 精读 | 240 | 258 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-5.5.3) |
+| [5.6](https://books.jcsun.cc/books/robotic-manipulation/#5.6) | Rolling Contact Kinematics | 精读 | 242 | 260 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-5.6) |
+| [5.6.1](https://books.jcsun.cc/books/robotic-manipulation/#5.6.1) | Surface models | 精读 | 243 | 261 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-5.6.1) |
+| [5.6.2](https://books.jcsun.cc/books/robotic-manipulation/#5.6.2) | Contact kinematics | 精读 | 248 | 266 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-5.6.2) |
+| [5.6.3](https://books.jcsun.cc/books/robotic-manipulation/#5.6.3) | Grasp kinematics with rolling | 精读 | 253 | 271 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-5.6.3) |
+| [5.7](https://books.jcsun.cc/books/robotic-manipulation/#5.7) | Summary | 精读 | 256 | 274 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-5.7) |
+| [5.8](https://books.jcsun.cc/books/robotic-manipulation/#5.8) | Bibliography | 精读 | 257 | 275 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-5.8) |
+| [5.9](https://books.jcsun.cc/books/robotic-manipulation/#5.9) | Exercises | 精读 | 259 | 277 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-5.9) |
 | [6](https://books.jcsun.cc/books/robotic-manipulation/#6) | Hand Dynamics and Control | 章导读 | 265 | 283 | — |
 | [6.1](https://books.jcsun.cc/books/robotic-manipulation/#6.1) | Lagrange’s Equations with Constraints | 摘要卡 | 265 | 283 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-6.1) |
 | [6.1.1](https://books.jcsun.cc/books/robotic-manipulation/#6.1.1) | Pfaffian constraints | 仅定位 | 266 | 284 | — |

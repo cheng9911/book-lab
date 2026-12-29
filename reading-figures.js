@@ -1469,6 +1469,54 @@ const readingFigures=(()=>{
     return [bars(motor,env,28,'电机','环境')+head('两轴电机力矩 / N·m')+row(46,pair(a,b))+row(96,'电机 '+fmt(motor)+' W')+row(146,'环境 '+fmt(env)+' W',gold),'总输入 '+fmt(motor+env)+' W。改变环境力，观察电机如何补偿，运动和动能增率保持不变。']
   }}
  }
+ // Grasp experiments. Forces act on the object, positive moment is counterclockwise.
+ {
+  const row=(y,t,c=sea)=>panel(290,y,214,36,t,c),head=t=>label(397,31,t)
+  const box=rect(78,68,124,107)+line([68,121],[214,121],muted,2,'3 4')+dot([140,121],ink,3)
+  const at=(v,w)=>box+line([78,121],[78,121-v],gold,6)+line([202,121],[202,121-w],sea,6)+dot([78,121],gold)+dot([202,121])+label(140,210,'左指                 右指')
+  data.rmHold={title:'两指托住 8 N · 摩擦系数 0.5',param:['单侧压力',6,16,10,.5,' N'],second:['逆时针外矩',0,.3,.08,.01,' N·m'],presets:[['可托住',10,.08],['超限',10,.12],['增加压力',12,.12]],display:(n,m)=>{
+   const l=4+10*m,r=4-10*m,d=.5*n-l
+   return [at(14*l,14*r)+head('所需切力 / N')+row(45,'左 '+fmt(l),gold)+row(96,'右 '+fmt(r))+row(147,'最小余量 '+fmt(d)+' N',d<0?gold:sea),'最小余量 '+fmt(d)+' N。'+(d<0?'左侧切力超过摩擦容量。':d===0?'左侧达到静摩擦界。':'两侧均有静摩擦余量。')]
+  }}
+  data.rmCone={title:'两项切力要合成后再与摩擦圆比较',param:['切向 x',-6,6,3,.25,' N'],second:['切向 y',-6,6,4,.25,' N'],presets:[['临界',3,4],['越界',4,4],['内部',2,2]],display:(x,y)=>{
+   const v=hypot(x,y),p=[138+16*x,115-16*y]
+   return [dot([138,115],sea,80,'#deeee9')+line([24,115],[252,115],pale,2)+line([138,9],[138,221],pale,2)+line([138,115],p,gold)+dot(p,gold)+head('法向 10 N · μ = 0.5')+row(45,'切力 '+fmt(v)+' N')+row(96,'余量 '+fmt(5-v)+' N',v>5?gold:sea)+row(147,v===5?'临界':v>5?'超出摩擦圆':'可行',v>=5?gold:sea),'切力合量 '+fmt(v)+' N。绿色圆盘表示法向力固定时的切力截面。']
+  }}
+  data.rmGrasp={title:'共同预紧和差动切力 · 半宽 50 mm',param:['每指预紧',6,16,10,.5,' N'],second:['左侧额外切力',-2,2,.8,.1,' N'],display:(n,t)=>{
+   const extra=.5*n-4-abs(t)
+   return [at(15*(4+t),15*(4-t))+line([78-3*n,121],[76,121],ink,5)+line([204,121],[202+3*n,121],ink,5)+head('盒心扳手')+row(45,'合力 (0, 8) N')+row(96,'矩 '+fmt(-.1*t)+' N·m',gold)+row(147,'余量 '+fmt(extra)+' N',extra<0?gold:sea),'接触合矩 '+fmt(-.1*t)+' N·m。两指预紧共同变化只影响摩擦余量。负余量表示所画的力组合不可实现。']
+  }}
+  data.rmSpan={title:'四股单向力 · 改变力臂检查正负矩',param:['水平力臂 a',0,50,30,1,' mm'],second:['竖直力臂 b',0,50,50,1,' mm'],presets:[['正负都有',30,50],['缺负矩',0,50],['全部共点',0,0]],display:(a,b)=>{
+   const x=140,y=112
+   return [rect(64,36,152,152)+line([29,y-a],[64,y-a],gold,6)+line([216,y+a],[251,y+a],gold,6)+line([x-b,9],[x-b,36],sea,6)+line([x+b,188],[x+b,215],sea,6)+dot([x,y],ink,4)+head('每股单位力的矩')+row(45,fmt(-a/1000)+' N·m',gold)+row(96,fmt(b/1000)+' N·m')+row(147,a*b?'力闭合':'缺少方向',a*b?sea:gold),'四力均向内。'+(a*b?'按正力臂配比可使两对力矩相消。':'至少有一个符号的纯矩不能生成。')]
+  }}
+  data.rmTilt={title:'间距 100 mm · 两侧法向相反',param:['右指相对错高',-70,70,30,1,' mm'],second:['摩擦系数',.1,.7,.5,.05,''],presets:[['严格内部',30,.5],['锥边',50,.5],['超出',60,.5]],display:(h,m)=>{
+   const p=[70,116+.7*h],q=[210,116-.7*h],d=100*m-abs(h)
+   const cone=(p,s)=>line(p,[p[0]+80*s,p[1]+m*80],sea,2)+line(p,[p[0]+80*s,p[1]-m*80],sea,2)
+   return [cone(p,1)+cone(q,-1)+line(p,q,gold)+dot(p)+dot(q)+head('连线与水平夹角')+row(45,fmt(atan2(abs(h),100)/rad)+'°',gold)+row(96,'锥半角 '+fmt(Math.atan(m)/rad)+'°')+row(147,d>1e-9?'严格内部':abs(d)<1e-9?'边界':'锥外',d>1e-9?sea:gold),'错高余量 '+fmt(d)+' mm。绿线为两侧摩擦锥边，橙线连接两触点。']
+  }}
+  data.rmFinger={title:'速度和功率核对 · 左右切力 4.8 与 3.2 N',param:['上行速度',0,.05,.03,.005,' m/s'],second:['角速度',-.8,.8,.4,.05,' rad/s'],display:(v,w)=>{
+   const l=v-.05*w,r=v+.05*w
+   return [at(1000*l,1000*r)+head('接触点速度 / m/s')+row(45,'左 '+fmt(l),gold)+row(96,'右 '+fmt(r))+row(147,'盒心 '+fmt(8*v-.08*w)+' W'),'指尖总功率 '+fmt(4.8*l+3.2*r)+' W。负线速度代表该侧正在下降。']
+  }}
+  data.rmWheel={title:'追踪初始接触标记 · 半径 20 mm，纯滚动',param:['滚过角度',0,3,.5,.05,' rad'],display:t=>{
+   const x=81+42*t,h=20*(1-cos(t)),p=[x-42*sin(t),119+42*cos(t)]
+   return [line([16,161],[262,161],muted,3)+dot([x,119],sea,42)+line([x,119],p,gold)+dot([x,161],ink,5)+dot(p,gold,5)+label(138,201,'橙点为初始材料标记')+head('位移 / mm')+row(45,'接触前移 '+fmt(20*t))+row(96,'标记前移 '+fmt(20*(t-sin(t))),gold)+row(147,'离地 '+fmt(h),gold),'标记离地 '+fmt(h)+' mm。黑点表示此刻正在与桌面接触的位置。']
+  }}
+  data.rmLatitude={title:'半径 20 mm 的球面 · 改变纬度',param:['纬度',-89,89,60,1,'°'],display:t=>{
+   const s=cos(t*rad),y=114-89*sin(t*rad)
+   return [dot([140,114],sea,89)+line([140,25],[140,203],pale,2)+line([140-89*s,y],[140+89*s,y],gold,5)+dot([140+89*s,y],gold)+head('经度改变 0.1 rad')+row(45,'纬圈半径 '+fmt(20*s)+' mm')+row(96,'弧长 '+fmt(2*s)+' mm',gold)+row(147,'曲率 0.05 / mm'),'弧长 '+fmt(2*s)+' mm。橙线表示纬圈直径。极点附近经度尺度趋零。']
+  }}
+  data.rmRoll={title:'两凸面滚动 · 相对角速率 2 rad/s',param:['指半径',10,45,20,1,' mm'],second:['物面曲率',0,60,40,1,' × 1/1200 mm⁻¹'],presets:[['物面为平面',20,0],['两等径球',20,60],['30 mm 球',20,40]],display:(r,n)=>{
+    const k=n/1200
+    const eff=r/(1+r*k),surface=Array.from({length:81},(_,j)=>{const x=j-40,u=Math.max(-1,Math.min(1,k*x));return [140+(k?u/k:x)*2,132+(k?u*u/(k*(1+sqrt(1-u*u))):0)*2]})
+    return [dot([140,132-1.3*r],sea,1.3*r)+path(surface,gold)+dot([140,132],ink,4)+label(140,213,'接触附近示意')+head('曲率和的倒数')+row(45,fmt(eff)+' mm')+row(96,'弧速 '+fmt(2*eff)+' mm/s',gold)+row(147,k?'凸面':'平面'),'弧速 '+fmt(2*eff)+' mm/s。两侧弧长速率相同，角参数速率未必相同。']
+  }}
+  data.rmFeasible={title:'托重 8 N，外矩 0.08 N·m · 同时检查力和速度',param:['摩擦系数',.3,.7,.5,.01,''],second:['角速度',-.6,.6,.4,.05,' rad/s'],presets:[['超速',.5,.4],['摩擦不足',.47,.2],['两项通过',.5,.1]],display:(m,w)=>{
+   const df=10*m-4.8,dv=.04-(.03+.05*abs(w))
+   return [at(1300*(.03-.05*w),1300*(.03+.05*w))+line([27,69],[252,69],ink,2,'4 4')+head('最小余量')+row(45,fmt(df)+' N',df<0?gold:sea)+row(96,fmt(dv)+' m/s',dv<0?gold:sea)+row(147,df<0||dv<0?'超出限制':'两项可行',df<0||dv<0?gold:sea),'摩擦余量 '+fmt(df)+' N，速率余量 '+fmt(dv)+' m/s。虚线表示竖直速度上限。']
+  }}
+ }
  function draw(node,name,old){
   const item=data[name],params=[item.param,item.second].filter(Boolean)
   const values=Array.isArray(old)?old:[old]
