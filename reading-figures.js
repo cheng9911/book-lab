@@ -1422,6 +1422,53 @@ const readingFigures=(()=>{
    return [line([33,188],[252,188],pale)+line([65,188],[65,95])+line([220,188],[220,95])+line([65,95],[220,95],ink)+line([65,95],[65,95-910*l],gold,6)+line([220,95],[220,95-910*r],gold,6)+dot([65,95])+dot([220,95])+label(140,217,'左 −0.2 m          右 +0.2 m')+head('伸缩率 / m/s')+row(48,'左 '+fmt(l))+row(98,'右 '+fmt(r),gold)+row(148,'均值 '+fmt(v)),'右腿 '+fmt(r)+' m/s。对称两腿的平均速率为平台升速，差值反映绕 y 的转动。']
   }}
  }
+ // Manipulation: horizontal two-link dynamics and tracking examples.
+ {
+  const row=(y,t,c=sea)=>panel(290,y,214,36,t,c),head=t=>label(397,31,t)
+  const pair=(x,y)=>'('+fmt(x)+', '+fmt(y)+')'
+  const bars=(a,b,k,u,v)=>line([28,106],[259,106],pale,2)+rect(55,106-Math.max(0,a*k),64,abs(a*k),sea)+rect(163,106-Math.max(0,b*k),64,abs(b*k),gold)+label(87,219,u)+label(195,219,v)
+  const points=fn=>Array.from({length:101},(_,i)=>fn(i/100))
+  data.rmTime={title:'同一路径改变用时 · 锁肘伸直，惯量 0.36 kg·m²',param:['用时 / 原用时',.5,2,1,.05,' 倍'],presets:[['加快一倍',.5],['原速',1],['用时加倍',2]],display:k=>{
+   const value=.72/(k*k)
+   return [bars(.72,value,32,'原需求','新需求')+head('所需肩力矩')+row(45,fmt(value)+' N·m',gold)+row(96,'加速度 '+fmt(2/k/k)+' rad/s²')+row(147,'倍数 '+fmt(1/k/k)),'需要 '+fmt(value)+' N·m。按相同路径位置比较，水平无摩擦，起始加速度基准为 2 rad/s²。']
+  }}
+  data.rmSwing={title:'竖直杆摆 · 角度从最低点量起',param:['摆角',-180,180,30,1,'°'],display:t=>{
+    const u=t*rad,p=[142+92*sin(u),113+92*cos(u)],q=[142+46*sin(u),113+46*cos(u)],m=3.924*sin(u)
+    return [line([142,15],[142,212],pale,2,'4 5')+line([142,113],p)+dot([142,113])+dot(p)+line(q,[q[0],q[1]+55],gold,5)+dot(q,gold)+head('保持力矩')+row(48,fmt(m)+' N·m')+row(98,'势能 '+fmt(3.924*(1-cos(u)))+' J')+row(148,'力臂 '+fmt(.2*sin(u))+' m',gold),'保持力矩 '+fmt(m)+' N·m。正值为逆时针，橙线表示质心处向下的重力。比较 0° 与 180° 的势能。']
+  }}
+  data.rmInertia={title:'保持肘角 · 零速起动，肩加速度 2 rad/s²',param:['相对肘角',0,180,90,1,'°'],display:t=>{
+   const c=cos(t*rad),m=.28+.08*c,d=.04/3+.04*c,q=[174+63*c,143-63*sin(t*rad)]
+   return [line([48,143],[174,143])+line([174,143],q,gold)+dot([48,143])+dot([174,143])+dot(q,gold)+label(145,206,'水平面 · 无重力矩')+head('所需力矩 / N·m')+row(46,'肩 '+fmt(2*m))+row(96,'肘 '+fmt(2*d),gold)+row(146,'耦合项 '+fmt(d)),'肘力矩 '+fmt(2*d)+' N·m。橙色杆的相对角加速度为零。折叠时耦合项可以改变符号。']
+  }}
+  data.rmCoriolis={title:'直角姿态 · 两轴角加速度均为零',param:['肘速',-2,1,-.5,.05,' rad/s'],second:['肩速',-1,1,1,.1,' rad/s'],display:(b,a)=>{
+   const x=-.04*b*(2*a+b),y=.04*a*a
+   return [bars(x,y,260,'肩力矩','肘力矩')+head('速度项 / N·m')+row(46,'肩 '+fmt(x))+row(96,'肘 '+fmt(y),gold)+row(146,'合功率 '+fmt(a*x+b*y)+' W'),'合功率 '+fmt(a*x+b*y)+' W。肘速调为零，看肘力矩是否消失。']
+  }}
+  data.rmDecay={title:'比较误差减半时间 · 相同正初值',param:['初值',.05,1,.1,.05,''],display:a=>{
+    const t=1.5/(a*a),h=Math.log(2)/2
+    return [line([30,20],[30,186],pale,2)+line([30,186],[265,186],pale,2)+line([30,106],[265,106],muted,1,'4 4')+path(points(u=>[30+230*u,186-160/sqrt(1+2*a*a*4*u)]))+path(points(u=>[30+230*u,186-160*exp(-8*u)]),gold)+label(144,214,'0        时间        4')+head('减半所需时间')+row(46,'三次衰减 '+fmt(t))+row(96,'指数衰减 '+fmt(h),gold)+row(146,'初值 '+fmt(a)),'三次模型减半需 '+fmt(t)+' 个时间单位。纵轴按初值归一化，虚线为一半，横轴只画前 4 个单位。']
+  }}
+  data.rmCross={title:'阻尼振子 · 同一状态的两个函数导数',param:['位移',-1,1,1,.05,''],second:['速度',-1,1,0,.05,''],display:(x,y)=>{
+    const e=-2*y*y,d=-1.5*y*y-x*y-x*x
+    return [line([26,113],[258,113],pale,2)+line([142,14],[142,212],pale,2)+path(points(t=>{const a=2*PI*t;return [142+62*cos(a),113-62*sqrt(2)*sin(a)]}))+path(points(t=>{const a=2*PI*t;return [142+62*sqrt(8/7)*cos(a),113-62*(sqrt(2)*sin(a)-.5*sqrt(8/7)*cos(a))]}),gold)+dot([142+62*x,113-62*y],ink)+head('横轴位置 · 纵轴速度')+row(46,'自然能量导数 '+fmt(e))+row(96,'倾斜函数导数 '+fmt(d),gold)+row(146,'位置 '+fmt(x)),'自然导数 '+fmt(e)+'，倾斜函数导数 '+fmt(d)+'。曲线分别是 E 和 V 等于 1 的等值线，黑点为当前状态。']
+  }}
+  data.rmTorque={title:'计算力矩法 · 惯量 0.36，参考加速度 2 rad/s²',param:['期望减实际角度',-.1,.1,.05,.005,' rad'],second:['力矩上限',.4,1.4,.9,.01,' N·m'],presets:[['未触限',.05,1.2],['触限',.05,.9],['无偏差',0,.9]],display:(e,l)=>{
+   const m=.36*(2+16*e),z=Math.min(l,m)
+   return [bars(m,z,70,'请求','可用')+line([30,106-70*l],[254,106-70*l],ink,2,'4 4')+head('速度误差为零')+row(46,'请求 '+fmt(m)+' N·m')+row(96,'输出 '+fmt(z)+' N·m',gold)+row(146,'加速度 '+fmt(z/.36)+' rad/s²'),'误差加速度 '+fmt(2-z/.36)+' rad/s²。虚线为上限。'+(m>l?'理想力矩被截断。':'当前命令在限幅内。')]
+  }}
+  data.rmArc={title:'肩关节匀速转动与工具直线插值 · 对照中间点',param:['行程进度',0,100,50,1,'%'],display:x=>{
+    const t=x/100,v=PI*t/2,q=[.6*cos(v),.6*sin(v)],p=[.6*(1-t),.6*t],xy=([u,w])=>[42+278*u,196-278*w]
+    return [path(points(s=>xy([.6*cos(PI*s/2),.6*sin(PI*s/2)])))+line(xy([0,.6]),xy([.6,0]),gold)+line(xy(p),xy(q),muted,2)+dot(xy(p),gold)+dot(xy(q))+head('工具点 / m')+row(46,pair(...q))+row(96,pair(...p),gold)+row(146,'偏差 '+fmt(hypot(p[0]-q[0],p[1]-q[1]))+' m'),'肩角 '+fmt(90*t)+'°。绿弧为肘伸直时只转肩的路径，橙线为相同端点的直线。']
+  }}
+  data.rmSlot={title:'竖直槽 · 同时调节压壁力与沿槽速度',param:['向右压力',0,20,10,.5,' N'],second:['向上槽速',-.1,.1,.04,.01,' m/s'],display:(f,v)=>{
+   const m=-.2*f,a=2.5*v
+   return [rect(153,18,14,192)+line([34,185],[160,185])+line([160,185],[160,110])+line([160,110],[160+f*5,110],gold,6)+line([160,110],[160,110-740*v],ink,4)+dot([34,185])+dot([160,185])+dot([160,110],gold)+head('角速率 / rad/s')+row(46,pair(a,-a))+row(96,'各轴 '+fmt(m)+' N·m',gold)+row(146,'合计 '+fmt(m*a-m*a)+' W'),'法向力矩的肩功率 '+fmt(m*a)+' W，肘功率 '+fmt(-m*a)+' W。理想导槽中两项相消。']
+  }}
+  data.rmAudit={title:'同一运动 · 改变环境对腕心的力',param:['外力 x',-5,5,3,.5,' N'],second:['外力 y',-5,5,4,.5,' N'],presets:[['无载',0,0],['助力',3,4],['反向',-3,-4]],display:(x,y)=>{
+    const a=.59-.4*y+.2*x,b=.04+(.08/3)+.2*x,env=-.1*x+.4*y,motor=a-.5*b
+    return [bars(motor,env,28,'电机','环境')+head('两轴电机力矩 / N·m')+row(46,pair(a,b))+row(96,'电机 '+fmt(motor)+' W')+row(146,'环境 '+fmt(env)+' W',gold),'总输入 '+fmt(motor+env)+' W。改变环境力，观察电机如何补偿，运动和动能增率保持不变。']
+  }}
+ }
  function draw(node,name,old){
   const item=data[name],params=[item.param,item.second].filter(Boolean)
   const values=Array.isArray(old)?old:[old]

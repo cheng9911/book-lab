@@ -1,0 +1,32 @@
+#separator:tab
+#html:true
+#tags column:3
+同一路径用时减半，惯性项和重力项如何变化？	按相同路径位置比较，惯性加速项变为四倍，重力项不变。<br><br><a href="https://books.jcsun.cc/books/robotic-manipulation/#4">回到 §4 精读</a>	robotic-manipulation::energy::4
+给定输入后预测运动还缺什么？	初始位置、速度、模型参数和约束条件。同一力矩不能决定唯一初态。<br><br><a href="https://books.jcsun.cc/books/robotic-manipulation/#4.1">回到 §4.1 精读</a>	robotic-manipulation::energy::4.1
+为什么拉格朗日法可以消掉理想约束力？	独立坐标已满足约束，理想反力对允许的虚位移不做功。<br><br><a href="https://books.jcsun.cc/books/robotic-manipulation/#4.2">回到 §4.2 精读</a>	robotic-manipulation::energy::4.2
+球摆的方位角为何在最低点退化？	此时水平投影半径为零，不同方位角对应同一质点位置。<br><br><a href="https://books.jcsun.cc/books/robotic-manipulation/#4.2.1">回到 §4.2.1 精读</a>	robotic-manipulation::energy::4.2.1
+质心惯量用于肩轴运动时要补哪一项？	可加质心平移动能，或把惯量移动到肩轴后直接计算，避免重复。<br><br><a href="https://books.jcsun.cc/books/robotic-manipulation/#4.2.2">回到 §4.2.2 精读</a>	robotic-manipulation::energy::4.2.2
+双杆惯量矩阵的交叉项从哪里来？	第二杆的质心速度和自转速度同时受肩与肘影响。<br><br><a href="https://books.jcsun.cc/books/robotic-manipulation/#4.2.3">回到 §4.2.3 精读</a>	robotic-manipulation::energy::4.2.3
+世界线动量恒定时本体分量为何仍变化？	本体轴转动，分量导数须加角速度叉乘该向量才能还原惯性系导数。<br><br><a href="https://books.jcsun.cc/books/robotic-manipulation/#4.2.4">回到 §4.2.4 精读</a>	robotic-manipulation::energy::4.2.4
+任务雅可比降秩为何不一定影响关节惯量正定性？	工具不动时连杆仍可运动，正定性取决于非零关节运动是否有动能。<br><br><a href="https://books.jcsun.cc/books/robotic-manipulation/#4.3">回到 §4.3 精读</a>	robotic-manipulation::energy::4.3
+竖装与平放同一固定基座臂，哪个项随重力方向改变？	各质心高度函数与重力补偿改变，相同构型的关节惯量不因整体旋转而变。<br><br><a href="https://books.jcsun.cc/books/robotic-manipulation/#4.3.1">回到 §4.3.1 精读</a>	robotic-manipulation::energy::4.3.1
+角加速度为零时为何还会有惯性力矩？	构型改变使惯量变化，动量求导后仍有速度乘积项。<br><br><a href="https://books.jcsun.cc/books/robotic-manipulation/#4.3.2">回到 §4.3.2 精读</a>	robotic-manipulation::energy::4.3.2
+为什么 M 的第 j、k 项从两编号较大者开始累加？	只有同时受两个关节影响的连杆才有两列非零速度贡献。<br><br><a href="https://books.jcsun.cc/books/robotic-manipulation/#4.3.3">回到 §4.3.3 精读</a>	robotic-manipulation::energy::4.3.3
+误差不断减小为什么不等于指数收敛？	误差可能按幂次衰减，接近原点时减半所需时间无界。<br><br><a href="https://books.jcsun.cc/books/robotic-manipulation/#4.4">回到 §4.4 精读</a>	robotic-manipulation::energy::4.4
+一致稳定比普通稳定多要求什么？	对同一容许误差，初始扰动范围可以独立于启动时间选取。<br><br><a href="https://books.jcsun.cc/books/robotic-manipulation/#4.4.1">回到 §4.4.1 精读</a>	robotic-manipulation::energy::4.4.1
+时变李雅普诺夫函数的沿程导数包括什么？	显式时间偏导加上状态梯度与状态速度的内积。<br><br><a href="https://books.jcsun.cc/books/robotic-manipulation/#4.4.2">回到 §4.4.2 精读</a>	robotic-manipulation::energy::4.4.2
+线性化有零特征值时为何要保留高阶项？	一阶近似可能相同，高阶项却能决定吸引、停留或离开。<br><br><a href="https://books.jcsun.cc/books/robotic-manipulation/#4.4.3">回到 §4.4.3 精读</a>	robotic-manipulation::energy::4.4.3
+阻尼振子在转向点能量导数为零意味着什么？	这一瞬间速度为零，没有黏性耗散，但恢复力仍能产生加速度。<br><br><a href="https://books.jcsun.cc/books/robotic-manipulation/#4.4.4">回到 §4.4.4 精读</a>	robotic-manipulation::energy::4.4.4
+LaSalle 原理要求在零导数集合里继续寻找什么？	找能始终留在其中的最大不变集，还须验证自治、紧集及正向不变条件。<br><br><a href="https://books.jcsun.cc/books/robotic-manipulation/#4.4.5">回到 §4.4.5 精读</a>	robotic-manipulation::energy::4.4.5
+定位与轨迹跟踪的验收有何区别？	定位看目标附近能否停稳，跟踪还要核对同一时钟下的全程误差。<br><br><a href="https://books.jcsun.cc/books/robotic-manipulation/#4.5">回到 §4.5 精读</a>	robotic-manipulation::energy::4.5
+加速度跟踪完全正确能否自己消除初始位置差？	不能。误差等于初始位置差加时间乘初始速度差。<br><br><a href="https://books.jcsun.cc/books/robotic-manipulation/#4.5.1">回到 §4.5.1 精读</a>	robotic-manipulation::energy::4.5.1
+计算力矩法把反馈先换成哪个量？	期望关节加速度，再按当前惯量和偏置项换算为力矩。<br><br><a href="https://books.jcsun.cc/books/robotic-manipulation/#4.5.2">回到 §4.5.2 精读</a>	robotic-manipulation::energy::4.5.2
+增强 PD 与计算力矩中的位置增益能直接比吗？	不能。一个直接产生广义力，另一个先产生加速度，需换算惯量。<br><br><a href="https://books.jcsun.cc/books/robotic-manipulation/#4.5.3">回到 §4.5.3 精读</a>	robotic-manipulation::energy::4.5.3
+为什么工作空间匀速也不能省掉逆雅可比的导数？	机构姿态改变时速度映射会变，恒定工具速度也可能要求非零关节加速度。<br><br><a href="https://books.jcsun.cc/books/robotic-manipulation/#4.5.4">回到 §4.5.4 精读</a>	robotic-manipulation::energy::4.5.4
+刚性无摩擦导槽内，法向压力为什么不改变切向功率？	允许速度只有切向，法向力与它正交，二者内积为零。<br><br><a href="https://books.jcsun.cc/books/robotic-manipulation/#4.6">回到 §4.6 精读</a>	robotic-manipulation::energy::4.6
+为何左乘允许速度映射的转置能消掉反力？	约束梯度乘允许速度列为零，转置后反力项的投影也为零。<br><br><a href="https://books.jcsun.cc/books/robotic-manipulation/#4.6.1">回到 §4.6.1 精读</a>	robotic-manipulation::energy::4.6.1
+为何模型给出的法向力命令不等同实测力反馈？	它依赖持续接触与模型准确，未用传感器误差纠正偏差。<br><br><a href="https://books.jcsun.cc/books/robotic-manipulation/#4.6.2">回到 §4.6.2 精读</a>	robotic-manipulation::energy::4.6.2
+竖直槽中如何从单位槽速得到关节速率列？	用当前点雅可比解 J K 等于槽切向，正则处有唯一局部解。<br><br><a href="https://books.jcsun.cc/books/robotic-manipulation/#4.6.3">回到 §4.6.3 精读</a>	robotic-manipulation::energy::4.6.3
+怎样让功率核对发现更多错误？	通过独立的几何速度和有向力臂计算输入，并改变速度方向，避免正交误差被掩盖。<br><br><a href="https://books.jcsun.cc/books/robotic-manipulation/#4.7">回到 §4.7 精读</a>	robotic-manipulation::energy::4.7
+比较两篇控制论文，先查哪些符号约定？	误差正负、增益位置与单位、模型项所用状态，再看稳定性范围。<br><br><a href="https://books.jcsun.cc/books/robotic-manipulation/#4.8">回到 §4.8 精读</a>	robotic-manipulation::energy::4.8
+证明能量变化等于输入功率后，何时才有机械能恒定？	模型无耗散且净输入功率为零时。一般有输入就要算功率积分。<br><br><a href="https://books.jcsun.cc/books/robotic-manipulation/#4.9">回到 §4.9 精读</a>	robotic-manipulation::energy::4.9

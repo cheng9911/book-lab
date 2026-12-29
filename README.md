@@ -42,7 +42,7 @@
 
 书页 194 的叉积符号、式 7.25 后的不等式和 §7.5 的书目编号均标为本站复核，未经出版方确认。练习 6.9 的初值为 (0°,30°)，目标对应 (90°,120°)。练习 9.25 使用水平面和零重力项。本站含重力的转矩图只作扩展比较。
 
-《机器人操作的数学导论》已覆盖第 1–3 章 55 篇精读、49 道测验与 55 张增补闪卡。[从装配到机械臂运动学](https://books.jcsun.cc/books/robotic-manipulation/#route)提供三条学习路线，[第 2 章习题](https://books.jcsun.cc/books/robotic-manipulation/#2.8)按原书题号提供 18 份推演。[第 3 章习题](https://books.jcsun.cc/books/robotic-manipulation/#3.8)含 22 道解题指引，部分多机构题只给构造与判据。其余六本各精读一个专题，仍按导读版标识。Siciliano 一书现有提取文本，原页图待复核。各书精读正文、来源和答案同步到本书的 notes.zip 与 skill.zip。三语言示例未执行。
+《机器人操作的数学导论》已覆盖第 1–4 章 84 篇精读、78 道测验与 84 张增补闪卡。[从装配到动力学与控制](https://books.jcsun.cc/books/robotic-manipulation/#route)提供四条学习路线，[第 2 章习题](https://books.jcsun.cc/books/robotic-manipulation/#2.8)按原书题号提供 18 份推演。[第 3 章习题](https://books.jcsun.cc/books/robotic-manipulation/#3.8)含 22 道解题指引，部分多机构题只给构造与判据。[第 4 章习题](https://books.jcsun.cc/books/robotic-manipulation/#4.9)含 12 题推演，配套[双杆功率核对](https://books.jcsun.cc/books/robotic-manipulation/#4.7)。其余六本各精读一个专题，仍按导读版标识。Siciliano 一书现有提取文本，原页图待复核。各书精读正文、来源和答案同步到本书的 notes.zip 与 skill.zip。三语言示例未执行。
 
 | 书名 | 专题 | 学完能回答的问题 |
 |---|---|---|
@@ -92,13 +92,13 @@ python skills/plan-robot-trajectories/scripts/profile.py 0 100 200 500 5000 --ki
 
 ## 分批入库
 
-以下 8 本共用同一阅读器。《现代机器人学》提供逐节精读，《机器人操作的数学导论》前三章逐节精读，其余六本提供导读和单个精读专题。表中闪卡数包含原牌组和各章独立增补牌组。
+以下 8 本共用同一阅读器。《现代机器人学》提供逐节精读，《机器人操作的数学导论》前四章逐节精读，其余六本提供导读和单个精读专题。表中闪卡数包含原牌组和各章独立增补牌组。
 
 [上游分类与文件清单](sources/README.md) · [检索全部来源](https://books.jcsun.cc/sources/)
 
 | 学习台 | 笔记 | 技能 | 闪卡 | 实操 |
 |---|---|---|---:|---:|
-| [机器人操作的数学导论](https://books.jcsun.cc/books/robotic-manipulation/) | [章节与概念](notes/robotic-manipulation/) | [analyze-dexterous-manipulation](skills/analyze-dexterous-manipulation/SKILL.md) | 82 | 3 |
+| [机器人操作的数学导论](https://books.jcsun.cc/books/robotic-manipulation/) | [章节与概念](notes/robotic-manipulation/) | [analyze-dexterous-manipulation](skills/analyze-dexterous-manipulation/SKILL.md) | 111 | 3 |
 | [现代机器人学](https://books.jcsun.cc/books/modern-robotics/) | [章节与概念](notes/modern-robotics/) | [solve-modern-robotics](skills/solve-modern-robotics/SKILL.md) | 291 | 3 |
 | [机器人学导论](https://books.jcsun.cc/books/craig-robotics/) | [章节与概念](notes/craig-robotics/) | [check-manipulator-design](skills/check-manipulator-design/SKILL.md) | 25 | 3 |
 | [机器人学：建模、规划与控制](https://books.jcsun.cc/books/robotics-modelling/) | [章节与概念](notes/robotics-modelling/) | [design-robot-control](skills/design-robot-control/SKILL.md) | 29 | 3 |

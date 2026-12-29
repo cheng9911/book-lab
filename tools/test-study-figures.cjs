@@ -14,6 +14,10 @@ for(const dir of fs.readdirSync(path.join(root,'books'))){
 }
 assert.deepEqual([...used].sort(), Object.keys(figures).sort())
 for(const [id,x,y,needle] of [
+  ['rmTime',.5,0,'需要 2.88 N·m'],['rmSwing',30,0,'保持力矩 1.962 N·m'],['rmInertia',90,0,'肘力矩 0.027'],
+  ['rmCoriolis',-.5,1,'合功率 0.01 W'],['rmDecay',.1,0,'减半需 150 个'],['rmCross',1,0,'倾斜函数导数 -1'],
+  ['rmTorque',.05,.9,'误差加速度 -0.5'],['rmArc',50,0,'偏差 0.176 m'],['rmSlot',10,.04,'肩功率 -0.2 W'],
+  ['rmAudit',3,4,'电机 -0.743 W'],
   ['rmTarget',.55,180,'腕心越界'],['rmFK',90,0,'腕心 (0, 0.6)'],['rmRing',.5,0,'任意方向'],
   ['rmIK',.4,2,'肩 53.13°'],['rmLoad',3,4,'功率 1.3 W'],['rmNear',0,0,'水平速度不可达'],
   ['rmEllipse',90,0,'最短半轴 0.175'],['rmNull',.1,-.4,'竖直速度 0 m/s'],
@@ -32,6 +36,7 @@ for(const [id,fig] of Object.entries(figures)){
     const j=Number((lo2+k*step2).toFixed(8))
     const [svg,caption] = fig.display(Number((lo+i*step).toFixed(8)),j)
     assert(svg&&caption&&!/NaN|Infinity|undefined/.test(svg+caption),id+' step '+i)
+    if(id==='rmAudit')assert(caption.includes('总输入 0.557 W'))
     if(id==='rmIK'&&lo+i*step<=Math.sqrt(.32)){
       const match=caption.match(/代回腕心 .([-0-9.]+), 0.2/)
       assert(match&&Math.abs(+match[1]-lo-i*step)<1e-8)

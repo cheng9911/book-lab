@@ -9,7 +9,7 @@
 | 书名 | 教材课 | 章内短讲 | 精读 | 补讲 | 摘要卡 | 章导读 | 仅定位 | 图谱 | 目录 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | [自动机械与机器人轨迹规划](https://books.jcsun.cc/books/trajectory-planning/) | 69 | 79 | 0 | 0 | 0 | 0 | 0 | 69 | 148 |
-| [机器人操作的数学导论](https://books.jcsun.cc/books/robotic-manipulation/) | 0 | 0 | 55 | 0 | 18 | 7 | 104 | 73 | 184 |
+| [机器人操作的数学导论](https://books.jcsun.cc/books/robotic-manipulation/) | 0 | 0 | 84 | 0 | 15 | 6 | 79 | 99 | 184 |
 | [现代机器人学](https://books.jcsun.cc/books/modern-robotics/) | 0 | 0 | 278 | 0 | 0 | 0 | 0 | 278 | 278 |
 | [机器人学导论](https://books.jcsun.cc/books/craig-robotics/) | 0 | 0 | 1 | 18 | 24 | 13 | 71 | 25 | 127 |
 | [机器人学：建模、规划与控制](https://books.jcsun.cc/books/robotics-modelling/) | 0 | 0 | 1 | 0 | 28 | 17 | 209 | 29 | 255 |
@@ -17,7 +17,7 @@
 | [系统与控制理论中的线性矩阵不等式](https://books.jcsun.cc/books/lmi-control/) | 0 | 0 | 1 | 0 | 17 | 10 | 28 | 18 | 56 |
 | [应用非线性控制](https://books.jcsun.cc/books/applied-nonlinear-control/) | 0 | 0 | 1 | 0 | 18 | 9 | 0 | 19 | 28 |
 | [时滞系统导论](https://books.jcsun.cc/books/time-delay-systems/) | 0 | 0 | 1 | 0 | 17 | 7 | 156 | 18 | 181 |
-| 合计 | 69 | 79 | 339 | 18 | 144 | 80 | 658 | 552 | 1387 |
+| 合计 | 69 | 79 | 368 | 18 | 141 | 79 | 633 | 578 | 1387 |
 
 ## 自动机械与机器人轨迹规划
 
@@ -231,35 +231,35 @@
 | [3.6](https://books.jcsun.cc/books/robotic-manipulation/#3.6) | Summary | 精读 | 143 | 161 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-3.6) |
 | [3.7](https://books.jcsun.cc/books/robotic-manipulation/#3.7) | Bibliography | 精读 | 144 | 162 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-3.7) |
 | [3.8](https://books.jcsun.cc/books/robotic-manipulation/#3.8) | Exercises | 精读 | 146 | 164 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-3.8) |
-| [4](https://books.jcsun.cc/books/robotic-manipulation/#4) | Robot Dynamics and Control | 章导读 | 155 | 173 | — |
-| [4.1](https://books.jcsun.cc/books/robotic-manipulation/#4.1) | Introduction | 仅定位 | 155 | 173 | — |
-| [4.2](https://books.jcsun.cc/books/robotic-manipulation/#4.2) | Lagrange’s Equations | 摘要卡 | 156 | 174 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-4.2) |
-| [4.2.1](https://books.jcsun.cc/books/robotic-manipulation/#4.2.1) | Basic formulation | 仅定位 | 157 | 175 | — |
-| [4.2.2](https://books.jcsun.cc/books/robotic-manipulation/#4.2.2) | Inertial properties of rigid bodies | 仅定位 | 160 | 178 | — |
-| [4.2.3](https://books.jcsun.cc/books/robotic-manipulation/#4.2.3) | Example: Dynamics of a two-link planar robot | 仅定位 | 164 | 182 | — |
-| [4.2.4](https://books.jcsun.cc/books/robotic-manipulation/#4.2.4) | Newton-Euler equations for a rigid body | 仅定位 | 165 | 183 | — |
-| [4.3](https://books.jcsun.cc/books/robotic-manipulation/#4.3) | Dynamics of Open-Chain Manipulators | 仅定位 | 168 | 186 | — |
-| [4.3.1](https://books.jcsun.cc/books/robotic-manipulation/#4.3.1) | The Lagrangian for an open-chain robot | 仅定位 | 168 | 186 | — |
-| [4.3.2](https://books.jcsun.cc/books/robotic-manipulation/#4.3.2) | Equations of motion for an open-chain manipulator | 仅定位 | 169 | 187 | — |
-| [4.3.3](https://books.jcsun.cc/books/robotic-manipulation/#4.3.3) | Robot dynamics and the product of exponentials formula | 仅定位 | 175 | 193 | — |
-| [4.4](https://books.jcsun.cc/books/robotic-manipulation/#4.4) | Lyapunov Stability Theory | 摘要卡 | 179 | 197 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-4.4) |
-| [4.4.1](https://books.jcsun.cc/books/robotic-manipulation/#4.4.1) | Basic definitions | 仅定位 | 179 | 197 | — |
-| [4.4.2](https://books.jcsun.cc/books/robotic-manipulation/#4.4.2) | The direct method of Lyapunov | 仅定位 | 181 | 199 | — |
-| [4.4.3](https://books.jcsun.cc/books/robotic-manipulation/#4.4.3) | The indirect method of Lyapunov | 仅定位 | 184 | 202 | — |
-| [4.4.4](https://books.jcsun.cc/books/robotic-manipulation/#4.4.4) | Examples | 仅定位 | 185 | 203 | — |
-| [4.4.5](https://books.jcsun.cc/books/robotic-manipulation/#4.4.5) | Lasalle’s invariance principle | 仅定位 | 188 | 206 | — |
-| [4.5](https://books.jcsun.cc/books/robotic-manipulation/#4.5) | Position Control and Trajectory Tracking | 仅定位 | 189 | 207 | — |
-| [4.5.1](https://books.jcsun.cc/books/robotic-manipulation/#4.5.1) | Problem description | 仅定位 | 190 | 208 | — |
-| [4.5.2](https://books.jcsun.cc/books/robotic-manipulation/#4.5.2) | Computed torque | 仅定位 | 190 | 208 | — |
-| [4.5.3](https://books.jcsun.cc/books/robotic-manipulation/#4.5.3) | PD control | 仅定位 | 193 | 211 | — |
-| [4.5.4](https://books.jcsun.cc/books/robotic-manipulation/#4.5.4) | Workspace control | 仅定位 | 195 | 213 | — |
-| [4.6](https://books.jcsun.cc/books/robotic-manipulation/#4.6) | Control of Constrained Manipulators | 摘要卡 | 200 | 218 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-4.6) |
-| [4.6.1](https://books.jcsun.cc/books/robotic-manipulation/#4.6.1) | Dynamics of constrained systems | 仅定位 | 200 | 218 | — |
-| [4.6.2](https://books.jcsun.cc/books/robotic-manipulation/#4.6.2) | Control of constrained manipulators | 仅定位 | 201 | 219 | — |
-| [4.6.3](https://books.jcsun.cc/books/robotic-manipulation/#4.6.3) | Example: A planar manipulator moving in a slot | 仅定位 | 203 | 221 | — |
-| [4.7](https://books.jcsun.cc/books/robotic-manipulation/#4.7) | Summary | 仅定位 | 206 | 224 | — |
-| [4.8](https://books.jcsun.cc/books/robotic-manipulation/#4.8) | Bibliography | 仅定位 | 207 | 225 | — |
-| [4.9](https://books.jcsun.cc/books/robotic-manipulation/#4.9) | Exercises | 仅定位 | 208 | 226 | — |
+| [4](https://books.jcsun.cc/books/robotic-manipulation/#4) | Robot Dynamics and Control | 精读 | 155 | 173 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-4) |
+| [4.1](https://books.jcsun.cc/books/robotic-manipulation/#4.1) | Introduction | 精读 | 155 | 173 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-4.1) |
+| [4.2](https://books.jcsun.cc/books/robotic-manipulation/#4.2) | Lagrange’s Equations | 精读 | 156 | 174 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-4.2) |
+| [4.2.1](https://books.jcsun.cc/books/robotic-manipulation/#4.2.1) | Basic formulation | 精读 | 157 | 175 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-4.2.1) |
+| [4.2.2](https://books.jcsun.cc/books/robotic-manipulation/#4.2.2) | Inertial properties of rigid bodies | 精读 | 160 | 178 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-4.2.2) |
+| [4.2.3](https://books.jcsun.cc/books/robotic-manipulation/#4.2.3) | Example: Dynamics of a two-link planar robot | 精读 | 164 | 182 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-4.2.3) |
+| [4.2.4](https://books.jcsun.cc/books/robotic-manipulation/#4.2.4) | Newton-Euler equations for a rigid body | 精读 | 165 | 183 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-4.2.4) |
+| [4.3](https://books.jcsun.cc/books/robotic-manipulation/#4.3) | Dynamics of Open-Chain Manipulators | 精读 | 168 | 186 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-4.3) |
+| [4.3.1](https://books.jcsun.cc/books/robotic-manipulation/#4.3.1) | The Lagrangian for an open-chain robot | 精读 | 168 | 186 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-4.3.1) |
+| [4.3.2](https://books.jcsun.cc/books/robotic-manipulation/#4.3.2) | Equations of motion for an open-chain manipulator | 精读 | 169 | 187 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-4.3.2) |
+| [4.3.3](https://books.jcsun.cc/books/robotic-manipulation/#4.3.3) | Robot dynamics and the product of exponentials formula | 精读 | 175 | 193 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-4.3.3) |
+| [4.4](https://books.jcsun.cc/books/robotic-manipulation/#4.4) | Lyapunov Stability Theory | 精读 | 179 | 197 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-4.4) |
+| [4.4.1](https://books.jcsun.cc/books/robotic-manipulation/#4.4.1) | Basic definitions | 精读 | 179 | 197 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-4.4.1) |
+| [4.4.2](https://books.jcsun.cc/books/robotic-manipulation/#4.4.2) | The direct method of Lyapunov | 精读 | 181 | 199 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-4.4.2) |
+| [4.4.3](https://books.jcsun.cc/books/robotic-manipulation/#4.4.3) | The indirect method of Lyapunov | 精读 | 184 | 202 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-4.4.3) |
+| [4.4.4](https://books.jcsun.cc/books/robotic-manipulation/#4.4.4) | Examples | 精读 | 185 | 203 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-4.4.4) |
+| [4.4.5](https://books.jcsun.cc/books/robotic-manipulation/#4.4.5) | Lasalle’s invariance principle | 精读 | 188 | 206 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-4.4.5) |
+| [4.5](https://books.jcsun.cc/books/robotic-manipulation/#4.5) | Position Control and Trajectory Tracking | 精读 | 189 | 207 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-4.5) |
+| [4.5.1](https://books.jcsun.cc/books/robotic-manipulation/#4.5.1) | Problem description | 精读 | 190 | 208 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-4.5.1) |
+| [4.5.2](https://books.jcsun.cc/books/robotic-manipulation/#4.5.2) | Computed torque | 精读 | 190 | 208 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-4.5.2) |
+| [4.5.3](https://books.jcsun.cc/books/robotic-manipulation/#4.5.3) | PD control | 精读 | 193 | 211 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-4.5.3) |
+| [4.5.4](https://books.jcsun.cc/books/robotic-manipulation/#4.5.4) | Workspace control | 精读 | 195 | 213 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-4.5.4) |
+| [4.6](https://books.jcsun.cc/books/robotic-manipulation/#4.6) | Control of Constrained Manipulators | 精读 | 200 | 218 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-4.6) |
+| [4.6.1](https://books.jcsun.cc/books/robotic-manipulation/#4.6.1) | Dynamics of constrained systems | 精读 | 200 | 218 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-4.6.1) |
+| [4.6.2](https://books.jcsun.cc/books/robotic-manipulation/#4.6.2) | Control of constrained manipulators | 精读 | 201 | 219 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-4.6.2) |
+| [4.6.3](https://books.jcsun.cc/books/robotic-manipulation/#4.6.3) | Example: A planar manipulator moving in a slot | 精读 | 203 | 221 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-4.6.3) |
+| [4.7](https://books.jcsun.cc/books/robotic-manipulation/#4.7) | Summary | 精读 | 206 | 224 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-4.7) |
+| [4.8](https://books.jcsun.cc/books/robotic-manipulation/#4.8) | Bibliography | 精读 | 207 | 225 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-4.8) |
+| [4.9](https://books.jcsun.cc/books/robotic-manipulation/#4.9) | Exercises | 精读 | 208 | 226 | [图谱](https://books.jcsun.cc/books/robotic-manipulation/#map-4.9) |
 | [5](https://books.jcsun.cc/books/robotic-manipulation/#5) | Multifingered Hand Kinematics | 章导读 | 211 | 229 | — |
 | [5.1](https://books.jcsun.cc/books/robotic-manipulation/#5.1) | Introduction to Grasping | 仅定位 | 211 | 229 | — |
 | [5.2](https://books.jcsun.cc/books/robotic-manipulation/#5.2) | Grasp Statics | 仅定位 | 214 | 232 | — |

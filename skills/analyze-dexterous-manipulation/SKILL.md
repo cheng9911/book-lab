@@ -9,6 +9,10 @@ description: 用《机器人操作的数学导论》的方法处理抓取平衡�
 
 ## 按任务选读
 
+- 估算驱动力矩时给出各杆质量、质心、惯量参考系、重力方向和外力施加点。由[分杆动能](references/readings/4.3.md)构造惯量，分别报告[加速、速度耦合与重力](references/readings/4.3.2.md)和外力矩。用[动能差分与输入功率](references/readings/4.7.md)交叉检查。书 175 重力项的复核属本站推导。
+- 控制审阅先统一误差方向、量纲和参考时钟。对照[计算力矩](references/readings/4.5.2.md)和[增强 PD](references/readings/4.5.3.md)，说明模型误差、饱和与有效区域。证明收敛要给出[稳定性层次与条件](references/readings/4.4.1.md)。处理[导槽](references/readings/4.6.3.md)时明确接触侧、法向符号与切向映射。
+
+
 - 规划机械臂构型时，先将目标[退回腕心](references/readings/3.2.4.md)，写出[零位与空间轴](references/readings/3.2.2.md)，用[两杆分支](references/readings/3.3.1.md)或[轴线子问题](references/readings/3.3.2.md)求解。逐支回代并报告位置、姿态、限位与连续性，不能以某个初值不收敛断言无解。
 - 评审可动方向时，写明[雅可比的任务、单位和参考点](references/readings/3.4.1.md)。以[几何力臂与位置差分](references/readings/3.6.md)独立对账。对[并联支链](references/readings/3.5.2.md)分开报告自由状态可动方向、锁驱动残余运动和每条支链的秩。
 
