@@ -1,0 +1,4 @@
+#separator:tab
+#html:true
+#tags column:3
+已知正弦值，两支解的正负号该放在哪里？	放在未知的余弦分量上，作为 atan2 的第二个参数。两支都应代回原式。<br><br><a href="https://books.jcsun.cc/books/craig-robotics/#C">回到 §C 精读</a>	craig-robotics::craig-quadrants::C

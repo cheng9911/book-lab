@@ -1,0 +1,13 @@
+#separator:tab
+#html:true
+#tags column:3
+固定增益下惯量变四倍怎样改变自然频率？	其余项不变时，自然频率减半。先确认比较的是总惯量。<br><br><a href="https://books.jcsun.cc/books/craig-robotics/#10">回到 §10 精读</a>	craig-robotics::craig-nonlinear::10
+模型补偿前的虚拟命令用什么单位？	这里是加速度。乘质量后再加阻力才成为力。<br><br><a href="https://books.jcsun.cc/books/craig-robotics/#10.1">回到 §10.1 精读</a>	craig-robotics::craig-nonlinear::10.1
+立方弹簧的局部斜率和割线刚度是什么关系？	在非零位移处，局部斜率为过原点割线刚度的三倍。<br><br><a href="https://books.jcsun.cc/books/craig-robotics/#10.2">回到 §10.2 精读</a>	craig-robotics::craig-nonlinear::10.2
+想让第二轴加速度为零，第二行的耦合项怎么处理？	保留第一轴加速度对第二行的贡献，第二轴力矩未必为零。<br><br><a href="https://books.jcsun.cc/books/craig-robotics/#10.3">回到 §10.3 精读</a>	craig-robotics::craig-nonlinear::10.3
+计算力矩法的惯量和偏置在哪个状态计算？	理想反馈线性化使用当前实际状态。沿目标预计算会引入状态偏差。<br><br><a href="https://books.jcsun.cc/books/craig-robotics/#10.4">回到 §10.4 精读</a>	craig-robotics::craig-nonlinear::10.4
+模型运行频率和状态新鲜程度有什么区别？	前者说明多久更新，后者取决于参与本次命令的数据距生效时刻有多久。<br><br><a href="https://books.jcsun.cc/books/craig-robotics/#10.5">回到 §10.5 精读</a>	craig-robotics::craig-nonlinear::10.5
+重力补偿准确后，哪些误差仍可能在快速运动中出现？	惯量失配、轴间耦合、摩擦与采样延迟等引起的跟踪误差。<br><br><a href="https://books.jcsun.cc/books/craig-robotics/#10.6">回到 §10.6 精读</a>	craig-robotics::craig-nonlinear::10.6
+李雅普诺夫导数半负定时如何进一步检查收敛？	在有界正不变区域内检查零导数集合中能一直停留的状态，确认最大不变集。<br><br><a href="https://books.jcsun.cc/books/craig-robotics/#10.7">回到 §10.7 精读</a>	craig-robotics::craig-nonlinear::10.7
+雅可比转置在奇异处仍可计算，是否意味着丢失的运动方向可控？	不能这样推断。任务力可能落入转置零空间，对应的关节力矩为零。<br><br><a href="https://books.jcsun.cc/books/craig-robotics/#10.8">回到 §10.8 精读</a>	craig-robotics::craig-nonlinear::10.8
+跟踪误差接近零为何不能证明参数收敛？	反馈可抵消误差，且不同参数在已有轨迹上可能产生相同输出。<br><br><a href="https://books.jcsun.cc/books/craig-robotics/#10.9">回到 §10.9 精读</a>	craig-robotics::craig-nonlinear::10.9

@@ -1,0 +1,4 @@
+#separator:tab
+#html:true
+#tags column:3
+随动序列换成等价固定序列要同时反转什么？	反转轴的先后顺序和与每根轴对应的角度顺序。<br><br><a href="https://books.jcsun.cc/books/craig-robotics/#B">回到 §B 精读</a>	craig-robotics::craig-orders::B

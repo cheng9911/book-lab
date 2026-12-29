@@ -1,0 +1,4 @@
+#separator:tab
+#html:true
+#tags column:3
+机械臂两杆距离平方里为何可能出现正的余弦交叉项？	肘角若从伸直处起算，三角形内角是它的补角，代入余弦定理会变号。<br><br><a href="https://books.jcsun.cc/books/craig-robotics/#A">回到 §A 精读</a>	craig-robotics::craig-trig::A

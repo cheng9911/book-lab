@@ -97,6 +97,20 @@ RM_SPECS = (
 
 
 CRAIG_SPECS = (
+    Spec("10", "craig-nonlinear", 1926103619, 1926103620, "Book Lab Craig nonlinear v1",
+         "工程书架::机器人学导论 · 非线性控制", datetime(2026, 12, 29, 12, tzinfo=timezone.utc)),
+    Spec("11", "craig-contact", 1926103621, 1926103622, "Book Lab Craig contact v1",
+         "工程书架::机器人学导论 · 力控制", datetime(2026, 12, 29, 12, tzinfo=timezone.utc)),
+    Spec("12", "craig-program", 1926103623, 1926103624, "Book Lab Craig program v1",
+         "工程书架::机器人学导论 · 编程语言", datetime(2026, 12, 29, 12, tzinfo=timezone.utc)),
+    Spec("13", "craig-offline", 1926103625, 1926103626, "Book Lab Craig offline v1",
+         "工程书架::机器人学导论 · 离线编程", datetime(2026, 12, 29, 12, tzinfo=timezone.utc)),
+    Spec("A", "craig-trig", 1926103627, 1926103628, "Book Lab Craig trig v1",
+         "工程书架::机器人学导论 · 三角恒等式", datetime(2026, 12, 29, 12, tzinfo=timezone.utc)),
+    Spec("B", "craig-orders", 1926103629, 1926103630, "Book Lab Craig orders v1",
+         "工程书架::机器人学导论 · 角序", datetime(2026, 12, 29, 12, tzinfo=timezone.utc)),
+    Spec("C", "craig-quadrants", 1926103631, 1926103632, "Book Lab Craig quadrants v1",
+         "工程书架::机器人学导论 · 逆解公式", datetime(2026, 12, 29, 12, tzinfo=timezone.utc)),
     Spec("7", "craig-path", 1926103613, 1926103614, "Book Lab Craig path v1",
          "工程书架::机器人学导论 · 轨迹生成", datetime(2026, 12, 29, 12, tzinfo=timezone.utc)),
     Spec("8", "craig-design", 1926103615, 1926103616, "Book Lab Craig design v1",

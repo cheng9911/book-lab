@@ -1,5 +1,11 @@
 # 附录C 逆解公式
 
+<!-- study:start -->
+## 按问题精读
+
+- [§C 逆解里的象限、两支和退化](readings/C.md)
+<!-- study:end -->
+
 ## §C 单角求解
 
 a cosθ+b sinθ=c 如何先判可解？

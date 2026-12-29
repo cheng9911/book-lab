@@ -97,6 +97,51 @@
 8. [检查采样](readings/9.8.md)
 9. [区分控制周期](readings/9.10.md)
 
+### 从单轴补偿到多轴跟踪
+
+1. [检查负载](readings/10.md)
+2. [消去立方项](readings/10.2.md)
+3. [分析轴间耦合](readings/10.3.md)
+4. [计算力矩](readings/10.4.md)
+5. [估计残差](readings/10.5.md)
+6. [证明收敛](readings/10.7.md)
+7. [比较两种映射](readings/10.8.md)
+8. [检查参数辨识](readings/10.9.md)
+
+### 把销从自由空间送入孔内
+
+1. [识别单边接触](readings/11.md)
+2. [扣除惯性项](readings/11.1.md)
+3. [判断几何干涉](readings/11.2.md)
+4. [跟踪阶段](readings/11.3.md)
+5. [选择约束方向](readings/11.4.md)
+6. [写出力误差](readings/11.5.md)
+7. [组合输出](readings/11.6.md)
+8. [设计端部刚度](readings/11.7.md)
+
+### 给装配单元编程，怎样避免混件与重复动作？
+
+1. [定义完成条件](readings/12.md)
+2. [记录工具](readings/12.1.md)
+3. [分配决策](readings/12.2.md)
+4. [计算节拍](readings/12.3.md)
+5. [表达局部偏移](readings/12.4.md)
+6. [检查异常恢复](readings/12.5.md)
+
+### 仿真通过后还需验证什么？
+
+1. [对齐事件](readings/13.md)
+2. [比较停线成本](readings/13.1.md)
+3. [复现控制器](readings/13.2.md)
+4. [检查落姿分布](readings/13.3.md)
+5. [筛选布局](readings/13.4.md)
+
+### 从单位圆到两支逆解
+
+1. [重建三轴旋转](readings/A.md)
+2. [区分24套角序](readings/B.md)
+3. [代回正弦与余弦](readings/C.md)
+
 ### 按节查阅
 
 - [§1 从贴标看机器人系统](readings/1.md)
@@ -194,6 +239,38 @@
 - [§9.8 采样以后还稳定吗](readings/9.8.md)
 - [§9.9 从电机电流到单轴误差](readings/9.9.md)
 - [§9.10 路径更新与伺服更新](readings/9.10.md)
+- [§10 从单轴调节到整臂控制](readings/10.md)
+- [§10.1 先设计希望得到的运动](readings/10.1.md)
+- [§10.2 消去已知非线性](readings/10.2.md)
+- [§10.3 多轴命令如何解耦](readings/10.3.md)
+- [§10.4 计算力矩跟踪](readings/10.4.md)
+- [§10.5 模型过期与力矩误差](readings/10.5.md)
+- [§10.6 独立关节反馈和重力补偿](readings/10.6.md)
+- [§10.7 能量下降能否证明收敛](readings/10.7.md)
+- [§10.8 在工具坐标里闭环](readings/10.8.md)
+- [§10.9 跟踪准确等于学会了负载吗](readings/10.9.md)
+- [§11 接触后怎样改变目标](readings/11.md)
+- [§11.1 接触力与自由运动](readings/11.1.md)
+- [§11.2 装配中的位置不确定性](readings/11.2.md)
+- [§11.3 哪些约束来自工件](readings/11.3.md)
+- [§11.4 混合控制要解决的矛盾](readings/11.4.md)
+- [§11.5 从质量弹簧推到力误差](readings/11.5.md)
+- [§11.6 位置环和力环怎样配合](readings/11.6.md)
+- [§11.7 笛卡尔刚度与柔顺](readings/11.7.md)
+- [§12 机器人程序怎样描述工作单元](readings/12.md)
+- [§12.1 操作界面背后有哪些信息](readings/12.1.md)
+- [§12.2 三个编程层次](readings/12.2.md)
+- [§12.3 并行装配与节拍](readings/12.3.md)
+- [§12.4 一条移动命令需要什么能力](readings/12.4.md)
+- [§12.5 为什么单独测试能过，连起来却失败](readings/12.5.md)
+- [§13 从虚拟工作站到实际程序](readings/13.md)
+- [§13.1 哪些工作可以提前做](readings/13.1.md)
+- [§13.2 让模拟器复现控制器的选择](readings/13.2.md)
+- [§13.3 Pilot 怎样模拟不确定的零件](readings/13.3.md)
+- [§13.4 先找可行布局，再优化路径](readings/13.4.md)
+- [§A 把三角恒等式变成几何检查](readings/A.md)
+- [§B 不背表也能构造 24 套角序](readings/B.md)
+- [§C 逆解里的象限、两支和退化](readings/C.md)
 
 ## 版本与导读
 <!-- study:end -->

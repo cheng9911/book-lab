@@ -439,17 +439,17 @@ const url=slug=>new URL('books/'+slug+'/'+(file?'index.html':''),base).href
    assert(await p.evaluate(()=>allIndexed&&sequence.length===184&&sequence.every(i=>kind(i)==='精读')))
    await p.goto(url('craig-robotics')+'#route')
    await p.waitForSelector('.route-row')
-   assert.deepEqual(await p.evaluate(()=>[sequence.length,standalone,covered]),[95,[],['1','2','3','4','5','6','7','8','9']])
+   assert.deepEqual(await p.evaluate(()=>[sequence.length,standalone,covered]),[127,[],['1','2','3','4','5','6','7','8','9','10','11','12','13','A','B','C']])
    assert.equal(await p.locator('#view .route-row[href="#9.3"]').count(),1)
    assert.equal(await p.locator('#catalog .steps [href="#9.3"]').count(),1)
-   for(const [i,size] of [[1,4],[2,11],[3,11],[4,12],[5,12],[6,14],[7,10],[8,10],[9,11]]){
+   for(const [i,size] of [[1,4],[2,11],[3,11],[4,12],[5,12],[6,14],[7,10],[8,10],[9,11],[10,10],[11,8],[12,6],[13,5],['A',1],['B',1],['C',1]]){
      await p.goto(url('craig-robotics')+'#test-'+i)
      await p.waitForSelector('#assessment')
      assert.equal(await p.locator('fieldset').count(),size)
      await p.goto(url('craig-robotics')+'#quiz-'+(i===1?'extra':i))
      await p.waitForSelector('#flip')
      assert.equal(await p.evaluate(i=>{
-       const rows=decks[i-1].rows
+       const rows=decks.find(d=>d.chapter===String(i)).rows
        for(const x of rows){
          $('#flip').click()
          if(!$('#back').textContent.includes(x.a)||!$('#back a[href="#'+x.i+'"]'))throw Error('card '+x.i)
@@ -459,7 +459,7 @@ const url=slug=>new URL('books/'+slug+'/'+(file?'index.html':''),base).href
      },i),size)
      await fit()
    }
-   for(const id of ['1.2','2.3','3.5','4.4','5.7','6.7','7.3','8.7','9.8']){
+   for(const id of ['1.2','2.3','3.5','4.4','5.7','6.7','7.3','8.7','9.8','10.4','11.6','12.3','13.4']){
      await p.goto(url('craig-robotics')+'#'+id+'/code')
      await p.waitForSelector('#code[open]')
      assert.equal(await p.locator('[data-copy]').count(),3)
@@ -469,9 +469,11 @@ const url=slug=>new URL('books/'+slug+'/'+(file?'index.html':''),base).href
    await p.waitForSelector('#demo input')
    assert.equal(await p.evaluate(()=>activeUnit),'9.3')
    await fit()
+   await p.goto(url('robotics-modelling'))
+   await p.waitForFunction(()=>typeof c!=='undefined'&&typeof kind==='function')
    const summary=await p.evaluate(()=>Object.keys(c).find(i=>kind(i)==='摘要卡'))
    assert(summary)
-   await p.goto(url('craig-robotics')+'#'+summary)
+   await p.goto(url('robotics-modelling')+'#'+summary)
    await p.waitForSelector('.summary-card')
    assert.match(await p.innerText('.summary-card'),/摘要卡/)
    await fit()

@@ -11,13 +11,13 @@
 | [自动机械与机器人轨迹规划](https://books.jcsun.cc/books/trajectory-planning/) | 69 | 79 | 0 | 0 | 0 | 0 | 0 | 69 | 148 |
 | [机器人操作的数学导论](https://books.jcsun.cc/books/robotic-manipulation/) | 0 | 0 | 184 | 0 | 0 | 0 | 0 | 184 | 184 |
 | [现代机器人学](https://books.jcsun.cc/books/modern-robotics/) | 0 | 0 | 278 | 0 | 0 | 0 | 0 | 278 | 278 |
-| [机器人学导论](https://books.jcsun.cc/books/craig-robotics/) | 0 | 0 | 95 | 2 | 7 | 4 | 19 | 102 | 127 |
+| [机器人学导论](https://books.jcsun.cc/books/craig-robotics/) | 0 | 0 | 127 | 0 | 0 | 0 | 0 | 127 | 127 |
 | [机器人学：建模、规划与控制](https://books.jcsun.cc/books/robotics-modelling/) | 0 | 0 | 1 | 0 | 28 | 17 | 209 | 29 | 255 |
 | [鲁棒控制精要](https://books.jcsun.cc/books/robust-control/) | 0 | 0 | 1 | 0 | 22 | 17 | 90 | 23 | 130 |
 | [系统与控制理论中的线性矩阵不等式](https://books.jcsun.cc/books/lmi-control/) | 0 | 0 | 1 | 0 | 17 | 10 | 28 | 18 | 56 |
 | [应用非线性控制](https://books.jcsun.cc/books/applied-nonlinear-control/) | 0 | 0 | 1 | 0 | 18 | 9 | 0 | 19 | 28 |
 | [时滞系统导论](https://books.jcsun.cc/books/time-delay-systems/) | 0 | 0 | 1 | 0 | 17 | 7 | 156 | 18 | 181 |
-| 合计 | 69 | 79 | 562 | 2 | 109 | 64 | 502 | 740 | 1387 |
+| 合计 | 69 | 79 | 594 | 0 | 102 | 60 | 483 | 765 | 1387 |
 
 ## 自动机械与机器人轨迹规划
 
@@ -743,38 +743,38 @@
 | [9.8](https://books.jcsun.cc/books/craig-robotics/#9.8) | Continuous vs. Discrete Time Control | 精读 | 277 | 285 | [图谱](https://books.jcsun.cc/books/craig-robotics/#map-9.8) |
 | [9.9](https://books.jcsun.cc/books/craig-robotics/#9.9) | Modeling And Control Of A Single Joint | 精读 | 278 | 286 | [图谱](https://books.jcsun.cc/books/craig-robotics/#map-9.9) |
 | [9.10](https://books.jcsun.cc/books/craig-robotics/#9.10) | Architecture Of An Industrial-Robot Controller | 精读 | 284 | 292 | [图谱](https://books.jcsun.cc/books/craig-robotics/#map-9.10) |
-| [10](https://books.jcsun.cc/books/craig-robotics/#10) | Nonlinear control of manipulators | 章导读 | 290 | 298 | — |
-| [10.1](https://books.jcsun.cc/books/craig-robotics/#10.1) | Introduction | 仅定位 | 290 | 298 | — |
-| [10.2](https://books.jcsun.cc/books/craig-robotics/#10.2) | Nonlinear And Time-Varying Systems | 仅定位 | 291 | 299 | — |
-| [10.3](https://books.jcsun.cc/books/craig-robotics/#10.3) | Multi-Input, Multi-Output Control Systems | 仅定位 | 295 | 303 | — |
-| [10.4](https://books.jcsun.cc/books/craig-robotics/#10.4) | The Control Problem For Manipulators | 仅定位 | 295 | 303 | — |
-| [10.5](https://books.jcsun.cc/books/craig-robotics/#10.5) | Practical Considerations | 仅定位 | 296 | 304 | — |
-| [10.6](https://books.jcsun.cc/books/craig-robotics/#10.6) | Current Industrial-Robot Control Systems | 仅定位 | 301 | 309 | — |
-| [10.7](https://books.jcsun.cc/books/craig-robotics/#10.7) | Lyapunov Stability Analysis | 摘要卡 | 303 | 311 | [图谱](https://books.jcsun.cc/books/craig-robotics/#map-10.7) |
-| [10.8](https://books.jcsun.cc/books/craig-robotics/#10.8) | Cartesian-Based Control Systems | 仅定位 | 307 | 315 | — |
-| [10.9](https://books.jcsun.cc/books/craig-robotics/#10.9) | Adaptive Control | 仅定位 | 311 | 319 | — |
-| [11](https://books.jcsun.cc/books/craig-robotics/#11) | Force control of manipulators | 章导读 | 317 | 325 | — |
-| [11.1](https://books.jcsun.cc/books/craig-robotics/#11.1) | Introduction | 仅定位 | 317 | 325 | — |
-| [11.2](https://books.jcsun.cc/books/craig-robotics/#11.2) | Application Of Industrial Robots To Assembly Tasks | 仅定位 | 318 | 326 | — |
-| [11.3](https://books.jcsun.cc/books/craig-robotics/#11.3) | A Framework For Control In Partially Constrained Tasks | 仅定位 | 318 | 326 | — |
-| [11.4](https://books.jcsun.cc/books/craig-robotics/#11.4) | The Hybrid Position/Force Control Problem | 摘要卡 | 323 | 331 | [图谱](https://books.jcsun.cc/books/craig-robotics/#map-11.4) |
-| [11.5](https://books.jcsun.cc/books/craig-robotics/#11.5) | Force Control Of A Mass—Spring System | 仅定位 | 324 | 332 | — |
-| [11.6](https://books.jcsun.cc/books/craig-robotics/#11.6) | The Hybrid Position/Force Control Scheme | 仅定位 | 328 | 336 | — |
-| [11.7](https://books.jcsun.cc/books/craig-robotics/#11.7) | Current Industrial-Robot Control Schemes | 仅定位 | 333 | 341 | — |
-| [12](https://books.jcsun.cc/books/craig-robotics/#12) | Robot programming languages and systems | 章导读 | 339 | 347 | — |
-| [12.1](https://books.jcsun.cc/books/craig-robotics/#12.1) | Introduction | 仅定位 | 339 | 347 | — |
-| [12.2](https://books.jcsun.cc/books/craig-robotics/#12.2) | The Three Levels of Robot Programming | 补讲 | 340 | 348 | — |
-| [12.3](https://books.jcsun.cc/books/craig-robotics/#12.3) | A Sample Application | 仅定位 | 342 | 350 | — |
-| [12.4](https://books.jcsun.cc/books/craig-robotics/#12.4) | Requirements Of A Robot Programming Language | 摘要卡 | 344 | 352 | [图谱](https://books.jcsun.cc/books/craig-robotics/#map-12.4) |
-| [12.5](https://books.jcsun.cc/books/craig-robotics/#12.5) | Problems Peculiar To Robot Programming Languages | 仅定位 | 347 | 355 | — |
-| [13](https://books.jcsun.cc/books/craig-robotics/#13) | Off-line programming systems | 章导读 | 353 | 361 | — |
-| [13.1](https://books.jcsun.cc/books/craig-robotics/#13.1) | Introduction | 仅定位 | 353 | 361 | — |
-| [13.2](https://books.jcsun.cc/books/craig-robotics/#13.2) | Central Issues In Olp Systems | 摘要卡 | 355 | 363 | [图谱](https://books.jcsun.cc/books/craig-robotics/#map-13.2) |
-| [13.3](https://books.jcsun.cc/books/craig-robotics/#13.3) | The 'Pilot' Simulator | 补讲 | 360 | 368 | — |
-| [13.4](https://books.jcsun.cc/books/craig-robotics/#13.4) | Automating Subtasks In Olp Systems | 仅定位 | 367 | 375 | — |
-| [A](https://books.jcsun.cc/books/craig-robotics/#A) | Trigonometric identities | 摘要卡 | 372 | 380 | [图谱](https://books.jcsun.cc/books/craig-robotics/#map-A) |
-| [B](https://books.jcsun.cc/books/craig-robotics/#B) | The 24 angle-set conventions | 摘要卡 | 374 | 382 | [图谱](https://books.jcsun.cc/books/craig-robotics/#map-B) |
-| [C](https://books.jcsun.cc/books/craig-robotics/#C) | Some inverse-kinematic formulas | 摘要卡 | 377 | 385 | [图谱](https://books.jcsun.cc/books/craig-robotics/#map-C) |
+| [10](https://books.jcsun.cc/books/craig-robotics/#10) | Nonlinear control of manipulators | 精读 | 290 | 298 | [图谱](https://books.jcsun.cc/books/craig-robotics/#map-10) |
+| [10.1](https://books.jcsun.cc/books/craig-robotics/#10.1) | Introduction | 精读 | 290 | 298 | [图谱](https://books.jcsun.cc/books/craig-robotics/#map-10.1) |
+| [10.2](https://books.jcsun.cc/books/craig-robotics/#10.2) | Nonlinear And Time-Varying Systems | 精读 | 291 | 299 | [图谱](https://books.jcsun.cc/books/craig-robotics/#map-10.2) |
+| [10.3](https://books.jcsun.cc/books/craig-robotics/#10.3) | Multi-Input, Multi-Output Control Systems | 精读 | 295 | 303 | [图谱](https://books.jcsun.cc/books/craig-robotics/#map-10.3) |
+| [10.4](https://books.jcsun.cc/books/craig-robotics/#10.4) | The Control Problem For Manipulators | 精读 | 295 | 303 | [图谱](https://books.jcsun.cc/books/craig-robotics/#map-10.4) |
+| [10.5](https://books.jcsun.cc/books/craig-robotics/#10.5) | Practical Considerations | 精读 | 296 | 304 | [图谱](https://books.jcsun.cc/books/craig-robotics/#map-10.5) |
+| [10.6](https://books.jcsun.cc/books/craig-robotics/#10.6) | Current Industrial-Robot Control Systems | 精读 | 301 | 309 | [图谱](https://books.jcsun.cc/books/craig-robotics/#map-10.6) |
+| [10.7](https://books.jcsun.cc/books/craig-robotics/#10.7) | Lyapunov Stability Analysis | 精读 | 303 | 311 | [图谱](https://books.jcsun.cc/books/craig-robotics/#map-10.7) |
+| [10.8](https://books.jcsun.cc/books/craig-robotics/#10.8) | Cartesian-Based Control Systems | 精读 | 307 | 315 | [图谱](https://books.jcsun.cc/books/craig-robotics/#map-10.8) |
+| [10.9](https://books.jcsun.cc/books/craig-robotics/#10.9) | Adaptive Control | 精读 | 311 | 319 | [图谱](https://books.jcsun.cc/books/craig-robotics/#map-10.9) |
+| [11](https://books.jcsun.cc/books/craig-robotics/#11) | Force control of manipulators | 精读 | 317 | 325 | [图谱](https://books.jcsun.cc/books/craig-robotics/#map-11) |
+| [11.1](https://books.jcsun.cc/books/craig-robotics/#11.1) | Introduction | 精读 | 317 | 325 | [图谱](https://books.jcsun.cc/books/craig-robotics/#map-11.1) |
+| [11.2](https://books.jcsun.cc/books/craig-robotics/#11.2) | Application Of Industrial Robots To Assembly Tasks | 精读 | 318 | 326 | [图谱](https://books.jcsun.cc/books/craig-robotics/#map-11.2) |
+| [11.3](https://books.jcsun.cc/books/craig-robotics/#11.3) | A Framework For Control In Partially Constrained Tasks | 精读 | 318 | 326 | [图谱](https://books.jcsun.cc/books/craig-robotics/#map-11.3) |
+| [11.4](https://books.jcsun.cc/books/craig-robotics/#11.4) | The Hybrid Position/Force Control Problem | 精读 | 323 | 331 | [图谱](https://books.jcsun.cc/books/craig-robotics/#map-11.4) |
+| [11.5](https://books.jcsun.cc/books/craig-robotics/#11.5) | Force Control Of A Mass—Spring System | 精读 | 324 | 332 | [图谱](https://books.jcsun.cc/books/craig-robotics/#map-11.5) |
+| [11.6](https://books.jcsun.cc/books/craig-robotics/#11.6) | The Hybrid Position/Force Control Scheme | 精读 | 328 | 336 | [图谱](https://books.jcsun.cc/books/craig-robotics/#map-11.6) |
+| [11.7](https://books.jcsun.cc/books/craig-robotics/#11.7) | Current Industrial-Robot Control Schemes | 精读 | 333 | 341 | [图谱](https://books.jcsun.cc/books/craig-robotics/#map-11.7) |
+| [12](https://books.jcsun.cc/books/craig-robotics/#12) | Robot programming languages and systems | 精读 | 339 | 347 | [图谱](https://books.jcsun.cc/books/craig-robotics/#map-12) |
+| [12.1](https://books.jcsun.cc/books/craig-robotics/#12.1) | Introduction | 精读 | 339 | 347 | [图谱](https://books.jcsun.cc/books/craig-robotics/#map-12.1) |
+| [12.2](https://books.jcsun.cc/books/craig-robotics/#12.2) | The Three Levels of Robot Programming | 精读 | 340 | 348 | [图谱](https://books.jcsun.cc/books/craig-robotics/#map-12.2) |
+| [12.3](https://books.jcsun.cc/books/craig-robotics/#12.3) | A Sample Application | 精读 | 342 | 350 | [图谱](https://books.jcsun.cc/books/craig-robotics/#map-12.3) |
+| [12.4](https://books.jcsun.cc/books/craig-robotics/#12.4) | Requirements Of A Robot Programming Language | 精读 | 344 | 352 | [图谱](https://books.jcsun.cc/books/craig-robotics/#map-12.4) |
+| [12.5](https://books.jcsun.cc/books/craig-robotics/#12.5) | Problems Peculiar To Robot Programming Languages | 精读 | 347 | 355 | [图谱](https://books.jcsun.cc/books/craig-robotics/#map-12.5) |
+| [13](https://books.jcsun.cc/books/craig-robotics/#13) | Off-line programming systems | 精读 | 353 | 361 | [图谱](https://books.jcsun.cc/books/craig-robotics/#map-13) |
+| [13.1](https://books.jcsun.cc/books/craig-robotics/#13.1) | Introduction | 精读 | 353 | 361 | [图谱](https://books.jcsun.cc/books/craig-robotics/#map-13.1) |
+| [13.2](https://books.jcsun.cc/books/craig-robotics/#13.2) | Central Issues In Olp Systems | 精读 | 355 | 363 | [图谱](https://books.jcsun.cc/books/craig-robotics/#map-13.2) |
+| [13.3](https://books.jcsun.cc/books/craig-robotics/#13.3) | The 'Pilot' Simulator | 精读 | 360 | 368 | [图谱](https://books.jcsun.cc/books/craig-robotics/#map-13.3) |
+| [13.4](https://books.jcsun.cc/books/craig-robotics/#13.4) | Automating Subtasks In Olp Systems | 精读 | 367 | 375 | [图谱](https://books.jcsun.cc/books/craig-robotics/#map-13.4) |
+| [A](https://books.jcsun.cc/books/craig-robotics/#A) | Trigonometric identities | 精读 | 372 | 380 | [图谱](https://books.jcsun.cc/books/craig-robotics/#map-A) |
+| [B](https://books.jcsun.cc/books/craig-robotics/#B) | The 24 angle-set conventions | 精读 | 374 | 382 | [图谱](https://books.jcsun.cc/books/craig-robotics/#map-B) |
+| [C](https://books.jcsun.cc/books/craig-robotics/#C) | Some inverse-kinematic formulas | 精读 | 377 | 385 | [图谱](https://books.jcsun.cc/books/craig-robotics/#map-C) |
 
 ## 机器人学：建模、规划与控制
 

@@ -377,6 +377,10 @@ for(const [id,fig] of Object.entries(figures)){
  }
 }
 const checks = [
+  ['crRadius',.25,'8 rad/s²'],['crSpring',.1,'-0.1 m/s²'],['crPair',1,'肘加速度 0 rad/s²'],['crLag',10,'0.4 N·m'],['crIdentify',.2,'无法分辨'],
+  ['crSurface',-.2,'14 N'],['crSurface',.6,'存在间隙'],['crFit',.04,'0.0566 mm'],['crSlope',30,'17.321, 10'],['crForceLoop',1000,'阻尼比 0.632'],['crSelect',2,'(3, 6, -2)'],
+  ['crCycle',3,'27 s'],['crApproach',90,'42.426 mm'],['crEntry',80,'120 mm/s'],['crCost',125,'持平'],['crWrist',80,'第六轴 20°'],['crWait',10,'平均需 10 次'],['crLayout',3,'最快为乙'],
+  ['crHalf',90,'端点距离 5'],['crTurn',90,'夹角为 90°'],['crAtan',.5,'30° 与 150°'],['crAtan',1,'两支合并'],
   ['crArc',.5,'87.868 mm'],['crCubic',1,'56.25 °/s'],['crHole',60,'160 mm'],['crHole',100,'折叠奇异'],['crBound',2,'轴一 8 N·m'],
   ['crPayload',200,'6.3765 N·m'],['crGear',10,'125 rad/s²'],['crFlex',100,'5.5 mm'],['crTicks',4000,'0.0785 mm'],
   ['crSign',102,'-0.3 A'],['crModel',1.6,'阻尼比 0.894'],['crOffset',.4,'12.5 mm'],['crHold',1,'第八拍位置 0，速度 1'],

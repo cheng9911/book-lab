@@ -1,0 +1,8 @@
+#separator:tab
+#html:true
+#tags column:3
+比较离线仿真和现场记录时为何要找第一次分歧？	总时长相同可能掩盖相反偏差，最早分歧更便于确定错误来自哪层。<br><br><a href="https://books.jcsun.cc/books/craig-robotics/#13">回到 §13 精读</a>	craig-robotics::craig-offline::13
+为什么只比较编程总工时可能误判离线方案？	离线工时可能与生产并行，需要另算停线、测量和返工占用。<br><br><a href="https://books.jcsun.cc/books/craig-robotics/#13.1">回到 §13.1 精读</a>	craig-robotics::craig-offline::13.1
+模拟器与控制器比较逆解时为何必须给定上一构型？	最近解和奇异处分配常依赖上一关节角，同一工具目标可产生不同路径。<br><br><a href="https://books.jcsun.cc/books/craig-robotics/#13.2">回到 §13.2 精读</a>	craig-robotics::craig-offline::13.2
+评价稀有落姿概率时为什么还要看事件次数？	少量事件的频率可能不稳定，若策略依赖这一姿态，等待次数又对小概率敏感。<br><br><a href="https://books.jcsun.cc/books/craig-robotics/#13.3">回到 §13.3 精读</a>	craig-robotics::craig-offline::13.3
+用保守误差界筛选布局时怎样检查最小间隙？	先把误差换到同一参考点和单位，再从全路径最小间隙中扣除并与要求比较。<br><br><a href="https://books.jcsun.cc/books/craig-robotics/#13.4">回到 §13.4 精读</a>	craig-robotics::craig-offline::13.4

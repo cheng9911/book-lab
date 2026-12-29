@@ -1,0 +1,9 @@
+#separator:tab
+#html:true
+#tags column:3
+装配程序里设备完成与成品合格之间差什么？	还差本件的质量证据，以及结果与当前工件对应的依据。<br><br><a href="https://books.jcsun.cc/books/craig-robotics/#12">回到 §12 精读</a>	craig-robotics::craig-program::12
+重放示教点时为什么要记录激活工具？	同一个法兰姿态搭配不同工具偏移会给出不同的实际工具尖位置。<br><br><a href="https://books.jcsun.cc/books/craig-robotics/#12.1">回到 §12.1 精读</a>	craig-robotics::craig-program::12.1
+任务级描述还需要系统补哪些决定？	对象定位、动作分解、抓取与路径选择、完成判断及异常恢复等。<br><br><a href="https://books.jcsun.cc/books/craig-robotics/#12.2">回到 §12.2 精读</a>	craig-robotics::craig-program::12.2
+并行工序为什么不能只取最长单步作节拍？	共用同一资源的阶段可能必须串行，先画依赖和资源占用。<br><br><a href="https://books.jcsun.cc/books/craig-robotics/#12.3">回到 §12.3 精读</a>	craig-robotics::craig-program::12.3
+孔坐标下的接近向量换到基座时要不要加孔心？	方向向量只乘旋转。构造接近点时才把旋转所得偏移加到孔心。<br><br><a href="https://books.jcsun.cc/books/craig-robotics/#12.4">回到 §12.4 精读</a>	craig-robotics::craig-program::12.4
+机器人子程序除了显式参数还依赖什么？	进入时的实际构型、速度、工件与夹持状态、设备握手和标定版本。<br><br><a href="https://books.jcsun.cc/books/craig-robotics/#12.5">回到 §12.5 精读</a>	craig-robotics::craig-program::12.5

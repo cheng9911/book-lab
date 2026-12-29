@@ -17,6 +17,84 @@ const readingFigures=(()=>{
  }
  // Desktop and compact diagrams share the same viewBox.
  const data={
+ crRadius:{title:'伸直手臂后，同一力矩能加速多快？',param:['负载半径',.2,.5,.25,.01,' m'],display:r=>{
+   const I=2*r*r
+   return [line([40,75],[40+800*r,75],sea,10)+dot([40,75],ink,9)+dot([40+800*r,75],gold,18,'#ffce99')+panel(60,125,400,51,'2 kg 负载惯量 '+fmt(I)+' kg·m²'),'半径 '+fmt(r)+' m，1 N·m 产生 '+fmt(1/I)+' rad/s²。仅计算工件。']
+ }},
+ crSpring:{title:'立方弹簧 · 少补的力随位移改变',param:['压缩坐标',-.2,.2,.1,.005,' m'],display:x=>{
+   const p=(u,c)=>[260+1100*u,110-12*c*u**3],curve=(c,k)=>path(Array.from({length:81},(_,i)=>p(i/200-.2,c)),k)+dot(p(x,c),k)
+   return [line([35,110],[485,110],pale,1)+line([260,10],[260,210],pale,1)+curve(1000,sea)+curve(800,gold)+label(116,30,'真实系数 1000',sea)+label(400,198,'估计 800',gold),'位置 '+fmt(x)+' m，加速度偏差 '+fmt(-100*x**3)+' m/s²。负半轴与正半轴偏差反号。']
+ }},
+ crPair:{title:'肩力矩固定为 4 N·m，改变肘力矩',param:['肘力矩',-1,3,1,.1,' N·m'],display:t=>{
+   const a=(4-.5*t)/1.75,b=(2*t-2)/1.75
+   return [panel(38,38,444,51,'肩轴加速度 '+fmt(a)+' rad/s²')+panel(38,124,444,51,'肘轴加速度 '+fmt(b)+' rad/s²',gold),'肘力矩 '+fmt(t)+' N·m，肘加速度 '+fmt(b)+' rad/s²。'+(t===1?'耦合恰好抵消。':'非零肘加速度改变了相对角。')]
+ }},
+ crLag:{title:'偏置变化率有界时的滞后代价',param:['数据年龄',0,25,10,1,' ms'],display:t=>{
+   return [line([45,80],[465,80],pale,8)+line([45,80],[45+16.8*t,80],gold,8)+dot([45+16.8*t,80],gold)+label(260,145,'变化率上界 40 N·m/s'),'延迟 '+t+' ms，偏差上界 '+fmt(t*.04)+' N·m。只包括偏置项。']
+ }},
+ crIdentify:{title:'两次托举相差多远才能分清质量？',param:['第二力臂',.05,.2,.1,.005,' m'],display:r=>{
+   const delta=9.81*(.2-r)
+   return [panel(27,32,466,54,'第一次 4.424 N·m')+panel(27,120,466,54,'第二次 '+fmt(.5+19.62*r)+' N·m',gold),'力臂 '+fmt(r)+' m，'+(abs(delta)<1e-8?'两行相同，无法分辨质量与偏置。':'两读数之差若偏 0.01 N·m，估计质量偏差大小为 '+fmt(.01/delta)+' kg。')]
+ }},
+ crSurface:{title:'提前或推迟接触 · 压力不能为负',param:['表面位置偏差',-.5,1,0,.05,' mm'],display:d=>{
+   const F=20*Math.max(0,.5-d),y=100+60*d
+   return [rect(45,y,430,202-y)+rect(185,15,150,115,'#e3bd84')+line([45,y],[475,y],sea,3)+label(260,60,'工具')+label(260,190,'弹性表面',sea),'偏差 '+fmt(d)+' mm，压力 '+fmt(F)+' N。'+(d>.5?'存在间隙。':'图中重叠量代表压缩。')]
+ }},
+ crFit:{title:'销轴允许的偏心 · 放大观察孔中心',param:['纵向偏移',0,.06,.04,.001,' mm'],display:y=>{
+   const d=hypot(.04,y),p=[220,126-y*1500]
+   return [dot([160,126],sea,75,'#e8f5ef')+line([160,126],p,ink,2)+dot(p,d>.05000001?gold:sea)+label(373,87,'横向 0.04 mm')+label(373,132,'径向限值 0.05 mm',sea),'纵向 '+fmt(y)+' mm，轴距 '+d.toFixed(4)+' mm，'+(abs(d-.05)<1e-9?'相切。':d<.05?'有余量。':'发生干涉。')]
+ }},
+ crSlope:{title:'沿斜面走 · 将切向速度投到基座',param:['斜面角',0,90,30,1,'°'],display:t=>{
+   const u=cos(t*rad),v=sin(t*rad),P=[150+150*u,180-150*v]
+   return [line([150,180],[P[0],180],pale,3)+line([P[0],180],P,pale,3)+line([150,180],P)+dot(P)+line([150,180],[150-88*v,180-88*u],gold)+label(390,80,'切向速度',sea)+label(390,126,'法线方向',gold),'斜面 '+t+'°，基座速度 ('+fmt(20*u)+', '+fmt(20*v)+') mm/s。法向分量始终为零。']
+ }},
+ crForceLoop:{title:'换一种材料 · 恒力下的压缩和阻尼比',param:['接触刚度',500,4000,1000,50,' N/m'],display:k=>{
+   const w=sqrt(4*k)
+   return [panel(25,33,470,53,'压缩 '+fmt(10000/k)+' mm')+panel(25,119,470,53,'自然频率 '+fmt(w)+' rad/s',gold),'刚度 '+k+' N/m，阻尼比 '+fmt(40/w)+'。取 1 kg，力反馈增益 3，阻尼 80 N·s/m。']
+ }},
+ crSelect:{title:'切换法向，保留另外两个位置通道',param:['法向编号',1,3,2,1,''],display:n=>{
+   const f=[3,9,-2];f[n-1]=[1,6,4][n-1]
+   return [f.map((v,i)=>panel(25+160*i,53,150,60,'xyz'[i]+'  '+v+' N',i===n-1?gold:sea)).join('')+label(260,168,'橙色取力通道，绿色取位置通道'),'法向 '+'xyz'[n-1]+'，合力 ('+f.join(', ')+') N。开关定义与例 11.2 一致。']
+ }},
+ crCycle:{title:'两件工件 · 哪个阶段决定下一次抓取？',param:['识别用时',1,10,3,.5,' s'],display:v=>{
+   const b=v+2,t=Math.max(v,6),x=s=>40+s*15
+   return [label(115,32,'输送与识别',sea)+label(260,32,'抓取',ink)+label(390,32,'后续装配',gold)+rect(40,57,15*v,29,sea)+rect(x(v),57,30,29,ink)+rect(x(b),57,90,29,gold)+rect(x(b),118,15*v,29,sea)+rect(x(b+t),118,30,29,ink)+rect(x(b+t+2),118,90,29,gold)+label(260,193,'首件与次件共用时间轴'),'首件 '+fmt(b+6)+' s，稳定周期 '+fmt(t+2)+' s，第三件在 '+fmt(b+6+2*(t+2))+' s 完成。']
+ }},
+ crApproach:{title:'局部 z 轴相对竖直方向倾转',param:['倾角',0,90,90,1,'°'],display:t=>{
+   const u=sin(t*rad),v=cos(t*rad),P=[133+142*u,183-142*v]
+   return [line([133,183],[133,41],gold,4)+line([133,183],P)+dot(P)+label(390,80,'孔的局部 z',sea)+label(390,127,'基座 z',gold),'倾角 '+t+'°，正确接近点 ('+fmt(400+30*u)+', 100, '+fmt(50+30*v)+') mm，误用基座轴相差 '+fmt(60*sin(t*rad/2))+' mm。']
+ }},
+ crEntry:{title:'进入点变化会改变三次插值峰速',param:['起点距离',10,100,80,1,' mm'],display:d=>{
+   return [line([35,180],[485,180],pale,2)+line([35,120],[485,120],gold,2,'6 5')+path(Array.from({length:61},(_,i)=>[35+7.5*i,180-6*d*(i/60)*(1-i/60)]))+label(260,209,'橙线 60 mm/s，当前用时 1 s'),'距离 '+d+' mm，峰速 '+fmt(1.5*d)+' mm/s，限速下最短三次插值时长 '+fmt(d/40)+' s。']
+ }},
+ crCost:{title:'多少停线损失值得把准备工作前移？',param:['每小时停线损失',0,400,125,5,''],display:c=>{
+   const a=600+6*c,b=1100+2*c
+   return [label(265,38,'现场方案 '+a,sea)+rect(30,51,a*.15,32,sea)+label(265,128,'离线方案 '+b,gold)+rect(30,140,b*.15,32,gold),'损失 '+c+' / 小时，现场成本减离线成本为 '+(a-b)+'。'+(a===b?'两种方案持平。':a>b?'离线成本较低。':'现场成本较低。')]
+ }},
+ crWrist:{title:'姿态只决定两轴角度之和',param:['第四轴角度',60,90,70,1,'°'],display:q=>{
+   const v=100-q
+   return [panel(22,28,230,55,'第四轴 '+q+'°')+panel(265,28,230,55,'第六轴 '+v+'°',v>25?gold:sea)+label(260,151,'平方改变量之和 '+((q-70)**2+(v-10)**2)+' deg²'),'第四轴 '+q+'°，第六轴 '+v+'°，'+(v>25?'超过 25°。':'符合示例上界。')]
+ }},
+ crWait:{title:'成功概率低时，等待次数会急剧增长',param:['每次成功率',.1,10,8.19,.01,' %'],display:p=>{
+   const P=x=>[42+44*x,188-50*Math.log10(10/x)]
+   return [line([42,188],[482,188],pale,2)+path(Array.from({length:100},(_,i)=>P((i+1)/10)))+dot(P(p),gold)+label(320,45,'平均 '+fmt(100/p)+' 次',gold)+label(260,214,'概率从 0.1% 到 10%，纵轴取对数') ,'成功率 '+fmt(p)+'%，平均需 '+fmt(100/p)+' 次。仅适用于独立且同分布的尝试。']
+ }},
+ crLayout:{title:'预留 2 mm 的条件下，哪些布局仍可选？',param:['相对误差界',0,8,3,.5,' mm'],display:e=>{
+   const d=[4,6,9],j=d.findIndex(x=>x-e>=2)
+   return [d.map((x,i)=>panel(18+166*i,55,151,53,'甲乙丙'[i]+'  '+(x-e)+' mm',x-e>=2?sea:gold)).join('')+label(260,166,'各布局剩余间隙下界'),'误差界 '+e+' mm，'+(j<0?'没有通过的布局。':'可行方案中最快为'+'甲乙丙'[j]+'。')]
+ }},
+ crHalf:{title:'伸直到折叠 · 两杆长度分别为 3 和 4',param:['相对肘角',0,180,90,1,'°'],display:a=>{
+   const p=[190+80*cos(a*rad),140-80*sin(a*rad)]
+   return [line([130,140],p,gold,3,'6 6')+line([130,140],[190,140],sea,7)+line([190,140],p,ink,6)+dot(p)+label(380,85,'肘角 '+a+'°')+label(380,132,'内角 '+(180-a)+'°',gold),'肘角 '+a+'°，端点距离 '+fmt(sqrt(25+24*cos(a*rad)))+'。'+(a===180?'半角正切无有限值。':'半角正切 '+fmt(Math.tan(a*rad/2))+'。')]
+ }},
+ crTurn:{title:'XYZ · 绕 x 转 90° 后再绕 y 转，末角为零',param:['第二角',0,90,90,1,'°'],display:b=>{
+   const c=fmt(cos(b*rad)),s=fmt(sin(b*rad))
+   return [panel(30,34,460,55,'固定轴  ('+c+', 0, '+(-s)+')')+panel(30,124,460,55,'随动轴  ('+c+', '+s+', 0)',gold),'第二角 '+b+'°，正 x 的两个像夹角为 '+fmt(Math.acos(cos(b*rad)**2)/rad)+'°。']
+ }},
+ crAtan:{title:'给定正弦，沿水平线寻找单位圆上的两支',param:['正弦值',-1,1,.5,.01,''],display:a=>{
+   const c=sqrt(Math.max(0,1-a*a)),P=x=>[150+90*x,110-90*a]
+   return [dot([150,110],pale,90)+line([45,110],[255,110],ink,1)+line([150,11],[150,209],ink,1)+line(P(-1.1),P(1.1),gold,2)+dot(P(c))+dot(P(-c),gold)+label(384,84,'纵坐标 '+fmt(a))+label(384,135,'横坐标 ±'+fmt(c)),'正弦 '+fmt(a)+'，'+(c===0?'两支合并为 '+(90*a)+'°。':'两支为 '+fmt(atan2(a,c)/rad)+'° 与 '+fmt(atan2(a,-c)/rad)+'°。')]
+ }},
  crArc:{title:'同一进度 · 关节插值与工具直线',param:['进度',0,1,.5,.01,''],display:s=>{
    const P=t=>[120+165*cos(PI*t/2),192-165*sin(PI*t/2)],p=P(s),q=[285-165*s,192-165*s]
    return [line(P(0),P(1),gold)+path(Array.from({length:51},(_,i)=>P(i/50)))+line(p,q,ink,2)+dot(q,gold)+dot(p)+panel(310,46,190,50,'关节插值',sea)+panel(310,121,190,50,'工具直线',gold),'进度 '+fmt(s)+'，两点间距 '+fmt(hypot(p[0]-q[0],p[1]-q[1])/.55)+' mm。两端相同，中途分开。']

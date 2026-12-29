@@ -1,6 +1,6 @@
 ---
 name: check-manipulator-design
-description: 用《机器人学导论》的方法处理审查 DH 模型与工具偏置、按限速选择运动时间、从负载到闭环等任务。适用于方案选择、代码核验、推导和技术审阅。
+description: 按 Craig《机器人学导论》第三版审查机械臂方案与代码，处理改进 DH、正逆解、雅可比、力矩、轨迹限幅、机构选型、非线性跟踪、接触力控制、装配节拍和离线仿真。
 ---
 
 # 机器人学导论
@@ -22,6 +22,11 @@ description: 用《机器人学导论》的方法处理审查 DH 模型与工具
 - [轨迹生成](references/readings/7.3.md)。先列端点与途经点约束，再验[几何可达与奇异性](references/readings/7.5.md)、[各轴力矩区间交集](references/readings/7.8.md)与整臂扫掠体。
 - [机构选型](references/readings/8.6.md)。把负载、转子与刚度统一折到同一侧，分开报告[载荷挠度](references/readings/8.7.md)与传感器分辨率。
 - [关节伺服](references/readings/9.5.md)。展开到驱动力端核对补偿与增益单位。记录目标加速度、扰动、饱和与[保持周期](references/readings/9.8.md)，检查所有闭环状态。
+
+- [多轴跟踪](references/readings/10.4.md)。在实际构型计算偏置和惯量，分别列出参考加速度、反馈和输出力矩，检查[模型误差](references/readings/10.5.md)及[不变集](references/readings/10.7.md)。
+- [接触控制](references/readings/11.3.md)。每个阶段列出自然约束、控制方向和状态转换证据。[混合输出](references/readings/11.6.md)要统一到同一坐标系、参考点与量纲。分清阈值、刚度与主动跟踪。
+- [装配程序](references/readings/12.3.md)。画出工件状态、资源互斥和等待，分别算第一件、稳定节拍与中断恢复。按[仿真核对表](references/readings/13.2.md)比较关节分支、装配事件和全路径余量，分开报告模型结论和现场待验项。
+- [三角式](references/readings/A.md)、[角序](references/readings/B.md)与[逆解](references/readings/C.md)。明确固定轴或随动轴，按 atan2(y,x) 代回原方程，独立核查书 377 的 (C.2)、(C.4)，不把疑点当成已确认勘误。
 
 其他问题从[章节定位表](references/index.md)找到匹配的章，仅读取相关文件。
 

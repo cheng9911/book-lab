@@ -1,0 +1,11 @@
+#separator:tab
+#html:true
+#tags column:3
+压缩弹簧模型在脱离接触时该如何修正？	无黏附时法向压力下限为零。失去接触后切换模型。<br><br><a href="https://books.jcsun.cc/books/craig-robotics/#11">回到 §11 精读</a>	craig-robotics::craig-contact::11
+从腕部测量恢复接触力前要核对什么？	受力对象、测量方向、工具重量、惯性项和传感器零偏。<br><br><a href="https://books.jcsun.cc/books/craig-robotics/#11.1">回到 §11.1 精读</a>	craig-robotics::craig-contact::11.1
+理想同向圆柱装配允许的轴线偏差上界怎样算？	孔半径减销半径，再和两轴的平面距离比较。<br><br><a href="https://books.jcsun.cc/books/craig-robotics/#11.2">回到 §11.2 精读</a>	craig-robotics::craig-contact::11.2
+保持法向力搜索孔口时，哪一类信号可以提示约束变化？	未直接控制的法向速度或位移发生变化，需要再结合接触与深度判断。<br><br><a href="https://books.jcsun.cc/books/craig-robotics/#11.3">回到 §11.3 精读</a>	craig-robotics::craig-contact::11.3
+混合控制如何避免位置与力指令矛盾？	在约束坐标系中给互补方向分配运动任务与力任务，检查目标相容性。<br><br><a href="https://books.jcsun.cc/books/craig-robotics/#11.4">回到 §11.4 精读</a>	craig-robotics::craig-contact::11.4
+用压缩速度表示力变化率需要哪些条件？	保持接触，已知恒定线性刚度，速度以支撑面为参考。<br><br><a href="https://books.jcsun.cc/books/craig-robotics/#11.5">回到 §11.5 精读</a>	craig-robotics::craig-contact::11.5
+例 11.2 中 S 的对角元 1 表示什么？	选通位置控制。力控制在互补矩阵对应位置选通。<br><br><a href="https://books.jcsun.cc/books/craig-robotics/#11.6">回到 §11.6 精读</a>	craig-robotics::craig-contact::11.6
+无预载小位移下，工具刚度如何映到关节端？	将工具刚度左乘雅可比转置、右乘雅可比，通常出现交叉项。<br><br><a href="https://books.jcsun.cc/books/craig-robotics/#11.7">回到 §11.7 精读</a>	craig-robotics::craig-contact::11.7
