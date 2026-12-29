@@ -1,0 +1,10 @@
+#separator:tab
+#html:true
+#tags column:3
+想把一次冲击后的累积振动和持续周期扰动的最大放大都压低，该用同一个指标吗？	脉冲响应的总平方能量与最危险频率下的放大倍数衡量不同风险。稳定连续系统用 H₂ 衡量前者的平方根，用 H∞ 衡量有限能量输入的最大能量范数增益，两项可能给出不同排序。<br><br><a href="https://books.jcsun.cc/books/robust-control/#4">回到 §4 精读</a>	robust-control::robust-norms::4
+要用一个已知波形去逼近误差信号，怎样选幅值使剩余能量最小？	把有限能量信号看作带内积的向量。最优近似使剩余误差垂直于可选波形方向。希尔伯特空间的完备性还保证在闭子空间里不会因取极限而丢失最佳近似。<br><br><a href="https://books.jcsun.cc/books/robust-control/#4.1">回到 §4.1 精读</a>	robust-control::robust-norms::4.1
+两个系统的幅频曲线完全相同，为什么其中一个却可能不属于 H∞？	虚轴上的大小看不出极点位于哪一侧。H∞ 还要求函数在开右半平面解析且有界。对于连续时间实有理传递矩阵，这要求真有理并且所有传递极点严格位于左半平面。<br><br><a href="https://books.jcsun.cc/books/robust-control/#4.2">回到 §4.2 精读</a>	robust-control::robust-norms::4.2
+矩阵传递函数有许多输入输出，能否不逐条积分就得到总脉冲能量？	对稳定且无直达项的连续系统，可以解一个可控或可观格拉米矩阵，再取相应乘积的迹。两条计算路线在同一实现下应给出相同的平方范数，可以互作核查。<br><br><a href="https://books.jcsun.cc/books/robust-control/#4.3">回到 §4.3 精读</a>	robust-control::robust-norms::4.3
+一条很密的扫频曲线都没有超过阈值，就能保证 H∞ 范数小于阈值吗？	扫频只在选中的频点给出下界。窄峰可能落在相邻采样点之间。对稳定有理系统，可把候选增益转换为哈密顿矩阵的虚轴特征值检验，再用二分法夹住真实峰值。<br><br><a href="https://books.jcsun.cc/books/robust-control/#4.4">回到 §4.4 精读</a>	robust-control::robust-norms::4.4
+论文把 H₂ 范数平方叫作输出方差，实际传感器的噪声都能这样代入吗？	把范数平方直接解释为总稳态方差，需要稳定严格真有理系统和规定的单位白噪声强度。噪声带颜色、通道相关或强度不同，都要先把输入谱的信息纳入模型。<br><br><a href="https://books.jcsun.cc/books/robust-control/#4.5">回到 §4.5 精读</a>	robust-control::robust-norms::4.5
+把原输入也作为一个性能输出记录，新的最坏增益为什么不是原增益加一？	两个输出通道接收的是同一输入，欧氏度量下总能量等于两项能量相加。应先加平方再开根号，新增的恒等通道还会改变连续时间 H₂ 范数是否存在。<br><br><a href="https://books.jcsun.cc/books/robust-control/#4.6">回到 §4.6 精读</a>	robust-control::robust-norms::4.6

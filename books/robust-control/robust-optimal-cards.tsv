@@ -1,0 +1,12 @@
+#separator:tab
+#html:true
+#tags column:3
+把初始偏差消得最快的控制器，为什么未必最优？	快速回零能降低状态误差的累积，却可能付出更大的驱动能量。先把状态、控制输入与外界扰动放进同一性能模型，再按规定的积分代价比较稳定方案。<br><br><a href="https://books.jcsun.cc/books/robust-control/#13">回到 §13 精读</a>	robust-control::robust-optimal::13
+如何把位置误差和电机电流放在同一个目标里？	两个不同单位的量应先用有意义的参考尺度归一化。把各项加权后堆成性能输出，平方积分就有清楚的比较基准。积分代价小仍不保证任何时刻都不超限。<br><br><a href="https://books.jcsun.cc/books/robust-control/#13.1">回到 §13.1 精读</a>	robust-control::robust-optimal::13.1
+Riccati 方程有两根，哪一个才给出可用反馈？	配方能同时给出最小代价和实现它的反馈。候选矩阵还必须使闭环稳定，才能在无穷远消去终端项。单看代数方程的残差会把非稳定解也收进来。<br><br><a href="https://books.jcsun.cc/books/robust-control/#13.2">回到 §13.2 精读</a>	robust-control::robust-optimal::13.2
+有个状态在代价中完全看不见，为什么还要花控制能量消除它？	若目标只计性能输出，漏掉的不稳定状态可能在零代价下发散。扩展调节问题把内部稳定明确列为可接受条件，再在这些输入里比较代价。<br><br><a href="https://books.jcsun.cc/books/robust-control/#13.3">回到 §13.3 精读</a>	robust-control::robust-optimal::13.3
+常说的 LQR 增益和相位裕量，究竟在哪个位置成立？	经典结论针对满足标准权重假设的全状态反馈，在指定输入端断环考察回差。传感器动态、观测器或同时发生的复杂多通道变化，都需要针对实际互连重新计算。<br><br><a href="https://books.jcsun.cc/books/robust-control/#13.4">回到 §13.4 精读</a>	robust-control::robust-optimal::13.4
+状态测不全时，怎样同时设计调节器和估计器？	标准连续时间 H₂ 输出反馈在相应秩、稳定化与检测条件下可以分解为状态调节和状态估计。两部分各有一个 Riccati 方程，组合后还要检查真实扰动到性能输出是否严格真有理。<br><br><a href="https://books.jcsun.cc/books/robust-control/#13.5">回到 §13.5 精读</a>	robust-control::robust-optimal::13.5
+状态反馈和估计器各自稳定，为什么还得单独看输入增益误差？	分离原理使用的是名义模型。若实际执行器增益改变而估计器仍按原模型传播，估计误差会重新受真实状态驱动。标准 H₂ 最优性本身不能给所有对象一个统一的稳定裕量。<br><br><a href="https://books.jcsun.cc/books/robust-control/#13.6">回到 §13.6 精读</a>	robust-control::robust-optimal::13.6
+文献声称恢复了 LQR 回路，评审时应该索取哪几条曲线？	回路恢复讨论在指定断环点逼近目标回路的程度。要把原全状态反馈、带观测器的实际返回比和扰动通道放在同一量纲与频带下比较，并核实测量噪声代价。<br><br><a href="https://books.jcsun.cc/books/robust-control/#13.7">回到 §13.7 精读</a>	robust-control::robust-optimal::13.7
+能否不用求解器，比较两种反馈并检查最优值是否抄错？	先限定稳定的反馈范围，再从时域积分和 Lyapunov 方程各算一次成本。两种结果应相同。若候选落在稳定范围外，代数方程给出的有限数值不能作为真实积分。<br><br><a href="https://books.jcsun.cc/books/robust-control/#13.8">回到 §13.8 精读</a>	robust-control::robust-optimal::13.8

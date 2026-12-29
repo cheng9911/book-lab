@@ -768,6 +768,16 @@ const bookData = {
      "H∞ Filtering",
      297,
      311
+    ],
+    "14.10": [
+     "Notes and References",
+     299,
+     313
+    ],
+    "14.11": [
+     "Problems",
+     300,
+     314
     ]
    }
   },

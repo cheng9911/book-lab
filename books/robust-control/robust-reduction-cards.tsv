@@ -1,0 +1,7 @@
+#separator:tab
+#html:true
+#tags column:3
+把控制器的高频小项删掉以后，为什么闭环可能大幅变差？	控制器的近似误差经过对象和原来的反馈回路再次放大。降阶时要先明确应保留的稳定性与加权性能，再根据闭环对误差的敏感方向决定哪些动态可以压缩。<br><br><a href="https://books.jcsun.cc/books/robust-control/#15">回到 §15 精读</a>	robust-control::robust-reduction::15
+怎样给降阶算法一个可以直接检查的误差预算？	把高阶控制器当作已经通过验收的基准。若近似误差能作为稳定扰动接入原闭环，可由小增益先取得保持稳定的充分条件，再用剩余性能余量界住性能变化。<br><br><a href="https://books.jcsun.cc/books/robust-control/#15.1">回到 §15.1 精读</a>	robust-control::robust-reduction::15.1
+两种方法都说近似误差小，为什么不能只比较误差曲线高度？	不同方法近似的对象可能分别是控制器本身、带权误差或一对稳定互质因子。只有把它们重新接回同一个对象并比较同一性能通道，测试结果才可直接对照。<br><br><a href="https://books.jcsun.cc/books/robust-control/#15.2">回到 §15.2 精读</a>	robust-control::robust-reduction::15.2
+三个候选控制器中，怎样选出现有证据能支持的最低阶？	先排除实现不合格的候选，再按内部稳定、性能上界和实现预算逐项筛选。充分条件未通过的控制器应列为待复核，不能和已证实违反指标的控制器混在一起。<br><br><a href="https://books.jcsun.cc/books/robust-control/#15.3">回到 §15.3 精读</a>	robust-control::robust-reduction::15.3

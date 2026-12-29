@@ -1,0 +1,10 @@
+#separator:tab
+#html:true
+#tags column:3
+相同大小的两个误差，为何一起出现就能让反馈失效？	误差端口间可能存在交叉耦合，一次只接一条回路会漏掉共同作用。先把模型写成标称互连和允许的扰动块，再用结构奇异值寻找能破坏可逆性的最小扰动。<br><br><a href="https://books.jcsun.cc/books/robust-control/#10">回到 §10 精读</a>	robust-control::robust-mu::10
+测量噪声和执行器增益偏差都以百分数给出时，可以放进同一个外部输入吗？	噪声可以独立注入，增益偏差会随控制信号变化并经反馈回到自身。必须先分别定义外源、扰动回路、控制器接口及评价输出，再用权函数换算成无量纲指标。<br><br><a href="https://books.jcsun.cc/books/robust-control/#10.1">回到 §10.1 精读</a>	robust-control::robust-mu::10.1
+怎样从一个已知的致奇异扰动推断 μ，并检验它是否最小？	结构奇异值等于允许结构中最小致奇异扰动范数的倒数。构造出一个破坏互连的扰动，只给出下界。再用与扰动可交换的尺度矩阵求上界，若两界相同才确定真值。<br><br><a href="https://books.jcsun.cc/books/robust-control/#10.2">回到 §10.2 精读</a>	robust-control::robust-mu::10.2
+所有允许对象都稳定，为什么仍可能无法达到抗扰要求？	稳定只限制内部信号是否失控，有限增益也可能远超指标。将性能输出经一个虚构满块反馈至外源，就能把超标问题转成增广结构的鲁棒稳定问题。<br><br><a href="https://books.jcsun.cc/books/robust-control/#10.3">回到 §10.3 精读</a>	robust-control::robust-mu::10.3
+逐频缩放已经让 μ 上界小于一，为什么还要重新设计和检查控制器？	逐频给出的尺度未必能直接实现为低阶稳定滤波器。拟合尺度后再做控制器综合会改变原互连的最坏频率，因此每一轮都要回到原模型重新计算风险。<br><br><a href="https://books.jcsun.cc/books/robust-control/#10.4">回到 §10.4 精读</a>	robust-control::robust-mu::10.4
+读到常数缩放和随频率变化的缩放时，怎样判断哪个结论可用于自己的系统？	先区分固定结构的线性时不变动态块和随时间变化的算子，再检查使用的尺度是否能与该类扰动交换。某个频率上成立的乘法关系未必适用于变参数系统。<br><br><a href="https://books.jcsun.cc/books/robust-control/#10.5">回到 §10.5 精读</a>	robust-control::robust-mu::10.5
+结构奇异值也叫奇异值，能像矩阵范数一样套用三角不等式吗？	一般不能。单向通道本身没有闭路，结构奇异值可能为零。两个方向叠加后闭路出现，结构奇异值就可能为正，足以同时否定正定性和三角不等式。<br><br><a href="https://books.jcsun.cc/books/robust-control/#10.6">回到 §10.6 精读</a>	robust-control::robust-mu::10.6

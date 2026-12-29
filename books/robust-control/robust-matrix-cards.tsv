@@ -1,0 +1,13 @@
+#separator:tab
+#html:true
+#tags column:3
+一个矩阵的特征值都很小，它对某个方向的扰动还能放大几十倍吗？	可以。特征值回答哪些方向经过方阵作用后仍保持在原直线上，最大奇异值回答任意单位输入能得到的最大输出长度。两个问题限制的方向不同，结果可能差很多。<br><br><a href="https://books.jcsun.cc/books/robust-control/#2">回到 §2 精读</a>	robust-control::robust-matrix::2
+三个执行器可以合成平面力，为什么改变三路指令后合力可能完全不变？	执行器的单独作用方向张成可实现的力空间。若列向量线性相关，就存在非零指令组合使各项相消。这样的组合称为零空间方向，可以改变驱动分配而保留合力。<br><br><a href="https://books.jcsun.cc/books/robust-control/#2.1">回到 §2.1 精读</a>	robust-control::robust-matrix::2.1
+两个相同的稳定极点，是否意味着有两条互不影响的指数响应？	重根只说明特征多项式有重复因子。还要看独立特征向量有几条。若方向不够，状态响应会包含时间多项式乘指数项，短时可能先增长再衰减。<br><br><a href="https://books.jcsun.cc/books/robust-control/#2.2">回到 §2.2 精读</a>	robust-control::robust-matrix::2.2
+大型互连中只有少数未知反馈量，能否只解一个小矩阵？	可以先消去容易求解的一块，再用剩余方程求关键变量。消元产生的矩阵称为舒尔补。选哪一块作支点决定所需的可逆条件和计算规模。<br><br><a href="https://books.jcsun.cc/books/robust-control/#2.3">回到 §2.3 精读</a>	robust-control::robust-matrix::2.3
+只保留部分状态就能独立预测运动，需要满足什么条件？	若某个状态子空间经系统矩阵作用后仍落在自身内，从该空间出发的自由运动就不会离开它。选择适配的基可以把这种方向封闭性显现在矩阵的零块里。<br><br><a href="https://books.jcsun.cc/books/robust-control/#2.4">回到 §2.4 精读</a>	robust-control::robust-matrix::2.4
+把同一组传感器误差写成最大偏差与总能量，为什么会得到不同的最坏增益？	向量范数规定怎样衡量输入和输出大小。矩阵的诱导范数是在这套度量下对所有非零输入取输出与输入之比的上确界，因此改变度量就可能改变最坏方向。<br><br><a href="https://books.jcsun.cc/books/robust-control/#2.5">回到 §2.5 精读</a>	robust-control::robust-matrix::2.5
+分别给两路大小相等的测试信号，就能找到多变量装置的最大增益吗？	逐个激励只能看到矩阵的各列。最坏输入可能是几路同相或反相叠加，也可能需要不同幅值。奇异值分解同时给出这种输入方向、输出方向和放大倍数。<br><br><a href="https://books.jcsun.cc/books/robust-control/#2.6">回到 §2.6 精读</a>	robust-control::robust-matrix::2.6
+矩阵对角线都为正，能保证储能对所有非零状态都为正吗？	对角线只检查了沿坐标轴的取值。交叉项可能使某个斜方向的二次型消失甚至变负。要先确认矩阵为厄米矩阵，再检查全部特征值或使用适用的分块判据。<br><br><a href="https://books.jcsun.cc/books/robust-control/#2.7">回到 §2.7 精读</a>	robust-control::robust-matrix::2.7
+书上写了逆矩阵，程序显式求逆就是最可靠的实现吗？	代数推导说明解在什么条件下存在，数值计算还需要考虑尺度、舍入和病态性。对已知右端的线性方程，通常直接分解求解，再分别检查残差和条件数。<br><br><a href="https://books.jcsun.cc/books/robust-control/#2.8">回到 §2.8 精读</a>	robust-control::robust-matrix::2.8
+输入方向只增加一条，怎样判断它能否增加控制能力，又会不会让求逆失效？	先看新列能否由旧列组合得到，再检查用于反馈消元的矩阵是否仍然可逆。前者是子空间问题，后者可由秩一更新公式中的一个标量分母判断。<br><br><a href="https://books.jcsun.cc/books/robust-control/#2.9">回到 §2.9 精读</a>	robust-control::robust-matrix::2.9

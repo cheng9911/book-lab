@@ -1,0 +1,15 @@
+#separator:tab
+#html:true
+#tags column:3
+低频误差已经很小，为什么仍可能不满足最坏情况指标？	H∞ 设计要限制从规定扰动到规定性能输出的全频带最大增益。误差、控制量与噪声经过不同通道，某一个低频读数无法代表所有输入方向，也不能替代内部稳定检查。<br><br><a href="https://books.jcsun.cc/books/robust-control/#14">回到 §14 精读</a>	robust-control::robust-hinf::14
+给出对象和反馈器之后，怎样写出真正需要限制的闭环通道？	先把外部输入、操纵量、受控输出和可测信号分别命名。控制器只能用测量值产生操纵量，消去内部信号后得到性能传递。还要检查互连能否解出以及所有内部模态是否稳定。<br><br><a href="https://books.jcsun.cc/books/robust-control/#14.1">回到 §14.1 精读</a>	robust-control::robust-hinf::14.1
+控制和估计两个 Riccati 方程都解出来，为什么还不能宣布 H∞ 设计成功？	标准化问题除了两侧分别存在正确的稳定化解，还要求它们通过耦合检验。当乘积谱半径逼近性能界的平方时，控制器恢复中的逆矩阵可能变得极敏感。<br><br><a href="https://books.jcsun.cc/books/robust-control/#14.2">回到 §14.2 精读</a>	robust-control::robust-hinf::14.2
+二分搜索得到很多位小数，为什么还要保留最后一个可行控制器？	性能界越宽，可选控制器集合越大。搜索能夹住最优下界，但边界上稳定化解、严格不等式或恢复公式可能退化。只有在可行端实际构造并核验的控制器才有对应的性能记录。<br><br><a href="https://books.jcsun.cc/books/robust-control/#14.3">回到 §14.3 精读</a>	robust-control::robust-hinf::14.3
+两条频响能量接近，为什么靠近性能顶线的尖峰会被额外惩罚？	最小熵准则在规定的严格增益界内，用对数函数对每个频率的奇异值评分。小响应区近似平方代价，接近上界时惩罚迅速增大，因而对接近极限的频段更敏感。<br><br><a href="https://books.jcsun.cc/books/robust-control/#14.4">回到 §14.4 精读</a>	robust-control::robust-hinf::14.4
+为什么在性能边界会出现含奇异矩阵的状态方程？	严格界内可直接求逆的矩阵，到了等号可能降秩。此时应保留描述系统中的代数关系，用边界子空间条件判断最优解存在性，不能直接求伪逆并丢掉约束。<br><br><a href="https://books.jcsun.cc/books/robust-control/#14.5">回到 §14.5 精读</a>	robust-control::robust-hinf::14.5
+性能通道存在直通时，是否还能照搬零直通的两条方程？	直通项会改变高频增益，也会改变消去扰动和控制变量时的二次型。应先检查哪些方向的瞬时作用能被控制抵消，再按一般问题处理相应秩与可逆条件。<br><br><a href="https://books.jcsun.cc/books/robust-control/#14.6">回到 §14.6 精读</a>	robust-control::robust-hinf::14.6
+给奇异控制代价加一个很小的惩罚，得到的答案可以直接交付吗？	先辨认违反的是稳定化、检测、直通秩还是虚轴条件。小惩罚可以改变求解问题的秩，却不能恢复原对象中不存在的控制作用。应将所得控制器放回未修改对象检查。<br><br><a href="https://books.jcsun.cc/books/robust-control/#14.7">回到 §14.7 精读</a>	robust-control::robust-hinf::14.7
+把误差权在零频设得很大，可以保证恒值指令零静差吗？	有限的低频权只会压低允许误差。要严格消除恒值误差，需要满足内部模型与稳定性条件。直接引入原点极点还可能违反标准综合定理对广义对象的假设。<br><br><a href="https://books.jcsun.cc/books/robust-control/#14.8">回到 §14.8 精读</a>	robust-control::robust-hinf::14.8
+测量信号里混有噪声，怎样按最坏能量放大来选滤波器？	把真实待估量减去估计量作为性能输出，从同一外部扰动向量到估计误差建立传递矩阵。滤波器必须因果、可实现，性能评价要同时计入漏跟真实信号和传入测量噪声。<br><br><a href="https://books.jcsun.cc/books/robust-control/#14.9">回到 §14.9 精读</a>	robust-control::robust-hinf::14.9
+两篇资料一个写 γ，另一个写 γ²，怎么知道比较的是同一个界？	先核对输入输出的能量定义，再沿推导检查性能块和储能变量的缩放。只比较求解器报告的目标数值，可能把增益、增益平方或倒数混为一谈。<br><br><a href="https://books.jcsun.cc/books/robust-control/#14.10">回到 §14.10 精读</a>	robust-control::robust-hinf::14.10
+把抗混叠滤波器加进反馈路径后，能否继续使用原来的灵敏度？	滤波器会改变返回比，噪声从滤波前还是滤波后进入也会改变它经过的通道。解题先在各个求和点列式，再求各个外部输入到误差、控制量和输出的传递。<br><br><a href="https://books.jcsun.cc/books/robust-control/#14.11">回到 §14.11 精读</a>	robust-control::robust-hinf::14.11

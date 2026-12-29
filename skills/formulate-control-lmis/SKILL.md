@@ -13,6 +13,13 @@ description: 用《系统与控制理论中的线性矩阵不等式》的方法�
 - [恢复状态反馈并验算](references/guide-2.md)。明确连续模型、B 的列数、反馈符号及要求的衰减率。
 - [分清能量、峰值与均方界](references/guide-3.md)。先确定扰动是有限能量输入、逐点有界扰动还是随机乘性噪声。
 
+## 按推导环节取用
+
+- 先把未知矩阵及尺寸、连续或离散时间、归一化单位和严格界写成表。依次检查[仿射结构](references/readings/2.1.md)、[边界可行](references/readings/2.5.md)与[消元条件](references/readings/2.6.md)。看到两个未知量相乘时，说明如何替换和恢复，不能直接交给线性矩阵不等式求解器。
+- 核对[不确定性集合](references/readings/4.2.md)及[共同衰减率](references/readings/5.1.md)。固定衰减率后再找证书，报告最差顶点和最小特征值。若求解失败，区分数值问题、证书保守性与真正反例。
+- 根据输入定义选择[可达集](references/readings/6.1.md)或[诱导增益](references/readings/6.3.md)。明确初态、积分区间、幅值与平方。检查[反馈恢复](references/readings/7.md)和[执行器限幅](references/readings/7.2.md)时回代原闭环，再在椭球边界求最大控制量。
+- [积分二次约束](references/readings/8.2.md)要区分全时域和每个前缀。[乘性噪声](references/readings/9.2.md)要查二阶矩，列出独立性与方差假设。[时滞问题](references/readings/10.4.md)先说明延迟是否变化，再选储能泛函。
+
 其他问题从[章节定位表](references/index.md)找到匹配的章，仅读取相关文件。
 
 ## 交付与复核

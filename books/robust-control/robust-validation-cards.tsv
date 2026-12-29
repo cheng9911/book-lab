@@ -1,0 +1,8 @@
+#separator:tab
+#html:true
+#tags column:3
+一条实验记录和名义模型不一致，应当改模型还是放宽扰动假设？	先列出允许的模型变化与测量扰动，再问是否存在一组符合这些限制的解释。找到解释只能说明当前数据没有排除这类模型，找不到则要逐项审查假设和数据质量。<br><br><a href="https://books.jcsun.cc/books/robust-control/#18">回到 §18 精读</a>	robust-control::robust-validation::18
+每段输出能量都不超过输入，能证明存在一个单位增益的时不变系统吗？	对有限记录，前缀能量检查能排除明显的因果矛盾。要检验线性时不变的增益约束，还应让所有移位组合服从同一卷积规律，用三角 Toeplitz 矩阵检查更强的条件。<br><br><a href="https://books.jcsun.cc/books/robust-control/#18.1">回到 §18.1 精读</a>	robust-control::robust-validation::18.1
+实物参数只能取实数，把它放宽为复数块会带来什么后果？	复数放宽允许原先不存在的相位变化，可能人为降低到达奇异的扰动幅度。混合 μ 保留重复实参数、重复复参数和全复块的结构，必须分别报告上界、下界与见证扰动。<br><br><a href="https://books.jcsun.cc/books/robust-control/#18.2">回到 §18.2 精读</a>	robust-control::robust-validation::18.2
+一种模型没有被实验否决，是否就能宣布所有允许对象都稳定？	模型验证通常问是否存在解释数据的成员。鲁棒稳定要求允许集合中的所有成员都满足稳定性。量词和证据方向不同，需要分别列出一致性证据和最坏情况证据。<br><br><a href="https://books.jcsun.cc/books/robust-control/#18.3">回到 §18.3 精读</a>	robust-control::robust-validation::18.3
+每次实验都能找到合适的参数，为什么联合拟合可能失败？	逐条拟合允许每条记录选择不同参数。若物理假设是同一个未知常数，全部试验的可行区间必须有公共交集。空交集说明这组数据与假设不相容。<br><br><a href="https://books.jcsun.cc/books/robust-control/#18.4">回到 §18.4 精读</a>	robust-control::robust-validation::18.4

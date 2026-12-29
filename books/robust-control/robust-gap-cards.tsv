@@ -1,0 +1,11 @@
+#separator:tab
+#html:true
+#tags column:3
+新旧对象的传递函数差很大，为什么有时还能共用同一个控制器？	直接相减只比较输出差，闭环关心输入和输出共同形成的关系。间隙度量把两边都纳入比较，再与名义反馈的稳定裕量对照，可以给出控制器复用的充分依据。<br><br><a href="https://books.jcsun.cc/books/robust-control/#17">回到 §17 精读</a>	robust-control::robust-gap::17
+为什么比较两个系统时要让对方重新选择最合适的输入？	图距离衡量一组合法输入输出记录与另一个系统所有合法记录的最近距离。逼近时可调整另一系统的输入，因此它反映反馈可兼容性，不能解释成相同试验输入下的输出误差。<br><br><a href="https://books.jcsun.cc/books/robust-control/#17.1">回到 §17.1 精读</a>	robust-control::robust-gap::17.1
+逐频比较两条 Nyquist 曲线都很近，为什么 ν 间隙仍可能取一？	频率点之间的归一化距离只检查局部几何。还须检查归一化图因子交叉乘积的非奇异性与绕数。若拓扑条件失败，ν 间隙按定义取最大值一。<br><br><a href="https://books.jcsun.cc/books/robust-control/#17.2">回到 §17.2 精读</a>	robust-control::robust-gap::17.2
+为什么复平面上远离原点的两点，相差很多仍可能代表相近方向？	用球面坐标表示复增益时，无穷远被压到一个极点，大增益区的欧氏距离被重新缩放。标量弦距离按两点各自的模长归一化，因此同一个半径对应的平面区域会随中心变化。<br><br><a href="https://books.jcsun.cc/books/robust-control/#17.3">回到 §17.3 精读</a>	robust-control::robust-gap::17.3
+若低频模型分散而高频模型接近，该怎样分配稳定余量？	先逐频估计目标对象族相对名义对象的图距离包络，再要求名义反馈在相应频带拥有更大的逐频稳定裕量。必须另行核查拓扑条件与未采样频段。<br><br><a href="https://books.jcsun.cc/books/robust-control/#17.4">回到 §17.4 精读</a>	robust-control::robust-gap::17.4
+已经给模型不确定性留了空间，控制器还能再降多少阶？	对象偏离和控制器近似都会消耗名义稳定余量。可以在图夹角尺度上分别扣除两种误差的上界，只有剩余角度为正，才可由这一估计给出共同的稳定保证。<br><br><a href="https://books.jcsun.cc/books/robust-control/#17.5">回到 §17.5 精读</a>	robust-control::robust-gap::17.5
+文章只写了 gap=0.1，复现实验时还要追问什么？	先确认是定向间隙、对称间隙还是 ν 间隙，再说明连续或离散时间、采样频带、输入输出缩放与绕数处理。缺少这些条件，同一个数可能来自不同问题。<br><br><a href="https://books.jcsun.cc/books/robust-control/#17.6">回到 §17.6 精读</a>	robust-control::robust-gap::17.6
+对于一族静态增益，应选算术中点还是另一个名义值？	若代价是最坏弦距离，适合在图方向角度上居中。只在单调且角跨度足够小的区间，最坏对象才一定落在两端，不能把这个规则直接推广到任意动态对象族。<br><br><a href="https://books.jcsun.cc/books/robust-control/#17.7">回到 §17.7 精读</a>	robust-control::robust-gap::17.7

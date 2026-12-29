@@ -1,0 +1,10 @@
+#separator:tab
+#html:true
+#tags column:3
+闭环传递函数看起来只有一个负极点，为什么还不能放心接线？	先问同一时刻的信号能否由状态和外部输入唯一确定，再问任一内部扰动会不会被不稳定地放大，最后检查实际实现中是否还藏着传递矩阵看不见的不稳定状态。<br><br><a href="https://books.jcsun.cc/books/robust-control/#5">回到 §5 精读</a>	robust-control::robust-internal::5
+已知一个电机的标称增益，直接用它的倒数作前馈，为什么换了负载就会偏？	前馈把要求的输出换算成输入，但它不知道真实对象与标称值的差异。反馈能用实际偏差纠正指令，同时也会把传感器噪声带回驱动端，效果取决于频率。<br><br><a href="https://books.jcsun.cc/books/robust-control/#5.1">回到 §5.1 精读</a>	robust-control::robust-internal::5.1
+没有任何动态极点的两个静态增益，接成反馈也会出问题吗？	会。若当前输出直接依赖当前输入，闭环可能形成要在同一时刻求解的代数方程。方程必须对任意外部信号都有唯一解，而且消元后的传递关系必须因果可实现。<br><br><a href="https://books.jcsun.cc/books/robust-control/#5.2">回到 §5.2 精读</a>	robust-control::robust-internal::5.2
+跟踪指令响应完全稳定，为什么在对象输入处碰一下却会发散？	指令到输出只是一条闭环通道。控制器零点可能遮住对象的不稳定极点，但直接加到对象上的外扰会绕过该零点。要对每个求和点独立施加扰动并检查所有内部传递。<br><br><a href="https://books.jcsun.cc/books/robust-control/#5.3">回到 §5.3 精读</a>	robust-control::robust-internal::5.3
+对象本身不稳定，怎样用一对稳定滤波器把它表示出来并用于反馈分析？	把对象写成稳定分子因子与稳定分母因子之商。分母因子的逆允许不稳定，但两个因子必须能通过稳定的线性组合恢复单位阵，才能排除共同隐藏的坏因子。<br><br><a href="https://books.jcsun.cc/books/robust-control/#5.4">回到 §5.4 精读</a>	robust-control::robust-internal::5.4
+两份论文对同一环路分别写 I−PK 和 I+PK，是不是有一份推错了？	先检查控制器有没有把反馈方向吸收到自身定义里，再检查断环的位置与矩阵乘法顺序。符号、维度和直达项同时对齐后，才有资格比较两份文献的稳定性结论。<br><br><a href="https://books.jcsun.cc/books/robust-control/#5.5">回到 §5.5 精读</a>	robust-control::robust-internal::5.5
+当对象拆成串联两段时，为什么还要在两段之间加一个独立测试扰动？	串联后的总传递可能已经消去不稳定动态。把信号插在两段之间，可以检查第一段输出或后一段输入直接受扰时的响应，防止用约简后的整体模型掩盖内部发散。<br><br><a href="https://books.jcsun.cc/books/robust-control/#5.6">回到 §5.6 精读</a>	robust-control::robust-internal::5.6

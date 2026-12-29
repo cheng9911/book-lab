@@ -1,0 +1,12 @@
+#separator:tab
+#html:true
+#tags column:3
+标称系统稳定、跟踪误差也小，为什么仍不能宣布设计有鲁棒性？	标称检验只使用一个对象。鲁棒稳定要求所有允许变化下内部信号仍然稳定，鲁棒性能还要求同一族对象都满足指定的误差和控制量界，二者要分开检验。<br><br><a href="https://books.jcsun.cc/books/robust-control/#8">回到 §8 精读</a>	robust-control::robust-uncertainty::8
+辨识出多条频响曲线后，怎样决定误差按绝对差还是相对差来包络？	加性误差限制模型和对象的绝对距离，乘性误差限制相对距离。标称增益接近零时，相对误差可能被放大得没有工程意义。若相同物理参数重复出现，还要保留它的相关性。<br><br><a href="https://books.jcsun.cc/books/robust-control/#8.1">回到 §8.1 精读</a>	robust-control::robust-uncertainty::8.1
+已知误差块最多放大两倍，主通道的峰值取 0.5 能保证闭环稳定吗？	若允许误差达到两倍，等号可能使正反馈在最坏方向和频率形成单位回传，不能给出全体稳定保证。若误差集合严格排除边界，结论还要区分逐个对象稳定与统一裕量。<br><br><a href="https://books.jcsun.cc/books/robust-control/#8.2">回到 §8.2 精读</a>	robust-control::robust-uncertainty::8.2
+同一个控制器，为什么加性误差检查 KS，而输出乘性误差却要检查 T？	把不确定块单独断开，沿闭环走回到它的输入。加性误差直接进入输出，回程只经过控制器和灵敏度。乘性误差还要经过标称对象，多出的对象因子把通道变成互补灵敏度。<br><br><a href="https://books.jcsun.cc/books/robust-control/#8.3">回到 §8.3 精读</a>	robust-control::robust-uncertainty::8.3
+标称误差已经小于目标，乘性误差回路也单独通过小增益检验，两者合起来为什么仍可能失败？	允许的对象变化会缩小原有回差并放大外扰响应。标称误差与模型风险共享同一份裕量，分别小于一只说明两个单独问题可行，不能保证扰动与偏差同时出现时的性能。<br><br><a href="https://books.jcsun.cc/books/robust-control/#8.4">回到 §8.4 精读</a>	robust-control::robust-uncertainty::8.4
+为什么把执行器的百分之一误差直接当成输出端百分之一误差，可能严重低估风险？	输入侧与输出侧使用不同方向基准。若对象在某些方向很强、另一些方向很弱，输入端的小混合会把弱通道信号转入强通道。换算到输出侧时，误差上界会受到对象条件数影响。<br><br><a href="https://books.jcsun.cc/books/robust-control/#8.5">回到 §8.5 精读</a>	robust-control::robust-uncertainty::8.5
+每次只改一个回路的增益都能稳定，为什么两个增益各偏一点却会一起失稳？	单回路试验只沿参数空间的坐标轴移动。多回路共同变化时，交叉耦合会在闭环特征方程中产生乘积项，特别是两个参数反向偏移时，单轴试验完全看不到这一项。<br><br><a href="https://books.jcsun.cc/books/robust-control/#8.6">回到 §8.6 精读</a>	robust-control::robust-uncertainty::8.6
+一篇文献说小增益给出精确稳定半径，另一篇却称它保守，怎样判断两者是否矛盾？	先看两篇工作的允许误差集合是否相同。任意稳定满块可以混合输入方向、改变相位，而单个实参数只能沿指定结构变化。对较大集合的精确结论，用到其子集时就可能只剩保守保证。<br><br><a href="https://books.jcsun.cc/books/robust-control/#8.7">回到 §8.7 精读</a>	robust-control::robust-uncertainty::8.7
+标称装置允许多大的加性误差，为什么必须先说明误差可不可以改变相位？	实常数只能沿实轴移动频率响应，稳定动态块还可以在某个危险频率提供相位转动。因此即使两者幅值上界相同，也可能是完全不同的稳定问题。<br><br><a href="https://books.jcsun.cc/books/robust-control/#8.8">回到 §8.8 精读</a>	robust-control::robust-uncertainty::8.8

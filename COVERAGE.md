@@ -13,11 +13,11 @@
 | [现代机器人学](https://books.jcsun.cc/books/modern-robotics/) | 0 | 0 | 278 | 0 | 0 | 0 | 0 | 278 | 278 |
 | [机器人学导论](https://books.jcsun.cc/books/craig-robotics/) | 0 | 0 | 127 | 0 | 0 | 0 | 0 | 127 | 127 |
 | [机器人学：建模、规划与控制](https://books.jcsun.cc/books/robotics-modelling/) | 0 | 0 | 256 | 0 | 0 | 0 | 0 | 256 | 256 |
-| [鲁棒控制精要](https://books.jcsun.cc/books/robust-control/) | 0 | 0 | 1 | 0 | 22 | 17 | 90 | 23 | 130 |
-| [系统与控制理论中的线性矩阵不等式](https://books.jcsun.cc/books/lmi-control/) | 0 | 0 | 1 | 0 | 17 | 10 | 28 | 18 | 56 |
+| [鲁棒控制精要](https://books.jcsun.cc/books/robust-control/) | 0 | 0 | 132 | 0 | 0 | 0 | 0 | 132 | 132 |
+| [系统与控制理论中的线性矩阵不等式](https://books.jcsun.cc/books/lmi-control/) | 0 | 0 | 56 | 0 | 0 | 0 | 0 | 56 | 56 |
 | [应用非线性控制](https://books.jcsun.cc/books/applied-nonlinear-control/) | 0 | 0 | 1 | 0 | 18 | 9 | 0 | 19 | 28 |
 | [时滞系统导论](https://books.jcsun.cc/books/time-delay-systems/) | 0 | 0 | 1 | 0 | 17 | 7 | 156 | 18 | 181 |
-| 合计 | 69 | 79 | 849 | 0 | 74 | 43 | 274 | 992 | 1388 |
+| 合计 | 69 | 79 | 1035 | 0 | 35 | 16 | 156 | 1139 | 1390 |
 
 ## 自动机械与机器人轨迹规划
 
@@ -1041,197 +1041,199 @@
 
 | 节号 | 原书标题 | 现有内容 | 书页 | PDF 页 | 图谱 |
 | --- | --- | --- | ---: | ---: | --- |
-| [1](https://books.jcsun.cc/books/robust-control/#1) | Introduction | 章导读 | 1 | 15 | — |
-| [1.1](https://books.jcsun.cc/books/robust-control/#1.1) | What Is This Book About? | 摘要卡 | 1 | 15 | [图谱](https://books.jcsun.cc/books/robust-control/#map-1.1) |
-| [1.2](https://books.jcsun.cc/books/robust-control/#1.2) | Highlights of This Book | 仅定位 | 3 | 17 | — |
-| [1.3](https://books.jcsun.cc/books/robust-control/#1.3) | Notes and References | 仅定位 | 9 | 23 | — |
-| [1.4](https://books.jcsun.cc/books/robust-control/#1.4) | Problems | 仅定位 | 10 | 24 | — |
-| [2](https://books.jcsun.cc/books/robust-control/#2) | Linear Algebra | 章导读 | 11 | 25 | — |
-| [2.1](https://books.jcsun.cc/books/robust-control/#2.1) | Linear Subspaces | 仅定位 | 11 | 25 | — |
-| [2.2](https://books.jcsun.cc/books/robust-control/#2.2) | Eigenvalues and Eigenvectors | 仅定位 | 12 | 26 | — |
-| [2.3](https://books.jcsun.cc/books/robust-control/#2.3) | Matrix Inversion Formulas | 仅定位 | 13 | 27 | — |
-| [2.4](https://books.jcsun.cc/books/robust-control/#2.4) | Invariant Subspaces | 仅定位 | 15 | 29 | — |
-| [2.5](https://books.jcsun.cc/books/robust-control/#2.5) | Vector Norms and Matrix Norms | 仅定位 | 16 | 30 | — |
-| [2.6](https://books.jcsun.cc/books/robust-control/#2.6) | Singular Value Decomposition | 摘要卡 | 19 | 33 | [图谱](https://books.jcsun.cc/books/robust-control/#map-2.6) |
-| [2.7](https://books.jcsun.cc/books/robust-control/#2.7) | Semidefinite Matrices | 仅定位 | 23 | 37 | — |
-| [2.8](https://books.jcsun.cc/books/robust-control/#2.8) | Notes and References | 仅定位 | 24 | 38 | — |
-| [2.9](https://books.jcsun.cc/books/robust-control/#2.9) | Problems | 仅定位 | 24 | 38 | — |
-| [3](https://books.jcsun.cc/books/robust-control/#3) | Linear Systems | 章导读 | 27 | 41 | — |
-| [3.1](https://books.jcsun.cc/books/robust-control/#3.1) | Descriptions of Linear Dynamical Systems | 仅定位 | 27 | 41 | — |
+| [1](https://books.jcsun.cc/books/robust-control/#1) | Introduction | 精读 | 1 | 15 | [图谱](https://books.jcsun.cc/books/robust-control/#map-1) |
+| [1.1](https://books.jcsun.cc/books/robust-control/#1.1) | What Is This Book About? | 精读 | 1 | 15 | [图谱](https://books.jcsun.cc/books/robust-control/#map-1.1) |
+| [1.2](https://books.jcsun.cc/books/robust-control/#1.2) | Highlights of This Book | 精读 | 3 | 17 | [图谱](https://books.jcsun.cc/books/robust-control/#map-1.2) |
+| [1.3](https://books.jcsun.cc/books/robust-control/#1.3) | Notes and References | 精读 | 9 | 23 | [图谱](https://books.jcsun.cc/books/robust-control/#map-1.3) |
+| [1.4](https://books.jcsun.cc/books/robust-control/#1.4) | Problems | 精读 | 10 | 24 | [图谱](https://books.jcsun.cc/books/robust-control/#map-1.4) |
+| [2](https://books.jcsun.cc/books/robust-control/#2) | Linear Algebra | 精读 | 11 | 25 | [图谱](https://books.jcsun.cc/books/robust-control/#map-2) |
+| [2.1](https://books.jcsun.cc/books/robust-control/#2.1) | Linear Subspaces | 精读 | 11 | 25 | [图谱](https://books.jcsun.cc/books/robust-control/#map-2.1) |
+| [2.2](https://books.jcsun.cc/books/robust-control/#2.2) | Eigenvalues and Eigenvectors | 精读 | 12 | 26 | [图谱](https://books.jcsun.cc/books/robust-control/#map-2.2) |
+| [2.3](https://books.jcsun.cc/books/robust-control/#2.3) | Matrix Inversion Formulas | 精读 | 13 | 27 | [图谱](https://books.jcsun.cc/books/robust-control/#map-2.3) |
+| [2.4](https://books.jcsun.cc/books/robust-control/#2.4) | Invariant Subspaces | 精读 | 15 | 29 | [图谱](https://books.jcsun.cc/books/robust-control/#map-2.4) |
+| [2.5](https://books.jcsun.cc/books/robust-control/#2.5) | Vector Norms and Matrix Norms | 精读 | 16 | 30 | [图谱](https://books.jcsun.cc/books/robust-control/#map-2.5) |
+| [2.6](https://books.jcsun.cc/books/robust-control/#2.6) | Singular Value Decomposition | 精读 | 19 | 33 | [图谱](https://books.jcsun.cc/books/robust-control/#map-2.6) |
+| [2.7](https://books.jcsun.cc/books/robust-control/#2.7) | Semidefinite Matrices | 精读 | 23 | 37 | [图谱](https://books.jcsun.cc/books/robust-control/#map-2.7) |
+| [2.8](https://books.jcsun.cc/books/robust-control/#2.8) | Notes and References | 精读 | 24 | 38 | [图谱](https://books.jcsun.cc/books/robust-control/#map-2.8) |
+| [2.9](https://books.jcsun.cc/books/robust-control/#2.9) | Problems | 精读 | 24 | 38 | [图谱](https://books.jcsun.cc/books/robust-control/#map-2.9) |
+| [3](https://books.jcsun.cc/books/robust-control/#3) | Linear Systems | 精读 | 27 | 41 | [图谱](https://books.jcsun.cc/books/robust-control/#map-3) |
+| [3.1](https://books.jcsun.cc/books/robust-control/#3.1) | Descriptions of Linear Dynamical Systems | 精读 | 27 | 41 | [图谱](https://books.jcsun.cc/books/robust-control/#map-3.1) |
 | [3.2](https://books.jcsun.cc/books/robust-control/#3.2) | Controllability and Observability | 精读 | 28 | 42 | [图谱](https://books.jcsun.cc/books/robust-control/#map-3.2) |
-| [3.3](https://books.jcsun.cc/books/robust-control/#3.3) | Observers and Observer-Based Controllers | 仅定位 | 31 | 45 | — |
-| [3.4](https://books.jcsun.cc/books/robust-control/#3.4) | Operations on Systems | 仅定位 | 34 | 48 | — |
-| [3.5](https://books.jcsun.cc/books/robust-control/#3.5) | State-Space Realizations for Transfer Matrices | 仅定位 | 35 | 49 | — |
-| [3.6](https://books.jcsun.cc/books/robust-control/#3.6) | Multivariable System Poles and Zeros | 仅定位 | 38 | 52 | — |
-| [3.7](https://books.jcsun.cc/books/robust-control/#3.7) | Notes and References | 仅定位 | 41 | 55 | — |
-| [3.8](https://books.jcsun.cc/books/robust-control/#3.8) | Problems | 仅定位 | 42 | 56 | — |
-| [4](https://books.jcsun.cc/books/robust-control/#4) | H2 and H-infty Spaces | 章导读 | 45 | 59 | — |
-| [4.1](https://books.jcsun.cc/books/robust-control/#4.1) | Hilbert Spaces | 仅定位 | 45 | 59 | — |
-| [4.2](https://books.jcsun.cc/books/robust-control/#4.2) | H2 and H∞ Spaces | 摘要卡 | 47 | 61 | [图谱](https://books.jcsun.cc/books/robust-control/#map-4.2) |
-| [4.3](https://books.jcsun.cc/books/robust-control/#4.3) | Computing L2 and H2 Norms | 摘要卡 | 53 | 67 | [图谱](https://books.jcsun.cc/books/robust-control/#map-4.3) |
-| [4.4](https://books.jcsun.cc/books/robust-control/#4.4) | Computing L∞ and H∞ Norms | 仅定位 | 55 | 69 | — |
-| [4.5](https://books.jcsun.cc/books/robust-control/#4.5) | Notes and References | 仅定位 | 61 | 75 | — |
-| [4.6](https://books.jcsun.cc/books/robust-control/#4.6) | Problems | 仅定位 | 62 | 76 | — |
-| [5](https://books.jcsun.cc/books/robust-control/#5) | Internal Stability | 章导读 | 65 | 79 | — |
-| [5.1](https://books.jcsun.cc/books/robust-control/#5.1) | Feedback Structure | 仅定位 | 65 | 79 | — |
-| [5.2](https://books.jcsun.cc/books/robust-control/#5.2) | Well-Posedness of Feedback Loop | 摘要卡 | 66 | 80 | [图谱](https://books.jcsun.cc/books/robust-control/#map-5.2) |
-| [5.3](https://books.jcsun.cc/books/robust-control/#5.3) | Internal Stability | 摘要卡 | 68 | 82 | [图谱](https://books.jcsun.cc/books/robust-control/#map-5.3) |
-| [5.4](https://books.jcsun.cc/books/robust-control/#5.4) | Coprime Factorization over RH∞ | 仅定位 | 71 | 85 | — |
-| [5.5](https://books.jcsun.cc/books/robust-control/#5.5) | Notes and References | 仅定位 | 77 | 91 | — |
-| [5.6](https://books.jcsun.cc/books/robust-control/#5.6) | Problems | 仅定位 | 77 | 91 | — |
-| [6](https://books.jcsun.cc/books/robust-control/#6) | Performance Specifications and Limitations | 章导读 | 81 | 95 | — |
-| [6.1](https://books.jcsun.cc/books/robust-control/#6.1) | Feedback Properties | 仅定位 | 81 | 95 | — |
-| [6.2](https://books.jcsun.cc/books/robust-control/#6.2) | Weighted H2 and H∞ Performance | 摘要卡 | 85 | 99 | [图谱](https://books.jcsun.cc/books/robust-control/#map-6.2) |
-| [6.3](https://books.jcsun.cc/books/robust-control/#6.3) | Selection of Weighting Functions | 仅定位 | 89 | 103 | — |
-| [6.4](https://books.jcsun.cc/books/robust-control/#6.4) | Bode’s Gain and Phase Relation | 仅定位 | 94 | 108 | — |
-| [6.5](https://books.jcsun.cc/books/robust-control/#6.5) | Bode’s Sensitivity Integral | 摘要卡 | 98 | 112 | [图谱](https://books.jcsun.cc/books/robust-control/#map-6.5) |
-| [6.6](https://books.jcsun.cc/books/robust-control/#6.6) | Analyticity Constraints | 仅定位 | 100 | 114 | — |
-| [6.7](https://books.jcsun.cc/books/robust-control/#6.7) | Notes and References | 仅定位 | 102 | 116 | — |
-| [6.8](https://books.jcsun.cc/books/robust-control/#6.8) | Problems | 仅定位 | 102 | 116 | — |
-| [7](https://books.jcsun.cc/books/robust-control/#7) | Balanced Model Reduction | 章导读 | 105 | 119 | — |
-| [7.1](https://books.jcsun.cc/books/robust-control/#7.1) | Lyapunov Equations | 仅定位 | 106 | 120 | — |
-| [7.2](https://books.jcsun.cc/books/robust-control/#7.2) | Balanced Realizations | 摘要卡 | 107 | 121 | [图谱](https://books.jcsun.cc/books/robust-control/#map-7.2) |
-| [7.3](https://books.jcsun.cc/books/robust-control/#7.3) | Model Reduction by Balanced Truncation | 摘要卡 | 117 | 131 | [图谱](https://books.jcsun.cc/books/robust-control/#map-7.3) |
-| [7.4](https://books.jcsun.cc/books/robust-control/#7.4) | Frequency-Weighted Balanced Model Reduction | 仅定位 | 124 | 138 | — |
-| [7.5](https://books.jcsun.cc/books/robust-control/#7.5) | Notes and References | 仅定位 | 126 | 140 | — |
-| [7.6](https://books.jcsun.cc/books/robust-control/#7.6) | Problems | 仅定位 | 127 | 141 | — |
-| [8](https://books.jcsun.cc/books/robust-control/#8) | Uncertainty and Robustness | 章导读 | 129 | 143 | — |
-| [8.1](https://books.jcsun.cc/books/robust-control/#8.1) | Model Uncertainty | 摘要卡 | 129 | 143 | [图谱](https://books.jcsun.cc/books/robust-control/#map-8.1) |
-| [8.2](https://books.jcsun.cc/books/robust-control/#8.2) | Small Gain Theorem | 摘要卡 | 137 | 151 | [图谱](https://books.jcsun.cc/books/robust-control/#map-8.2) |
-| [8.3](https://books.jcsun.cc/books/robust-control/#8.3) | Stability under Unstructured Uncertainties | 仅定位 | 141 | 155 | — |
-| [8.4](https://books.jcsun.cc/books/robust-control/#8.4) | Robust Performance | 仅定位 | 147 | 161 | — |
-| [8.5](https://books.jcsun.cc/books/robust-control/#8.5) | Skewed Specifications | 仅定位 | 150 | 164 | — |
-| [8.6](https://books.jcsun.cc/books/robust-control/#8.6) | Classical Control for MIMO Systems | 仅定位 | 154 | 168 | — |
-| [8.7](https://books.jcsun.cc/books/robust-control/#8.7) | Notes and References | 仅定位 | 157 | 171 | — |
-| [8.8](https://books.jcsun.cc/books/robust-control/#8.8) | Problems | 仅定位 | 158 | 172 | — |
-| [9](https://books.jcsun.cc/books/robust-control/#9) | Linear Fractional Transformation | 章导读 | 165 | 179 | — |
-| [9.1](https://books.jcsun.cc/books/robust-control/#9.1) | Linear Fractional Transformations | 摘要卡 | 165 | 179 | [图谱](https://books.jcsun.cc/books/robust-control/#map-9.1) |
-| [9.2](https://books.jcsun.cc/books/robust-control/#9.2) | Basic Principle | 仅定位 | 173 | 187 | — |
-| [9.3](https://books.jcsun.cc/books/robust-control/#9.3) | Redheffer Star Products | 仅定位 | 178 | 192 | — |
-| [9.4](https://books.jcsun.cc/books/robust-control/#9.4) | Notes and References | 仅定位 | 180 | 194 | — |
-| [9.5](https://books.jcsun.cc/books/robust-control/#9.5) | Problems | 仅定位 | 181 | 195 | — |
-| [10](https://books.jcsun.cc/books/robust-control/#10) | mu and mu Synthesis | 章导读 | 183 | 197 | — |
-| [10.1](https://books.jcsun.cc/books/robust-control/#10.1) | General Framework for System Robustness | 仅定位 | 184 | 198 | — |
-| [10.2](https://books.jcsun.cc/books/robust-control/#10.2) | Structured Singular Value | 摘要卡 | 187 | 201 | [图谱](https://books.jcsun.cc/books/robust-control/#map-10.2) |
-| [10.3](https://books.jcsun.cc/books/robust-control/#10.3) | Structured Robust Stability and Performance | 仅定位 | 200 | 214 | — |
-| [10.4](https://books.jcsun.cc/books/robust-control/#10.4) | Overview of μ Synthesis | 仅定位 | 213 | 227 | — |
-| [10.5](https://books.jcsun.cc/books/robust-control/#10.5) | Notes and References | 仅定位 | 216 | 230 | — |
-| [10.6](https://books.jcsun.cc/books/robust-control/#10.6) | Problems | 仅定位 | 217 | 231 | — |
-| [11](https://books.jcsun.cc/books/robust-control/#11) | Controller Parameterization | 章导读 | 221 | 235 | — |
-| [11.1](https://books.jcsun.cc/books/robust-control/#11.1) | Existence of Stabilizing Controllers | 仅定位 | 222 | 236 | — |
-| [11.2](https://books.jcsun.cc/books/robust-control/#11.2) | Parameterization of All Stabilizing Controllers | 摘要卡 | 224 | 238 | [图谱](https://books.jcsun.cc/books/robust-control/#map-11.2) |
-| [11.3](https://books.jcsun.cc/books/robust-control/#11.3) | Coprime Factorization Approach | 仅定位 | 228 | 242 | — |
-| [11.4](https://books.jcsun.cc/books/robust-control/#11.4) | Notes and References | 仅定位 | 231 | 245 | — |
-| [11.5](https://books.jcsun.cc/books/robust-control/#11.5) | Problems | 仅定位 | 231 | 245 | — |
-| [12](https://books.jcsun.cc/books/robust-control/#12) | Algebraic Riccati Equations | 章导读 | 233 | 247 | — |
-| [12.1](https://books.jcsun.cc/books/robust-control/#12.1) | Stabilizing Solution and Riccati Operator | 摘要卡 | 234 | 248 | [图谱](https://books.jcsun.cc/books/robust-control/#map-12.1) |
-| [12.2](https://books.jcsun.cc/books/robust-control/#12.2) | Inner Functions | 仅定位 | 245 | 259 | — |
-| [12.3](https://books.jcsun.cc/books/robust-control/#12.3) | Notes and References | 仅定位 | 246 | 260 | — |
-| [12.4](https://books.jcsun.cc/books/robust-control/#12.4) | Problems | 仅定位 | 246 | 260 | — |
-| [13](https://books.jcsun.cc/books/robust-control/#13) | H2 Optimal Control | 摘要卡 | 253 | 267 | [图谱](https://books.jcsun.cc/books/robust-control/#map-13) |
-| [13.1](https://books.jcsun.cc/books/robust-control/#13.1) | Introduction to Regulator Problem | 仅定位 | 253 | 267 | — |
-| [13.2](https://books.jcsun.cc/books/robust-control/#13.2) | Standard LQR Problem | 仅定位 | 255 | 269 | — |
-| [13.3](https://books.jcsun.cc/books/robust-control/#13.3) | Extended LQR Problem | 仅定位 | 258 | 272 | — |
-| [13.4](https://books.jcsun.cc/books/robust-control/#13.4) | Guaranteed Stability Margins of LQR | 仅定位 | 259 | 273 | — |
-| [13.5](https://books.jcsun.cc/books/robust-control/#13.5) | Standard H2 Problem | 仅定位 | 261 | 275 | — |
-| [13.6](https://books.jcsun.cc/books/robust-control/#13.6) | Stability Margins of H2 Controllers | 仅定位 | 265 | 279 | — |
-| [13.7](https://books.jcsun.cc/books/robust-control/#13.7) | Notes and References | 仅定位 | 267 | 281 | — |
-| [13.8](https://books.jcsun.cc/books/robust-control/#13.8) | Problems | 仅定位 | 267 | 281 | — |
-| [14](https://books.jcsun.cc/books/robust-control/#14) | H-infty Control | 章导读 | 269 | 283 | — |
-| [14.1](https://books.jcsun.cc/books/robust-control/#14.1) | Problem Formulation | 仅定位 | 269 | 283 | — |
-| [14.2](https://books.jcsun.cc/books/robust-control/#14.2) | A Simplified H∞ Control Problem | 仅定位 | 270 | 284 | — |
-| [14.3](https://books.jcsun.cc/books/robust-control/#14.3) | Optimality and Limiting Behavior | 仅定位 | 282 | 296 | — |
-| [14.4](https://books.jcsun.cc/books/robust-control/#14.4) | Minimum Entropy Controller | 仅定位 | 286 | 300 | — |
-| [14.5](https://books.jcsun.cc/books/robust-control/#14.5) | An Optimal Controller | 仅定位 | 286 | 300 | — |
-| [14.6](https://books.jcsun.cc/books/robust-control/#14.6) | General H∞ Solutions | 摘要卡 | 288 | 302 | [图谱](https://books.jcsun.cc/books/robust-control/#map-14.6) |
-| [14.7](https://books.jcsun.cc/books/robust-control/#14.7) | Relaxing Assumptions | 仅定位 | 291 | 305 | — |
-| [14.8](https://books.jcsun.cc/books/robust-control/#14.8) | H2 and H∞ Integral Control | 仅定位 | 294 | 308 | — |
-| [14.9](https://books.jcsun.cc/books/robust-control/#14.9) | H∞ Filtering | 仅定位 | 297 | 311 | — |
-| [15](https://books.jcsun.cc/books/robust-control/#15) | Controller Reduction | 章导读 | 305 | 319 | — |
-| [15.1](https://books.jcsun.cc/books/robust-control/#15.1) | H∞ Controller Reductions | 摘要卡 | 306 | 320 | [图谱](https://books.jcsun.cc/books/robust-control/#map-15.1) |
-| [15.2](https://books.jcsun.cc/books/robust-control/#15.2) | Notes and References | 仅定位 | 312 | 326 | — |
-| [15.3](https://books.jcsun.cc/books/robust-control/#15.3) | Problems | 仅定位 | 313 | 327 | — |
-| [16](https://books.jcsun.cc/books/robust-control/#16) | H-infty Loop Shaping | 章导读 | 315 | 329 | — |
-| [16.1](https://books.jcsun.cc/books/robust-control/#16.1) | Robust Stabilization of Coprime Factors | 仅定位 | 315 | 329 | — |
-| [16.2](https://books.jcsun.cc/books/robust-control/#16.2) | Loop-Shaping Design | 摘要卡 | 325 | 339 | [图谱](https://books.jcsun.cc/books/robust-control/#map-16.2) |
-| [16.3](https://books.jcsun.cc/books/robust-control/#16.3) | Justification for H∞ Loop Shaping | 仅定位 | 328 | 342 | — |
-| [16.4](https://books.jcsun.cc/books/robust-control/#16.4) | Further Guidelines for Loop Shaping | 仅定位 | 334 | 348 | — |
-| [16.5](https://books.jcsun.cc/books/robust-control/#16.5) | Notes and References | 仅定位 | 341 | 355 | — |
-| [16.6](https://books.jcsun.cc/books/robust-control/#16.6) | Problems | 仅定位 | 342 | 356 | — |
-| [17](https://books.jcsun.cc/books/robust-control/#17) | Gap Metric and v-Gap Metric | 章导读 | 349 | 363 | — |
-| [17.1](https://books.jcsun.cc/books/robust-control/#17.1) | Gap Metric | 仅定位 | 350 | 364 | — |
-| [17.2](https://books.jcsun.cc/books/robust-control/#17.2) | ν-Gap Metric | 摘要卡 | 357 | 371 | [图谱](https://books.jcsun.cc/books/robust-control/#map-17.2) |
-| [17.3](https://books.jcsun.cc/books/robust-control/#17.3) | Geometric Interpretation of ν-Gap Metric | 仅定位 | 370 | 384 | — |
-| [17.4](https://books.jcsun.cc/books/robust-control/#17.4) | Extended Loop-Shaping Design | 仅定位 | 373 | 387 | — |
-| [17.5](https://books.jcsun.cc/books/robust-control/#17.5) | Controller Order Reduction | 仅定位 | 375 | 389 | — |
-| [17.6](https://books.jcsun.cc/books/robust-control/#17.6) | Notes and References | 仅定位 | 375 | 389 | — |
-| [17.7](https://books.jcsun.cc/books/robust-control/#17.7) | Problems | 仅定位 | 375 | 389 | — |
-| [18](https://books.jcsun.cc/books/robust-control/#18) | Miscellaneous Topics | 章导读 | 377 | 391 | — |
-| [18.1](https://books.jcsun.cc/books/robust-control/#18.1) | Model Validation | 摘要卡 | 377 | 391 | [图谱](https://books.jcsun.cc/books/robust-control/#map-18.1) |
-| [18.2](https://books.jcsun.cc/books/robust-control/#18.2) | Mixed μ Analysis and Synthesis | 仅定位 | 381 | 395 | — |
-| [18.3](https://books.jcsun.cc/books/robust-control/#18.3) | Notes and References | 仅定位 | 389 | 403 | — |
-| [18.4](https://books.jcsun.cc/books/robust-control/#18.4) | Problems | 仅定位 | 390 | 404 | — |
+| [3.3](https://books.jcsun.cc/books/robust-control/#3.3) | Observers and Observer-Based Controllers | 精读 | 31 | 45 | [图谱](https://books.jcsun.cc/books/robust-control/#map-3.3) |
+| [3.4](https://books.jcsun.cc/books/robust-control/#3.4) | Operations on Systems | 精读 | 34 | 48 | [图谱](https://books.jcsun.cc/books/robust-control/#map-3.4) |
+| [3.5](https://books.jcsun.cc/books/robust-control/#3.5) | State-Space Realizations for Transfer Matrices | 精读 | 35 | 49 | [图谱](https://books.jcsun.cc/books/robust-control/#map-3.5) |
+| [3.6](https://books.jcsun.cc/books/robust-control/#3.6) | Multivariable System Poles and Zeros | 精读 | 38 | 52 | [图谱](https://books.jcsun.cc/books/robust-control/#map-3.6) |
+| [3.7](https://books.jcsun.cc/books/robust-control/#3.7) | Notes and References | 精读 | 41 | 55 | [图谱](https://books.jcsun.cc/books/robust-control/#map-3.7) |
+| [3.8](https://books.jcsun.cc/books/robust-control/#3.8) | Problems | 精读 | 42 | 56 | [图谱](https://books.jcsun.cc/books/robust-control/#map-3.8) |
+| [4](https://books.jcsun.cc/books/robust-control/#4) | H2 and H-infty Spaces | 精读 | 45 | 59 | [图谱](https://books.jcsun.cc/books/robust-control/#map-4) |
+| [4.1](https://books.jcsun.cc/books/robust-control/#4.1) | Hilbert Spaces | 精读 | 45 | 59 | [图谱](https://books.jcsun.cc/books/robust-control/#map-4.1) |
+| [4.2](https://books.jcsun.cc/books/robust-control/#4.2) | H2 and H∞ Spaces | 精读 | 47 | 61 | [图谱](https://books.jcsun.cc/books/robust-control/#map-4.2) |
+| [4.3](https://books.jcsun.cc/books/robust-control/#4.3) | Computing L2 and H2 Norms | 精读 | 53 | 67 | [图谱](https://books.jcsun.cc/books/robust-control/#map-4.3) |
+| [4.4](https://books.jcsun.cc/books/robust-control/#4.4) | Computing L∞ and H∞ Norms | 精读 | 55 | 69 | [图谱](https://books.jcsun.cc/books/robust-control/#map-4.4) |
+| [4.5](https://books.jcsun.cc/books/robust-control/#4.5) | Notes and References | 精读 | 61 | 75 | [图谱](https://books.jcsun.cc/books/robust-control/#map-4.5) |
+| [4.6](https://books.jcsun.cc/books/robust-control/#4.6) | Problems | 精读 | 62 | 76 | [图谱](https://books.jcsun.cc/books/robust-control/#map-4.6) |
+| [5](https://books.jcsun.cc/books/robust-control/#5) | Internal Stability | 精读 | 65 | 79 | [图谱](https://books.jcsun.cc/books/robust-control/#map-5) |
+| [5.1](https://books.jcsun.cc/books/robust-control/#5.1) | Feedback Structure | 精读 | 65 | 79 | [图谱](https://books.jcsun.cc/books/robust-control/#map-5.1) |
+| [5.2](https://books.jcsun.cc/books/robust-control/#5.2) | Well-Posedness of Feedback Loop | 精读 | 66 | 80 | [图谱](https://books.jcsun.cc/books/robust-control/#map-5.2) |
+| [5.3](https://books.jcsun.cc/books/robust-control/#5.3) | Internal Stability | 精读 | 68 | 82 | [图谱](https://books.jcsun.cc/books/robust-control/#map-5.3) |
+| [5.4](https://books.jcsun.cc/books/robust-control/#5.4) | Coprime Factorization over RH∞ | 精读 | 71 | 85 | [图谱](https://books.jcsun.cc/books/robust-control/#map-5.4) |
+| [5.5](https://books.jcsun.cc/books/robust-control/#5.5) | Notes and References | 精读 | 77 | 91 | [图谱](https://books.jcsun.cc/books/robust-control/#map-5.5) |
+| [5.6](https://books.jcsun.cc/books/robust-control/#5.6) | Problems | 精读 | 77 | 91 | [图谱](https://books.jcsun.cc/books/robust-control/#map-5.6) |
+| [6](https://books.jcsun.cc/books/robust-control/#6) | Performance Specifications and Limitations | 精读 | 81 | 95 | [图谱](https://books.jcsun.cc/books/robust-control/#map-6) |
+| [6.1](https://books.jcsun.cc/books/robust-control/#6.1) | Feedback Properties | 精读 | 81 | 95 | [图谱](https://books.jcsun.cc/books/robust-control/#map-6.1) |
+| [6.2](https://books.jcsun.cc/books/robust-control/#6.2) | Weighted H2 and H∞ Performance | 精读 | 85 | 99 | [图谱](https://books.jcsun.cc/books/robust-control/#map-6.2) |
+| [6.3](https://books.jcsun.cc/books/robust-control/#6.3) | Selection of Weighting Functions | 精读 | 89 | 103 | [图谱](https://books.jcsun.cc/books/robust-control/#map-6.3) |
+| [6.4](https://books.jcsun.cc/books/robust-control/#6.4) | Bode’s Gain and Phase Relation | 精读 | 94 | 108 | [图谱](https://books.jcsun.cc/books/robust-control/#map-6.4) |
+| [6.5](https://books.jcsun.cc/books/robust-control/#6.5) | Bode’s Sensitivity Integral | 精读 | 98 | 112 | [图谱](https://books.jcsun.cc/books/robust-control/#map-6.5) |
+| [6.6](https://books.jcsun.cc/books/robust-control/#6.6) | Analyticity Constraints | 精读 | 100 | 114 | [图谱](https://books.jcsun.cc/books/robust-control/#map-6.6) |
+| [6.7](https://books.jcsun.cc/books/robust-control/#6.7) | Notes and References | 精读 | 102 | 116 | [图谱](https://books.jcsun.cc/books/robust-control/#map-6.7) |
+| [6.8](https://books.jcsun.cc/books/robust-control/#6.8) | Problems | 精读 | 102 | 116 | [图谱](https://books.jcsun.cc/books/robust-control/#map-6.8) |
+| [7](https://books.jcsun.cc/books/robust-control/#7) | Balanced Model Reduction | 精读 | 105 | 119 | [图谱](https://books.jcsun.cc/books/robust-control/#map-7) |
+| [7.1](https://books.jcsun.cc/books/robust-control/#7.1) | Lyapunov Equations | 精读 | 106 | 120 | [图谱](https://books.jcsun.cc/books/robust-control/#map-7.1) |
+| [7.2](https://books.jcsun.cc/books/robust-control/#7.2) | Balanced Realizations | 精读 | 107 | 121 | [图谱](https://books.jcsun.cc/books/robust-control/#map-7.2) |
+| [7.3](https://books.jcsun.cc/books/robust-control/#7.3) | Model Reduction by Balanced Truncation | 精读 | 117 | 131 | [图谱](https://books.jcsun.cc/books/robust-control/#map-7.3) |
+| [7.4](https://books.jcsun.cc/books/robust-control/#7.4) | Frequency-Weighted Balanced Model Reduction | 精读 | 124 | 138 | [图谱](https://books.jcsun.cc/books/robust-control/#map-7.4) |
+| [7.5](https://books.jcsun.cc/books/robust-control/#7.5) | Notes and References | 精读 | 126 | 140 | [图谱](https://books.jcsun.cc/books/robust-control/#map-7.5) |
+| [7.6](https://books.jcsun.cc/books/robust-control/#7.6) | Problems | 精读 | 127 | 141 | [图谱](https://books.jcsun.cc/books/robust-control/#map-7.6) |
+| [8](https://books.jcsun.cc/books/robust-control/#8) | Uncertainty and Robustness | 精读 | 129 | 143 | [图谱](https://books.jcsun.cc/books/robust-control/#map-8) |
+| [8.1](https://books.jcsun.cc/books/robust-control/#8.1) | Model Uncertainty | 精读 | 129 | 143 | [图谱](https://books.jcsun.cc/books/robust-control/#map-8.1) |
+| [8.2](https://books.jcsun.cc/books/robust-control/#8.2) | Small Gain Theorem | 精读 | 137 | 151 | [图谱](https://books.jcsun.cc/books/robust-control/#map-8.2) |
+| [8.3](https://books.jcsun.cc/books/robust-control/#8.3) | Stability under Unstructured Uncertainties | 精读 | 141 | 155 | [图谱](https://books.jcsun.cc/books/robust-control/#map-8.3) |
+| [8.4](https://books.jcsun.cc/books/robust-control/#8.4) | Robust Performance | 精读 | 147 | 161 | [图谱](https://books.jcsun.cc/books/robust-control/#map-8.4) |
+| [8.5](https://books.jcsun.cc/books/robust-control/#8.5) | Skewed Specifications | 精读 | 150 | 164 | [图谱](https://books.jcsun.cc/books/robust-control/#map-8.5) |
+| [8.6](https://books.jcsun.cc/books/robust-control/#8.6) | Classical Control for MIMO Systems | 精读 | 154 | 168 | [图谱](https://books.jcsun.cc/books/robust-control/#map-8.6) |
+| [8.7](https://books.jcsun.cc/books/robust-control/#8.7) | Notes and References | 精读 | 157 | 171 | [图谱](https://books.jcsun.cc/books/robust-control/#map-8.7) |
+| [8.8](https://books.jcsun.cc/books/robust-control/#8.8) | Problems | 精读 | 158 | 172 | [图谱](https://books.jcsun.cc/books/robust-control/#map-8.8) |
+| [9](https://books.jcsun.cc/books/robust-control/#9) | Linear Fractional Transformation | 精读 | 165 | 179 | [图谱](https://books.jcsun.cc/books/robust-control/#map-9) |
+| [9.1](https://books.jcsun.cc/books/robust-control/#9.1) | Linear Fractional Transformations | 精读 | 165 | 179 | [图谱](https://books.jcsun.cc/books/robust-control/#map-9.1) |
+| [9.2](https://books.jcsun.cc/books/robust-control/#9.2) | Basic Principle | 精读 | 173 | 187 | [图谱](https://books.jcsun.cc/books/robust-control/#map-9.2) |
+| [9.3](https://books.jcsun.cc/books/robust-control/#9.3) | Redheffer Star Products | 精读 | 178 | 192 | [图谱](https://books.jcsun.cc/books/robust-control/#map-9.3) |
+| [9.4](https://books.jcsun.cc/books/robust-control/#9.4) | Notes and References | 精读 | 180 | 194 | [图谱](https://books.jcsun.cc/books/robust-control/#map-9.4) |
+| [9.5](https://books.jcsun.cc/books/robust-control/#9.5) | Problems | 精读 | 181 | 195 | [图谱](https://books.jcsun.cc/books/robust-control/#map-9.5) |
+| [10](https://books.jcsun.cc/books/robust-control/#10) | mu and mu Synthesis | 精读 | 183 | 197 | [图谱](https://books.jcsun.cc/books/robust-control/#map-10) |
+| [10.1](https://books.jcsun.cc/books/robust-control/#10.1) | General Framework for System Robustness | 精读 | 184 | 198 | [图谱](https://books.jcsun.cc/books/robust-control/#map-10.1) |
+| [10.2](https://books.jcsun.cc/books/robust-control/#10.2) | Structured Singular Value | 精读 | 187 | 201 | [图谱](https://books.jcsun.cc/books/robust-control/#map-10.2) |
+| [10.3](https://books.jcsun.cc/books/robust-control/#10.3) | Structured Robust Stability and Performance | 精读 | 200 | 214 | [图谱](https://books.jcsun.cc/books/robust-control/#map-10.3) |
+| [10.4](https://books.jcsun.cc/books/robust-control/#10.4) | Overview of μ Synthesis | 精读 | 213 | 227 | [图谱](https://books.jcsun.cc/books/robust-control/#map-10.4) |
+| [10.5](https://books.jcsun.cc/books/robust-control/#10.5) | Notes and References | 精读 | 216 | 230 | [图谱](https://books.jcsun.cc/books/robust-control/#map-10.5) |
+| [10.6](https://books.jcsun.cc/books/robust-control/#10.6) | Problems | 精读 | 217 | 231 | [图谱](https://books.jcsun.cc/books/robust-control/#map-10.6) |
+| [11](https://books.jcsun.cc/books/robust-control/#11) | Controller Parameterization | 精读 | 221 | 235 | [图谱](https://books.jcsun.cc/books/robust-control/#map-11) |
+| [11.1](https://books.jcsun.cc/books/robust-control/#11.1) | Existence of Stabilizing Controllers | 精读 | 222 | 236 | [图谱](https://books.jcsun.cc/books/robust-control/#map-11.1) |
+| [11.2](https://books.jcsun.cc/books/robust-control/#11.2) | Parameterization of All Stabilizing Controllers | 精读 | 224 | 238 | [图谱](https://books.jcsun.cc/books/robust-control/#map-11.2) |
+| [11.3](https://books.jcsun.cc/books/robust-control/#11.3) | Coprime Factorization Approach | 精读 | 228 | 242 | [图谱](https://books.jcsun.cc/books/robust-control/#map-11.3) |
+| [11.4](https://books.jcsun.cc/books/robust-control/#11.4) | Notes and References | 精读 | 231 | 245 | [图谱](https://books.jcsun.cc/books/robust-control/#map-11.4) |
+| [11.5](https://books.jcsun.cc/books/robust-control/#11.5) | Problems | 精读 | 231 | 245 | [图谱](https://books.jcsun.cc/books/robust-control/#map-11.5) |
+| [12](https://books.jcsun.cc/books/robust-control/#12) | Algebraic Riccati Equations | 精读 | 233 | 247 | [图谱](https://books.jcsun.cc/books/robust-control/#map-12) |
+| [12.1](https://books.jcsun.cc/books/robust-control/#12.1) | Stabilizing Solution and Riccati Operator | 精读 | 234 | 248 | [图谱](https://books.jcsun.cc/books/robust-control/#map-12.1) |
+| [12.2](https://books.jcsun.cc/books/robust-control/#12.2) | Inner Functions | 精读 | 245 | 259 | [图谱](https://books.jcsun.cc/books/robust-control/#map-12.2) |
+| [12.3](https://books.jcsun.cc/books/robust-control/#12.3) | Notes and References | 精读 | 246 | 260 | [图谱](https://books.jcsun.cc/books/robust-control/#map-12.3) |
+| [12.4](https://books.jcsun.cc/books/robust-control/#12.4) | Problems | 精读 | 246 | 260 | [图谱](https://books.jcsun.cc/books/robust-control/#map-12.4) |
+| [13](https://books.jcsun.cc/books/robust-control/#13) | H2 Optimal Control | 精读 | 253 | 267 | [图谱](https://books.jcsun.cc/books/robust-control/#map-13) |
+| [13.1](https://books.jcsun.cc/books/robust-control/#13.1) | Introduction to Regulator Problem | 精读 | 253 | 267 | [图谱](https://books.jcsun.cc/books/robust-control/#map-13.1) |
+| [13.2](https://books.jcsun.cc/books/robust-control/#13.2) | Standard LQR Problem | 精读 | 255 | 269 | [图谱](https://books.jcsun.cc/books/robust-control/#map-13.2) |
+| [13.3](https://books.jcsun.cc/books/robust-control/#13.3) | Extended LQR Problem | 精读 | 258 | 272 | [图谱](https://books.jcsun.cc/books/robust-control/#map-13.3) |
+| [13.4](https://books.jcsun.cc/books/robust-control/#13.4) | Guaranteed Stability Margins of LQR | 精读 | 259 | 273 | [图谱](https://books.jcsun.cc/books/robust-control/#map-13.4) |
+| [13.5](https://books.jcsun.cc/books/robust-control/#13.5) | Standard H2 Problem | 精读 | 261 | 275 | [图谱](https://books.jcsun.cc/books/robust-control/#map-13.5) |
+| [13.6](https://books.jcsun.cc/books/robust-control/#13.6) | Stability Margins of H2 Controllers | 精读 | 265 | 279 | [图谱](https://books.jcsun.cc/books/robust-control/#map-13.6) |
+| [13.7](https://books.jcsun.cc/books/robust-control/#13.7) | Notes and References | 精读 | 267 | 281 | [图谱](https://books.jcsun.cc/books/robust-control/#map-13.7) |
+| [13.8](https://books.jcsun.cc/books/robust-control/#13.8) | Problems | 精读 | 267 | 281 | [图谱](https://books.jcsun.cc/books/robust-control/#map-13.8) |
+| [14](https://books.jcsun.cc/books/robust-control/#14) | H-infty Control | 精读 | 269 | 283 | [图谱](https://books.jcsun.cc/books/robust-control/#map-14) |
+| [14.1](https://books.jcsun.cc/books/robust-control/#14.1) | Problem Formulation | 精读 | 269 | 283 | [图谱](https://books.jcsun.cc/books/robust-control/#map-14.1) |
+| [14.2](https://books.jcsun.cc/books/robust-control/#14.2) | A Simplified H∞ Control Problem | 精读 | 270 | 284 | [图谱](https://books.jcsun.cc/books/robust-control/#map-14.2) |
+| [14.3](https://books.jcsun.cc/books/robust-control/#14.3) | Optimality and Limiting Behavior | 精读 | 282 | 296 | [图谱](https://books.jcsun.cc/books/robust-control/#map-14.3) |
+| [14.4](https://books.jcsun.cc/books/robust-control/#14.4) | Minimum Entropy Controller | 精读 | 286 | 300 | [图谱](https://books.jcsun.cc/books/robust-control/#map-14.4) |
+| [14.5](https://books.jcsun.cc/books/robust-control/#14.5) | An Optimal Controller | 精读 | 286 | 300 | [图谱](https://books.jcsun.cc/books/robust-control/#map-14.5) |
+| [14.6](https://books.jcsun.cc/books/robust-control/#14.6) | General H∞ Solutions | 精读 | 288 | 302 | [图谱](https://books.jcsun.cc/books/robust-control/#map-14.6) |
+| [14.7](https://books.jcsun.cc/books/robust-control/#14.7) | Relaxing Assumptions | 精读 | 291 | 305 | [图谱](https://books.jcsun.cc/books/robust-control/#map-14.7) |
+| [14.8](https://books.jcsun.cc/books/robust-control/#14.8) | H2 and H∞ Integral Control | 精读 | 294 | 308 | [图谱](https://books.jcsun.cc/books/robust-control/#map-14.8) |
+| [14.9](https://books.jcsun.cc/books/robust-control/#14.9) | H∞ Filtering | 精读 | 297 | 311 | [图谱](https://books.jcsun.cc/books/robust-control/#map-14.9) |
+| [14.10](https://books.jcsun.cc/books/robust-control/#14.10) | Notes and References | 精读 | 299 | 313 | [图谱](https://books.jcsun.cc/books/robust-control/#map-14.10) |
+| [14.11](https://books.jcsun.cc/books/robust-control/#14.11) | Problems | 精读 | 300 | 314 | [图谱](https://books.jcsun.cc/books/robust-control/#map-14.11) |
+| [15](https://books.jcsun.cc/books/robust-control/#15) | Controller Reduction | 精读 | 305 | 319 | [图谱](https://books.jcsun.cc/books/robust-control/#map-15) |
+| [15.1](https://books.jcsun.cc/books/robust-control/#15.1) | H∞ Controller Reductions | 精读 | 306 | 320 | [图谱](https://books.jcsun.cc/books/robust-control/#map-15.1) |
+| [15.2](https://books.jcsun.cc/books/robust-control/#15.2) | Notes and References | 精读 | 312 | 326 | [图谱](https://books.jcsun.cc/books/robust-control/#map-15.2) |
+| [15.3](https://books.jcsun.cc/books/robust-control/#15.3) | Problems | 精读 | 313 | 327 | [图谱](https://books.jcsun.cc/books/robust-control/#map-15.3) |
+| [16](https://books.jcsun.cc/books/robust-control/#16) | H-infty Loop Shaping | 精读 | 315 | 329 | [图谱](https://books.jcsun.cc/books/robust-control/#map-16) |
+| [16.1](https://books.jcsun.cc/books/robust-control/#16.1) | Robust Stabilization of Coprime Factors | 精读 | 315 | 329 | [图谱](https://books.jcsun.cc/books/robust-control/#map-16.1) |
+| [16.2](https://books.jcsun.cc/books/robust-control/#16.2) | Loop-Shaping Design | 精读 | 325 | 339 | [图谱](https://books.jcsun.cc/books/robust-control/#map-16.2) |
+| [16.3](https://books.jcsun.cc/books/robust-control/#16.3) | Justification for H∞ Loop Shaping | 精读 | 328 | 342 | [图谱](https://books.jcsun.cc/books/robust-control/#map-16.3) |
+| [16.4](https://books.jcsun.cc/books/robust-control/#16.4) | Further Guidelines for Loop Shaping | 精读 | 334 | 348 | [图谱](https://books.jcsun.cc/books/robust-control/#map-16.4) |
+| [16.5](https://books.jcsun.cc/books/robust-control/#16.5) | Notes and References | 精读 | 341 | 355 | [图谱](https://books.jcsun.cc/books/robust-control/#map-16.5) |
+| [16.6](https://books.jcsun.cc/books/robust-control/#16.6) | Problems | 精读 | 342 | 356 | [图谱](https://books.jcsun.cc/books/robust-control/#map-16.6) |
+| [17](https://books.jcsun.cc/books/robust-control/#17) | Gap Metric and v-Gap Metric | 精读 | 349 | 363 | [图谱](https://books.jcsun.cc/books/robust-control/#map-17) |
+| [17.1](https://books.jcsun.cc/books/robust-control/#17.1) | Gap Metric | 精读 | 350 | 364 | [图谱](https://books.jcsun.cc/books/robust-control/#map-17.1) |
+| [17.2](https://books.jcsun.cc/books/robust-control/#17.2) | ν-Gap Metric | 精读 | 357 | 371 | [图谱](https://books.jcsun.cc/books/robust-control/#map-17.2) |
+| [17.3](https://books.jcsun.cc/books/robust-control/#17.3) | Geometric Interpretation of ν-Gap Metric | 精读 | 370 | 384 | [图谱](https://books.jcsun.cc/books/robust-control/#map-17.3) |
+| [17.4](https://books.jcsun.cc/books/robust-control/#17.4) | Extended Loop-Shaping Design | 精读 | 373 | 387 | [图谱](https://books.jcsun.cc/books/robust-control/#map-17.4) |
+| [17.5](https://books.jcsun.cc/books/robust-control/#17.5) | Controller Order Reduction | 精读 | 375 | 389 | [图谱](https://books.jcsun.cc/books/robust-control/#map-17.5) |
+| [17.6](https://books.jcsun.cc/books/robust-control/#17.6) | Notes and References | 精读 | 375 | 389 | [图谱](https://books.jcsun.cc/books/robust-control/#map-17.6) |
+| [17.7](https://books.jcsun.cc/books/robust-control/#17.7) | Problems | 精读 | 375 | 389 | [图谱](https://books.jcsun.cc/books/robust-control/#map-17.7) |
+| [18](https://books.jcsun.cc/books/robust-control/#18) | Miscellaneous Topics | 精读 | 377 | 391 | [图谱](https://books.jcsun.cc/books/robust-control/#map-18) |
+| [18.1](https://books.jcsun.cc/books/robust-control/#18.1) | Model Validation | 精读 | 377 | 391 | [图谱](https://books.jcsun.cc/books/robust-control/#map-18.1) |
+| [18.2](https://books.jcsun.cc/books/robust-control/#18.2) | Mixed μ Analysis and Synthesis | 精读 | 381 | 395 | [图谱](https://books.jcsun.cc/books/robust-control/#map-18.2) |
+| [18.3](https://books.jcsun.cc/books/robust-control/#18.3) | Notes and References | 精读 | 389 | 403 | [图谱](https://books.jcsun.cc/books/robust-control/#map-18.3) |
+| [18.4](https://books.jcsun.cc/books/robust-control/#18.4) | Problems | 精读 | 390 | 404 | [图谱](https://books.jcsun.cc/books/robust-control/#map-18.4) |
 
 ## 系统与控制理论中的线性矩阵不等式
 
 | 节号 | 原书标题 | 现有内容 | 书页 | PDF 页 | 图谱 |
 | --- | --- | --- | ---: | ---: | --- |
-| [1](https://books.jcsun.cc/books/lmi-control/#1) | Introduction | 章导读 | 1 | 13 | — |
-| [1.1](https://books.jcsun.cc/books/lmi-control/#1.1) | Overview | 摘要卡 | 1 | 13 | [图谱](https://books.jcsun.cc/books/lmi-control/#map-1.1) |
-| [1.2](https://books.jcsun.cc/books/lmi-control/#1.2) | A Brief History of LMIs in Control Theory | 仅定位 | 2 | 14 | — |
-| [1.3](https://books.jcsun.cc/books/lmi-control/#1.3) | Notes on the Style of the Book | 仅定位 | 4 | 16 | — |
-| [1.4](https://books.jcsun.cc/books/lmi-control/#1.4) | Origin of the Book | 仅定位 | 5 | 17 | — |
-| [2](https://books.jcsun.cc/books/lmi-control/#2) | Some Standard Problems Involving LMIs | 章导读 | 7 | 19 | — |
-| [2.1](https://books.jcsun.cc/books/lmi-control/#2.1) | Linear Matrix Inequalities | 摘要卡 | 7 | 19 | [图谱](https://books.jcsun.cc/books/lmi-control/#map-2.1) |
-| [2.2](https://books.jcsun.cc/books/lmi-control/#2.2) | Some Standard Problems | 摘要卡 | 9 | 21 | [图谱](https://books.jcsun.cc/books/lmi-control/#map-2.2) |
-| [2.3](https://books.jcsun.cc/books/lmi-control/#2.3) | Ellipsoid Algorithm | 仅定位 | 12 | 24 | — |
-| [2.4](https://books.jcsun.cc/books/lmi-control/#2.4) | Interior-Point Methods | 仅定位 | 14 | 26 | — |
-| [2.5](https://books.jcsun.cc/books/lmi-control/#2.5) | Strict and Nonstrict LMIs | 摘要卡 | 18 | 30 | [图谱](https://books.jcsun.cc/books/lmi-control/#map-2.5) |
+| [1](https://books.jcsun.cc/books/lmi-control/#1) | Introduction | 精读 | 1 | 13 | [图谱](https://books.jcsun.cc/books/lmi-control/#map-1) |
+| [1.1](https://books.jcsun.cc/books/lmi-control/#1.1) | Overview | 精读 | 1 | 13 | [图谱](https://books.jcsun.cc/books/lmi-control/#map-1.1) |
+| [1.2](https://books.jcsun.cc/books/lmi-control/#1.2) | A Brief History of LMIs in Control Theory | 精读 | 2 | 14 | [图谱](https://books.jcsun.cc/books/lmi-control/#map-1.2) |
+| [1.3](https://books.jcsun.cc/books/lmi-control/#1.3) | Notes on the Style of the Book | 精读 | 4 | 16 | [图谱](https://books.jcsun.cc/books/lmi-control/#map-1.3) |
+| [1.4](https://books.jcsun.cc/books/lmi-control/#1.4) | Origin of the Book | 精读 | 5 | 17 | [图谱](https://books.jcsun.cc/books/lmi-control/#map-1.4) |
+| [2](https://books.jcsun.cc/books/lmi-control/#2) | Some Standard Problems Involving LMIs | 精读 | 7 | 19 | [图谱](https://books.jcsun.cc/books/lmi-control/#map-2) |
+| [2.1](https://books.jcsun.cc/books/lmi-control/#2.1) | Linear Matrix Inequalities | 精读 | 7 | 19 | [图谱](https://books.jcsun.cc/books/lmi-control/#map-2.1) |
+| [2.2](https://books.jcsun.cc/books/lmi-control/#2.2) | Some Standard Problems | 精读 | 9 | 21 | [图谱](https://books.jcsun.cc/books/lmi-control/#map-2.2) |
+| [2.3](https://books.jcsun.cc/books/lmi-control/#2.3) | Ellipsoid Algorithm | 精读 | 12 | 24 | [图谱](https://books.jcsun.cc/books/lmi-control/#map-2.3) |
+| [2.4](https://books.jcsun.cc/books/lmi-control/#2.4) | Interior-Point Methods | 精读 | 14 | 26 | [图谱](https://books.jcsun.cc/books/lmi-control/#map-2.4) |
+| [2.5](https://books.jcsun.cc/books/lmi-control/#2.5) | Strict and Nonstrict LMIs | 精读 | 18 | 30 | [图谱](https://books.jcsun.cc/books/lmi-control/#map-2.5) |
 | [2.6](https://books.jcsun.cc/books/lmi-control/#2.6) | Miscellaneous Results on Matrix Inequalities | 精读 | 22 | 34 | [图谱](https://books.jcsun.cc/books/lmi-control/#map-2.6) |
-| [2.7](https://books.jcsun.cc/books/lmi-control/#2.7) | Some LMI Problems with Analytic Solutions | 仅定位 | 24 | 36 | — |
-| [3](https://books.jcsun.cc/books/lmi-control/#3) | Some Matrix Problems | 章导读 | 37 | 49 | — |
-| [3.1](https://books.jcsun.cc/books/lmi-control/#3.1) | Minimizing Condition Number by Scaling | 摘要卡 | 37 | 49 | [图谱](https://books.jcsun.cc/books/lmi-control/#map-3.1) |
-| [3.2](https://books.jcsun.cc/books/lmi-control/#3.2) | Minimizing Condition Number of a Positive-Definite Matrix | 仅定位 | 38 | 50 | — |
-| [3.3](https://books.jcsun.cc/books/lmi-control/#3.3) | Minimizing Norm by Scaling | 仅定位 | 38 | 50 | — |
-| [3.4](https://books.jcsun.cc/books/lmi-control/#3.4) | Rescaling a Matrix Positive-Definite | 仅定位 | 39 | 51 | — |
-| [3.5](https://books.jcsun.cc/books/lmi-control/#3.5) | Matrix Completion Problems | 仅定位 | 40 | 52 | — |
-| [3.6](https://books.jcsun.cc/books/lmi-control/#3.6) | Quadratic Approximation of a Polytopic Norm | 仅定位 | 41 | 53 | — |
-| [3.7](https://books.jcsun.cc/books/lmi-control/#3.7) | Ellipsoidal Approximation | 摘要卡 | 42 | 54 | [图谱](https://books.jcsun.cc/books/lmi-control/#map-3.7) |
-| [4](https://books.jcsun.cc/books/lmi-control/#4) | Linear Differential Inclusions | 章导读 | 51 | 63 | — |
-| [4.1](https://books.jcsun.cc/books/lmi-control/#4.1) | Differential Inclusions | 仅定位 | 51 | 63 | — |
-| [4.2](https://books.jcsun.cc/books/lmi-control/#4.2) | Some Specific LDIs | 摘要卡 | 52 | 64 | [图谱](https://books.jcsun.cc/books/lmi-control/#map-4.2) |
-| [4.3](https://books.jcsun.cc/books/lmi-control/#4.3) | Nonlinear System Analysis via LDIs | 摘要卡 | 54 | 66 | [图谱](https://books.jcsun.cc/books/lmi-control/#map-4.3) |
-| [5](https://books.jcsun.cc/books/lmi-control/#5) | Analysis of LDIs: State Properties | 章导读 | 61 | 73 | — |
-| [5.1](https://books.jcsun.cc/books/lmi-control/#5.1) | Quadratic Stability | 摘要卡 | 61 | 73 | [图谱](https://books.jcsun.cc/books/lmi-control/#map-5.1) |
-| [5.2](https://books.jcsun.cc/books/lmi-control/#5.2) | Invariant Ellipsoids | 摘要卡 | 68 | 80 | [图谱](https://books.jcsun.cc/books/lmi-control/#map-5.2) |
-| [6](https://books.jcsun.cc/books/lmi-control/#6) | Analysis of LDIs: Input/Output Properties | 章导读 | 77 | 89 | — |
-| [6.1](https://books.jcsun.cc/books/lmi-control/#6.1) | Input-to-State Properties | 仅定位 | 77 | 89 | — |
-| [6.2](https://books.jcsun.cc/books/lmi-control/#6.2) | State-to-Output Properties | 仅定位 | 84 | 96 | — |
-| [6.3](https://books.jcsun.cc/books/lmi-control/#6.3) | Input-to-Output Properties | 摘要卡 | 89 | 101 | [图谱](https://books.jcsun.cc/books/lmi-control/#map-6.3) |
-| [7](https://books.jcsun.cc/books/lmi-control/#7) | State-Feedback Synthesis for LDIs | 章导读 | 99 | 111 | — |
-| [7.1](https://books.jcsun.cc/books/lmi-control/#7.1) | Static State-Feedback Controllers | 摘要卡 | 99 | 111 | [图谱](https://books.jcsun.cc/books/lmi-control/#map-7.1) |
-| [7.2](https://books.jcsun.cc/books/lmi-control/#7.2) | State Properties | 摘要卡 | 100 | 112 | [图谱](https://books.jcsun.cc/books/lmi-control/#map-7.2) |
-| [7.3](https://books.jcsun.cc/books/lmi-control/#7.3) | Input-to-State Properties | 仅定位 | 104 | 116 | — |
-| [7.4](https://books.jcsun.cc/books/lmi-control/#7.4) | State-to-Output Properties | 仅定位 | 107 | 119 | — |
-| [7.5](https://books.jcsun.cc/books/lmi-control/#7.5) | Input-to-Output Properties | 仅定位 | 109 | 121 | — |
-| [7.6](https://books.jcsun.cc/books/lmi-control/#7.6) | Observer-Based Controllers for Nonlinear Systems | 仅定位 | 111 | 123 | — |
-| [8](https://books.jcsun.cc/books/lmi-control/#8) | Lur’e and Multiplier Methods | 章导读 | 119 | 131 | — |
-| [8.1](https://books.jcsun.cc/books/lmi-control/#8.1) | Analysis of Lur’e Systems | 摘要卡 | 119 | 131 | [图谱](https://books.jcsun.cc/books/lmi-control/#map-8.1) |
-| [8.2](https://books.jcsun.cc/books/lmi-control/#8.2) | Integral Quadratic Constraints | 摘要卡 | 122 | 134 | [图谱](https://books.jcsun.cc/books/lmi-control/#map-8.2) |
-| [8.3](https://books.jcsun.cc/books/lmi-control/#8.3) | Multipliers for Systems with Unknown Parameters | 仅定位 | 124 | 136 | — |
-| [9](https://books.jcsun.cc/books/lmi-control/#9) | Systems with Multiplicative Noise | 章导读 | 131 | 143 | — |
-| [9.1](https://books.jcsun.cc/books/lmi-control/#9.1) | Analysis of Systems with Multiplicative Noise | 摘要卡 | 131 | 143 | [图谱](https://books.jcsun.cc/books/lmi-control/#map-9.1) |
-| [9.2](https://books.jcsun.cc/books/lmi-control/#9.2) | State-Feedback Synthesis | 仅定位 | 134 | 146 | — |
-| [10](https://books.jcsun.cc/books/lmi-control/#10) | Miscellaneous Problems | 章导读 | 141 | 153 | — |
-| [10.1](https://books.jcsun.cc/books/lmi-control/#10.1) | Optimization over an Affine Family of Linear Systems | 仅定位 | 141 | 153 | — |
-| [10.2](https://books.jcsun.cc/books/lmi-control/#10.2) | Analysis of Systems with LTI Perturbations | 仅定位 | 143 | 155 | — |
-| [10.3](https://books.jcsun.cc/books/lmi-control/#10.3) | Positive Orthant Stabilizability | 仅定位 | 144 | 156 | — |
-| [10.4](https://books.jcsun.cc/books/lmi-control/#10.4) | Linear Systems with Delays | 摘要卡 | 144 | 156 | [图谱](https://books.jcsun.cc/books/lmi-control/#map-10.4) |
-| [10.5](https://books.jcsun.cc/books/lmi-control/#10.5) | Interpolation Problems | 仅定位 | 145 | 157 | — |
-| [10.6](https://books.jcsun.cc/books/lmi-control/#10.6) | The Inverse Problem of Optimal Control | 仅定位 | 147 | 159 | — |
-| [10.7](https://books.jcsun.cc/books/lmi-control/#10.7) | System Realization Problems | 仅定位 | 148 | 160 | — |
-| [10.8](https://books.jcsun.cc/books/lmi-control/#10.8) | Multi-Criterion LQG | 仅定位 | 150 | 162 | — |
-| [10.9](https://books.jcsun.cc/books/lmi-control/#10.9) | Nonconvex Multi-Criterion Quadratic Problems | 仅定位 | 151 | 163 | — |
+| [2.7](https://books.jcsun.cc/books/lmi-control/#2.7) | Some LMI Problems with Analytic Solutions | 精读 | 24 | 36 | [图谱](https://books.jcsun.cc/books/lmi-control/#map-2.7) |
+| [3](https://books.jcsun.cc/books/lmi-control/#3) | Some Matrix Problems | 精读 | 37 | 49 | [图谱](https://books.jcsun.cc/books/lmi-control/#map-3) |
+| [3.1](https://books.jcsun.cc/books/lmi-control/#3.1) | Minimizing Condition Number by Scaling | 精读 | 37 | 49 | [图谱](https://books.jcsun.cc/books/lmi-control/#map-3.1) |
+| [3.2](https://books.jcsun.cc/books/lmi-control/#3.2) | Minimizing Condition Number of a Positive-Definite Matrix | 精读 | 38 | 50 | [图谱](https://books.jcsun.cc/books/lmi-control/#map-3.2) |
+| [3.3](https://books.jcsun.cc/books/lmi-control/#3.3) | Minimizing Norm by Scaling | 精读 | 38 | 50 | [图谱](https://books.jcsun.cc/books/lmi-control/#map-3.3) |
+| [3.4](https://books.jcsun.cc/books/lmi-control/#3.4) | Rescaling a Matrix Positive-Definite | 精读 | 39 | 51 | [图谱](https://books.jcsun.cc/books/lmi-control/#map-3.4) |
+| [3.5](https://books.jcsun.cc/books/lmi-control/#3.5) | Matrix Completion Problems | 精读 | 40 | 52 | [图谱](https://books.jcsun.cc/books/lmi-control/#map-3.5) |
+| [3.6](https://books.jcsun.cc/books/lmi-control/#3.6) | Quadratic Approximation of a Polytopic Norm | 精读 | 41 | 53 | [图谱](https://books.jcsun.cc/books/lmi-control/#map-3.6) |
+| [3.7](https://books.jcsun.cc/books/lmi-control/#3.7) | Ellipsoidal Approximation | 精读 | 42 | 54 | [图谱](https://books.jcsun.cc/books/lmi-control/#map-3.7) |
+| [4](https://books.jcsun.cc/books/lmi-control/#4) | Linear Differential Inclusions | 精读 | 51 | 63 | [图谱](https://books.jcsun.cc/books/lmi-control/#map-4) |
+| [4.1](https://books.jcsun.cc/books/lmi-control/#4.1) | Differential Inclusions | 精读 | 51 | 63 | [图谱](https://books.jcsun.cc/books/lmi-control/#map-4.1) |
+| [4.2](https://books.jcsun.cc/books/lmi-control/#4.2) | Some Specific LDIs | 精读 | 52 | 64 | [图谱](https://books.jcsun.cc/books/lmi-control/#map-4.2) |
+| [4.3](https://books.jcsun.cc/books/lmi-control/#4.3) | Nonlinear System Analysis via LDIs | 精读 | 54 | 66 | [图谱](https://books.jcsun.cc/books/lmi-control/#map-4.3) |
+| [5](https://books.jcsun.cc/books/lmi-control/#5) | Analysis of LDIs: State Properties | 精读 | 61 | 73 | [图谱](https://books.jcsun.cc/books/lmi-control/#map-5) |
+| [5.1](https://books.jcsun.cc/books/lmi-control/#5.1) | Quadratic Stability | 精读 | 61 | 73 | [图谱](https://books.jcsun.cc/books/lmi-control/#map-5.1) |
+| [5.2](https://books.jcsun.cc/books/lmi-control/#5.2) | Invariant Ellipsoids | 精读 | 68 | 80 | [图谱](https://books.jcsun.cc/books/lmi-control/#map-5.2) |
+| [6](https://books.jcsun.cc/books/lmi-control/#6) | Analysis of LDIs: Input/Output Properties | 精读 | 77 | 89 | [图谱](https://books.jcsun.cc/books/lmi-control/#map-6) |
+| [6.1](https://books.jcsun.cc/books/lmi-control/#6.1) | Input-to-State Properties | 精读 | 77 | 89 | [图谱](https://books.jcsun.cc/books/lmi-control/#map-6.1) |
+| [6.2](https://books.jcsun.cc/books/lmi-control/#6.2) | State-to-Output Properties | 精读 | 84 | 96 | [图谱](https://books.jcsun.cc/books/lmi-control/#map-6.2) |
+| [6.3](https://books.jcsun.cc/books/lmi-control/#6.3) | Input-to-Output Properties | 精读 | 89 | 101 | [图谱](https://books.jcsun.cc/books/lmi-control/#map-6.3) |
+| [7](https://books.jcsun.cc/books/lmi-control/#7) | State-Feedback Synthesis for LDIs | 精读 | 99 | 111 | [图谱](https://books.jcsun.cc/books/lmi-control/#map-7) |
+| [7.1](https://books.jcsun.cc/books/lmi-control/#7.1) | Static State-Feedback Controllers | 精读 | 99 | 111 | [图谱](https://books.jcsun.cc/books/lmi-control/#map-7.1) |
+| [7.2](https://books.jcsun.cc/books/lmi-control/#7.2) | State Properties | 精读 | 100 | 112 | [图谱](https://books.jcsun.cc/books/lmi-control/#map-7.2) |
+| [7.3](https://books.jcsun.cc/books/lmi-control/#7.3) | Input-to-State Properties | 精读 | 104 | 116 | [图谱](https://books.jcsun.cc/books/lmi-control/#map-7.3) |
+| [7.4](https://books.jcsun.cc/books/lmi-control/#7.4) | State-to-Output Properties | 精读 | 107 | 119 | [图谱](https://books.jcsun.cc/books/lmi-control/#map-7.4) |
+| [7.5](https://books.jcsun.cc/books/lmi-control/#7.5) | Input-to-Output Properties | 精读 | 109 | 121 | [图谱](https://books.jcsun.cc/books/lmi-control/#map-7.5) |
+| [7.6](https://books.jcsun.cc/books/lmi-control/#7.6) | Observer-Based Controllers for Nonlinear Systems | 精读 | 111 | 123 | [图谱](https://books.jcsun.cc/books/lmi-control/#map-7.6) |
+| [8](https://books.jcsun.cc/books/lmi-control/#8) | Lur’e and Multiplier Methods | 精读 | 119 | 131 | [图谱](https://books.jcsun.cc/books/lmi-control/#map-8) |
+| [8.1](https://books.jcsun.cc/books/lmi-control/#8.1) | Analysis of Lur’e Systems | 精读 | 119 | 131 | [图谱](https://books.jcsun.cc/books/lmi-control/#map-8.1) |
+| [8.2](https://books.jcsun.cc/books/lmi-control/#8.2) | Integral Quadratic Constraints | 精读 | 122 | 134 | [图谱](https://books.jcsun.cc/books/lmi-control/#map-8.2) |
+| [8.3](https://books.jcsun.cc/books/lmi-control/#8.3) | Multipliers for Systems with Unknown Parameters | 精读 | 124 | 136 | [图谱](https://books.jcsun.cc/books/lmi-control/#map-8.3) |
+| [9](https://books.jcsun.cc/books/lmi-control/#9) | Systems with Multiplicative Noise | 精读 | 131 | 143 | [图谱](https://books.jcsun.cc/books/lmi-control/#map-9) |
+| [9.1](https://books.jcsun.cc/books/lmi-control/#9.1) | Analysis of Systems with Multiplicative Noise | 精读 | 131 | 143 | [图谱](https://books.jcsun.cc/books/lmi-control/#map-9.1) |
+| [9.2](https://books.jcsun.cc/books/lmi-control/#9.2) | State-Feedback Synthesis | 精读 | 134 | 146 | [图谱](https://books.jcsun.cc/books/lmi-control/#map-9.2) |
+| [10](https://books.jcsun.cc/books/lmi-control/#10) | Miscellaneous Problems | 精读 | 141 | 153 | [图谱](https://books.jcsun.cc/books/lmi-control/#map-10) |
+| [10.1](https://books.jcsun.cc/books/lmi-control/#10.1) | Optimization over an Affine Family of Linear Systems | 精读 | 141 | 153 | [图谱](https://books.jcsun.cc/books/lmi-control/#map-10.1) |
+| [10.2](https://books.jcsun.cc/books/lmi-control/#10.2) | Analysis of Systems with LTI Perturbations | 精读 | 143 | 155 | [图谱](https://books.jcsun.cc/books/lmi-control/#map-10.2) |
+| [10.3](https://books.jcsun.cc/books/lmi-control/#10.3) | Positive Orthant Stabilizability | 精读 | 144 | 156 | [图谱](https://books.jcsun.cc/books/lmi-control/#map-10.3) |
+| [10.4](https://books.jcsun.cc/books/lmi-control/#10.4) | Linear Systems with Delays | 精读 | 144 | 156 | [图谱](https://books.jcsun.cc/books/lmi-control/#map-10.4) |
+| [10.5](https://books.jcsun.cc/books/lmi-control/#10.5) | Interpolation Problems | 精读 | 145 | 157 | [图谱](https://books.jcsun.cc/books/lmi-control/#map-10.5) |
+| [10.6](https://books.jcsun.cc/books/lmi-control/#10.6) | The Inverse Problem of Optimal Control | 精读 | 147 | 159 | [图谱](https://books.jcsun.cc/books/lmi-control/#map-10.6) |
+| [10.7](https://books.jcsun.cc/books/lmi-control/#10.7) | System Realization Problems | 精读 | 148 | 160 | [图谱](https://books.jcsun.cc/books/lmi-control/#map-10.7) |
+| [10.8](https://books.jcsun.cc/books/lmi-control/#10.8) | Multi-Criterion LQG | 精读 | 150 | 162 | [图谱](https://books.jcsun.cc/books/lmi-control/#map-10.8) |
+| [10.9](https://books.jcsun.cc/books/lmi-control/#10.9) | Nonconvex Multi-Criterion Quadratic Problems | 精读 | 151 | 163 | [图谱](https://books.jcsun.cc/books/lmi-control/#map-10.9) |
 
 ## 应用非线性控制
 

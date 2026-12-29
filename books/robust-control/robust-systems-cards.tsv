@@ -1,0 +1,12 @@
+#separator:tab
+#html:true
+#tags column:3
+同一台装置的两份状态模型矩阵不同，怎么判断它们描述的是不是同一个系统？	先统一输入、输出、时间和初值，再区分坐标变换与额外状态。可逆状态换基保持零初值传递矩阵和内部模态。只比较外部传递函数则可能漏掉未被激励或观察到的动态。<br><br><a href="https://books.jcsun.cc/books/robust-control/#3">回到 §3 精读</a>	robust-control::robust-systems::3
+为什么把输入设成零后，实测输出还可能变化，而用传递函数相乘却算成零？	传递矩阵乘输入只描述零初始状态下的受迫响应。已有位移、电容电压或估计器记忆还会产生自由响应。比较仿真和实测时必须把初始状态单列。<br><br><a href="https://books.jcsun.cc/books/robust-control/#3.1">回到 §3.1 精读</a>	robust-control::robust-systems::3.1
+阶跃响应平稳，机箱里的某个状态还能越长越大吗？	可以。假设控制器只给第一条通道送信号，传感器也只读第一条通道。第二个状态即便在自身的正反馈下增长，输出曲线也可能完全看不出来。检查一条输入输出通道时，既要问输入能激起哪些运动，也要问输出究竟能看见哪些运动。<br><br><a href="https://books.jcsun.cc/books/robust-control/#3.2">回到 §3.2 精读</a>	robust-control::robust-systems::3.2
+传感器只测位置，怎样让控制器利用未测到的速度，还能单独设计估计误差的衰减速度？	先用模型预测状态，再由测得输出与预测输出之间的差纠正预测。若系统可稳定且可检测，理想线性模型下可以分别稳定状态反馈和观测误差，组合后的极点是两组极点的并集。<br><br><a href="https://books.jcsun.cc/books/robust-control/#3.3">回到 §3.3 精读</a>	robust-control::robust-systems::3.3
+两个模块串联时，为什么不能只把各自的状态矩阵放在对角线上？	后一个模块接收前一个模块的输出，因此前一状态会直接进入后一状态的导数。这个跨模块作用出现在非对角块中，直达项还会改变总输入矩阵与总输出矩阵。<br><br><a href="https://books.jcsun.cc/books/robust-control/#3.4">回到 §3.4 精读</a>	robust-control::robust-systems::3.4
+一个二入二出的传递矩阵有四个非零元素，就必须用四个独立滤波器吗？	多个通道可能共享同一动态状态。每个元素单独实现可以保证输入输出关系，却可能重复保留同一模态。最小实现要求所有状态都可控且可观，阶数由独立动态方向决定。<br><br><a href="https://books.jcsun.cc/books/robust-control/#3.5">回到 §3.5 精读</a>	robust-control::robust-systems::3.5
+多变量系统在某个频率有零点，是所有输入都无法产生输出吗？	传输零点意味着相对于一般频率少了独立传递方向。对正常满列秩且该点不是极点的系统，要得到零输出还必须选中相应的右零方向，并满足合适的初始条件。<br><br><a href="https://books.jcsun.cc/books/robust-control/#3.6">回到 §3.6 精读</a>	robust-control::robust-systems::3.6
+一份教材要求完全可控，另一份只要求可稳定，设计控制器时应听哪一个？	两种条件服务于不同目标。任意指定全部闭环极点需要能移动全部模态，而只要求稳定时，可以保留已经稳定且无法被输入改变的模态。观测器也有相应区别。<br><br><a href="https://books.jcsun.cc/books/robust-control/#3.7">回到 §3.7 精读</a>	robust-control::robust-systems::3.7
+为什么状态矩阵有一个极点候选，测出的传递函数里却没有这一项？	对互异特征值，每个模态通过两个环节影响输出。输入要能沿对应左特征方向激励状态，输出还要看得见右特征方向。任一环节为零，该模态在外部传递中就没有留数。<br><br><a href="https://books.jcsun.cc/books/robust-control/#3.8">回到 §3.8 精读</a>	robust-control::robust-systems::3.8

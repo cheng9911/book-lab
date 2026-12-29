@@ -1,0 +1,10 @@
+#separator:tab
+#html:true
+#tags column:3
+先画期望开环频响，再做鲁棒稳定化，两步分别解决什么问题？	权函数先安排哪些频率需要跟踪、哪些方向必须压低高频作用。之后在整形对象上寻找能承受较大归一化互质因子扰动的控制器，再还原实际控制器并核查闭环。<br><br><a href="https://books.jcsun.cc/books/robust-control/#16">回到 §16 精读</a>	robust-control::robust-shaping::16
+为什么同样稳定的两个反馈回路，对对象变化的容忍程度不同？	互质因子裕量把归一化后的输入与输出扰动一同考虑。它既与回差有关，也受对象和控制器自身增益影响。内部不稳定时裕量直接记为零。<br><br><a href="https://books.jcsun.cc/books/robust-control/#16.1">回到 §16.1 精读</a>	robust-control::robust-shaping::16.1
+整形对象设计完之后，怎样把权函数放回真实控制器？	先画出信号实际经过的顺序。对象输入侧的权放在核心控制器之后，输出侧的权放在核心控制器之前。多变量矩阵一般不可交换，恢复后还须检查权函数引入的内部模式。<br><br><a href="https://books.jcsun.cc/books/robust-control/#16.2">回到 §16.2 精读</a>	robust-control::robust-shaping::16.2
+整形后只有一个稳定裕量数字，怎样从中读出多个通道的约束？	裕量的倒数是一个分块传递矩阵的峰值。只激励其中一组输入并只观察一组输出，不会得到更大的诱导增益。因此整块约束可同时界住灵敏度、控制作用和互补灵敏度。<br><br><a href="https://books.jcsun.cc/books/robust-control/#16.3">回到 §16.3 精读</a>	robust-control::robust-shaping::16.3
+两台对象的幅频曲线完全相同，能否直接共用同一组整形权？	右半平面零点或时延可能不改变幅值，却会改变交越处相位。先识别无法由稳定控制器随意抵消的部分，再给带宽和滚降安排余量。<br><br><a href="https://books.jcsun.cc/books/robust-control/#16.4">回到 §16.4 精读</a>	robust-control::robust-shaping::16.4
+一篇论文给出 γ=2，另一篇给出裕量 0.5，哪一个更鲁棒？	先看两篇文章是否对同一整形对象、同一断环位置和同一归一化模型报告结果。有时 γ 是闭环矩阵的范数上界，裕量则取其倒数，两者可能描述同一保证。<br><br><a href="https://books.jcsun.cc/books/robust-control/#16.5">回到 §16.5 精读</a>	robust-control::robust-shaping::16.5
+对只含一个静态增益的对象，怎样手算使互质因子裕量最大的反馈？	静态实数例可以把裕量写成两个平面向量夹角余弦的绝对值。单位归一化后，两向量平行给出最大值。动态系统还要保证全频协调和内部稳定。<br><br><a href="https://books.jcsun.cc/books/robust-control/#16.6">回到 §16.6 精读</a>	robust-control::robust-shaping::16.6

@@ -1,0 +1,10 @@
+#separator:tab
+#html:true
+#tags column:3
+机械模型有几十个柔性模态，只保留最慢的几个就够了吗？	快慢只描述自由衰减，不能反映这个模态能否被驱动激发、又会给传感器留下多少信号。平衡降阶把从过去输入到未来输出的两段作用合起来评估，再按联合重要性决定去留。<br><br><a href="https://books.jcsun.cc/books/robust-control/#7">回到 §7 精读</a>	robust-control::robust-balance::7
+怎样用一个线性矩阵方程判断系统从某个初态出发还会输出多少能量？	若状态矩阵稳定，自由响应的输出能量是初态的二次型。二次型矩阵可以由李雅普诺夫方程唯一求出。观察其零空间还能识别哪些初态完全不会被输出看见。<br><br><a href="https://books.jcsun.cc/books/robust-control/#7.1">回到 §7.1 精读</a>	robust-control::robust-balance::7.1
+可控格拉米矩阵里一个对角元特别大，就说明对应状态绝不能删吗？	单看可控性会受到状态单位影响。一个状态可能很容易被激发，却几乎不出现在输出里。平衡实现用同一组坐标同时衡量激发与观察，得到不随可逆换基改变的联合尺度。<br><br><a href="https://books.jcsun.cc/books/robust-control/#7.2">回到 §7.2 精读</a>	robust-control::robust-balance::7.2
+要把模型阶数降到一半，怎样提前估计最坏频率响应误差？	在稳定平衡实现中，把小汉克尔奇异值对应的整组状态截去。若保留组与舍弃组的奇异值严格分离，截断模型保持稳定，舍弃组的重要性之和可给出峰值误差上界。<br><br><a href="https://books.jcsun.cc/books/robust-control/#7.3">回到 §7.3 精读</a>	robust-control::robust-balance::7.3
+两个降阶模型的绝对误差都很小，为什么其中一个会严重破坏低频工艺精度？	未加权绝对误差把同样的幅值偏差等量看待，而工艺对不同频带和方向的容忍度不同。输入权描述实际激励，输出权放大关键偏差，也可在满足可逆条件时改用相对误差。<br><br><a href="https://books.jcsun.cc/books/robust-control/#7.4">回到 §7.4 精读</a>	robust-control::robust-balance::7.4
+文献称降阶后模型稳定，是否就能直接用它替换控制器？	模型自身稳定、逼近误差有界、放回原系统后闭环内部稳定是三项不同结论。阅读时要标出保证针对哪一项、误差用什么范数，以及是否保留了必要的稳定裕量。<br><br><a href="https://books.jcsun.cc/books/robust-control/#7.5">回到 §7.5 精读</a>	robust-control::robust-balance::7.5
+可观格拉米矩阵有一个零特征值，怎样构造坐标把看不见的状态隔离出来？	对稳定系统，零能量初态在整个未来都不产生输出。沿这条自由轨迹继续向前，未来仍无输出，因此零能量子空间在状态演化下保持不变，可以把它选作坐标基的最后几列。<br><br><a href="https://books.jcsun.cc/books/robust-control/#7.6">回到 §7.6 精读</a>	robust-control::robust-balance::7.6

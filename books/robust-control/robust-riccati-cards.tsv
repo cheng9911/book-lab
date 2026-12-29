@@ -1,0 +1,8 @@
+#separator:tab
+#html:true
+#tags column:3
+为什么只分析一个固定反馈时解线性方程，而优化反馈时会出现矩阵二次项？	给定增益后，闭环矩阵已经确定，能量方程对未知矩阵是线性的。若增益也由同一能量矩阵决定，代回后就会出现两个未知矩阵相乘的项。<br><br><a href="https://books.jcsun.cc/books/robust-control/#12">回到 §12 精读</a>	robust-control::robust-riccati::12
+一个 Riccati 方程可能有多组对称解，怎样选出稳定化的那一组？	把非线性方程嵌入两倍维数的哈密顿矩阵。选取左半平面的不变子空间，确认它能表示为状态到伴随变量的图，再由上下两块恢复解，最后独立复核闭环极点。<br><br><a href="https://books.jcsun.cc/books/robust-control/#12.1">回到 §12.1 精读</a>	robust-control::robust-riccati::12.1
+频率响应的模恒为一，能否断言这个系统稳定并且存在稳定逆？	幅值信息不能决定极点落在哪一侧。内函数须额外满足稳定性，并使每个频率的列向量正交归一。它会保留输入总能量，但仍可能存在右半平面零点。<br><br><a href="https://books.jcsun.cc/books/robust-control/#12.2">回到 §12.2 精读</a>	robust-control::robust-riccati::12.2
+两套求解程序都报告残差很小，却给出不同反馈，应该先检查什么？	先核对二次项符号、稳定化约定与闭环谱，再看残差和子空间条件数。一般解的存在、优化问题的可行性以及数值上能否可靠地分开稳定谱属于不同问题。<br><br><a href="https://books.jcsun.cc/books/robust-control/#12.3">回到 §12.3 精读</a>	robust-control::robust-riccati::12.3
+怎样把一个频域增益余量分解成带稳定逆的因子，并看出严格不等式的作用？	在虚轴上把允许增益的平方减去实际增益的平方。余量严格为正时，标量有理例子可把镜像零极点分配给因子与其共轭反射。余量碰到零时，逆因子会失去严格稳定性。<br><br><a href="https://books.jcsun.cc/books/robust-control/#12.4">回到 §12.4 精读</a>	robust-control::robust-riccati::12.4

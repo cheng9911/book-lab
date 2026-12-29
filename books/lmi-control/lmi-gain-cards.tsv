@@ -1,0 +1,7 @@
+#separator:tab
+#html:true
+#tags column:3
+同一台稳定设备，问“最多偏多远”和“累计误差多大”，为什么会得到不同答案？	前者常关心某个时刻的状态峰值，后者关心整个时间段的输出平方积分。必须同时指定初始状态、输入预算、输出指标和考察时段，才知道该用哪组矩阵不等式。<br><br><a href="https://books.jcsun.cc/books/lmi-control/#6">回到 §6 精读</a>	lmi-control::lmi-gain::6
+从静止出发，知道扰动总能量至多为一，怎样保证状态永远到不了某些点？	寻找一个非负储能函数，使它在任何时刻的增长率都不超过输入瞬时平方。沿轨迹积分后，所有允许终点都会落在同一个单位储能椭球里。椭球外一定不可达，内部则需要另外判断。<br><br><a href="https://books.jcsun.cc/books/lmi-control/#6.1">回到 §6.1 精读</a>	lmi-control::lmi-gain::6.1
+扰动已经撤去，仅凭当前状态能估出未来还会积累多少输出误差吗？	把当前状态当作新初值，找一份下降速度至少覆盖输出平方的储能。未来总输出能量就不超过初始储能。若目标是限制单次峰值，还要用另一条条件直接控制每时刻输出。<br><br><a href="https://books.jcsun.cc/books/lmi-control/#6.2">回到 §6.2 精读</a>	lmi-control::lmi-gain::6.2
+同一系统的全程能量增益和撤去输入后的能量增益为什么相差很大？	全程增益统计激励期间与撤去后的全部输出，Hankel 范数只看过去输入通过状态留给未来的输出。耗散又改用输入输出的内积。三个问题的时间窗口和供给率不同。<br><br><a href="https://books.jcsun.cc/books/lmi-control/#6.3">回到 §6.3 精读</a>	lmi-control::lmi-gain::6.3

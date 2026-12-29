@@ -1,0 +1,7 @@
+#separator:tab
+#html:true
+#tags column:3
+一个电机的阻尼会随运行状态变化，为什么可以用一组线性系统来分析它？	把每个时刻可能出现的状态变化率都放进一个允许集合，真实轨迹就成为其中一条。若能对集合里的全部轨迹证明同一性质，就能把保证传回原模型。<br><br><a href="https://books.jcsun.cc/books/lmi-control/#4">回到 §4 精读</a>	lmi-control::lmi-inclusion::4
+给定初始状态后，微分包含到底允许哪些运动？	每个时刻的导数须属于当前状态对应的集合，满足这一条件的绝对连续轨迹都要纳入分析。可以在不同时刻选不同方向，但不能无原因地把状态瞬间移到另一个值。<br><br><a href="https://books.jcsun.cc/books/lmi-control/#4.1">回到 §4.1 精读</a>	lmi-control::lmi-inclusion::4.1
+两个传感器各自有增益误差，可以用一个任意方向的增益块统一表示吗？	整块范数界允许误差在通道间重新分配，对角块只允许各通道改变自己的比例。两者都能限制总大小，却允许不同的运动。选错结构会把原本不可能的耦合也纳入分析。<br><br><a href="https://books.jcsun.cc/books/lmi-control/#4.2">回到 §4.2 精读</a>	lmi-control::lmi-inclusion::4.2
+只在平衡点线性化一次，能保证大幅运动也稳定吗？	单点线性化反映局部斜率。要把结论推广到一片区域，可以沿原点到状态的线段积分导数，或用非线性函数的扇区界，把每个允许状态的真实变化率包进同一矩阵集合。<br><br><a href="https://books.jcsun.cc/books/lmi-control/#4.3">回到 §4.3 精读</a>	lmi-control::lmi-inclusion::4.3

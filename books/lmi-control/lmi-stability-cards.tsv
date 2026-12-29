@@ -1,0 +1,6 @@
+#separator:tab
+#html:true
+#tags column:3
+系统最终回到原点，是否意味着整个过程中都不会超出状态限制？	渐近稳定回答足够久以后状态去哪里，安全边界关心此前经过哪些点。不同状态分量之间的耦合会把一个分量暂时放大，即使所有极点都在左半平面。<br><br><a href="https://books.jcsun.cc/books/lmi-control/#5">回到 §5 精读</a>	lmi-control::lmi-stability::5
+面对连续无穷多个时变矩阵，为什么有时只要检查几个顶点？	若所有矩阵是已知顶点的凸组合，固定同一能量矩阵后，导数矩阵也按同样权重组合。逐顶点检查对共同二次稳定性是精确的，若改成各顶点分别挑选自己的能量矩阵就失去这一保证。<br><br><a href="https://books.jcsun.cc/books/lmi-control/#5.1">回到 §5.1 精读</a>	lmi-control::lmi-stability::5.1
+初值只知道落在一个盒子里，怎样保证状态在规定时刻后回到盒内并一直保持？	先用一个会随时间收缩的椭球包住全部初值，再算它何时能完全放进目标盒子。整个收缩包络都进入盒子时，就得到对所有允许轨迹成立的返回时间上界。<br><br><a href="https://books.jcsun.cc/books/lmi-control/#5.2">回到 §5.2 精读</a>	lmi-control::lmi-stability::5.2

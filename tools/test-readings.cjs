@@ -505,11 +505,41 @@ const url=slug=>new URL('books/'+slug+'/'+(file?'index.html':''),base).href
      assert.equal(await p.locator('[data-copy]').count(),3)
      await fit()
    }
-   await p.goto(url('robust-control'))
+   for(const [slug,sizes,examples] of [["lmi-control",[5,8,8,4,3,4,7,4,3,10],["1.1","2.1","3.3","4.1","5","6.3","7","8","9.2","10.4"]],["robust-control",[5,10,9,7,7,9,7,9,6,7,6,5,9,12,4,7,8,5],["1","2.6","3.6","4.3","5.2","6.3","7.2","8.2","9.1","10.2","11.2","12.1","13.2","14.2","15.1","16.1","17.3","18.1"]]]){
+     const control=url(slug)
+     await p.goto(control+'#route')
+     await p.waitForSelector('.route-row')
+     const chapters=sizes.map((_,i)=>String(i+1))
+     assert.deepEqual(await p.evaluate(()=>[sequence.length,standalone,covered]),[sizes.reduce((a,b)=>a+b,0),[],chapters])
+     for(const [i,size] of sizes.map((size,k)=>[k+1,size])){
+       await p.goto(control+'#test-'+i)
+       await p.waitForSelector('#assessment')
+       assert.equal(await p.locator('fieldset').count(),size)
+       await p.goto(control+'#quiz-'+(i===1?'extra':i))
+       await p.waitForSelector('#flip')
+       assert.equal(await p.evaluate(i=>{
+         const rows=decks.find(d=>d.chapter===String(i)).rows
+         for(const x of rows){
+           $('#flip').click()
+           if(!$('#back').textContent.includes(x.a)||!$('#back a[href="#'+x.i+'"]'))throw Error('card '+x.i)
+           $('#ok').click()
+         }
+         return rows.length
+       },i),size)
+       await fit()
+     }
+     for(const id of examples){
+       await p.goto(control+'#'+id+'/code')
+       await p.waitForSelector('#code[open]')
+       assert.equal(await p.locator('[data-copy]').count(),3)
+       await fit()
+     }
+   }
+   await p.goto(url('applied-nonlinear-control'))
    await p.waitForFunction(()=>typeof c!=='undefined'&&typeof kind==='function')
    const summary=await p.evaluate(()=>Object.keys(c).find(i=>kind(i)==='摘要卡'))
    assert(summary)
-   await p.goto(url('robust-control')+'#'+summary)
+   await p.goto(url('applied-nonlinear-control')+'#'+summary)
    await p.waitForSelector('.summary-card')
    assert.match(await p.innerText('.summary-card'),/摘要卡/)
    await fit()

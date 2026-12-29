@@ -1,0 +1,9 @@
+#separator:tab
+#html:true
+#tags column:3
+既然已找到一个能稳定系统的控制器，为什么还要描述全部稳定化控制器？	一个可行控制器只证明系统能稳定。若想权衡抑扰、跟踪和执行器负担，必须知道怎样改控制器仍留在稳定范围内。稳定自由参数让闭环目标变成更容易比较的仿射函数。<br><br><a href="https://books.jcsun.cc/books/robust-control/#11">回到 §11 精读</a>	robust-control::robust-youla::11
+给性能输出装上高精度记录器，就能让原来无法稳定的对象变得可控吗？	反馈只使用控制输入和实时测量。每个不稳定或临界模态都必须能被控制通道作用且能从测量通道检测。仅增加记录用的性能输出不会使控制器获得新信息。<br><br><a href="https://books.jcsun.cc/books/robust-control/#11.1">回到 §11.1 精读</a>	robust-control::robust-youla::11.1
+稳定的自由参数能否生成自身带右半平面极点的控制器？	可以。需要稳定的是完整反馈互连，控制器单独运行的极点可能不同。对稳定对象可直接把一个闭环通道选作自由参数，对不稳定对象要先建立稳定化基准。<br><br><a href="https://books.jcsun.cc/books/robust-control/#11.2">回到 §11.2 精读</a>	robust-control::robust-youla::11.2
+对象本身含不稳定极点时，如何给基准控制器加动态环节而保持内部稳定？	先把对象写成稳定因子的商，选择满足贝祖恒等式的初始控制器因子。分子与分母按同一稳定参数联动，新增的交叉项会相消，从而保留稳定化条件。<br><br><a href="https://books.jcsun.cc/books/robust-control/#11.3">回到 §11.3 精读</a>	robust-control::robust-youla::11.3
+两篇文献都把自由参数记为 Q，为什么代入同一个数却得到不同控制器？	参数依赖反馈符号、初始稳定化控制器及因子归一化。比较基于状态估计和基于互质分解的表达式时，要先对齐这些选择，再比较它们能生成的控制器集合。<br><br><a href="https://books.jcsun.cc/books/robust-control/#11.4">回到 §11.4 精读</a>	robust-control::robust-youla::11.4
+给定一个能稳定不稳定对象的常数增益，怎样反推出它在控制器族中的位置？	交叉相乘把分式方程化成关于自由参数的一次方程。求得候选后仍须检查其稳定性、适当性和重构结果，失稳增益往往会暴露为参数的右半平面极点。<br><br><a href="https://books.jcsun.cc/books/robust-control/#11.5">回到 §11.5 精读</a>	robust-control::robust-youla::11.5

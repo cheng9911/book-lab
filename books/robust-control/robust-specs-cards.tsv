@@ -1,0 +1,12 @@
+#separator:tab
+#html:true
+#tags column:3
+同时要求低频跟得紧、高频不放大噪声、控制量还要小，三项能独立调到最好吗？	三个目标都受同一条反馈环支配。应先标出参考、输出扰动和测量噪声的进入位置，再把容许误差写成随频率变化的界。若界之间冲突，继续调整优化器也无法消除矛盾。<br><br><a href="https://books.jcsun.cc/books/robust-control/#6">回到 §6 精读</a>	robust-control::robust-specs::6
+对象入口和出口各加一次相同大小的扰动，输出剩下的误差会相同吗？	输入端扰动还要通过对象，输出端扰动则直接叠加到测量对象上。多变量系统中两种灵敏度矩阵甚至可能维数不同，应从联立方程辨认每条传递路径。<br><br><a href="https://books.jcsun.cc/books/robust-control/#6.1">回到 §6.1 精读</a>	robust-control::robust-specs::6.1
+怎样把毫米级的误差约束和伏特级的驱动约束放到同一个设计目标里？	先按容许尺度归一化，每个频带的重要性用权函数表示。把来源相同的加权输出竖直拼接，就可以用峰值范数限制最坏放大，或在条件允许时用能量范数评价累积贡献。<br><br><a href="https://books.jcsun.cc/books/robust-control/#6.2">回到 §6.2 精读</a>	robust-control::robust-specs::6.2
+怎样让灵敏度在低频小于百分之一，同时允许过渡带有适度峰值？	把容许的灵敏度包络取倒数作为误差权的目标形状。低频容差小，权重就大。高频允许放宽，权重相应下降。再用稳定真有理函数逼近目标形状并检查两端极限。<br><br><a href="https://books.jcsun.cc/books/robust-control/#6.3">回到 §6.3 精读</a>	robust-control::robust-specs::6.3
+两条开环幅频曲线重合，交越频率处的相位裕量也一定相同吗？	只有在满足最小相位等条件时，增益与相位才能按相应关系联系起来。右半平面零点或纯时延可以保持幅值不变，却增加相位滞后，削弱闭环稳定余量。<br><br><a href="https://books.jcsun.cc/books/robust-control/#6.4">回到 §6.4 精读</a>	robust-control::robust-specs::6.4
+为什么把低频误差再压小一点，中频振动峰值却可能更大？	在适用的连续时间反馈系统中，灵敏度对数沿频率的有符号面积受开环不稳定极点约束。低频压下去的负面积需要在其他频段补回，允许补偿的频带越窄，峰值压力越大。<br><br><a href="https://books.jcsun.cc/books/robust-control/#6.5">回到 §6.5 精读</a>	robust-control::robust-specs::6.5
+为什么增加控制器阶次也无法避开对象某些右半平面极点和零点带来的性能下限？	内部稳定要求闭环映射在右半平面解析。未被危险消去的开环不稳定极点使灵敏度在该点取零，非最小相位零点使互补灵敏度在那里取零。两者越靠近，要求越尖锐。<br><br><a href="https://books.jcsun.cc/books/robust-control/#6.6">回到 §6.6 精读</a>	robust-control::robust-specs::6.6
+单独看每个对角回路都很平稳，多轴一起动时为什么可能失去裕量？	对角波特图默认其他通道的作用可以忽略。多变量系统的危险方向可能来自几路信号协同叠加，需要检查完整回差矩阵的最小奇异值，同时标明断环位置与缩放方法。<br><br><a href="https://books.jcsun.cc/books/robust-control/#6.7">回到 §6.7 精读</a>	robust-control::robust-specs::6.7
+给出最大超调和进入容差带的时间，怎样估算一个可供整形的闭环频率尺度？	在主导二阶、无额外零点的近似下，先由超调确定最低阻尼，再由衰减包络选择自然频率。得到的只是初步设计尺度，还要用真实高阶模型核对灵敏度峰值、带宽和输入限幅。<br><br><a href="https://books.jcsun.cc/books/robust-control/#6.8">回到 §6.8 精读</a>	robust-control::robust-specs::6.8

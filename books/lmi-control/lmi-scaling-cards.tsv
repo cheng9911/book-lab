@@ -1,0 +1,11 @@
+#separator:tab
+#html:true
+#tags column:3
+更换状态单位后，为什么一个系统看起来突然变得很难计算？	矩阵的数值长度和条件数取决于所用标尺。更换标尺可以平衡方向差异，但要区分独立行列缩放、同一空间的相似变换和改变物理目标这三种操作。<br><br><a href="https://books.jcsun.cc/books/lmi-control/#3">回到 §3 精读</a>	lmi-control::lmi-scaling::3
+怎样同时调行、列的比例，让最大和最小奇异值尽量接近？	先把最小奇异值的尺度吸收到左侧，再对左右缩放分别引入正对角矩阵。固定目标条件数后，原来的多重乘积可用两条仿射矩阵不等式检验。<br><br><a href="https://books.jcsun.cc/books/lmi-control/#3.1">回到 §3.1 精读</a>	lmi-control::lmi-scaling::3.1
+优化一个随设计参数变化的正定矩阵时，能否避免反复试算条件数上限？	若矩阵和其他限制都对原变量仿射，可以用最小特征值下界把全部变量共同归一化。这样把目标条件数与尺度的乘积消掉，直接优化一个标量上界。<br><br><a href="https://books.jcsun.cc/books/lmi-control/#3.2">回到 §3.2 精读</a>	lmi-control::lmi-scaling::3.2
+一个矩阵特征值很小，为什么它仍可能把某些输入放大很多？	特征值描述沿特征方向的变化，二范数看所有单位输入中最大的输出长度。非正交方向会使两者相差很大。相似缩放保留特征值，可以改变所选加权长度下的放大率。<br><br><a href="https://books.jcsun.cc/books/lmi-control/#3.3">回到 §3.3 精读</a>	lmi-control::lmi-scaling::3.3
+矩阵本身不对称，怎样检验换一组正的行权重后能否让二次型处处为正？	实矩阵的反对称部分对同一向量的二次型没有贡献。只需检验加权矩阵与其转置之和是否正定，未知的正对角权重以线性方式进入约束。<br><br><a href="https://books.jcsun.cc/books/lmi-control/#3.4">回到 §3.4 精读</a>	lmi-control::lmi-scaling::3.4
+两两相关性只量到一部分，缺失处填零总能得到有效协方差矩阵吗？	缺失元素要与已知相关性共同满足正定条件。把每个缺失的对称位置当作变量，能得到仿射矩阵约束。若可行补全有界，还可选行列式最大的内部解。<br><br><a href="https://books.jcsun.cc/books/lmi-control/#3.5">回到 §3.5 精读</a>	lmi-control::lmi-scaling::3.5
+如何用一个椭球替代方形误差带，同时量化最坏方向损失？	用正定矩阵定义光滑的二次范数，分别约束它在多面体顶点与支撑平面方向上的偏差。两边都要检查，否则任意放大或缩小椭球就可能给出误导性答案。<br><br><a href="https://books.jcsun.cc/books/lmi-control/#3.6">回到 §3.6 精读</a>	lmi-control::lmi-scaling::3.6
+用椭球描述设备允许的状态时，怎样判断它应该包住数据，还是被安全区域包住？	描述全部可能状态要做外包络，承诺椭球内每一点都满足约束要做内近似。集合由顶点、半空间、并集还是交集给出，会改变所需的证据与保守性。<br><br><a href="https://books.jcsun.cc/books/lmi-control/#3.7">回到 §3.7 精读</a>	lmi-control::lmi-scaling::3.7

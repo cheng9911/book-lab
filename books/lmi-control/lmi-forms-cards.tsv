@@ -1,0 +1,11 @@
+#separator:tab
+#html:true
+#tags column:3
+拿到一条带参数的控制性能要求，第一步是直接交给求解器吗？	先标记已知矩阵、待选变量和需要优化的标量。固定要求时常能做可行性检验，放开某个目标后却可能出现变量乘积。是否能固定阈值逐次求解决定后面的路线。<br><br><a href="https://books.jcsun.cc/books/lmi-control/#2">回到 §2 精读</a>	lmi-control::lmi-forms::2
+矩阵里的每个数都为正，为什么还会存在负的能量方向？	矩阵正定约束的是所有非零向量对应的二次型。交叉项足够大时，对角项提供的正能量会被抵消。线性是指每个矩阵元素对决策变量仿射，并非要求元素逐项为正。<br><br><a href="https://books.jcsun.cc/books/lmi-control/#2.1">回到 §2.1 精读</a>	lmi-control::lmi-forms::2.1
+最小化最大特征值、最小化广义特征值和最小化椭球体积能用完全一样的目标吗？	它们都能利用正定矩阵结构，但目标的几何含义不同。谱上界限制最坏方向，广义上界还允许分母改变，行列式则同时反映所有主轴的伸缩。<br><br><a href="https://books.jcsun.cc/books/lmi-control/#2.2">回到 §2.2 精读</a>	lmi-control::lmi-forms::2.2
+发现一个候选矩阵不正定，能否一次排除一整片候选点？	取一个能把二次型压到零或以下的方向。沿这个方向的二次型对参数是一条仿射函数，非正半空间里的所有点都会失败，因此可以保留另一侧继续搜索。<br><br><a href="https://books.jcsun.cc/books/lmi-control/#2.3">回到 §2.3 精读</a>	lmi-control::lmi-forms::2.3
+内点法为什么宁可只走半个牛顿步，也不直接跨过正定边界？	对数行列式障碍只在矩阵正定时有定义，接近奇异边界时会迅速升高。牛顿方向来自局部二次近似，步子太大可能让某个特征值失去正性，因此需要检查可行性与下降量。<br><br><a href="https://books.jcsun.cc/books/lmi-control/#2.4">回到 §2.4 精读</a>	lmi-control::lmi-forms::2.4
+半正定模型明明有解，加入极小的单位阵余量后为什么反而无解？	有些模型的所有可行矩阵都带着固定的零方向。无论余量多小，只要要求所有方向严格为正，就会删掉整个可行集。应先辨认公共核与隐含等式。<br><br><a href="https://books.jcsun.cc/books/lmi-control/#2.5">回到 §2.5 精读</a>	lmi-control::lmi-forms::2.5
+两个对角块都为正，整个矩阵为什么还会有负方向？	想象两根弹簧各自都有恢复力，耦合项却会让它们反向运动时的能量下降。判断正定，必须让所有非零方向的二次型都为正。舒尔补可以先找出最不利的那种配合，再看剩下多少余量。<br><br><a href="https://books.jcsun.cc/books/lmi-control/#2.6">回到 §2.6 精读</a>	lmi-control::lmi-forms::2.6
+一阶系统稳定，就一定不会向外放能或放大输入能量吗？	内部稳定只说明零输入时状态衰减。无源性比较输入输出的乘积与储能，非扩张性比较输出与输入的平方积分。供给率不同，得到的矩阵检验也不同。<br><br><a href="https://books.jcsun.cc/books/lmi-control/#2.7">回到 §2.7 精读</a>	lmi-control::lmi-forms::2.7

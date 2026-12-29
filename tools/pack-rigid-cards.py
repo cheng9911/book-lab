@@ -96,6 +96,68 @@ RM_SPECS = (
 )
 
 
+LMI_SPECS = (
+    Spec("1", "lmi-convex", 1926103801, 1926103802, "Book Lab lmi convex v1",
+         "工程书架::系统与控制理论中的线性矩阵不等式 · 控制问题的凸化", datetime(2026, 12, 30, 10, 0, tzinfo=timezone.utc)),
+    Spec("2", "lmi-forms", 1926103803, 1926103804, "Book Lab lmi forms v1",
+         "工程书架::系统与控制理论中的线性矩阵不等式 · 标准问题与矩阵工具", datetime(2026, 12, 30, 10, 1, tzinfo=timezone.utc)),
+    Spec("3", "lmi-scaling", 1926103805, 1926103806, "Book Lab lmi scaling v1",
+         "工程书架::系统与控制理论中的线性矩阵不等式 · 缩放与椭球", datetime(2026, 12, 30, 10, 2, tzinfo=timezone.utc)),
+    Spec("4", "lmi-inclusion", 1926103807, 1926103808, "Book Lab lmi inclusion v1",
+         "工程书架::系统与控制理论中的线性矩阵不等式 · 线性微分包含", datetime(2026, 12, 30, 10, 3, tzinfo=timezone.utc)),
+    Spec("5", "lmi-stability", 1926103809, 1926103810, "Book Lab lmi stability v1",
+         "工程书架::系统与控制理论中的线性矩阵不等式 · 状态性质", datetime(2026, 12, 30, 10, 4, tzinfo=timezone.utc)),
+    Spec("6", "lmi-gain", 1926103811, 1926103812, "Book Lab lmi gain v1",
+         "工程书架::系统与控制理论中的线性矩阵不等式 · 输入输出性能", datetime(2026, 12, 30, 10, 5, tzinfo=timezone.utc)),
+    Spec("7", "lmi-synthesis", 1926103813, 1926103814, "Book Lab lmi synthesis v1",
+         "工程书架::系统与控制理论中的线性矩阵不等式 · 状态反馈设计", datetime(2026, 12, 30, 10, 6, tzinfo=timezone.utc)),
+    Spec("8", "lmi-sector", 1926103815, 1926103816, "Book Lab lmi sector v1",
+         "工程书架::系统与控制理论中的线性矩阵不等式 · 扇区与乘子", datetime(2026, 12, 30, 10, 7, tzinfo=timezone.utc)),
+    Spec("9", "lmi-noise", 1926103817, 1926103818, "Book Lab lmi noise v1",
+         "工程书架::系统与控制理论中的线性矩阵不等式 · 乘性噪声", datetime(2026, 12, 30, 10, 8, tzinfo=timezone.utc)),
+    Spec("10", "lmi-extensions", 1926103819, 1926103820, "Book Lab lmi extensions v1",
+         "工程书架::系统与控制理论中的线性矩阵不等式 · 其他控制问题", datetime(2026, 12, 30, 10, 9, tzinfo=timezone.utc)),
+)
+
+ROBUST_SPECS = (
+    Spec("1", "robust-targets", 1926103901, 1926103902, "Book Lab robust targets v1",
+         "工程书架::鲁棒控制精要 · 鲁棒性问题", datetime(2026, 12, 30, 10, 0, tzinfo=timezone.utc)),
+    Spec("2", "robust-matrix", 1926103903, 1926103904, "Book Lab robust matrix v1",
+         "工程书架::鲁棒控制精要 · 矩阵工具", datetime(2026, 12, 30, 10, 1, tzinfo=timezone.utc)),
+    Spec("3", "robust-systems", 1926103905, 1926103906, "Book Lab robust systems v1",
+         "工程书架::鲁棒控制精要 · 线性系统", datetime(2026, 12, 30, 10, 2, tzinfo=timezone.utc)),
+    Spec("4", "robust-norms", 1926103907, 1926103908, "Book Lab robust norms v1",
+         "工程书架::鲁棒控制精要 · 信号空间与范数", datetime(2026, 12, 30, 10, 3, tzinfo=timezone.utc)),
+    Spec("5", "robust-internal", 1926103909, 1926103910, "Book Lab robust internal v1",
+         "工程书架::鲁棒控制精要 · 内部稳定性", datetime(2026, 12, 30, 10, 4, tzinfo=timezone.utc)),
+    Spec("6", "robust-specs", 1926103911, 1926103912, "Book Lab robust specs v1",
+         "工程书架::鲁棒控制精要 · 性能规格与限制", datetime(2026, 12, 30, 10, 5, tzinfo=timezone.utc)),
+    Spec("7", "robust-balance", 1926103913, 1926103914, "Book Lab robust balance v1",
+         "工程书架::鲁棒控制精要 · 平衡降阶", datetime(2026, 12, 30, 10, 6, tzinfo=timezone.utc)),
+    Spec("8", "robust-uncertainty", 1926103915, 1926103916, "Book Lab robust uncertainty v1",
+         "工程书架::鲁棒控制精要 · 不确定性与鲁棒性", datetime(2026, 12, 30, 10, 7, tzinfo=timezone.utc)),
+    Spec("9", "robust-lft", 1926103917, 1926103918, "Book Lab robust lft v1",
+         "工程书架::鲁棒控制精要 · 线性分式变换", datetime(2026, 12, 30, 10, 8, tzinfo=timezone.utc)),
+    Spec("10", "robust-mu", 1926103919, 1926103920, "Book Lab robust mu v1",
+         "工程书架::鲁棒控制精要 · 结构奇异值", datetime(2026, 12, 30, 10, 9, tzinfo=timezone.utc)),
+    Spec("11", "robust-youla", 1926103921, 1926103922, "Book Lab robust youla v1",
+         "工程书架::鲁棒控制精要 · 稳定控制器参数化", datetime(2026, 12, 30, 10, 10, tzinfo=timezone.utc)),
+    Spec("12", "robust-riccati", 1926103923, 1926103924, "Book Lab robust riccati v1",
+         "工程书架::鲁棒控制精要 · 代数 Riccati 方程", datetime(2026, 12, 30, 10, 11, tzinfo=timezone.utc)),
+    Spec("13", "robust-optimal", 1926103925, 1926103926, "Book Lab robust optimal v1",
+         "工程书架::鲁棒控制精要 · H₂ 最优控制", datetime(2026, 12, 30, 10, 12, tzinfo=timezone.utc)),
+    Spec("14", "robust-hinf", 1926103927, 1926103928, "Book Lab robust hinf v1",
+         "工程书架::鲁棒控制精要 · H∞ 控制", datetime(2026, 12, 30, 10, 13, tzinfo=timezone.utc)),
+    Spec("15", "robust-reduction", 1926103929, 1926103930, "Book Lab robust reduction v1",
+         "工程书架::鲁棒控制精要 · 控制器降阶", datetime(2026, 12, 30, 10, 14, tzinfo=timezone.utc)),
+    Spec("16", "robust-shaping", 1926103931, 1926103932, "Book Lab robust shaping v1",
+         "工程书架::鲁棒控制精要 · H∞ 回路成形", datetime(2026, 12, 30, 10, 15, tzinfo=timezone.utc)),
+    Spec("17", "robust-gap", 1926103933, 1926103934, "Book Lab robust gap v1",
+         "工程书架::鲁棒控制精要 · 间隙度量", datetime(2026, 12, 30, 10, 16, tzinfo=timezone.utc)),
+    Spec("18", "robust-validation", 1926103935, 1926103936, "Book Lab robust validation v1",
+         "工程书架::鲁棒控制精要 · 模型验证", datetime(2026, 12, 30, 10, 17, tzinfo=timezone.utc)),
+)
+
 SIC_SPECS = (
     Spec("2", "sic-frames", 1926103703, 1926103704, "Book Lab Siciliano frames v1",
          "工程书架::机器人学建模规划与控制 · 位姿与逆解", datetime(2026, 12, 29, 20, 1, tzinfo=timezone.utc)),
@@ -172,7 +234,7 @@ CRAIG_SPECS = (
 def rows(spec, data, route, book):
     slug = book.name
     url = f"https://books.jcsun.cc/books/{slug}/#"
-    namespace = {"modern-robotics": "mr", "robotic-manipulation": "rm", "craig-robotics": "cr", "robotics-modelling": "si"}[slug]
+    namespace = {"modern-robotics": "mr", "robotic-manipulation": "rm", "craig-robotics": "cr", "robotics-modelling": "si", "lmi-control": "lm", "robust-control": "rc"}[slug]
     sections = list(data["ch"][spec.chapter]["toc"])
     decks = [route["deck"], *route.get("moreDecks", [])]
     entry, = [d for d in decks if d["prefix"] == spec.prefix]
@@ -204,7 +266,7 @@ def rows(spec, data, route, book):
                 parts[0] = str(80 + "ABCDE".index(parts[0]))
             # Use two digits per component to distinguish 8.1 from 8.10.
             slot = int("".join(f"{int(v):02}" for v in parts).ljust(8, "0"))
-        nid = 1798250000000 + slot * 2 + {"mr": 0, "rm": 300000000, "cr": 600000000, "si": 900000000}[namespace]
+        nid = 1798250000000 + slot * 2 + {"mr": 0, "rm": 300000000, "cr": 600000000, "si": 900000000, "lm": 1200000000, "rc": 1500000000}[namespace]
         yield front, back, tag, guid, nid, nid + 1
 
 
@@ -303,3 +365,5 @@ if __name__ == "__main__":
     build("robotic-manipulation", RM_SPECS)
     build("craig-robotics", CRAIG_SPECS)
     build("robotics-modelling", SIC_SPECS)
+    build("lmi-control", LMI_SPECS)
+    build("robust-control", ROBUST_SPECS)

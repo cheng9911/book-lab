@@ -1,0 +1,10 @@
+#separator:tab
+#html:true
+#tags column:3
+为什么同一条稳定性不等式，给定控制器时容易检验，要求设计控制器时却多出困难？	检验时闭环矩阵已知，只需求储能矩阵。设计时反馈增益与储能矩阵会相乘，原式通常不再仿射。利用全状态静态反馈的结构，可把它们的组合当成新变量，解完再恢复物理增益。<br><br><a href="https://books.jcsun.cc/books/lmi-control/#7">回到 §7 精读</a>	lmi-control::lmi-synthesis::7
+加上状态反馈后，为什么除了 A 矩阵还要改性能输出矩阵？	如果性能输出包含控制动作，反馈信号也会直接进入计分通道。只更改状态方程会漏掉控制代价，从而错误地偏好很大的反馈增益。<br><br><a href="https://books.jcsun.cc/books/lmi-control/#7.1">回到 §7.1 精读</a>	lmi-control::lmi-synthesis::7.1
+设计出的反馈能稳定所有工况，怎样证明它在给定起点下不会触发饱和？	先用同一反馈和同一正定矩阵保证某个椭球在所有工况下不变，再把初值放进椭球，并求整个椭球上的最大控制幅值。三项缺一，都不能把无限制的稳定证明直接交给受限执行器。<br><br><a href="https://books.jcsun.cc/books/lmi-control/#7.2">回到 §7.2 精读</a>	lmi-control::lmi-synthesis::7.2
+从零初态出发，怎样设计反馈让一份固定能量的扰动无法把状态推过限制？	把输入到状态的可达集证书改写为逆储能矩阵形式，再把状态反馈增益吸收到新变量中。这样可以同时优化闭环方向与可达椭球大小，并把特定方向的位置限制写成线性约束。<br><br><a href="https://books.jcsun.cc/books/lmi-control/#7.3">回到 §7.3 精读</a>	lmi-control::lmi-synthesis::7.3
+控制器让偏差更快归零，为什么总成本反而会升高？	若代价包含控制能量，增大增益会同时缩短响应时间和增大控制幅值。把状态误差与加权控制量放进同一个输出，就可以用一次平方积分衡量这种取舍。<br><br><a href="https://books.jcsun.cc/books/lmi-control/#7.4">回到 §7.4 精读</a>	lmi-control::lmi-synthesis::7.4
+怎样设计一个反馈，使未知扰动到性能输出的二范数增益低于指定值？	用储能变化加输出能量减输入预算构造耗散不等式。先把输出平方拆成分块，再用反馈变量替换。固定模型下就能同时搜索储能、反馈与增益平方的上界。<br><br><a href="https://books.jcsun.cc/books/lmi-control/#7.5">回到 §7.5 精读</a>	lmi-control::lmi-synthesis::7.5
+只测到部分状态时，何时能分别设计状态反馈和观测器，再把两者合起来？	若非线性漂移的所有相关雅可比都能放在同一凸包中，可分别对受控状态与估计误差寻找共同二次衰减证书，再用加权总储能吸收二者之间的耦合。仅有某个平衡点的两组稳定极点还不够。<br><br><a href="https://books.jcsun.cc/books/lmi-control/#7.6">回到 §7.6 精读</a>	lmi-control::lmi-synthesis::7.6

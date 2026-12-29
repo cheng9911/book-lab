@@ -1,0 +1,8 @@
+#separator:tab
+#html:true
+#tags column:3
+一台伺服台在标称负载下跟踪准确，换一批工件后还能保证不振荡吗？	一次试验只覆盖一种对象和一组输入。要把结论推广到一族工件，需把负载差异写进允许集合，先检查每个闭环能否稳定运行，再对所有外扰方向核算误差上界。<br><br><a href="https://books.jcsun.cc/books/robust-control/#1">回到 §1 精读</a>	robust-control::robust-targets::1
+负载变化、目标指令和测量噪声都让误差变大，为什么不能全部当作同一个扰动输入？	参考和噪声是从外部进入的信号，负载偏差却会改变信号绕回系统的方式。前者用输入到输出的增益刻画，后者还会改变闭环极点，必须显式保留反馈通道。<br><br><a href="https://books.jcsun.cc/books/robust-control/#1.1">回到 §1.1 精读</a>	robust-control::robust-targets::1.1
+已经测得装置的频率响应，怎样判断该算平均能量、峰值增益，还是带结构的稳定裕量？	先说明要回答哪一种风险。脉冲后累积多大输出能量、有限能量外扰最多放大几倍、允许多大模型变化才会失稳，分别对应不同的计算和前提。<br><br><a href="https://books.jcsun.cc/books/robust-control/#1.2">回到 §1.2 精读</a>	robust-control::robust-targets::1.2
+两份资料都写最坏扰动增益小于一，它们给出的保证能直接互换吗？	先核对研究对象、输入输出归一化、时间范围和允许的扰动集合。有限时域的能量界与无限时域的内部稳定保证需要不同前提，相似符号不足以证明结论等价。<br><br><a href="https://books.jcsun.cc/books/robust-control/#1.3">回到 §1.3 精读</a>	robust-control::robust-targets::1.3
+读到一条看似显然的闭环结论，怎样判断作者省略了计算还是省略了条件？	先把口头判断改写成带量词的命题，列出分母、初值、频率范围与等号情形。随后自己推一条足够条件，并寻找刚好触及边界的反例来检查结论能否放宽。<br><br><a href="https://books.jcsun.cc/books/robust-control/#1.4">回到 §1.4 精读</a>	robust-control::robust-targets::1.4

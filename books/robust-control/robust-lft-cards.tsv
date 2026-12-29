@@ -1,0 +1,9 @@
+#separator:tab
+#html:true
+#tags column:3
+质量出现在加速度公式的分母里，还能把质量误差当成一个线性块处理吗？	可以先保留隐式力平衡，把未知参数与已知信号相乘的地方切开。未知块只负责乘法，除法则由内部反馈消元产生。这样既保留参数的真实相关性，也能直接检查分母何时失效。<br><br><a href="https://books.jcsun.cc/books/robust-control/#9">回到 §9 精读</a>	robust-control::robust-lft::9
+同一张分块矩阵，怎样判断应该用上分式还是下分式？	看哪一对端口被闭合。闭合下方控制端口时保留左上块作为名义通道，闭合上方不确定端口时保留右下块。画清每个信号再代入，可避免把两个分母或乘法顺序写反。<br><br><a href="https://books.jcsun.cc/books/robust-control/#9.1">回到 §9.1 精读</a>	robust-control::robust-lft::9.1
+同一刚度误差在两个方程里出现，为什么不能用两个互相独立的不确定参数代替？	两处来自同一物理量，取值必须同步。抽取时给每个乘法分配独立信号端口，但用一个重复标量块约束它们取同一数值。放开相关性会引入原装置不可能出现的组合。<br><br><a href="https://books.jcsun.cc/books/robust-control/#9.2">回到 §9.2 精读</a>	robust-control::robust-lft::9.2
+两块系统各自都有外部接口，只把其中一对端口互接，怎样保留其余接口供后续分析？	把双方待连接的端口作为内部未知量，先联立求解，再同时保留两端的外部输入输出。得到的星积仍是分块系统，可继续与其他模块连接或保留不确定端口。<br><br><a href="https://books.jcsun.cc/books/robust-control/#9.3">回到 §9.3 精读</a>	robust-control::robust-lft::9.3
+两份资料给出的线性分式矩阵块次序不同，怎样确认它们是否表示同一个模型？	分式表示不唯一。端口交换、坐标变换和反馈符号吸收都能改变分块形式。先把外部与内部变量按物理意义一一对齐，再核对闭合公式以及允许的不确定集合。<br><br><a href="https://books.jcsun.cc/books/robust-control/#9.4">回到 §9.4 精读</a>	robust-control::robust-lft::9.4
+图里的不确定增益散布在不同位置，怎样只用一个块对角矩阵保留全部连接？	先用固定的输入选择矩阵复制或重排信号，让每个未知块只做自己的乘法，再用固定的输出矩阵合并各返回量。这样就把接线规则与参数约束分开了。<br><br><a href="https://books.jcsun.cc/books/robust-control/#9.5">回到 §9.5 精读</a>	robust-control::robust-lft::9.5
